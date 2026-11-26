@@ -1,0 +1,1073 @@
+[
+ {
+  "text": "Answer wrong, and she keeps your face.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_00.wav",
+  "dur": 2.297688,
+  "words": [
+   {
+    "word": "Answer",
+    "start": 0.0,
+    "end": 0.32162605596377536
+   },
+   {
+    "word": "wrong",
+    "start": 0.33374239106145254,
+    "end": 0.6956791231303734
+   },
+   {
+    "word": "and",
+    "start": 0.9489806801331372,
+    "end": 1.0575704554246397
+   },
+   {
+    "word": "she",
+    "start": 1.0696413907476623,
+    "end": 1.238539361932608
+   },
+   {
+    "word": "keeps",
+    "start": 1.2506102972556306,
+    "end": 1.5401689790551014
+   },
+   {
+    "word": "your",
+    "start": 1.5521945146034692,
+    "end": 1.660784289894972
+   },
+   {
+    "word": "face",
+    "start": 1.6728552252179945,
+    "end": 2.239856253719259
+   }
+  ],
+  "anchor": 0.35
+ },
+ {
+  "text": "Japan, 1979.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_01.wav",
+  "dur": 2.079229,
+  "words": [
+   {
+    "word": "Japan",
+    "start": 0.0,
+    "end": 0.4849424092975025
+   },
+   {
+    "word": "1979",
+    "start": 0.7183984836363957,
+    "end": 2.0209679060950134
+   }
+  ],
+  "anchor": 3.0
+ },
+ {
+  "text": "A Gifu paper printed her rumor, and panic spread;",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_02.wav",
+  "dur": 3.01175,
+  "words": [
+   {
+    "word": "A",
+    "start": 0.0,
+    "end": 0.06381345154732322
+   },
+   {
+    "word": "Gifu",
+    "start": 0.07596766903094646,
+    "end": 0.4404341836909871
+   },
+   {
+    "word": "paper",
+    "start": 0.4525448610797379,
+    "end": 0.8412762706121526
+   },
+   {
+    "word": "printed",
+    "start": 0.8534762051953918,
+    "end": 1.181477890399819
+   },
+   {
+    "word": "her",
+    "start": 1.193633196385814,
+    "end": 1.3758659094646488
+   },
+   {
+    "word": "rumor",
+    "start": 1.3879765868533995,
+    "end": 1.740287795527445
+   },
+   {
+    "word": "and",
+    "start": 1.9589864265642645,
+    "end": 2.0683351978314883
+   },
+   {
+    "word": "panic",
+    "start": 2.0804447867178673,
+    "end": 2.4449113013779082
+   },
+   {
+    "word": "spread",
+    "start": 2.457066607363903,
+    "end": 2.942991482177547
+   }
+  ],
+  "anchor": 4.5
+ },
+ {
+  "text": "schools sent children home in groups.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_03.wav",
+  "dur": 2.072417,
+  "words": [
+   {
+    "word": "schools",
+    "start": 0.0,
+    "end": 0.4282617437506835
+   },
+   {
+    "word": "sent",
+    "start": 0.4404077163549044,
+    "end": 0.6710582785053254
+   },
+   {
+    "word": "children",
+    "start": 0.6832064266375069,
+    "end": 1.0474257034590269
+   },
+   {
+    "word": "home",
+    "start": 1.059572763827228,
+    "end": 1.3266634193182725
+   },
+   {
+    "word": "in",
+    "start": 1.3388104796864737,
+    "end": 1.435938013252969
+   },
+   {
+    "word": "groups",
+    "start": 1.4480404752979772,
+    "end": 1.9943699344122472
+   }
+  ],
+  "anchor": null
+ },
+ {
+  "text": "That dusk, one kid walked home alone.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_04.wav",
+  "dur": 2.433292,
+  "words": [
+   {
+    "word": "That",
+    "start": 0.0,
+    "end": 0.22995003978028983
+   },
+   {
+    "word": "dusk",
+    "start": 0.2421743864298596,
+    "end": 0.6575985428827026
+   },
+   {
+    "word": "one",
+    "start": 0.8286594768198264,
+    "end": 1.1096990236331665
+   },
+   {
+    "word": "kid",
+    "start": 1.1219244650657068,
+    "end": 1.3418389942822864
+   },
+   {
+    "word": "walked",
+    "start": 1.3540633409318563,
+    "end": 1.6473283291777365
+   },
+   {
+    "word": "home",
+    "start": 1.6595077897255124,
+    "end": 1.8550174169617757
+   },
+   {
+    "word": "alone",
+    "start": 1.8672428583943161,
+    "end": 2.3559714929916957
+   }
+  ],
+  "anchor": 9.5
+ },
+ {
+  "text": "Grandma's warning came first: if the woman comes, say pomade, three times.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_05.wav",
+  "dur": 4.983167,
+  "words": [
+   {
+    "word": "Grandma's",
+    "start": 0.0,
+    "end": 0.4641161587065735
+   },
+   {
+    "word": "warning",
+    "start": 0.4761307380149157,
+    "end": 0.8243631035933034
+   },
+   {
+    "word": "came",
+    "start": 0.8363776829016455,
+    "end": 1.100555332937432
+   },
+   {
+    "word": "first",
+    "start": 1.1125258003310572,
+    "end": 1.5688420400687304
+   },
+   {
+    "word": "if",
+    "start": 1.808991607388192,
+    "end": 1.9410583764487268
+   },
+   {
+    "word": "the",
+    "start": 1.9530729557570687,
+    "end": 2.0491411747076533
+   },
+   {
+    "word": "woman",
+    "start": 2.0611557540159953,
+    "end": 2.3613319541617326
+   },
+   {
+    "word": "comes",
+    "start": 2.373346533470075,
+    "end": 2.7936201111830807
+   },
+   {
+    "word": "say",
+    "start": 3.033814866317617,
+    "end": 3.3100070956617462
+   },
+   {
+    "word": "pomade",
+    "start": 3.3219764871550126,
+    "end": 3.8263047804106196
+   },
+   {
+    "word": "three",
+    "start": 4.030456873520489,
+    "end": 4.306649102864617
+   },
+   {
+    "word": "times",
+    "start": 4.318618494357883,
+    "end": 4.907001503156092
+   }
+  ],
+  "anchor": 12.3
+ },
+ {
+  "text": "Then a tall woman in a mask stepped out of the fog.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_06.wav",
+  "dur": 2.687688,
+  "words": [
+   {
+    "word": "Then",
+    "start": 0.0,
+    "end": 0.14145726315789475
+   },
+   {
+    "word": "a",
+    "start": 0.15366871121032363,
+    "end": 0.21445465859550036
+   },
+   {
+    "word": "tall",
+    "start": 0.2266214359332478,
+    "end": 0.5670994441759343
+   },
+   {
+    "word": "woman",
+    "start": 0.5792662215136816,
+    "end": 0.883244987272752
+   },
+   {
+    "word": "in",
+    "start": 0.8954117646104995,
+    "end": 0.9805312666711711
+   },
+   {
+    "word": "a",
+    "start": 0.9926969544792922,
+    "end": 1.0413172140563478
+   },
+   {
+    "word": "mask",
+    "start": 1.053483991394095,
+    "end": 1.442582259213837
+   },
+   {
+    "word": "stepped",
+    "start": 1.4547490365515845,
+    "end": 1.8195595099401394
+   },
+   {
+    "word": "out",
+    "start": 1.831726287277887,
+    "end": 1.9776317367237353
+   },
+   {
+    "word": "of",
+    "start": 1.9897985140614824,
+    "end": 2.0505844614466593
+   },
+   {
+    "word": "the",
+    "start": 2.062751238784407,
+    "end": 2.135703963507331
+   },
+   {
+    "word": "fog",
+    "start": 2.1478707408450783,
+    "end": 2.622088510725492
+   }
+  ],
+  "anchor": 17.2
+ },
+ {
+  "text": "Am I pretty?",
+  "speaker": "kuchi",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_07.wav",
+  "dur": 0.922542,
+  "words": [
+   {
+    "word": "Am",
+    "start": 0.0,
+    "end": 0.13456613060720998
+   },
+   {
+    "word": "I",
+    "start": 0.15112103354257775,
+    "end": 0.26675436001676245
+   },
+   {
+    "word": "pretty",
+    "start": 0.28326049159189814,
+    "end": 0.8449733323840326
+   }
+  ],
+  "anchor": 22.0
+ },
+ {
+  "text": "Say no, and you die.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_08.wav",
+  "dur": 1.650896,
+  "words": [
+   {
+    "word": "Say",
+    "start": 0.0,
+    "end": 0.2380411445379113
+   },
+   {
+    "word": "no",
+    "start": 0.25025962804005725,
+    "end": 0.627420417739628
+   },
+   {
+    "word": "and",
+    "start": 0.8463862374821173,
+    "end": 1.0045354249155936
+   },
+   {
+    "word": "you",
+    "start": 1.0167081258941344,
+    "end": 1.150513001430615
+   },
+   {
+    "word": "die",
+    "start": 1.1626846123490702,
+    "end": 1.5641439314220313
+   }
+  ],
+  "anchor": 23.5
+ },
+ {
+  "text": "Say yes, and she lowers the mask.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_09.wav",
+  "dur": 2.392458,
+  "words": [
+   {
+    "word": "Say",
+    "start": 0.0,
+    "end": 0.24614535428101186
+   },
+   {
+    "word": "yes",
+    "start": 0.25835957791069797,
+    "end": 0.7222583508076807
+   },
+   {
+    "word": "and",
+    "start": 0.941971091168851,
+    "end": 1.0762323923727524
+   },
+   {
+    "word": "she",
+    "start": 1.088491460917708,
+    "end": 1.271607469083511
+   },
+   {
+    "word": "lowers",
+    "start": 1.2837768477979274,
+    "end": 1.6743924664736363
+   },
+   {
+    "word": "the",
+    "start": 1.686651535018592,
+    "end": 1.759888750546175
+   },
+   {
+    "word": "mask",
+    "start": 1.7721029741758612,
+    "end": 2.3214531862301127
+   }
+  ],
+  "anchor": 25.0
+ },
+ {
+  "text": "Even now?",
+  "speaker": "kuchi",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_10.wav",
+  "dur": 0.939271,
+  "words": [
+   {
+    "word": "Even",
+    "start": 0.0,
+    "end": 0.31252508068635665
+   },
+   {
+    "word": "now",
+    "start": 0.3291101192886155,
+    "end": 0.8437435682871838
+   }
+  ],
+  "anchor": 28.3
+ },
+ {
+  "text": "Say yes again, and she makes you match.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_11.wav",
+  "dur": 2.383583,
+  "words": [
+   {
+    "word": "Say",
+    "start": 0.0,
+    "end": 0.22088572523467903
+   },
+   {
+    "word": "yes",
+    "start": 0.23311889241654576,
+    "end": 0.5011189016066548
+   },
+   {
+    "word": "again",
+    "start": 0.513262568457605,
+    "end": 0.9030528816110813
+   },
+   {
+    "word": "and",
+    "start": 1.1467229898687323,
+    "end": 1.256369626981149
+   },
+   {
+    "word": "she",
+    "start": 1.2685580439975574,
+    "end": 1.4147229990588412
+   },
+   {
+    "word": "makes",
+    "start": 1.4269114160752496,
+    "end": 1.6827240997164006
+   },
+   {
+    "word": "you",
+    "start": 1.694912516732809,
+    "end": 1.7679949942634507
+   },
+   {
+    "word": "match",
+    "start": 1.7801834112798591,
+    "end": 2.3161845211275276
+   }
+  ],
+  "anchor": 29.4
+ },
+ {
+  "text": "The kid ran, but she was already waiting at the next corner, impossibly fast.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_12.wav",
+  "dur": 4.419354,
+  "words": [
+   {
+    "word": "The",
+    "start": 0.0,
+    "end": 0.05945428255356022
+   },
+   {
+    "word": "kid",
+    "start": 0.07148915526491609,
+    "end": 0.29915321491239655
+   },
+   {
+    "word": "ran",
+    "start": 0.31114299308776544,
+    "end": 0.6706462970900331
+   },
+   {
+    "word": "but",
+    "start": 0.8983114304169417,
+    "end": 1.01816089659636
+   },
+   {
+    "word": "she",
+    "start": 1.030105580235742,
+    "end": 1.173888434550483
+   },
+   {
+    "word": "was",
+    "start": 1.1858782127258518,
+    "end": 1.3176723625446523
+   },
+   {
+    "word": "already",
+    "start": 1.329707235256008,
+    "end": 1.7131450010730267
+   },
+   {
+    "word": "waiting",
+    "start": 1.7251337055689675,
+    "end": 2.072647231395866
+   },
+   {
+    "word": "at",
+    "start": 2.0846380832506632,
+    "end": 2.156529510408034
+   },
+   {
+    "word": "the",
+    "start": 2.168519288583403,
+    "end": 2.2404107157407736
+   },
+   {
+    "word": "next",
+    "start": 2.2524004939161424,
+    "end": 2.5400123707610396
+   },
+   {
+    "word": "corner",
+    "start": 2.5519570544004213,
+    "end": 2.923450136578058
+   },
+   {
+    "word": "impossibly",
+    "start": 3.1271357135542286,
+    "end": 3.762217095369466
+   },
+   {
+    "word": "fast",
+    "start": 3.774206873544835,
+    "end": 4.3493855326986415
+   }
+  ],
+  "anchor": 31.0
+ },
+ {
+  "text": "Then the streetlights went dark, one by one.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_13.wav",
+  "dur": 2.568104,
+  "words": [
+   {
+    "word": "Then",
+    "start": 0.0,
+    "end": 0.18423315333521767
+   },
+   {
+    "word": "the",
+    "start": 0.19639063606444324,
+    "end": 0.2936102124906727
+   },
+   {
+    "word": "streetlights",
+    "start": 0.3057698728094969,
+    "end": 0.9012045286885246
+   },
+   {
+    "word": "went",
+    "start": 0.9133620114177502,
+    "end": 1.1078022530650085
+   },
+   {
+    "word": "dark",
+    "start": 1.1199161840022611,
+    "end": 1.4723220415195026
+   },
+   {
+    "word": "one",
+    "start": 1.678920854690786,
+    "end": 1.8976325100045224
+   },
+   {
+    "word": "by",
+    "start": 1.9097910815285473,
+    "end": 2.0555981258745057
+   },
+   {
+    "word": "one",
+    "start": 2.06775669739853,
+    "end": 2.4687500228355006
+   }
+  ],
+  "anchor": 36.3
+ },
+ {
+  "text": "And from her sleeve, a pair of shears gleamed.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_14.wav",
+  "dur": 2.664938,
+  "words": [
+   {
+    "word": "And",
+    "start": 0.0,
+    "end": 0.11918437165249662
+   },
+   {
+    "word": "from",
+    "start": 0.13134366451590934,
+    "end": 0.2893186521135191
+   },
+   {
+    "word": "her",
+    "start": 0.3014779449769318,
+    "end": 0.4230218749382863
+   },
+   {
+    "word": "sleeve",
+    "start": 0.43513543570711105,
+    "end": 0.9576964810941961
+   },
+   {
+    "word": "a",
+    "start": 1.2372164875125555,
+    "end": 1.2979650420162412
+   },
+   {
+    "word": "pair",
+    "start": 1.3101243348796539,
+    "end": 1.5774839595752053
+   },
+   {
+    "word": "of",
+    "start": 1.5896432524386181,
+    "end": 1.6625510998057165
+   },
+   {
+    "word": "shears",
+    "start": 1.6747103926691294,
+    "end": 2.0757275080948605
+   },
+   {
+    "word": "gleamed",
+    "start": 2.0878878898176674,
+    "end": 2.610448935204753
+   }
+  ],
+  "anchor": 39.8
+ },
+ {
+  "text": "Cornered, the kid remembered Grandma's warning.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_15.wav",
+  "dur": 2.496271,
+  "words": [
+   {
+    "word": "Cornered",
+    "start": 0.0,
+    "end": 0.38736065645698464
+   },
+   {
+    "word": "the",
+    "start": 0.5822457643065266,
+    "end": 0.704060551625057
+   },
+   {
+    "word": "kid",
+    "start": 0.7162011071360863,
+    "end": 0.9597848477658246
+   },
+   {
+    "word": "remembered",
+    "start": 0.9719712372841764,
+    "end": 1.3982547875309934
+   },
+   {
+    "word": "Grandma's",
+    "start": 1.410441177049345,
+    "end": 1.9463531250963406
+   },
+   {
+    "word": "warning",
+    "start": 1.9585395146146924,
+    "end": 2.4335216976417056
+   }
+  ],
+  "anchor": 44.8
+ },
+ {
+  "text": "Pomade.",
+  "speaker": "kid",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_16.wav",
+  "dur": 0.818083,
+  "words": [
+   {
+    "word": "Pomade",
+    "start": 0.0,
+    "end": 0.7180226134105058
+   }
+  ],
+  "anchor": 47.2
+ },
+ {
+  "text": "Pomade.",
+  "speaker": "kid",
+  "line_first": false,
+  "rep": 1,
+  "file": "u_17.wav",
+  "dur": 0.818083,
+  "words": [
+   {
+    "word": "Pomade",
+    "start": 0.0,
+    "end": 0.7180226134105058
+   }
+  ],
+  "anchor": null
+ },
+ {
+  "text": "Pomade.",
+  "speaker": "kid",
+  "line_first": false,
+  "rep": 2,
+  "file": "u_18.wav",
+  "dur": 0.818125,
+  "words": [
+   {
+    "word": "Pomade",
+    "start": 0.0,
+    "end": 0.7180202702702703
+   }
+  ],
+  "anchor": null
+ },
+ {
+  "text": "She flinched, head jerking, as if the word still hurt.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_19.wav",
+  "dur": 3.309896,
+  "words": [
+   {
+    "word": "She",
+    "start": 0.0,
+    "end": 0.16282753103085185
+   },
+   {
+    "word": "flinched",
+    "start": 0.17493460809028488,
+    "end": 0.7053637028871032
+   },
+   {
+    "word": "head",
+    "start": 0.898210678740907,
+    "end": 1.103163651533075
+   },
+   {
+    "word": "jerking",
+    "start": 1.1151799984227344,
+    "end": 1.5732863466993
+   },
+   {
+    "word": "as",
+    "start": 1.8023162982346048,
+    "end": 1.9469617912751105
+   },
+   {
+    "word": "if",
+    "start": 1.9590245833707256,
+    "end": 2.0795930976680945
+   },
+   {
+    "word": "the",
+    "start": 2.091653729521572,
+    "end": 2.1880988198698486
+   },
+   {
+    "word": "word",
+    "start": 2.2001616119654632,
+    "end": 2.4653756193033383
+   },
+   {
+    "word": "still",
+    "start": 2.4773919661929975,
+    "end": 2.814929800172194
+   },
+   {
+    "word": "hurt",
+    "start": 2.82699151214674,
+    "end": 3.1886516899539603
+   }
+  ],
+  "anchor": 48.6
+ },
+ {
+  "text": "The kid ran home, and Mom was humming in the kitchen.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_20.wav",
+  "dur": 2.812958,
+  "words": [
+   {
+    "word": "The",
+    "start": 0.0,
+    "end": 0.06369674418488558
+   },
+   {
+    "word": "kid",
+    "start": 0.07586694166840895,
+    "end": 0.33034013599446765
+   },
+   {
+    "word": "ran",
+    "start": 0.34241913028514454,
+    "end": 0.5968923246112031
+   },
+   {
+    "word": "home",
+    "start": 0.6090158347460075,
+    "end": 0.9725615332026568
+   },
+   {
+    "word": "and",
+    "start": 1.2149112173939112,
+    "end": 1.323983721524502
+   },
+   {
+    "word": "Mom",
+    "start": 1.336108317411602,
+    "end": 1.6632813139592468
+   },
+   {
+    "word": "was",
+    "start": 1.675405909846347,
+    "end": 1.8086820041547147
+   },
+   {
+    "word": "humming",
+    "start": 1.820806600041815,
+    "end": 2.1358550007023593
+   },
+   {
+    "word": "in",
+    "start": 2.1479795965894595,
+    "end": 2.1964312927891414
+   },
+   {
+    "word": "the",
+    "start": 2.208555888676242,
+    "end": 2.269131095010727
+   },
+   {
+    "word": "kitchen",
+    "start": 2.28130129249425,
+    "end": 2.753874979237363
+   }
+  ],
+  "anchor": 54.4
+ },
+ {
+  "text": "Safe.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_21.wav",
+  "dur": 0.704188,
+  "words": [
+   {
+    "word": "Safe",
+    "start": 0.0,
+    "end": 0.6106737077904075
+   }
+  ],
+  "anchor": 56.6
+ },
+ {
+  "text": "But Mom was wearing a mask.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_22.wav",
+  "dur": 1.664458,
+  "words": [
+   {
+    "word": "But",
+    "start": 0.0,
+    "end": 0.10584379440950832
+   },
+   {
+    "word": "Mom",
+    "start": 0.11814526035727876,
+    "end": 0.46239242689065996
+   },
+   {
+    "word": "was",
+    "start": 0.47469389283843044,
+    "end": 0.62221454420958
+   },
+   {
+    "word": "wearing",
+    "start": 0.6345160101573505,
+    "end": 0.9418598804383532
+   },
+   {
+    "word": "a",
+    "start": 0.9541613463861236,
+    "end": 1.0033198417670905
+   },
+   {
+    "word": "mask",
+    "start": 1.01566647294311,
+    "end": 1.5934960824809858
+   }
+  ],
+  "anchor": 57.6
+ },
+ {
+  "text": "Am I pretty... now?",
+  "speaker": "mom",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_23.wav",
+  "dur": 1.750583,
+  "words": [
+   {
+    "word": "Am",
+    "start": 0.0,
+    "end": 0.11356267435269776
+   },
+   {
+    "word": "I",
+    "start": 0.13238742238797843,
+    "end": 0.24523526184657268
+   },
+   {
+    "word": "pretty",
+    "start": 0.26406000988185335,
+    "end": 0.8472223164915337
+   },
+   {
+    "word": "now",
+    "start": 1.1482147000781837,
+    "end": 1.6561283389232864
+   }
+  ],
+  "anchor": 60.0
+ },
+ {
+  "text": "What would YOU answer?",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "file": "u_24.wav",
+  "dur": 0.954667,
+  "words": [
+   {
+    "word": "What",
+    "start": 0.0,
+    "end": 0.13884961552761604
+   },
+   {
+    "word": "would",
+    "start": 0.15136541618942323,
+    "end": 0.26396727028971184
+   },
+   {
+    "word": "YOU",
+    "start": 0.27643823555599045,
+    "end": 0.38904008965627906
+   },
+   {
+    "word": "answer",
+    "start": 0.4015570112029745,
+    "end": 0.9019379594603004
+   }
+  ],
+  "anchor": 62.2
+ },
+ {
+  "text": "Comment.",
+  "speaker": "narrator",
+  "line_first": false,
+  "rep": 0,
+  "file": "u_25.wav",
+  "dur": 0.663125,
+  "words": [
+   {
+    "word": "Comment",
+    "start": 0.0,
+    "end": 0.5863697676917375
+   }
+  ],
+  "anchor": null
+ }
+]

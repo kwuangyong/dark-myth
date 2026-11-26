@@ -13,3 +13,7 @@ Câu hỏi, quy tắc, cách thoát "pomade" ×3, đợt hoảng loạn 1979 (Gi
 | Kết + an toàn | 1.5 | Trả giá đúng quy tắc, cú lửng 3 nhịp, thì thầm 4 từ; không máu. "Say no, and you die" chấp nhận được (không hình) |
 
 **Ghi cho producer**: các chú thích trong ngoặc trên dòng `>` — "(story)", "(cao, ao trench: story)", "(toc do: story)", "(kéo: có nguồn)", "(ly do "pomade": story)", "(whisper)" — **không đọc thành tiếng**. Câu "Pomade ×3" và hai câu hỏi của cô dùng giọng nhân vật đa tầng; "Am I pretty... now?" giọng mẹ + lớp thì thầm, nhạc tắt trước đó.
+
+## Cổng 2c · Rig: ĐẠT, kèm 1 sửa
+Đúng phong cách flat-vector không viền, áo đỏ đậm nổi trên nền tím, khẩu trang treo một tai rất tốt, mẹ quay lại đeo khẩu trang + mắt đen hiệu quả.
+**Sửa**: quầng đỏ quanh miệng ở `unmask`/`raise-scissors`/`twitch` trông như vết máu loang → bỏ quầng đỏ, chỉ giữ đường khâu tối + má tái. Dùng `variant` 0 (áo đỏ) cho cả tập.

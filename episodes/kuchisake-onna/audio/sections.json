@@ -1,0 +1,187 @@
+{
+ "duration": 65.32997916666666,
+ "sentences": [
+  {
+   "speaker": "narrator",
+   "text": "Answer wrong, and she keeps your face.",
+   "start": 0.35,
+   "end": 2.65,
+   "anchor": 0.35
+  },
+  {
+   "speaker": "narrator",
+   "text": "Japan, 1979.",
+   "start": 3.0,
+   "end": 5.08,
+   "anchor": 3.0
+  },
+  {
+   "speaker": "narrator",
+   "text": "A Gifu paper printed her rumor, and panic spread;",
+   "start": 5.4,
+   "end": 8.41,
+   "anchor": 4.5
+  },
+  {
+   "speaker": "narrator",
+   "text": "schools sent children home in groups.",
+   "start": 8.73,
+   "end": 10.8,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "That dusk, one kid walked home alone.",
+   "start": 11.12,
+   "end": 13.56,
+   "anchor": 9.5
+  },
+  {
+   "speaker": "narrator",
+   "text": "Grandma's warning came first: if the woman comes, say pomade, three times.",
+   "start": 13.88,
+   "end": 18.86,
+   "anchor": 12.3
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then a tall woman in a mask stepped out of the fog.",
+   "start": 19.18,
+   "end": 21.87,
+   "anchor": 17.2
+  },
+  {
+   "speaker": "kuchi",
+   "text": "Am I pretty?",
+   "start": 22.25,
+   "end": 23.17,
+   "anchor": 22.0
+  },
+  {
+   "speaker": "narrator",
+   "text": "Say no, and you die.",
+   "start": 23.5,
+   "end": 25.15,
+   "anchor": 23.5
+  },
+  {
+   "speaker": "narrator",
+   "text": "Say yes, and she lowers the mask.",
+   "start": 25.47,
+   "end": 27.86,
+   "anchor": 25.0
+  },
+  {
+   "speaker": "kuchi",
+   "text": "Even now?",
+   "start": 28.3,
+   "end": 29.24,
+   "anchor": 28.3
+  },
+  {
+   "speaker": "narrator",
+   "text": "Say yes again, and she makes you match.",
+   "start": 29.56,
+   "end": 31.94,
+   "anchor": 29.4
+  },
+  {
+   "speaker": "narrator",
+   "text": "The kid ran, but she was already waiting at the next corner, impossibly fast.",
+   "start": 32.26,
+   "end": 36.68,
+   "anchor": 31.0
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then the streetlights went dark, one by one.",
+   "start": 37.0,
+   "end": 39.57,
+   "anchor": 36.3
+  },
+  {
+   "speaker": "narrator",
+   "text": "And from her sleeve, a pair of shears gleamed.",
+   "start": 39.89,
+   "end": 42.56,
+   "anchor": 39.8
+  },
+  {
+   "speaker": "narrator",
+   "text": "Cornered, the kid remembered Grandma's warning.",
+   "start": 44.8,
+   "end": 47.3,
+   "anchor": 44.8
+  },
+  {
+   "speaker": "kid",
+   "text": "Pomade.",
+   "start": 47.54,
+   "end": 48.35,
+   "anchor": 47.2
+  },
+  {
+   "speaker": "kid",
+   "text": "Pomade.",
+   "start": 48.55,
+   "end": 49.37,
+   "anchor": null
+  },
+  {
+   "speaker": "kid",
+   "text": "Pomade.",
+   "start": 49.57,
+   "end": 50.39,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "She flinched, head jerking, as if the word still hurt.",
+   "start": 50.71,
+   "end": 54.02,
+   "anchor": 48.6
+  },
+  {
+   "speaker": "narrator",
+   "text": "The kid ran home, and Mom was humming in the kitchen.",
+   "start": 54.4,
+   "end": 57.21,
+   "anchor": 54.4
+  },
+  {
+   "speaker": "narrator",
+   "text": "Safe.",
+   "start": 57.53,
+   "end": 58.24,
+   "anchor": 56.6
+  },
+  {
+   "speaker": "narrator",
+   "text": "But Mom was wearing a mask.",
+   "start": 58.56,
+   "end": 60.22,
+   "anchor": 57.6
+  },
+  {
+   "speaker": "mom",
+   "text": "Am I pretty... now?",
+   "start": 60.82,
+   "end": 62.57,
+   "anchor": 60.0
+  },
+  {
+   "speaker": "narrator",
+   "text": "What would YOU answer?",
+   "start": 62.89,
+   "end": 63.85,
+   "anchor": 62.2
+  },
+  {
+   "speaker": "narrator",
+   "text": "Comment.",
+   "start": 64.17,
+   "end": 64.83,
+   "anchor": null
+  }
+ ]
+}
