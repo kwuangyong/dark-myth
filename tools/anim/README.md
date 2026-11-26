@@ -125,3 +125,14 @@ Fx are simple (no real particles beyond dust/soil/impact/speed lines). Silhouett
 - Timeline tip (`episodes/apep-vs-thor/anim/make_timeline.js`): the helper `M(t)` remaps v1 seconds to v2 audio; times taken from `sections.json` / `words.json` are already current, so wrap those shots in `RAW = true … RAW = false`.
 - Scale guide for colossal monsters: apep scale ~2.8 with thor scale 0.8 (Thor ≈ 1/4.5 of Apep's reared height); establishing shots zoom ~0.55–0.62, low angles `ground 0.84`.
 
+
+## Độ mượt
+Chẩn đoán tập kuchisake-onna: video đã đúng 30 fps CFR, 0% khung trùng, render theo `t = i/fps` (không round/nhân khung). "Lag" đến từ: chuyển động quá nhỏ (idle 1-2 px, push 1.12, pan 26 px), ease `inOut` làm camera đứng yên đầu/cuối mỗi shot (cắt mỗi ~1.6 s nên giật nhịp), không có motion blur ở 30 fps, bitrate cuối thấp (1.5 Mbps cho 1080x1920).
+
+Mặc định mới (tương thích timeline/rig cũ):
+- `render.js --blur 3 --shutter 0.5`: mỗi khung xuất ra = trung bình 3 mẫu thời gian (shutter 0.5 chu kỳ khung, ~180 độ) qua `tmix`; mẫu không bao giờ vượt qua một cú cắt shot (không bóng ma). `--blur 1` = như cũ (nhanh gấp 3). Thêm `--from s --to s` để dựng thử một đoạn.
+- Ease camera mặc định `soft` (in-out nhẹ, giữ ~50% tốc độ ở hai đầu) cho `push` và `pan` (`pushEase`, `panEase` ghi đè được).
+- Rung tay (`hand`) mặc định 1.5 khi shot không đặt; `hand: 0` = khóa máy.
+- Mọi actor luôn "sống": thở/đung đưa liên tục (y ±2.2 px, xoay ±0.45°, scale ±0.5%), `timeline.life = 0|false` tắt, `life = 2` gấp đôi.
+- Blend pose khi đổi action mặc định 0.2 s (smoothstep); `params.blend` ghi đè.
+- Khi encode cuối nên dùng `-maxrate 4000k -bufsize 8000k` (hoặc bỏ maxrate, crf 21) thay vì 1500k.

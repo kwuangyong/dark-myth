@@ -1,44 +1,44 @@
 [
  {
   "word": "Answer",
-  "start": 0.36,
-  "end": 0.784,
+  "start": 0.37,
+  "end": 0.788,
   "speaker": "narrator"
  },
  {
   "word": "wrong",
-  "start": 0.784,
+  "start": 0.788,
   "end": 0.997,
   "speaker": "narrator"
  },
  {
   "word": "and",
   "start": 0.997,
-  "end": 1.209,
+  "end": 1.206,
   "speaker": "narrator"
  },
  {
   "word": "she",
-  "start": 1.209,
-  "end": 1.421,
+  "start": 1.206,
+  "end": 1.414,
   "speaker": "narrator"
  },
  {
   "word": "keeps",
-  "start": 1.421,
-  "end": 1.633,
+  "start": 1.414,
+  "end": 1.623,
   "speaker": "narrator"
  },
  {
   "word": "your",
-  "start": 1.633,
-  "end": 1.846,
+  "start": 1.623,
+  "end": 1.832,
   "speaker": "narrator"
  },
  {
   "word": "face",
-  "start": 1.846,
-  "end": 2.27,
+  "start": 1.832,
+  "end": 2.25,
   "speaker": "narrator"
  },
  {
@@ -56,889 +56,949 @@
  {
   "word": "A",
   "start": 5.653,
-  "end": 5.854,
+  "end": 5.857,
   "speaker": "narrator"
  },
  {
   "word": "Gifu",
-  "start": 5.854,
-  "end": 6.257,
+  "start": 5.857,
+  "end": 6.264,
   "speaker": "narrator"
  },
  {
   "word": "paper",
-  "start": 6.257,
-  "end": 6.66,
+  "start": 6.264,
+  "end": 6.671,
   "speaker": "narrator"
  },
  {
   "word": "printed",
-  "start": 6.66,
-  "end": 7.063,
+  "start": 6.671,
+  "end": 7.079,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 7.063,
-  "end": 7.264,
+  "start": 7.079,
+  "end": 7.283,
   "speaker": "narrator"
  },
  {
   "word": "rumor",
-  "start": 7.264,
-  "end": 7.667,
+  "start": 7.283,
+  "end": 7.88,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 7.667,
-  "end": 7.869,
-  "speaker": "narrator"
- },
- {
-  "word": "panic",
-  "start": 7.869,
-  "end": 8.272,
-  "speaker": "narrator"
- },
- {
-  "word": "spread",
-  "start": 8.272,
-  "end": 8.473,
+  "start": 7.88,
+  "end": 8.084,
   "speaker": "narrator"
  },
  {
   "word": "schools",
-  "start": 8.9,
-  "end": 9.164,
+  "start": 8.084,
+  "end": 8.287,
   "speaker": "narrator"
  },
  {
   "word": "sent",
-  "start": 9.164,
-  "end": 9.428,
+  "start": 8.287,
+  "end": 8.491,
   "speaker": "narrator"
  },
  {
   "word": "children",
-  "start": 9.428,
-  "end": 9.955,
+  "start": 8.491,
+  "end": 8.898,
   "speaker": "narrator"
  },
  {
   "word": "home",
-  "start": 9.955,
-  "end": 10.483,
+  "start": 8.898,
+  "end": 9.306,
   "speaker": "narrator"
  },
  {
   "word": "in",
-  "start": 10.483,
-  "end": 10.746,
+  "start": 9.306,
+  "end": 9.509,
   "speaker": "narrator"
  },
  {
   "word": "groups",
-  "start": 10.746,
-  "end": 11.01,
+  "start": 9.509,
+  "end": 9.713,
   "speaker": "narrator"
  },
  {
-  "word": "That",
-  "start": 11.452,
-  "end": 11.64,
+  "word": "Kenji",
+  "start": 10.142,
+  "end": 10.582,
   "speaker": "narrator"
  },
  {
-  "word": "dusk",
-  "start": 11.64,
-  "end": 11.827,
+  "word": "laughed",
+  "start": 10.582,
+  "end": 11.022,
   "speaker": "narrator"
  },
  {
-  "word": "one",
-  "start": 11.827,
-  "end": 12.202,
+  "word": "it",
+  "start": 11.022,
+  "end": 11.242,
   "speaker": "narrator"
  },
  {
-  "word": "kid",
-  "start": 12.202,
-  "end": 12.39,
-  "speaker": "narrator"
- },
- {
-  "word": "walked",
-  "start": 12.39,
-  "end": 12.765,
-  "speaker": "narrator"
- },
- {
-  "word": "home",
-  "start": 12.765,
-  "end": 13.14,
-  "speaker": "narrator"
- },
- {
-  "word": "alone",
-  "start": 13.14,
-  "end": 13.702,
-  "speaker": "narrator"
- },
- {
-  "word": "Grandma's",
-  "start": 14.123,
-  "end": 14.524,
-  "speaker": "narrator"
- },
- {
-  "word": "warning",
-  "start": 14.524,
-  "end": 14.925,
-  "speaker": "narrator"
- },
- {
-  "word": "came",
-  "start": 14.925,
-  "end": 15.326,
-  "speaker": "narrator"
- },
- {
-  "word": "first:",
-  "start": 15.326,
-  "end": 15.527,
-  "speaker": "narrator"
- },
- {
-  "word": "if",
-  "start": 15.527,
-  "end": 15.907,
-  "speaker": "narrator"
- },
- {
-  "word": "the",
-  "start": 15.907,
-  "end": 16.108,
-  "speaker": "narrator"
- },
- {
-  "word": "woman",
-  "start": 16.108,
-  "end": 16.509,
-  "speaker": "narrator"
- },
- {
-  "word": "comes",
-  "start": 16.509,
-  "end": 16.91,
-  "speaker": "narrator"
- },
- {
-  "word": "say",
-  "start": 16.91,
-  "end": 17.11,
-  "speaker": "narrator"
- },
- {
-  "word": "pomade",
-  "start": 17.11,
-  "end": 17.712,
-  "speaker": "narrator"
- },
- {
-  "word": "three",
-  "start": 17.712,
-  "end": 17.912,
-  "speaker": "narrator"
- },
- {
-  "word": "times",
-  "start": 17.912,
-  "end": 18.313,
-  "speaker": "narrator"
- },
- {
-  "word": "Then",
-  "start": 18.758,
-  "end": 18.935,
-  "speaker": "narrator"
- },
- {
-  "word": "a",
-  "start": 18.935,
-  "end": 19.111,
-  "speaker": "narrator"
- },
- {
-  "word": "tall",
-  "start": 19.111,
-  "end": 19.287,
-  "speaker": "narrator"
- },
- {
-  "word": "woman",
-  "start": 19.287,
-  "end": 19.64,
-  "speaker": "narrator"
- },
- {
-  "word": "in",
-  "start": 19.64,
-  "end": 19.817,
-  "speaker": "narrator"
- },
- {
-  "word": "a",
-  "start": 19.817,
-  "end": 19.993,
-  "speaker": "narrator"
- },
- {
-  "word": "mask",
-  "start": 19.993,
-  "end": 20.17,
-  "speaker": "narrator"
- },
- {
-  "word": "stepped",
-  "start": 20.17,
-  "end": 20.522,
-  "speaker": "narrator"
- },
- {
-  "word": "out",
-  "start": 20.522,
-  "end": 20.699,
-  "speaker": "narrator"
- },
- {
-  "word": "of",
-  "start": 20.699,
-  "end": 20.875,
-  "speaker": "narrator"
- },
- {
-  "word": "the",
-  "start": 20.875,
-  "end": 21.052,
-  "speaker": "narrator"
- },
- {
-  "word": "fog",
-  "start": 21.052,
-  "end": 21.228,
-  "speaker": "narrator"
- },
- {
-  "word": "Am",
-  "start": 22.0,
-  "end": 22.135,
-  "speaker": "kuchi"
- },
- {
-  "word": "I",
-  "start": 22.151,
-  "end": 22.267,
-  "speaker": "kuchi"
- },
- {
-  "word": "pretty",
-  "start": 22.283,
-  "end": 22.845,
-  "speaker": "kuchi"
- },
- {
-  "word": "Say",
-  "start": 23.52,
-  "end": 23.802,
-  "speaker": "narrator"
- },
- {
-  "word": "no",
-  "start": 23.802,
-  "end": 24.084,
-  "speaker": "narrator"
- },
- {
-  "word": "and",
-  "start": 24.084,
-  "end": 24.366,
-  "speaker": "narrator"
- },
- {
-  "word": "you",
-  "start": 24.366,
-  "end": 24.648,
-  "speaker": "narrator"
- },
- {
-  "word": "die",
-  "start": 24.648,
-  "end": 24.93,
-  "speaker": "narrator"
- },
- {
-  "word": "Say",
-  "start": 25.36,
-  "end": 25.6,
-  "speaker": "narrator"
- },
- {
-  "word": "yes",
-  "start": 25.6,
-  "end": 25.84,
-  "speaker": "narrator"
- },
- {
-  "word": "and",
-  "start": 25.84,
-  "end": 26.08,
-  "speaker": "narrator"
- },
- {
-  "word": "she",
-  "start": 26.08,
-  "end": 26.32,
-  "speaker": "narrator"
- },
- {
-  "word": "lowers",
-  "start": 26.32,
-  "end": 26.8,
-  "speaker": "narrator"
- },
- {
-  "word": "the",
-  "start": 26.8,
-  "end": 27.04,
-  "speaker": "narrator"
- },
- {
-  "word": "mask",
-  "start": 27.04,
-  "end": 27.28,
-  "speaker": "narrator"
- },
- {
-  "word": "Even",
-  "start": 28.3,
-  "end": 28.613,
-  "speaker": "kuchi"
- },
- {
-  "word": "now",
-  "start": 28.629,
-  "end": 29.144,
-  "speaker": "kuchi"
- },
- {
-  "word": "Say",
-  "start": 29.579,
-  "end": 29.775,
-  "speaker": "narrator"
- },
- {
-  "word": "yes",
-  "start": 29.775,
-  "end": 29.971,
-  "speaker": "narrator"
- },
- {
-  "word": "again",
-  "start": 29.971,
-  "end": 30.363,
-  "speaker": "narrator"
- },
- {
-  "word": "and",
-  "start": 30.363,
-  "end": 30.559,
-  "speaker": "narrator"
- },
- {
-  "word": "she",
-  "start": 30.559,
-  "end": 30.755,
-  "speaker": "narrator"
- },
- {
-  "word": "makes",
-  "start": 30.755,
-  "end": 31.147,
-  "speaker": "narrator"
- },
- {
-  "word": "you",
-  "start": 31.147,
-  "end": 31.343,
-  "speaker": "narrator"
- },
- {
-  "word": "match",
-  "start": 31.343,
-  "end": 31.539,
-  "speaker": "narrator"
- },
- {
-  "word": "The",
-  "start": 31.978,
-  "end": 32.163,
-  "speaker": "narrator"
- },
- {
-  "word": "kid",
-  "start": 32.163,
-  "end": 32.348,
-  "speaker": "narrator"
- },
- {
-  "word": "ran",
-  "start": 32.348,
-  "end": 32.533,
-  "speaker": "narrator"
- },
- {
-  "word": "but",
-  "start": 32.533,
-  "end": 32.719,
-  "speaker": "narrator"
- },
- {
-  "word": "she",
-  "start": 32.719,
-  "end": 32.904,
-  "speaker": "narrator"
- },
- {
-  "word": "was",
-  "start": 32.904,
-  "end": 33.089,
-  "speaker": "narrator"
- },
- {
-  "word": "already",
-  "start": 33.089,
-  "end": 33.645,
-  "speaker": "narrator"
- },
- {
-  "word": "waiting",
-  "start": 33.645,
-  "end": 34.015,
-  "speaker": "narrator"
- },
- {
-  "word": "at",
-  "start": 34.015,
-  "end": 34.201,
-  "speaker": "narrator"
- },
- {
-  "word": "the",
-  "start": 34.201,
-  "end": 34.386,
-  "speaker": "narrator"
- },
- {
-  "word": "next",
-  "start": 34.386,
-  "end": 34.571,
-  "speaker": "narrator"
- },
- {
-  "word": "corner",
-  "start": 34.571,
-  "end": 35.121,
-  "speaker": "narrator"
- },
- {
-  "word": "impossibly",
-  "start": 35.121,
-  "end": 35.862,
-  "speaker": "narrator"
- },
- {
-  "word": "fast",
-  "start": 35.862,
-  "end": 36.048,
-  "speaker": "narrator"
- },
- {
-  "word": "Then",
-  "start": 36.505,
-  "end": 36.728,
-  "speaker": "narrator"
- },
- {
-  "word": "the",
-  "start": 36.728,
-  "end": 36.951,
-  "speaker": "narrator"
- },
- {
-  "word": "streetlights",
-  "start": 36.951,
-  "end": 37.396,
-  "speaker": "narrator"
- },
- {
-  "word": "went",
-  "start": 37.396,
-  "end": 37.619,
-  "speaker": "narrator"
- },
- {
-  "word": "dark",
-  "start": 37.619,
-  "end": 37.842,
-  "speaker": "narrator"
- },
- {
-  "word": "one",
-  "start": 37.842,
-  "end": 38.287,
-  "speaker": "narrator"
- },
- {
-  "word": "by",
-  "start": 38.287,
-  "end": 38.51,
-  "speaker": "narrator"
- },
- {
-  "word": "one",
-  "start": 38.51,
-  "end": 38.955,
-  "speaker": "narrator"
- },
- {
-  "word": "And",
-  "start": 39.82,
-  "end": 40.028,
-  "speaker": "narrator"
- },
- {
-  "word": "from",
-  "start": 40.028,
-  "end": 40.236,
-  "speaker": "narrator"
- },
- {
-  "word": "her",
-  "start": 40.236,
-  "end": 40.445,
-  "speaker": "narrator"
- },
- {
-  "word": "sleeve",
-  "start": 40.445,
-  "end": 40.861,
-  "speaker": "narrator"
- },
- {
-  "word": "a",
-  "start": 40.861,
-  "end": 41.069,
-  "speaker": "narrator"
- },
- {
-  "word": "pair",
-  "start": 41.069,
-  "end": 41.277,
-  "speaker": "narrator"
- },
- {
-  "word": "of",
-  "start": 41.277,
-  "end": 41.485,
-  "speaker": "narrator"
- },
- {
-  "word": "shears",
-  "start": 41.485,
-  "end": 41.694,
-  "speaker": "narrator"
- },
- {
-  "word": "gleamed",
-  "start": 41.694,
-  "end": 42.11,
-  "speaker": "narrator"
- },
- {
-  "word": "Cornered",
-  "start": 44.82,
-  "end": 45.406,
-  "speaker": "narrator"
- },
- {
-  "word": "the",
-  "start": 45.406,
-  "end": 45.602,
-  "speaker": "narrator"
- },
- {
-  "word": "kid",
-  "start": 45.602,
-  "end": 45.797,
-  "speaker": "narrator"
- },
- {
-  "word": "remembered",
-  "start": 45.797,
-  "end": 46.578,
-  "speaker": "narrator"
- },
- {
-  "word": "Grandma's",
-  "start": 46.578,
-  "end": 46.969,
-  "speaker": "narrator"
- },
- {
-  "word": "warning",
-  "start": 46.969,
-  "end": 47.36,
-  "speaker": "narrator"
- },
- {
-  "word": "Pomade",
-  "start": 47.672,
-  "end": 48.391,
-  "speaker": "kid"
- },
- {
-  "word": "Pomade",
-  "start": 48.691,
-  "end": 49.409,
-  "speaker": "kid"
- },
- {
-  "word": "Pomade",
-  "start": 49.709,
-  "end": 50.427,
-  "speaker": "kid"
- },
- {
-  "word": "She",
-  "start": 50.867,
-  "end": 51.094,
-  "speaker": "narrator"
- },
- {
-  "word": "flinched",
-  "start": 51.094,
-  "end": 51.549,
-  "speaker": "narrator"
- },
- {
-  "word": "head",
-  "start": 51.549,
-  "end": 51.777,
-  "speaker": "narrator"
- },
- {
-  "word": "jerking",
-  "start": 51.777,
-  "end": 52.232,
+  "word": "off",
+  "start": 11.242,
+  "end": 11.462,
   "speaker": "narrator"
  },
  {
   "word": "as",
-  "start": 52.232,
-  "end": 52.459,
-  "speaker": "narrator"
- },
- {
-  "word": "if",
-  "start": 52.459,
-  "end": 52.687,
-  "speaker": "narrator"
- },
- {
-  "word": "the",
-  "start": 52.687,
-  "end": 52.914,
-  "speaker": "narrator"
- },
- {
-  "word": "word",
-  "start": 52.914,
-  "end": 53.142,
-  "speaker": "narrator"
- },
- {
-  "word": "still",
-  "start": 53.142,
-  "end": 53.369,
-  "speaker": "narrator"
- },
- {
-  "word": "hurt",
-  "start": 53.369,
-  "end": 53.597,
-  "speaker": "narrator"
- },
- {
-  "word": "The",
-  "start": 54.42,
-  "end": 54.629,
+  "start": 11.462,
+  "end": 11.682,
   "speaker": "narrator"
  },
  {
   "word": "kid",
-  "start": 54.629,
-  "end": 54.837,
+  "start": 11.682,
+  "end": 11.902,
   "speaker": "narrator"
  },
  {
-  "word": "ran",
-  "start": 54.837,
-  "end": 55.046,
+  "word": "stuff",
+  "start": 11.902,
+  "end": 12.122,
   "speaker": "narrator"
  },
  {
-  "word": "home",
-  "start": 55.046,
-  "end": 55.463,
+  "word": "That",
+  "start": 14.02,
+  "end": 14.215,
   "speaker": "narrator"
  },
  {
-  "word": "and",
-  "start": 55.463,
-  "end": 55.671,
+  "word": "night",
+  "start": 14.215,
+  "end": 14.41,
   "speaker": "narrator"
  },
  {
-  "word": "Mom",
-  "start": 55.671,
-  "end": 55.88,
+  "word": "he",
+  "start": 14.41,
+  "end": 14.605,
   "speaker": "narrator"
  },
  {
-  "word": "was",
-  "start": 55.88,
-  "end": 56.089,
+  "word": "waited",
+  "start": 14.605,
+  "end": 14.995,
   "speaker": "narrator"
  },
  {
-  "word": "humming",
-  "start": 56.089,
-  "end": 56.506,
+  "word": "alone",
+  "start": 14.995,
+  "end": 15.58,
   "speaker": "narrator"
  },
  {
-  "word": "in",
-  "start": 56.506,
-  "end": 56.714,
+  "word": "for",
+  "start": 15.58,
+  "end": 15.775,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 56.714,
-  "end": 56.923,
+  "start": 15.775,
+  "end": 15.97,
   "speaker": "narrator"
  },
  {
-  "word": "kitchen",
-  "start": 56.923,
-  "end": 57.34,
+  "word": "last",
+  "start": 15.97,
+  "end": 16.165,
   "speaker": "narrator"
  },
  {
-  "word": "Safe",
-  "start": 57.79,
-  "end": 58.33,
+  "word": "train",
+  "start": 16.165,
+  "end": 16.36,
   "speaker": "narrator"
  },
  {
-  "word": "But",
-  "start": 58.733,
-  "end": 58.96,
+  "word": "Earlier",
+  "start": 16.8,
+  "end": 17.167,
   "speaker": "narrator"
  },
  {
-  "word": "Mom",
-  "start": 58.96,
-  "end": 59.188,
+  "word": "an",
+  "start": 17.167,
+  "end": 17.351,
   "speaker": "narrator"
  },
  {
-  "word": "was",
-  "start": 59.188,
-  "end": 59.415,
+  "word": "old",
+  "start": 17.351,
+  "end": 17.535,
   "speaker": "narrator"
  },
  {
-  "word": "wearing",
-  "start": 59.415,
-  "end": 59.869,
+  "word": "bar",
+  "start": 17.535,
+  "end": 17.718,
+  "speaker": "narrator"
+ },
+ {
+  "word": "owner",
+  "start": 17.718,
+  "end": 18.086,
+  "speaker": "narrator"
+ },
+ {
+  "word": "had",
+  "start": 18.086,
+  "end": 18.27,
+  "speaker": "narrator"
+ },
+ {
+  "word": "warned",
+  "start": 18.27,
+  "end": 18.907,
+  "speaker": "narrator"
+ },
+ {
+  "word": "him:",
+  "start": 18.907,
+  "end": 19.091,
+  "speaker": "narrator"
+ },
+ {
+  "word": "if",
+  "start": 19.091,
+  "end": 19.275,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 19.275,
+  "end": 19.459,
+  "speaker": "narrator"
+ },
+ {
+  "word": "woman",
+  "start": 19.459,
+  "end": 19.826,
+  "speaker": "narrator"
+ },
+ {
+  "word": "comes",
+  "start": 19.826,
+  "end": 20.194,
+  "speaker": "narrator"
+ },
+ {
+  "word": "say",
+  "start": 20.194,
+  "end": 20.377,
+  "speaker": "narrator"
+ },
+ {
+  "word": "pomade",
+  "start": 20.377,
+  "end": 20.928,
+  "speaker": "narrator"
+ },
+ {
+  "word": "three",
+  "start": 20.928,
+  "end": 21.112,
+  "speaker": "narrator"
+ },
+ {
+  "word": "times",
+  "start": 21.112,
+  "end": 21.48,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Then",
+  "start": 22.21,
+  "end": 22.386,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 59.869,
-  "end": 60.096,
+  "start": 22.386,
+  "end": 22.562,
+  "speaker": "narrator"
+ },
+ {
+  "word": "tall",
+  "start": 22.562,
+  "end": 22.738,
+  "speaker": "narrator"
+ },
+ {
+  "word": "woman",
+  "start": 22.738,
+  "end": 23.09,
+  "speaker": "narrator"
+ },
+ {
+  "word": "in",
+  "start": 23.09,
+  "end": 23.266,
+  "speaker": "narrator"
+ },
+ {
+  "word": "a",
+  "start": 23.266,
+  "end": 23.442,
   "speaker": "narrator"
  },
  {
   "word": "mask",
-  "start": 60.096,
-  "end": 60.323,
+  "start": 23.442,
+  "end": 23.618,
+  "speaker": "narrator"
+ },
+ {
+  "word": "stepped",
+  "start": 23.618,
+  "end": 23.97,
+  "speaker": "narrator"
+ },
+ {
+  "word": "out",
+  "start": 23.97,
+  "end": 24.146,
+  "speaker": "narrator"
+ },
+ {
+  "word": "of",
+  "start": 24.146,
+  "end": 24.322,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 24.322,
+  "end": 24.498,
+  "speaker": "narrator"
+ },
+ {
+  "word": "shadows",
+  "start": 24.498,
+  "end": 24.85,
   "speaker": "narrator"
  },
  {
   "word": "Am",
-  "start": 61.033,
-  "end": 61.147,
-  "speaker": "mom"
+  "start": 26.0,
+  "end": 26.135,
+  "speaker": "kuchi"
  },
  {
   "word": "I",
-  "start": 61.166,
-  "end": 61.279,
-  "speaker": "mom"
+  "start": 26.151,
+  "end": 26.267,
+  "speaker": "kuchi"
  },
  {
   "word": "pretty",
-  "start": 61.297,
-  "end": 61.881,
-  "speaker": "mom"
+  "start": 26.283,
+  "end": 26.845,
+  "speaker": "kuchi"
+ },
+ {
+  "word": "Say",
+  "start": 27.62,
+  "end": 27.902,
+  "speaker": "narrator"
+ },
+ {
+  "word": "no",
+  "start": 27.902,
+  "end": 28.184,
+  "speaker": "narrator"
+ },
+ {
+  "word": "and",
+  "start": 28.184,
+  "end": 28.466,
+  "speaker": "narrator"
+ },
+ {
+  "word": "you",
+  "start": 28.466,
+  "end": 28.748,
+  "speaker": "narrator"
+ },
+ {
+  "word": "die",
+  "start": 28.748,
+  "end": 29.03,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Say",
+  "start": 30.62,
+  "end": 30.86,
+  "speaker": "narrator"
+ },
+ {
+  "word": "yes",
+  "start": 30.86,
+  "end": 31.1,
+  "speaker": "narrator"
+ },
+ {
+  "word": "and",
+  "start": 31.1,
+  "end": 31.34,
+  "speaker": "narrator"
+ },
+ {
+  "word": "she",
+  "start": 31.34,
+  "end": 31.58,
+  "speaker": "narrator"
+ },
+ {
+  "word": "lowers",
+  "start": 31.58,
+  "end": 32.06,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 32.06,
+  "end": 32.3,
+  "speaker": "narrator"
+ },
+ {
+  "word": "mask",
+  "start": 32.3,
+  "end": 32.54,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Even",
+  "start": 33.026,
+  "end": 33.339,
+  "speaker": "kuchi"
  },
  {
   "word": "now",
-  "start": 62.182,
-  "end": 62.69,
-  "speaker": "mom"
+  "start": 33.355,
+  "end": 33.87,
+  "speaker": "kuchi"
+ },
+ {
+  "word": "Say",
+  "start": 34.305,
+  "end": 34.501,
+  "speaker": "narrator"
+ },
+ {
+  "word": "yes",
+  "start": 34.501,
+  "end": 34.697,
+  "speaker": "narrator"
+ },
+ {
+  "word": "again",
+  "start": 34.697,
+  "end": 35.089,
+  "speaker": "narrator"
+ },
+ {
+  "word": "and",
+  "start": 35.089,
+  "end": 35.285,
+  "speaker": "narrator"
+ },
+ {
+  "word": "she",
+  "start": 35.285,
+  "end": 35.481,
+  "speaker": "narrator"
+ },
+ {
+  "word": "makes",
+  "start": 35.481,
+  "end": 35.873,
+  "speaker": "narrator"
+ },
+ {
+  "word": "you",
+  "start": 35.873,
+  "end": 36.069,
+  "speaker": "narrator"
+ },
+ {
+  "word": "match",
+  "start": 36.069,
+  "end": 36.265,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Kenji",
+  "start": 36.704,
+  "end": 37.077,
+  "speaker": "narrator"
+ },
+ {
+  "word": "ran",
+  "start": 37.077,
+  "end": 37.264,
+  "speaker": "narrator"
+ },
+ {
+  "word": "but",
+  "start": 37.264,
+  "end": 37.45,
+  "speaker": "narrator"
+ },
+ {
+  "word": "she",
+  "start": 37.45,
+  "end": 37.637,
+  "speaker": "narrator"
+ },
+ {
+  "word": "was",
+  "start": 37.637,
+  "end": 37.824,
+  "speaker": "narrator"
+ },
+ {
+  "word": "already",
+  "start": 37.824,
+  "end": 38.384,
+  "speaker": "narrator"
+ },
+ {
+  "word": "waiting",
+  "start": 38.384,
+  "end": 38.757,
+  "speaker": "narrator"
+ },
+ {
+  "word": "at",
+  "start": 38.757,
+  "end": 38.944,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 38.944,
+  "end": 39.13,
+  "speaker": "narrator"
+ },
+ {
+  "word": "far",
+  "start": 39.13,
+  "end": 39.317,
+  "speaker": "narrator"
+ },
+ {
+  "word": "exit",
+  "start": 39.317,
+  "end": 39.92,
+  "speaker": "narrator"
+ },
+ {
+  "word": "impossibly",
+  "start": 39.92,
+  "end": 40.667,
+  "speaker": "narrator"
+ },
+ {
+  "word": "fast",
+  "start": 40.667,
+  "end": 40.854,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Then",
+  "start": 41.292,
+  "end": 41.484,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 41.484,
+  "end": 41.677,
+  "speaker": "narrator"
+ },
+ {
+  "word": "fluorescent",
+  "start": 41.677,
+  "end": 42.254,
+  "speaker": "narrator"
+ },
+ {
+  "word": "lights",
+  "start": 42.254,
+  "end": 42.446,
+  "speaker": "narrator"
+ },
+ {
+  "word": "went",
+  "start": 42.446,
+  "end": 42.638,
+  "speaker": "narrator"
+ },
+ {
+  "word": "out",
+  "start": 42.638,
+  "end": 42.83,
+  "speaker": "narrator"
+ },
+ {
+  "word": "one",
+  "start": 42.83,
+  "end": 43.395,
+  "speaker": "narrator"
+ },
+ {
+  "word": "by",
+  "start": 43.395,
+  "end": 43.587,
+  "speaker": "narrator"
+ },
+ {
+  "word": "one",
+  "start": 43.587,
+  "end": 43.972,
+  "speaker": "narrator"
+ },
+ {
+  "word": "And",
+  "start": 44.82,
+  "end": 45.028,
+  "speaker": "narrator"
+ },
+ {
+  "word": "from",
+  "start": 45.028,
+  "end": 45.236,
+  "speaker": "narrator"
+ },
+ {
+  "word": "her",
+  "start": 45.236,
+  "end": 45.445,
+  "speaker": "narrator"
+ },
+ {
+  "word": "sleeve",
+  "start": 45.445,
+  "end": 45.861,
+  "speaker": "narrator"
+ },
+ {
+  "word": "a",
+  "start": 45.861,
+  "end": 46.069,
+  "speaker": "narrator"
+ },
+ {
+  "word": "pair",
+  "start": 46.069,
+  "end": 46.277,
+  "speaker": "narrator"
+ },
+ {
+  "word": "of",
+  "start": 46.277,
+  "end": 46.485,
+  "speaker": "narrator"
+ },
+ {
+  "word": "shears",
+  "start": 46.485,
+  "end": 46.694,
+  "speaker": "narrator"
+ },
+ {
+  "word": "gleamed",
+  "start": 46.694,
+  "end": 47.11,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Cornered",
+  "start": 48.32,
+  "end": 48.842,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 48.842,
+  "end": 49.015,
+  "speaker": "narrator"
+ },
+ {
+  "word": "remembered",
+  "start": 49.015,
+  "end": 49.711,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 49.711,
+  "end": 49.885,
+  "speaker": "narrator"
+ },
+ {
+  "word": "old",
+  "start": 49.885,
+  "end": 50.058,
+  "speaker": "narrator"
+ },
+ {
+  "word": "man's",
+  "start": 50.058,
+  "end": 50.232,
+  "speaker": "narrator"
+ },
+ {
+  "word": "voice",
+  "start": 50.232,
+  "end": 50.58,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Pomade",
+  "start": 51.1,
+  "end": 52.109,
+  "speaker": "kenji"
+ },
+ {
+  "word": "Pomade",
+  "start": 52.309,
+  "end": 53.393,
+  "speaker": "kenji"
+ },
+ {
+  "word": "Pomade",
+  "start": 53.593,
+  "end": 54.677,
+  "speaker": "kenji"
+ },
+ {
+  "word": "She",
+  "start": 55.017,
+  "end": 55.235,
+  "speaker": "narrator"
+ },
+ {
+  "word": "flinched",
+  "start": 55.235,
+  "end": 55.671,
+  "speaker": "narrator"
+ },
+ {
+  "word": "as",
+  "start": 55.671,
+  "end": 55.888,
+  "speaker": "narrator"
+ },
+ {
+  "word": "if",
+  "start": 55.888,
+  "end": 56.106,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 56.106,
+  "end": 56.324,
+  "speaker": "narrator"
+ },
+ {
+  "word": "word",
+  "start": 56.324,
+  "end": 56.542,
+  "speaker": "narrator"
+ },
+ {
+  "word": "still",
+  "start": 56.542,
+  "end": 56.76,
+  "speaker": "narrator"
+ },
+ {
+  "word": "hurt",
+  "start": 56.76,
+  "end": 56.977,
+  "speaker": "narrator"
+ },
+ {
+  "word": "He",
+  "start": 57.438,
+  "end": 57.623,
+  "speaker": "narrator"
+ },
+ {
+  "word": "ran",
+  "start": 57.623,
+  "end": 57.808,
+  "speaker": "narrator"
+ },
+ {
+  "word": "home",
+  "start": 57.808,
+  "end": 58.177,
+  "speaker": "narrator"
+ },
+ {
+  "word": "and",
+  "start": 58.177,
+  "end": 58.362,
+  "speaker": "narrator"
+ },
+ {
+  "word": "his",
+  "start": 58.362,
+  "end": 58.546,
+  "speaker": "narrator"
+ },
+ {
+  "word": "wife",
+  "start": 58.546,
+  "end": 58.916,
+  "speaker": "narrator"
+ },
+ {
+  "word": "was",
+  "start": 58.916,
+  "end": 59.1,
+  "speaker": "narrator"
+ },
+ {
+  "word": "humming",
+  "start": 59.1,
+  "end": 59.47,
+  "speaker": "narrator"
+ },
+ {
+  "word": "in",
+  "start": 59.47,
+  "end": 59.654,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 59.654,
+  "end": 59.839,
+  "speaker": "narrator"
+ },
+ {
+  "word": "kitchen",
+  "start": 59.839,
+  "end": 60.208,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Safe",
+  "start": 60.653,
+  "end": 61.193,
+  "speaker": "narrator"
+ },
+ {
+  "word": "But",
+  "start": 61.606,
+  "end": 61.802,
+  "speaker": "narrator"
+ },
+ {
+  "word": "she",
+  "start": 61.802,
+  "end": 61.997,
+  "speaker": "narrator"
+ },
+ {
+  "word": "was",
+  "start": 61.997,
+  "end": 62.193,
+  "speaker": "narrator"
+ },
+ {
+  "word": "wearing",
+  "start": 62.193,
+  "end": 62.585,
+  "speaker": "narrator"
+ },
+ {
+  "word": "a",
+  "start": 62.585,
+  "end": 62.78,
+  "speaker": "narrator"
+ },
+ {
+  "word": "mask",
+  "start": 62.78,
+  "end": 62.976,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Am",
+  "start": 63.685,
+  "end": 63.798,
+  "speaker": "wife"
+ },
+ {
+  "word": "I",
+  "start": 63.817,
+  "end": 63.93,
+  "speaker": "wife"
+ },
+ {
+  "word": "pretty",
+  "start": 63.949,
+  "end": 64.532,
+  "speaker": "wife"
+ },
+ {
+  "word": "now",
+  "start": 64.833,
+  "end": 65.341,
+  "speaker": "wife"
  },
  {
   "word": "What",
-  "start": 63.124,
-  "end": 63.336,
+  "start": 65.775,
+  "end": 65.981,
   "speaker": "narrator"
  },
  {
   "word": "would",
-  "start": 63.336,
-  "end": 63.548,
+  "start": 65.981,
+  "end": 66.187,
   "speaker": "narrator"
  },
  {
   "word": "YOU",
-  "start": 63.548,
-  "end": 63.76,
+  "start": 66.187,
+  "end": 66.393,
   "speaker": "narrator"
  },
  {
   "word": "answer",
-  "start": 63.76,
-  "end": 64.184,
+  "start": 66.393,
+  "end": 66.805,
   "speaker": "narrator"
  },
  {
   "word": "Comment",
-  "start": 64.633,
-  "end": 65.183,
+  "start": 67.231,
+  "end": 67.781,
   "speaker": "narrator"
  }
 ]

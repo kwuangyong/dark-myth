@@ -53,7 +53,7 @@ open('$B/captions.ass','w',encoding='utf-8').write(''.join(out))
 PY
 python3 "$TOOLS/anim/captions_dyn.py" "$B/captions.ass" "$HERE/anim/timeline.json" "$B/captions-dyn.ass"
 node "$TOOLS/anim/render.js" --timeline "$HERE/anim/timeline.json" --out "$B/video.mp4" --crf 18 "$@"
-ffmpeg -v error -y -i "$B/video.mp4" -i "$B/mix.wav" -vf "subtitles='$B/captions-dyn.ass'" -c:v libx264 -preset medium -crf 23 -maxrate 1500k -bufsize 3000k -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart "$HERE/preview/$SLUG.mp4"
+ffmpeg -v error -y -i "$B/video.mp4" -i "$B/mix.wav" -vf "subtitles='$B/captions-dyn.ass'" -c:v libx264 -preset medium -crf 23 -maxrate 4000k -bufsize 8000k -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart "$HERE/preview/$SLUG.mp4"
 ffmpeg -v error -y -i "$HERE/preview/$SLUG.mp4" -vf "fps=20/$D,scale=270:-2,tile=5x4" -frames:v 1 -update 1 -q:v 3 "$B/auto-sheet.jpg"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "$HERE/preview/$SLUG.mp4"
 ffmpeg -hide_banner -i "$HERE/preview/$SLUG.mp4" -af ebur128 -f null - 2>&1 | grep -A1 "Integrated" || true

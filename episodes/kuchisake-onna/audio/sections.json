@@ -1,11 +1,11 @@
 {
- "duration": 65.79816666666666,
+ "duration": 68.3963125,
  "sentences": [
   {
    "speaker": "narrator",
    "text": "Answer wrong, and she keeps your face.",
    "start": 0.35,
-   "end": 2.38,
+   "end": 2.35,
    "anchor": 0.35
   },
   {
@@ -17,170 +17,170 @@
   },
   {
    "speaker": "narrator",
-   "text": "A Gifu paper printed her rumor, and panic spread;",
+   "text": "A Gifu paper printed her rumor, and schools sent children home in groups.",
    "start": 5.63,
-   "end": 8.56,
-   "anchor": 4.5
+   "end": 9.8,
+   "anchor": 3.7
   },
   {
    "speaker": "narrator",
-   "text": "schools sent children home in groups.",
-   "start": 8.88,
-   "end": 11.11,
-   "anchor": null
+   "text": "Kenji laughed it off as kid stuff.",
+   "start": 10.12,
+   "end": 12.24,
+   "anchor": 8.9
   },
   {
    "speaker": "narrator",
-   "text": "That dusk, one kid walked home alone.",
-   "start": 11.43,
-   "end": 13.78,
-   "anchor": 9.5
+   "text": "That night, he waited alone for the last train.",
+   "start": 14.0,
+   "end": 16.46,
+   "anchor": 14.0
   },
   {
    "speaker": "narrator",
-   "text": "Grandma's warning came first: if the woman comes, say pomade, three times.",
-   "start": 14.1,
-   "end": 18.42,
-   "anchor": 12.3
+   "text": "Earlier, an old bar owner had warned him: if the woman comes, say pomade, three times.",
+   "start": 16.78,
+   "end": 21.58,
+   "anchor": 15.1
   },
   {
    "speaker": "narrator",
-   "text": "Then a tall woman in a mask stepped out of the fog.",
-   "start": 18.74,
-   "end": 21.31,
-   "anchor": 17.2
+   "text": "Then a tall woman in a mask stepped out of the shadows.",
+   "start": 22.2,
+   "end": 24.93,
+   "anchor": 22.2
   },
   {
    "speaker": "kuchi",
    "text": "Am I pretty?",
-   "start": 22.0,
-   "end": 22.92,
-   "anchor": 22.0
+   "start": 26.0,
+   "end": 26.92,
+   "anchor": 26.0
   },
   {
    "speaker": "narrator",
    "text": "Say no, and you die.",
-   "start": 23.5,
-   "end": 25.02,
-   "anchor": 23.5
+   "start": 27.6,
+   "end": 29.12,
+   "anchor": 27.6
   },
   {
    "speaker": "narrator",
    "text": "Say yes, and she lowers the mask.",
-   "start": 25.34,
-   "end": 27.39,
-   "anchor": 25.0
+   "start": 30.6,
+   "end": 32.65,
+   "anchor": 30.6
   },
   {
    "speaker": "kuchi",
    "text": "Even now?",
-   "start": 28.3,
-   "end": 29.24,
-   "anchor": 28.3
+   "start": 33.03,
+   "end": 33.97,
+   "anchor": 31.7
   },
   {
    "speaker": "narrator",
    "text": "Say yes again, and she makes you match.",
-   "start": 29.56,
-   "end": 31.64,
-   "anchor": 29.4
+   "start": 34.29,
+   "end": 36.36,
+   "anchor": 33.1
   },
   {
    "speaker": "narrator",
-   "text": "The kid ran, but she was already waiting at the next corner, impossibly fast.",
-   "start": 31.96,
-   "end": 36.17,
-   "anchor": 31.0
+   "text": "Kenji ran, but she was already waiting at the far exit, impossibly fast.",
+   "start": 36.68,
+   "end": 40.96,
+   "anchor": 34.4
   },
   {
    "speaker": "narrator",
-   "text": "Then the streetlights went dark, one by one.",
-   "start": 36.49,
-   "end": 39.07,
-   "anchor": 36.3
+   "text": "Then the fluorescent lights went out, one by one.",
+   "start": 41.28,
+   "end": 44.07,
+   "anchor": 41.2
   },
   {
    "speaker": "narrator",
    "text": "And from her sleeve, a pair of shears gleamed.",
-   "start": 39.8,
-   "end": 42.21,
-   "anchor": 39.8
-  },
-  {
-   "speaker": "narrator",
-   "text": "Cornered, the kid remembered Grandma's warning.",
    "start": 44.8,
-   "end": 47.43,
+   "end": 47.21,
    "anchor": 44.8
   },
   {
-   "speaker": "kid",
-   "text": "Pomade.",
-   "start": 47.67,
-   "end": 48.49,
-   "anchor": 47.2
+   "speaker": "narrator",
+   "text": "Cornered, he remembered the old man's voice.",
+   "start": 48.3,
+   "end": 50.66,
+   "anchor": 48.3
   },
   {
-   "speaker": "kid",
+   "speaker": "kenji",
    "text": "Pomade.",
-   "start": 48.69,
-   "end": 49.51,
+   "start": 51.1,
+   "end": 52.11,
+   "anchor": 51.1
+  },
+  {
+   "speaker": "kenji",
+   "text": "Pomade.",
+   "start": 52.31,
+   "end": 53.39,
    "anchor": null
   },
   {
-   "speaker": "kid",
+   "speaker": "kenji",
    "text": "Pomade.",
-   "start": 49.71,
-   "end": 50.53,
+   "start": 53.59,
+   "end": 54.68,
    "anchor": null
   },
   {
    "speaker": "narrator",
-   "text": "She flinched, head jerking, as if the word still hurt.",
-   "start": 50.85,
-   "end": 53.73,
-   "anchor": 48.6
+   "text": "She flinched, as if the word still hurt.",
+   "start": 55.0,
+   "end": 57.1,
+   "anchor": 52.7
   },
   {
    "speaker": "narrator",
-   "text": "The kid ran home, and Mom was humming in the kitchen.",
-   "start": 54.4,
-   "end": 57.45,
-   "anchor": 54.4
+   "text": "He ran home, and his wife was humming in the kitchen.",
+   "start": 57.42,
+   "end": 60.31,
+   "anchor": 56.8
   },
   {
    "speaker": "narrator",
    "text": "Safe.",
-   "start": 57.77,
-   "end": 58.4,
-   "anchor": 56.6
+   "start": 60.63,
+   "end": 61.27,
+   "anchor": 59.4
   },
   {
    "speaker": "narrator",
-   "text": "But Mom was wearing a mask.",
-   "start": 58.72,
-   "end": 60.43,
-   "anchor": 57.6
+   "text": "But she was wearing a mask.",
+   "start": 61.59,
+   "end": 63.08,
+   "anchor": 60.8
   },
   {
-   "speaker": "mom",
+   "speaker": "wife",
    "text": "Am I pretty... now?",
-   "start": 61.03,
-   "end": 62.78,
-   "anchor": 60.0
+   "start": 63.68,
+   "end": 65.44,
+   "anchor": 62.6
   },
   {
    "speaker": "narrator",
    "text": "What would YOU answer?",
-   "start": 63.1,
-   "end": 64.29,
-   "anchor": 62.2
+   "start": 65.76,
+   "end": 66.89,
+   "anchor": 64.8
   },
   {
    "speaker": "narrator",
    "text": "Comment.",
-   "start": 64.61,
-   "end": 65.3,
+   "start": 67.21,
+   "end": 67.9,
    "anchor": null
   }
  ]

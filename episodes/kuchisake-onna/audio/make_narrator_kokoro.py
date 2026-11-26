@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f"{HER
 sys.path.insert(0, f"{ROOT}/tools")
 import tts_kokoro as T
 from kokoro_onnx import Kokoro
-SPEED = float(os.environ.get("SPEED", "1.12"))
+SPEED = float(os.environ.get("SPEED", "1.2"))
 c = T.DEFAULT_CACHE; k = Kokoro(str(c/"kokoro-v1.0.onnx"), str(c/"voices-v1.0.bin")); voice = T.resolve_voice(k, T.DEFAULT_VOICE)
 U = json.load(open(f"{HERE}/units.json"))
 def syl(w): return max(1, len(re.findall(r"[aeiouy]+", w.lower())))

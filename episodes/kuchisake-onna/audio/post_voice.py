@@ -12,8 +12,8 @@ for u in U:
     x = load(f"{H}/clips/{u['file']}"); sp = u["speaker"]
     if prev_end is None: start = u["anchor"] or 0.0
     else:
-        gap = {"narrator": 0.32, "kuchi": 0.38, "kid": 0.24, "mom": 0.6}[sp]     # mom: heartbeat stops, ~0.6 s silence before the whisper
-        if sp == "kid" and not u["line_first"]: gap = 0.2
+        gap = {"narrator": 0.32, "kuchi": 0.38, "kenji": 0.24, "wife": 0.6}[sp]     # mom: heartbeat stops, ~0.6 s silence before the whisper
+        if sp == "kenji" and not u["line_first"]: gap = 0.2
         start = prev_end + gap
         if u["anchor"] is not None: start = max(start, u["anchor"])
     out[int(start*SR): int(start*SR)+len(x)] += x
