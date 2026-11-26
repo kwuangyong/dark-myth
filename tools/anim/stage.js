@@ -347,6 +347,7 @@
     }
     updateCabin(t, sc);
     if (G.SAKUGA) G.SAKUGA.updateDomains(t, sc);
+    if (G.SETS) G.SETS.update(t, sc);
     if (sc === 'church') { layers.spirit.setAttribute('opacity', f2(0.7 + 0.3 * Math.sin(t * 2.1))); const o = trk('dogEye', t, 0); layers.dogEyeLid.setAttribute('height', f2(32 * (1 - o))); layers.dogEye.setAttribute('opacity', clamp(o * 1.2)); }
     return sc;
   }
@@ -450,6 +451,7 @@
       setSil(d.rig, clamp(track(a, 'sil', ta, 0)), '#07040a');
       d.pos = { x, y, flip, sc };
       if (G.SAKUGA) G.SAKUGA.updateActor(d, ta);
+      if (G.SETS) G.SETS.updateActor(d, ta);
     }
     // z-order of actors + props + blanket
     const els = Array.from(layers.actors.children); els.sort((p, q) => (p.__z || 0) - (q.__z || 0)); els.forEach((e) => layers.actors.appendChild(e));
@@ -676,7 +678,7 @@
 
   // ------------------------------------------------------------------ SHOT SYSTEM (hard cuts between camera set-ups)
   let povLamp = null, povFogL = [], povRev = null, povBeamG = null, povGrp = [], povG = null, povW = null, povHand = null, povTrees = [], povFlies = [], povBeam = null, povCone = [], povDark = null, povFog = [], otsG = null, crashG = null, curShot = null;
-  const HEADSZ = { vry: 150, grim: 250, kid: 150, bec: 120, cerberus: 340, apep: 400, thor: 230, kuchisake: 190, mother: 160 }, HEADOFF = { vry: [0, -425], grim: [222, -288], kid: [0, -262], bec: [0, -262], cerberus: [424, -405], apep: [330, -250], thor: [8, -500], kuchisake: [4, -606], mother: [0, -486] };
+  const HEADSZ = { vry: 150, grim: 250, kid: 150, bec: 120, cerberus: 340, apep: 400, thor: 230, kuchisake: 190, mother: 160, wife: 160, kenji: 160, barkeep: 170 }, HEADOFF = { vry: [0, -425], grim: [222, -288], kid: [0, -262], bec: [0, -262], cerberus: [424, -405], apep: [330, -250], thor: [8, -500], kuchisake: [4, -606], mother: [0, -486], wife: [0, -486], kenji: [0, -552], barkeep: [0, -508] };
   function markerWorld(actor, name) {
     const d = TL.actors[actor]; if (!d || !d.rig || !d.rig.mk || !d.rig.mk[name]) return null;
     const m = d.rig.mk[name], c1 = m.getCTM(), c2 = layers.actors.getCTM(); if (!c1 || !c2) return null;
@@ -866,6 +868,7 @@
     document.body.innerHTML = ''; svg = $('svg', { xmlns: G.NS, width: W, height: H, viewBox: `0 0 ${W} ${H}` }); document.body.appendChild(svg);
     buildDefs(); buildArena();
     if (G.SAKUGA) { G.SAKUGA.init({ TL, svg, defs, arena, layers, PAR, SCN_VIS, trk, track, markerWorld, sceneAt }); G.SAKUGA.buildDomains(); }
+    if (G.SETS) { G.SETS.init({ TL, svg, defs, arena, layers, PAR, SCN_VIS, trk, track, markerWorld, sceneAt }); G.SETS.build(); }
     setupActors(); buildProps(); buildFx();
     TL.shots = (TL.shots || []).slice().sort((a, b) => a.t - b.t); TL.scenes = TL.scenes || []; TL.slow = (TL.slow || []).slice();
     TL.shots.forEach((sh, i) => { if (sh.scene) TL.scenes.push({ t0: sh.t, s: sh.scene }); if (sh.slow) TL.slow.push({ t0: sh.t, t1: i + 1 < TL.shots.length ? TL.shots[i + 1].t : TL.duration, rate: sh.slow }); if (sh.type === 'pov' && !povG) buildPov(sh); if (sh.type === 'povgate' && !pgG) buildPovGate(); });

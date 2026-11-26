@@ -26,3 +26,7 @@ Câu hỏi, quy tắc, cách thoát "pomade" ×3, đợt hoảng loạn 1979 (Gi
 
 ## Cổng 2 · Kịch bản v3 (Kenji, ga mưa/hầm): 9/10 → ĐẠT
 Hook 2 · Tempo 2 (167 từ, 67 s) · Lore 2 (1979 có nguồn, pomade ×3 có nguồn, ông chủ quán = story) · Phân cảnh 2 (41 cảnh theo công thức 4b, 49% cận mặt, Kuchisake mờ hậu cảnh 5 lần, nhịp cắt nhanh dần, hold trước cú) · Kết 1 (cú lửng vợ đúng; "Say no, and you die" hơi thẳng nhưng không hình). 41 cảnh > 30–40 của docs/01 — chấp nhận theo công thức mới. Không còn trẻ con trên hình.
+
+## Cổng 2c · Rig + bối cảnh v3: ĐẠT, kèm sửa
+Bối cảnh rất tốt: ga mưa có vũng phản chiếu + cột tiền cảnh, hầm đèn tắt từng nấc, quán nhậu có noren để quay xuyên, bếp ấm→lạnh, Kuchisake mờ hậu cảnh đọc rõ. Kenji/barkeep/vợ đúng phong cách, biểu cảm fear/shout/cower tốt.
+Sửa: (1) ô mở khi đi bộ: tán lệch sang bên đầu → sửa hoặc chỉ dùng ô gập/không ô; (2) cảnh izakaya: noren không được che mặt Kenji (chỉ che 1/3 khung trên hoặc mép).
