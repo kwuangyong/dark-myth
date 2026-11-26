@@ -36,3 +36,9 @@ Không máu, không cảnh rạch; vết thương chỉ là đường khâu các
 - **Bước ngoặt đổi**: bé thoát bằng cách nói "**Pomade**" ba lần (cách thoát có nguồn, phổ biến nhất). Lời dặn của bà về "pomade" cài ở bối cảnh là (story). Không dùng "so-so"/"average".
 - Tạo hình: khẩu trang y tế trắng + kéo (có nguồn); chiều cao, áo trench, tốc độ là (story).
 - Không nói Himeji/bắt giữ, không Hàn Quốc. Tránh thiết kế phim *Carved* (2007).
+
+## Thay đổi theo người dùng (2026-11-26, vòng 2) — THẮNG mọi mục trên
+- **Bỏ hoàn toàn bé và bà** (cả rig `kid`, không flashback trẻ con). Nhân vật chính: **Kenji**, salaryman ~30 tuổi, 1979; cười nhạo tin đồn. Lời dặn "Pomade" ×3 đến từ người lớn hoặc tờ báo 1979 (story). Cú lửng: **vợ** đeo khẩu trang.
+- **Bối cảnh mới**: đêm mưa 1979 — sân ga tàu cuối vắng → đường hầm đi bộ đèn huỳnh quang chập chờn → căn hộ. Không dùng lại phố dân cư chạng vạng.
+- **Góc quay**: theo công thức trong `docs/research/horror-camera.md` (đang nghiên cứu).
+- **Độ mượt**: engine đang được sửa (fps, nội suy, easing, motion blur) — xem `tools/anim/README.md` mục "Độ mượt".
