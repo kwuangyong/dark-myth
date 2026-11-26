@@ -3,7 +3,7 @@
 Kênh Shorts/TikTok tiếng Anh, hoạt hình khớp xương 2D (engine `tools/anim`, phong cách vẽ giữ nguyên từ `horror-short`). Góc kể: **phần đáng sợ, ít người biết của thần thoại**, "the myth they didn't tell you". Cơ sở thị trường: `docs/research/myth-market-A.md`, `docs/research/myth-market-B.md`.
 
 ## 1. Thông số
-- Dài **55–70 s**, 9:16, 30–40 cảnh (~1.7–2 s/cảnh). Lời dẫn **~150–180 từ**, tempo vừa, ngôi thứ ba, giọng trầm (docs/05).
+- Dài **55–70 s** (bản ngắn) hoặc **90–120 s** (bản đầy đủ, có đoạn nguồn gốc — người dùng duyệt 2026-11-26), 9:16, ~1.7–2 s/cảnh. Lời dẫn ~2.5 từ/s: **150–180 từ** (ngắn) / **230–290 từ** (đầy đủ), tempo vừa, ngôi thứ ba, giọng trầm (docs/05).
 - Cấm: ảnh tĩnh / slideshow, máu me, gore cận cảnh, nội dung tình dục. Kinh dị bằng không khí, bóng, âm thanh và lộ diện.
 - Mỗi cảnh có chuyển động máy (push/pan/dutch) + chuyển động nhân vật. Không cảnh đứng im > 1 s.
 
@@ -11,6 +11,7 @@ Kênh Shorts/TikTok tiếng Anh, hoạt hình khớp xương 2D (engine `tools/a
 | Mốc | Thời gian | Nội dung |
 |---|---|---|
 | Hook | 0–3 s | Khung đáng sợ nhất của chuyện (in medias res) + một câu hỏi/khẳng định gây sốc. Ví dụ: "She asks one question. Every answer kills you." |
+| Nguồn gốc (bản đầy đủ) | sau hook, 20–25 s | "Legend says…": các bản gốc tích, ghi rõ giai thoại vs có nguồn. |
 | Bối cảnh | 3–12 s | Tua ngược: ai, ở đâu, thời nào; nguồn gốc thần thoại (1 câu). |
 | Xung đột | 12–35 s | Lời nguyền / tội lỗi / luật cấm được cài vào. **Cài quy tắc** sẽ được trả giá ở cuối. |
 | Leo thang | 35–50 s | Hậu quả tăng dần, 2–3 nhịp, mỗi nhịp đáng sợ hơn. |
