@@ -1,191 +1,217 @@
-# KUCHISAKE-ONNA · script · Dark Myth
+# KUCHISAKE-ONNA · script · Dark Myth (bản v2: nhân vật chính là salaryman)
 
 ## META
 - slug: `kuchisake-onna`
-- Thoi luong du kien: ~64 s (rate +12%, nghi 0.30-0.35 s; mat do ~2.5 tu/s)
-- So tu (moi dong `>`: loi dan + thoai + CTA): **157** (loi dan 140, thoai co 9, thoai thi tham 4 gom trong thoai co, CTA 5; xem bang dem o cuoi muc STORY)
-- So canh: **38**
-- Nguon chinh (theo 01-research.md + Cong 1 cua Boss): bao Gifu Nichi Nichi 26/01/1979; Shukan Asahi 23/03/1979; Shukan Shincho 05/04/1979 (qua Wikipedia EN, Nikkan Gendai, nippon.com); hoc sinh ve theo nhom (Kushiro, Niiza); "Pomade x3" (Japanpowered, Creepypasta Files); khau trang + keo (Morbid Index, All That's Interesting, Uncanny Japan). Luu y: chua doc ban goc bao 1979 (research muc 0); loi dan chi noi "a Gifu paper printed her rumor", khong noi nhung chi tiet chua xac minh (Himeji, Edo/Heian, Han Quoc).
-- Bo cuc truc: Kuchisake o TRAI, be o PHAI trong moi chuoi doi mat (180 do). Dia diem: (1) pho dan cu 1979 chang vang tim-cam; (2) ngo hep toi dan; (3) bep nha (ben ngoai ngoai-hoi tuong cua ba). Be co `kid`, Kuchisake rig moi, Me = bien the `kuchisake` (toc bui, tap de) hoac rig nguoi don gian.
-- Khong mau, khong canh rach: vet rach chi la duong khau cach dieu toi mau, keo chi lia sang.
+- Thời lượng dự kiến: ~66 s (giọng nam trầm, rate +12%, nghỉ 0,2–0,5 s; mật độ ~2,5 từ/s)
+- Số từ (mỗi dòng `>`: lời dẫn + thoại + thì thầm + CTA): **162** (xem bảng đếm cuối mục STORY)
+- Số cảnh: **48** (cận mặt `ecu`/`cu`/`insert` = 28/48, khoảng 58%)
+- Nguồn chính (theo 01-research.md + Cổng 1 của Boss): báo Gifu Nichi Nichi 26/01/1979; Shukan Asahi 23/03/1979; Shukan Shincho 05/04/1979 (qua Wikipedia EN, Nikkan Gendai, nippon.com); học sinh về theo nhóm (Kushiro, Niiza); "Pomade ×3" (Japanpowered, Creepypasta Files); khẩu trang + kéo (Morbid Index, All That's Interesting, Uncanny Japan). Lưu ý: chưa đọc bản gốc báo 1979 (research mục 0); lời dẫn chỉ nói "a Gifu paper printed her rumor", không nói các chi tiết chưa xác minh (Himeji, Edo/Heian, Hàn Quốc).
+- Thay đổi so với v1: "the kid" và Bà/Mẹ nay là **Kenji** (nhân viên văn phòng ~30 tuổi, cặp tài liệu, cà vạt nới lỏng; tên, tuổi, nghề: story). Lời dặn "pomade" đến từ **mẹ anh** hồi nhỏ (story), cài bằng flashback ngắn. Cú lửng: **vợ** ở bếp. Kiêu ngạo cài sớm: anh cười nhạo tin đồn là "chuyện trẻ con" (story, đối lập nhóm trẻ về theo nhóm có nguồn).
+- Bố cục trục: Kuchisake ở TRÁI, Kenji ở PHẢI trong mọi chuỗi đối mặt (180°). Địa điểm: (1) phố dân cư 1979 chạng vạng tím–cam; (2) ngõ hẹp tối dần; (3) bếp nhà (cú lửng, xanh lạnh); flashback bếp ấm của mẹ.
+- Rig: Kuchisake rig mới; **Kenji = rig người lớn mới `kenji`** (nam, sơ mi trắng, cà vạt nới, cặp tài liệu; Boss duyệt turnaround); Kenji nhỏ trong flashback dùng `kid`; mẹ + vợ = biến thể `kuchisake`/rig nữ đơn giản (tóc búi, tạp dề); vợ ở cú lửng thêm khẩu trang + mắt đen.
+- Không máu, không cảnh rạch: vết rách chỉ là đường khâu cách điệu tối màu; kéo chỉ lóe sáng.
 
 ## STORY
 
-**HOOK (0-3 s)**: khung co that cua chuyen: be bi hoi, khau trang ha xuong.
-[SHOT #1 0.0 ecu] Khau trang trang cua Kuchisake bi keo xuong, de lo khoe mieng la duong khau toi keo toi mang tai. push + pan 0.
-[ANIM] Kuchisake TRAI: `mask-drop`, dau nghieng giat cuc. [FX] cinema, fog, `glint` mat den, shake nhe.
-[SHOT #2 1.0 ecu] Mat den kit, glint nho; con ngươi be PHAI phan chieu. push + pan.
-[SHOT #3 1.9 low-wide] Pho dem, Kuchisake TRAI giơ keo ngang tay ao, be PHAI cứng người. push + pan, dutch 4.
-[UI] "ANSWER WRONG. SHE KEEPS YOUR FACE." slam 0.0-2.8; 2.8 rewind `glitch` + flash.
+**HOOK (0–3 s)**: khung có thật của chuyện, khẩu trang hạ xuống.
+[SHOT #1 0.0 ecu] Khẩu trang trắng của Kuchisake bị kéo xuống, lộ đường khâu tối kéo tới mang tai. push + pan 0.
+[ANIM] Kuchisake TRÁI: `mask-drop`, đầu nghiêng giật cục. [FX] cinema, fog, `glint` mắt đen, shake nhẹ.
+[SHOT #2 1.0 ecu] Mắt đen kịt, glint nhỏ; con ngươi Kenji (PHẢI) phản chiếu. push + pan.
+[SHOT #3 1.9 low-wide] Phố đêm, Kuchisake TRÁI giơ kéo ngang tay áo, Kenji PHẢI cứng người, cặp tài liệu rơi khỏi tay. push + pan, dutch 4.
+[UI] "ANSWER WRONG. SHE KEEPS YOUR FACE." slam 0.0–2.8; 2.8 rewind `glitch` + flash.
 > Answer wrong, and she keeps your *face*.
 
-**BOI CANH (3-12 s)**
-[SHOT #4 3.0 wide] Pho dan cu Nhat chang vang tim-cam, cot dien, day dien, 1979 (story: do canh). push + pan.
+**BỐI CẢNH (3–14 s)**
+[SHOT #4 2.9 wide] Phố dân cư Nhật chạng vạng tím–cam, cột điện, dây điện (story: dựng cảnh). push + pan.
 > Japan, 1979.
-[SHOT #5 4.6 insert] To bao dán bang tin, gio thoi lat goc; cam day ve phia tieu de (kanji net but, khong chu doc duoc). push + pan.
-[FX] flicker anh den duong, embers bui.
-> A Gifu paper printed her *rumor*, and panic spread;
-[SHOT #6 6.4 wide] Cong truong: mot nhom tre di thanh hang, mot co giao dan dau. push + pan RIGHT.
-[ANIM] children `walk` thanh nhom, co giao `walk` truoc.
-> schools sent children home in groups.
-[SHOT #7 8.0 wide] Nhom qua nga tu, bong dai tren dat. push + pan.
-[SHOT #8 9.6 follow] Be (kid) tach khoi nhom, di mot minh, mat ngoai phai ve nha. push + pan, follow.
-[ANIM] kid `walk`, danh tay, nhin lai.
-> That dusk, one kid walked home alone.
-[SHOT #9 11.2 wide] Be nho xiu giua pho dai, suong xa bat dau len. push + pan.
-[FX] fog xa, den duong flicker.
+[SHOT #5 3.8 insert] Tờ báo dán bảng tin, gió thổi lật góc; cam đẩy về phía tiêu đề (kanji nét bút, không chữ đọc được). push + pan.
+[FX] flicker đèn đường, embers bụi.
+> A Gifu paper printed her *rumor*, and schools sent children home in groups.
+[SHOT #6 5.2 wide] Cổng trường: nhóm trẻ đi thành hàng, một cô giáo dẫn đầu. push + pan RIGHT.
+[ANIM] children `walk` thành nhóm, cô giáo `walk` trước.
+[SHOT #7 6.7 cu] Một bé quay đầu nhìn lại, mặt lo lắng. push + pan.
+[SHOT #8 8.0 med] Kenji đứng ở góc phố, cà vạt nới lỏng, cặp tài liệu, nhìn nhóm trẻ đi qua. push + pan.
+[ANIM] Kenji `idle`, khoanh tay, `smirk`.
+[SHOT #9 9.1 cu] Kenji bật cười, lắc đầu khinh khỉnh. push + pan.
+[ANIM] Kenji `laugh-head-shake`.
+> Kenji laughed it off as kid stuff. (story: tên và thái độ)
+[SHOT #10 11.5 follow] Kenji bước một mình dưới đèn đường, vai lệch cặp, bóng dài trên đất. push + pan.
+[ANIM] Kenji `walk`, nới cà vạt thêm. [FX] fog xa bắt đầu lên, đèn flicker.
+> That night, he walked home late, alone.
+[SHOT #11 13.0 insert] Mặt đồng hồ đeo tay: gần nửa đêm; hơi thở trắng. push + pan.
 
-**CAI QUY TAC (12-22 s)**
-[SHOT #10 12.4 med, hoi tuong] Bep am vang, Ba cuoi nhin be, ngon tay giơ len. (story) push + pan.
-[FX] vignette am, `soft-glow`, hat bui.
-> Grandma's warning came first: if the woman comes, say *pomade*, three times. (story)
-[SHOT #11 14.4 ecu] Moi Ba noi cham: "pomade, pomade, pomade". push + pan.
-[SHOT #12 15.9 cu] Be gat dau, ban tay nam goc ao. push + pan.
-[SHOT #13 17.2 low-wide] Hem pho, suong day; bong cao gay cua nguoi phu nu dung TRAI, be PHAI. push + pan, dutch 3.
-[ANIM] Kuchisake `idle-twitch` (nghieng dau giat), be `freeze`.
-> Then a tall woman in a mask stepped out of the *fog*. (cao, ao trench: story)
-[SHOT #14 19.2 cu] Mat be dong cung, hoi tho trang; Kuchisake buoc ra khoi suong, dan ten "KUCHISAKE-ONNA" hien 1 lan 20.2-21.6. push + pan.
+**CÀI QUY TẮC (14–29 s)**
+[SHOT #12 14.4 med, hồi tưởng] Bếp ấm vàng, mẹ ngồi xuống ngang tầm Kenji nhỏ (rig `kid`), ngón tay giơ lên. (story) push + pan.
+[FX] vignette ấm, `soft-glow`, hạt bụi.
+> Long ago, his mother had warned him: if the woman comes, say *pomade*, three times. (story)
+[SHOT #13 16.0 ecu] Môi mẹ nói chậm: "pomade, pomade, pomade". push + pan.
+[SHOT #14 17.4 cu] Kenji nhỏ gật đầu, tay nắm gấu áo. push + pan.
+[SHOT #15 18.8 wide] Hiện tại: Kenji rẽ vào hẻm hẹp, sương dày, tiếng bước chân vang. push + pan.
+[SHOT #16 20.2 low-wide] Bóng cao gầy của người phụ nữ đứng TRÁI, Kenji PHẢI. push + pan, dutch 3.
+[ANIM] Kuchisake `idle-twitch` (nghiêng đầu giật), Kenji `freeze`.
+> Then a tall woman in a mask stepped out of the *fog*. (cao, áo trench: story)
+[SHOT #17 21.8 cu] Mặt Kenji đông cứng, hơi thở trắng; Kuchisake bước ra khỏi sương, bản tên "KUCHISAKE-ONNA" hiện 1 lần 22.2–23.6. push + pan.
 [UI] plate `KUCHISAKE-ONNA`.
-[SHOT #15 22.0 cu] Kuchisake TRAI nghieng dau giat, khau trang trang. push + pan, dutch 5.
-[ANIM] Kuchisake `ask` (mic nhep mep, giong thi tham gia lop). [FX] aura trang-do son nhe.
+[SHOT #18 23.2 cu] Kuchisake TRÁI nghiêng đầu giật, khẩu trang trắng. push + pan, dutch 5.
+[ANIM] Kuchisake `ask`. [FX] aura trắng–đỏ son nhẹ.
+[SHOT #19 24.6 cu] Kuchisake nhìn thẳng, giọng thì thầm lạnh. push + pan.
 > "Am I pretty?"
-[SHOT #16 23.5 ecu] Mat be, dong tu run, gieo chua biet. push + pan.
+[SHOT #20 25.8 ecu] Mắt Kenji, đồng tử run, nụ cười khinh đã tắt. push + pan.
+[SHOT #21 26.6 cu] Kenji nuốt khan, mồ hôi trán. push + pan.
 > Say no, and you die.
-[SHOT #17 25.0 med] Tay Kuchisake giơ len khau trang, be PHAI lui nua buoc. push + pan.
-[ANIM] Kuchisake `raise-hand`, kid `step-back`.
+[SHOT #22 28.0 med] Tay Kuchisake giơ lên khẩu trang, Kenji PHẢI lùi nửa bước. push + pan.
+[ANIM] Kuchisake `raise-hand`, Kenji `step-back`.
 > Say yes, and she lowers the *mask*.
-[SHOT #18 26.6 ecu] Day khau trang truot khoi tai, toc che ngang; chua thay mieng. push + pan, slow.
-[FX] flicker, stinger rit.
-[SHOT #19 28.3 cu] De lo duong khau toi keo toi mang tai (cach dieu, khong mau), mat den kit. dutch 8, push + pan.
-[ANIM] Kuchisake `smile-stitch`. [FX] flash 0.1 s, shake.
+[SHOT #23 29.2 ecu] Dây khẩu trang trượt khỏi tai, tóc che ngang; chưa thấy miệng. push + pan, slow.
+[FX] flicker, stinger rít.
+[SHOT #24 30.3 cu] Hé lộ đường khâu tối kéo tới mang tai (cách điệu, không máu), mắt đen kịt. dutch 8, push + pan.
+[ANIM] Kuchisake `smile-stitch`. [FX] flash 0,1 s, shake.
 > "Even now?"
 
-**LEO THANG (29-47 s)**
-[SHOT #20 29.4 ecu] Moi be run, nuoc mat khong roi. push + pan.
+**LEO THANG (31–47 s)**
+[SHOT #25 31.8 ecu] Môi Kenji run, mồ hôi chảy xuống cằm. push + pan.
 > Say yes again, and she makes you *match*.
-[SHOT #21 31.0 wide] Be quay lung bo chay, whip-pan theo huong chay; Kuchisake TRAI dung nguyen. push + pan.
-[ANIM] kid `run` RIGHT.
-[SHOT #22 32.5 follow] Be chay ve camera, pho mo phia sau, nhac tim dap nhanh. push + pan.
-> The kid ran, but she was already waiting at the next corner, impossibly *fast*. (toc do: story)
-[SHOT #23 34.5 wide] Ngo hep, Kuchisake da dung o goc TRAI, be PHAI tru lai, khoi bui. push + pan, dutch 4.
-[ANIM] Kuchisake `snap-turn`, kid `skid`.
-[SHOT #24 36.3 low] Dau Kuchisake nghieng giat 90 do, mat den kit. push + pan.
-[FX] shake, aura do son.
+[SHOT #26 33.3 wide] Kenji quay lưng bỏ chạy, cặp tài liệu văng ra, whip-pan theo hướng chạy; Kuchisake TRÁI đứng nguyên. push + pan.
+[ANIM] Kenji `run` RIGHT.
+[SHOT #27 34.8 follow] Kenji chạy về phía camera, phố mờ phía sau, nhạc tim đập nhanh. push + pan.
+[SHOT #28 36.2 wide] Ngõ hẹp: Kuchisake đã đứng ở góc TRÁI, Kenji PHẢI trụ lại, khói bụi. push + pan, dutch 4.
+[ANIM] Kuchisake `snap-turn`, Kenji `skid`.
+> Kenji ran, but she was already waiting at the next corner, impossibly *fast*. (tốc độ: story)
+[SHOT #29 37.8 low] Đầu Kuchisake nghiêng giật 90 độ. push + pan.
+[SHOT #30 39.0 ecu] Mắt đen kịt, glint nhỏ. push + pan.
+[FX] shake, aura đỏ son.
+[SHOT #31 40.1 wide] Dãy đèn ngõ tắt từng cột, bóng tối cuộn vào. push + pan.
+[FX] `lights-out` chuỗi, nhạc xuống một bậc.
 > Then the streetlights went *dark*, one by one.
-[SHOT #25 38.0 wide] Day den ngo tat tung cot, bong toi cuon vao. push + pan.
-[FX] `lights-out` chuoi, nhac xuong mot bac.
-[SHOT #26 39.8 cu] Be duoi chop den cuoi, mat tai nhot. push + pan.
+[SHOT #32 41.7 cu] Kenji dưới chớp đèn cuối, thở dốc, cà vạt lệch. push + pan.
+[SHOT #33 43.3 med] Ống tay áo Kuchisake TRÁI trượt ra một lưỡi kéo sáng. push + pan.
+[ANIM] Kuchisake `draw-shears`.
 > And from her sleeve, a pair of *shears* gleamed. (kéo: có nguồn)
-[SHOT #27 41.2 med] Ong tay ao Kuchisake TRAI truot ra mot luoi kéo sang. push + pan.
-[ANIM] Kuchisake `draw-shears`, be PHAI lung chạm tuong.
-[SHOT #28 43.0 ecu] Luoi kéo lóe, phan chieu mat be (khong canh cat). push + pan.
-[FX] `glint` chop, flash.
+[SHOT #34 44.7 ecu] Lưỡi kéo lóe, phản chiếu mắt Kenji (không cảnh cắt). push + pan.
+[FX] `glint` chớp, flash.
+[SHOT #35 45.8 cu] Kenji PHẢI dính lưng vào tường, mắt mở to. push + pan.
 
-**BUOC NGOAT (44.8-52.6 s)**
-[SHOT #29 44.8 cu] Be lung dinh tuong, mat bong mo to. push + pan.
-> Cornered, the kid remembered Grandma's warning.
-[SHOT #30 46.0 insert] Flash 3 khung: moi Ba noi "pomade". [FX] flash, hat nang.
-[SHOT #31 47.2 ecu] Moi be: lap lai ba lan, moi lan push manh hon. push + pan.
+**BƯỚC NGOẶT (46.8–54.4 s)**
+[SHOT #36 46.8 cu] Kenji run, ánh nhìn chợt thay đổi: nhớ ra. push + pan.
+> Cornered, he remembered his mother's voice. (story)
+[SHOT #37 47.9 insert] Flash 3 khung: môi mẹ nói "pomade". [FX] flash, hạt nắng.
+[SHOT #38 49.2 ecu] Môi Kenji, giọng nam run: lặp lại ba lần, mỗi lần push mạnh hơn. push + pan ×3.
 > "Pomade. Pomade. Pomade."
-[SHOT #32 48.6 cu, slow-mo + crash] Kuchisake khung lai, mat giat, dau nghieng, bo tay kéo. slow-mo + crash-zoom.
+[SHOT #39 51.4 cu, slow-mo + crash] Kuchisake khựng lại, mắt giật, đầu nghiêng, buông tay kéo. slow-mo + crash-zoom.
 [ANIM] Kuchisake `flinch`. [FX] flash, shake, stinger, sub drop.
-> She flinched, head jerking, as if the word still *hurt*. (ly do "pomade": story)
-[SHOT #33 50.2 wide, slow-mo] Kuchisake lao dao TRAI, toc roi roi; be bo chay PHAI, whip-pan. push + pan.
-[ANIM] Kuchisake `stagger`, kid `run`.
+> She flinched, as if the word still *hurt*. (lý do "pomade": story)
+[SHOT #40 52.7 wide, slow-mo] Kuchisake lảo đảo TRÁI, tóc rũ; Kenji bỏ chạy PHẢI, whip-pan. push + pan.
+[ANIM] Kuchisake `stagger`, Kenji `run`.
 
-**CU LUNG (52.6-64.5 s)**
-[SHOT #34 52.6 wide] Den nha sang len phia xa, be lao vao cua. push + pan.
-[FX] fog tan, den am vang. 
-[SHOT #35 54.4 med] Bep am vang, Me dung quay lung bo bep (TRAI), be PHAI an nhien tho. push + pan, slow.
-> The kid ran home, and Mom was humming in the kitchen.
-[ANIM] Me `hum-idle`, kid `exhale`.
+**CÚ LỬNG (54.4–66 s)**
+[SHOT #41 54.6 wide] Đèn nhà sáng ở phía xa, Kenji lao vào cổng. push + pan.
+[FX] fog tan, đèn ấm vàng.
+[SHOT #42 55.8 cu] Kenji mở cửa, thở phào, tháo hẳn cà vạt. push + pan.
+> He ran home, and his wife was humming in the kitchen. (vợ: story)
+[SHOT #43 57.0 med] Bếp ấm vàng, vợ đứng quay lưng (TRÁI) bên bếp, Kenji PHẢI ở cửa. push + pan, slow.
+[ANIM] Vợ `hum-idle`, Kenji `exhale`.
+[SHOT #44 58.3 cu] Kenji mỉm cười nhẹ nhõm. push + pan.
 > Safe.
-[SHOT #36 57.6 med] Nhac tat phut. Bep chuyen xanh lanh; tay Me buoc day khau trang trang sau gay. push + pan.
-[SFX] tim dap dung, im lang 0.5 s.
-> But Mom was wearing a *mask*.
-[SHOT #37 60.0 cu] Me quay lai nua mat, khau trang trang, mat den kit, dau nghieng giat; aura trang-do son. dutch 6, push + pan.
-[ANIM] Me `slow-turn` + `head-snap`. [FX] stinger khi quay, flash.
+[SHOT #45 59.4 med] Nhạc tắt phụt. Bếp chuyển xanh lạnh; vợ vẫn quay lưng, tim đập dừng, im lặng 0,5 s. push + pan.
+[SFX] im lặng 0,5 s.
+[SHOT #46 60.4 ecu] Dây khẩu trang trắng vòng sau tai vợ, tóc xõa. push + pan.
+> But she was wearing a *mask*.
+[SHOT #47 62.0 cu] Vợ quay lại nửa mặt, khẩu trang trắng, mắt đen kịt, đầu nghiêng giật; aura trắng–đỏ son. dutch 6, push + pan.
+[ANIM] Vợ `slow-turn` + `head-snap`. [FX] stinger khi quay, flash.
 > (whisper) "Am I pretty... now?"
-[SHOT #38 62.0 wide] Bep xanh lanh, Me TRAI, be PHAI cung nguoi, den bep flicker. push + pan.
+[SHOT #48 63.9 wide] Bếp xanh lạnh, vợ TRÁI, Kenji PHẢI cứng người, đèn bếp flicker. push + pan.
 [UI] "WHAT WOULD YOU ANSWER? COMMENT."
 > What would YOU answer? Comment.
 
-### Dem tu (moi dong `>`)
-| # | Dong | Tu |
+### Đếm từ (mỗi dòng `>`)
+| # | Dòng | Từ |
 |---|---|---|
 | 1 | Answer wrong, and she keeps your face. | 7 |
 | 2 | Japan, 1979. | 2 |
-| 3 | A Gifu paper printed her rumor, and panic spread; schools sent children home in groups. | 15 |
-| 4 | That dusk, one kid walked home alone. | 7 |
-| 5 | Grandma's warning came first: if the woman comes, say pomade, three times. | 12 |
-| 6 | Then a tall woman in a mask stepped out of the fog. | 12 |
-| 7 | "Am I pretty?" | 3 |
-| 8 | Say no, and you die. | 5 |
-| 9 | Say yes, and she lowers the mask. | 7 |
-| 10 | "Even now?" | 2 |
-| 11 | Say yes again, and she makes you match. | 8 |
-| 12 | The kid ran, but she was already waiting at the next corner, impossibly fast. | 14 |
-| 13 | Then the streetlights went dark, one by one. | 8 |
-| 14 | And from her sleeve, a pair of shears gleamed. | 9 |
-| 15 | Cornered, the kid remembered Grandma's warning. | 6 |
-| 16 | "Pomade. Pomade. Pomade." | 3 |
-| 17 | She flinched, head jerking, as if the word still hurt. | 10 |
-| 18 | The kid ran home, and Mom was humming in the kitchen. | 11 |
-| 19 | Safe. | 1 |
-| 20 | But Mom was wearing a mask. | 6 |
-| 21 | "Am I pretty... now?" (thi tham, 4 tu) | 4 |
-| 22 | What would YOU answer? Comment. | 5 |
-| | **Tong** | **157** |
+| 3 | A Gifu paper printed her rumor, and schools sent children home in groups. | 13 |
+| 4 | Kenji laughed it off as kid stuff. | 7 |
+| 5 | That night, he walked home late, alone. | 7 |
+| 6 | Long ago, his mother had warned him: if the woman comes, say pomade, three times. | 15 |
+| 7 | Then a tall woman in a mask stepped out of the fog. | 12 |
+| 8 | "Am I pretty?" | 3 |
+| 9 | Say no, and you die. | 5 |
+| 10 | Say yes, and she lowers the mask. | 7 |
+| 11 | "Even now?" | 2 |
+| 12 | Say yes again, and she makes you match. | 8 |
+| 13 | Kenji ran, but she was already waiting at the next corner, impossibly fast. | 13 |
+| 14 | Then the streetlights went dark, one by one. | 8 |
+| 15 | And from her sleeve, a pair of shears gleamed. | 9 |
+| 16 | Cornered, he remembered his mother's voice. | 6 |
+| 17 | "Pomade. Pomade. Pomade." | 3 |
+| 18 | She flinched, as if the word still hurt. | 8 |
+| 19 | He ran home, and his wife was humming in the kitchen. | 11 |
+| 20 | Safe. | 1 |
+| 21 | But she was wearing a mask. | 6 |
+| 22 | "Am I pretty... now?" (thì thầm, 4 từ) | 4 |
+| 23 | What would YOU answer? Comment. | 5 |
+| | **Tổng** | **162** |
+
+Kiểm tra từ khóa `*...*`: mỗi câu ≤ 1 (face, rumor, pomade, fog, mask, match, fast, dark, shears, hurt, mask).
 
 ## SHOT LIST
 
-| # | Thoi gian | Loai | Camera | Hanh dong | Chu |
+| # | Thời gian | Loại | Camera | Hành động | Chữ |
 |---|---|---|---|---|---|
-| 1 | 0.0 | ecu | push+pan | Khau trang ha xuong, duong khau toi | ANSWER WRONG. SHE KEEPS YOUR FACE. |
-| 2 | 1.0 | ecu | push+pan | Mat den kit, be phan chieu | |
-| 3 | 1.9 | low-wide | push+pan, dutch 4 | Kuchisake TRAI giơ kéo, be PHAI cung | (rewind glitch 2.8) |
-| 4 | 3.0 | wide | push+pan | Pho 1979 chang vang | |
-| 5 | 4.6 | insert | push+pan | To bao lat tren bang tin | |
-| 6 | 6.4 | wide | push+pan RIGHT | Nhom tre ve theo co giao | |
-| 7 | 8.0 | wide | push+pan | Nhom qua nga tu | |
-| 8 | 9.6 | follow | push+pan | Be tach nhom di mot minh | |
-| 9 | 11.2 | wide | push+pan | Be nho xiu, suong len | |
-| 10 | 12.4 | med | push+pan | Ba doi be, ngon tay giơ (hoi tuong) | |
-| 11 | 14.4 | ecu | push+pan | Moi Ba: "pomade" | |
-| 12 | 15.9 | cu | push+pan | Be gat dau | |
-| 13 | 17.2 | low-wide | push+pan, dutch 3 | Bong cao trong suong TRAI, be PHAI | |
-| 14 | 19.2 | cu | push+pan | Be dong cung, Kuchisake buoc ra | KUCHISAKE-ONNA |
-| 15 | 22.0 | cu | push+pan, dutch 5 | Kuchisake nghieng dau: "Am I pretty?" | |
-| 16 | 23.5 | ecu | push+pan | Mat be run | |
-| 17 | 25.0 | med | push+pan | Tay giơ len khau trang, be lui | |
-| 18 | 26.6 | ecu | push+pan, slow | Day khau trang truot, toc che | |
-| 19 | 28.3 | cu | push+pan, dutch 8 | De lo duong khau: "Even now?" | |
-| 20 | 29.4 | ecu | push+pan | Moi be run | |
-| 21 | 31.0 | wide | whip-pan | Be quay bo chay PHAI | |
-| 22 | 32.5 | follow | push+pan | Be chay ve camera | |
-| 23 | 34.5 | wide | push+pan, dutch 4 | Kuchisake da o goc TRAI, be skid PHAI | |
-| 24 | 36.3 | low | push+pan | Dau nghieng giat 90 do | |
-| 25 | 38.0 | wide | push+pan | Den tat tung cot | |
-| 26 | 39.8 | cu | push+pan | Be duoi chop den cuoi | |
-| 27 | 41.2 | med | push+pan | Keo truot ra tu tay ao | |
-| 28 | 43.0 | ecu | push+pan | Luoi keo loe, phan chieu be | |
-| 29 | 44.8 | cu | push+pan | Be dinh tuong, nho ra | |
-| 30 | 46.0 | insert | flash | Moi Ba: "pomade" (3 khung) | |
-| 31 | 47.2 | ecu | push+pan (x3) | Be: "Pomade" x3 | |
-| 32 | 48.6 | cu | slow-mo+crash | Kuchisake khung lai, giat dau | |
-| 33 | 50.2 | wide | slow-mo, whip-pan | Co lao dao TRAI, be chay PHAI | |
-| 34 | 52.6 | wide | push+pan | Be lao vao cua nha | |
-| 35 | 54.4 | med | push+pan, slow | Me hat trong bep, be tho phao | |
-| 36 | 57.6 | med | push+pan | Nhac tat, bep xanh, Me buoc khau trang | |
-| 37 | 60.0 | cu | dutch 6, push+pan | Me quay lai, thi tham | |
-| 38 | 62.0 | wide | push+pan | Me TRAI, be PHAI cung | WHAT WOULD YOU ANSWER? COMMENT. |
+| 1 | 0.0 | ecu | push+pan | Khẩu trang hạ xuống, đường khâu tối | ANSWER WRONG. SHE KEEPS YOUR FACE. |
+| 2 | 1.0 | ecu | push+pan | Mắt đen kịt, Kenji phản chiếu | |
+| 3 | 1.9 | low-wide | push+pan, dutch 4 | Kuchisake TRÁI giơ kéo, Kenji PHẢI cứng, cặp rơi | (rewind glitch 2.8) |
+| 4 | 2.9 | wide | push+pan | Phố 1979 chạng vạng | |
+| 5 | 3.8 | insert | push+pan | Tờ báo lật trên bảng tin | |
+| 6 | 5.2 | wide | push+pan RIGHT | Nhóm trẻ về theo cô giáo | |
+| 7 | 6.7 | cu | push+pan | Bé quay đầu nhìn lại, lo lắng | |
+| 8 | 8.0 | med | push+pan | Kenji khoanh tay nhìn nhóm trẻ | |
+| 9 | 9.1 | cu | push+pan | Kenji bật cười khinh khỉnh | |
+| 10 | 11.5 | follow | push+pan | Kenji đi một mình, bóng dài | |
+| 11 | 13.0 | insert | push+pan | Đồng hồ gần nửa đêm, hơi thở trắng | |
+| 12 | 14.4 | med | push+pan | Hồi tưởng: mẹ dặn Kenji nhỏ | |
+| 13 | 16.0 | ecu | push+pan | Môi mẹ: "pomade" | |
+| 14 | 17.4 | cu | push+pan | Kenji nhỏ gật đầu | |
+| 15 | 18.8 | wide | push+pan | Kenji rẽ vào hẻm sương | |
+| 16 | 20.2 | low-wide | push+pan, dutch 3 | Bóng cao TRÁI, Kenji PHẢI | |
+| 17 | 21.8 | cu | push+pan | Kenji đông cứng, Kuchisake bước ra | KUCHISAKE-ONNA |
+| 18 | 23.2 | cu | push+pan, dutch 5 | Kuchisake nghiêng đầu | |
+| 19 | 24.6 | cu | push+pan | "Am I pretty?" | |
+| 20 | 25.8 | ecu | push+pan | Mắt Kenji run, hết cười | |
+| 21 | 26.6 | cu | push+pan | Kenji nuốt khan: no = chết | |
+| 22 | 28.0 | med | push+pan | Tay giơ lên khẩu trang, Kenji lùi | |
+| 23 | 29.2 | ecu | push+pan, slow | Dây khẩu trang trượt, tóc che | |
+| 24 | 30.3 | cu | push+pan, dutch 8 | Đường khâu hé lộ: "Even now?" | |
+| 25 | 31.8 | ecu | push+pan | Môi Kenji run, mồ hôi | |
+| 26 | 33.3 | wide | whip-pan | Kenji quay lưng chạy PHẢI, cặp văng | |
+| 27 | 34.8 | follow | push+pan | Kenji chạy về camera | |
+| 28 | 36.2 | wide | push+pan, dutch 4 | Kuchisake đã ở góc TRÁI, Kenji skid PHẢI | |
+| 29 | 37.8 | low | push+pan | Đầu nghiêng giật 90 độ | |
+| 30 | 39.0 | ecu | push+pan | Mắt đen kịt, glint | |
+| 31 | 40.1 | wide | push+pan | Đèn tắt từng cột | |
+| 32 | 41.7 | cu | push+pan | Kenji dưới chớp đèn cuối | |
+| 33 | 43.3 | med | push+pan | Kéo trượt ra từ tay áo | |
+| 34 | 44.7 | ecu | push+pan | Lưỡi kéo lóe, phản chiếu mắt | |
+| 35 | 45.8 | cu | push+pan | Kenji dính tường | |
+| 36 | 46.8 | cu | push+pan | Kenji nhớ ra | |
+| 37 | 47.9 | insert | flash | Môi mẹ: "pomade" (3 khung) | |
+| 38 | 49.2 | ecu | push+pan ×3 | Kenji: "Pomade" ×3 | |
+| 39 | 51.4 | cu | slow-mo+crash | Kuchisake khựng, giật đầu | |
+| 40 | 52.7 | wide | slow-mo, whip-pan | Cô lảo đảo TRÁI, Kenji chạy PHẢI | |
+| 41 | 54.6 | wide | push+pan | Kenji lao về nhà | |
+| 42 | 55.8 | cu | push+pan | Kenji mở cửa, tháo cà vạt | |
+| 43 | 57.0 | med | push+pan, slow | Vợ quay lưng hát khẽ TRÁI, Kenji PHẢI | |
+| 44 | 58.3 | cu | push+pan | Kenji nhẹ nhõm: "Safe." | |
+| 45 | 59.4 | med | push+pan | Nhạc tắt, bếp xanh lạnh, im 0,5 s | |
+| 46 | 60.4 | ecu | push+pan | Dây khẩu trang sau tai vợ | |
+| 47 | 62.0 | cu | dutch 6, push+pan | Vợ quay lại, mắt đen, thì thầm | |
+| 48 | 63.9 | wide | push+pan | Vợ TRÁI, Kenji PHẢI cứng | WHAT WOULD YOU ANSWER? COMMENT. |
 
 ## BEAT SHEET
-| Moc | Thoi gian | Noi dung |
+| Mốc | Thời gian | Nội dung |
 |---|---|---|
-| Hook | 0-3 s | Khau trang ha xuong, duong khau toi, chu "ANSWER WRONG. SHE KEEPS YOUR FACE.", rewind |
-| Boi canh | 3-12 s | Nhat 1979: to bao Gifu, hoang loan, tre ve theo nhom; be di mot minh |
-| Cai quy tac | 12-29 s | Loi ba dan "pomade" x3 (story); cô xuat hien, "Am I pretty?", no = chet, yes = thao khau trang, "Even now?", yes lan nua = giong co |
-| Leo thang | 29-44 s | (1) co da cho o goc pho; (2) den duong tat tung cot; (3) keo loe tu tay ao |
-| Buoc ngoat | 44.8-52.6 s | Nho loi ba, "Pomade. Pomade. Pomade." slow-mo + crash, co khung lai, be thoat (tra gia dung quy tac da cai) |
-| Cu lung | 52.6-64.5 s | (1) Ve nha, Me hat trong bep = binh yen gia; (2) nhac tat, khau trang ben tay Me, "But Mom was wearing a mask"; (3) Me quay lai, mat den kit, thi tham "Am I pretty... now?" + CTA |
+| Hook | 0–3 s | Khẩu trang hạ xuống, đường khâu tối, chữ "ANSWER WRONG. SHE KEEPS YOUR FACE.", rewind |
+| Bối cảnh | 3–14 s | Nhật 1979: tờ báo Gifu, trẻ về theo nhóm; Kenji cười nhạo "chuyện trẻ con" (cài kiêu ngạo); anh đi bộ về khuya một mình |
+| Cài quy tắc | 14–31 s | Flashback mẹ dặn "pomade" ×3 (story); cô xuất hiện, "Am I pretty?", no = chết, yes = tháo khẩu trang, "Even now?", yes lần nữa = giống cô |
+| Leo thang | 31–46 s | (1) cô đã chờ ở góc phố; (2) đèn đường tắt từng cột; (3) kéo lóe từ tay áo |
+| Bước ngoặt | 46.8–54.4 s | Nhớ lời mẹ, "Pomade. Pomade. Pomade." giọng nam run, slow-mo + crash, cô khựng lại, anh thoát (trả giá đúng quy tắc đã cài) |
+| Cú lửng | 54.4–66 s | (1) Về nhà, vợ hát khẽ ở bếp = bình yên giả, "Safe."; (2) nhạc tắt, bếp xanh lạnh, "But she was wearing a mask"; (3) vợ quay lại, mắt đen kịt, thì thầm "Am I pretty... now?" + CTA |
