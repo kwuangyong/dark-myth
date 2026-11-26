@@ -34,3 +34,6 @@ Sửa: (1) ô mở khi đi bộ: tán lệch sang bên đầu → sửa hoặc c
 ## Cổng 3 · Bản dựng v3: ĐẠT (kèm lỗi nhỏ để vòng sau)
 68.9 s · −13.9 LUFS · 46 cảnh · 50% cận mặt · 180-RULE OK · blur 3 · phụ đề 0 tràn. Hook, Kuchisake mờ hậu cảnh ở ga/hầm, unmask, Pomade, flinch ECU, cú lửng vợ đều đạt. Không trẻ con, không máu.
 Nhỏ: (1) mảng đèn lồng đỏ lạ góc trên ECU kéo 46.9 s; (2) CTA chữ hơi mờ; (3) Kuchisake mờ lúc chạy ra mưa không thấy; (4) "Safe." không có cận Kenji thở phào.
+
+## Cổng 1 · Bổ sung nguồn gốc (bản 90–120 s): ĐẠT có điều kiện
+Dùng được, luôn kể dạng "legend says / some say": (a) Edo — vợ samurai bị chồng ghen rạch miệng (Matthew Meyer; không có bản in cổ xác minh); (b) phẫu thuật hỏng; (c) pomade — một bản kể nói bác sĩ phẫu thuật bôi pomade (giai thoại). 1979 có nguồn: Gifu Nichi Nichi 26/01/1979, lan qua trẻ em/lớp học thêm (juku), tắt khi nghỉ hè. **Không** nói cảnh sát tuần tra/bắt giữ Himeji/Konjaku Monogatari (nguồn yếu/sai).

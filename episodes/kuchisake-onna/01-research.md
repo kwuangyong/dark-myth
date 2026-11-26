@@ -38,9 +38,13 @@ Các chi tiết dưới đây đến từ **bài tổng hợp thứ cấp** (k�
 - **Heian (794–1185):** Một nguồn nói truyện bắt nguồn từ thời Heian. Không có trích dẫn văn bản gốc. **[ƯỚC ĐOÁN, không có nguồn]**.
 - **Vợ samurai bị chồng rạch miệng vì ngoại tình:** Được gán cho một bài báo của *The Atlantic* qua một trang thứ cấp. **Không tìm được bài đó.** **[CHƯA XÁC MINH, nhiều khả năng là giai thoại]**.
 - **Edo (1603–1867):** Folklorist **Matthew Meyer** được nêu là người cho rằng gốc rễ thuộc thời Edo; trang Wikipedia EN có trích dẫn ông ([tổng hợp tìm kiếm](https://en.wikipedia.org/wiki/Kuchisake-onna)). **Chưa đọc được nguyên văn, chưa thấy tên sách.** Một số nguồn nói con cáo (kitsune) từng bị đổ tội trong các vụ gặp kiểu này. **[CHƯA XÁC MINH]**.
+- **Meyer, bình luận trên blog (qua snippet tìm kiếm, [matthewmeyer.net](https://matthewmeyer.net/?p=4990)):** Ông nói nhắc tới bản thời Heian là **lỗi đánh máy**, ông không biết bản Heian nào, và nêu hai nguồn Edo là *Kaidan rou no tsue* và *Ehon sayo shigure*. Một nguồn khác ghi *Ehon sayo shigure* năm 1801. **[CÓ NGUỒN cho việc Meyer nêu tên hai sách; năm 1801 là [CHƯA XÁC MINH]; chưa đọc được nội dung hai sách.]**
+- **Konjaku Monogatari:** Một nguồn (qua [Tokyo Weekender](https://www.tokyoweekender.com/art_and_culture/history/kuchisake-onna-slit-mouthed-woman/), snippet) nói có truyện phụ nữ rạch miệng trong *Konjaku Monogatari* thời Heian. Các nguồn khác không nhất quán. **[CHƯA XÁC MINH, không dùng làm luận điểm chính]**.
+- **Ý kiến học giả khác:** Giáo sư văn học Iikura Yoshiyuki (theo nguồn tìm kiếm) định niên đại khác Meyer. Không thấy số liệu cụ thể. **[CHƯA XÁC MINH]**.
+- **Yoshida Yuki (tìm kiếm tiếng Nhật):** Nói tin đồn đã lan toàn quốc trước 1979, có lẽ từ giữa-cuối thập niên 1970; bản in sớm nhất tìm được là một "trò đùa" mô tả người bình thường trang điểm miệng rạch để dọa người. **[CÓ NGUỒN thứ cấp, nguyên văn chưa đọc]**.
 - **1754 và 1922:** [Uncanny Japan](https://uncannyjapan.com/podcast/kuchisake-onna-slit-mouthed-woman/) nêu hai mốc này nhưng **không có nguồn**. **[KHÔNG XÁC MINH]**.
 - **Oiwa (Yotsuya Kaidan):** [Baidu Baike](https://baike.baidu.com/en/item/Kuchisake-onna/1537704) nêu giả thuyết Oiwa là gốc của Kuchisake-onna nhưng không trích văn bản. **[ƯỚC ĐOÁN, không có nguồn]**.
-- **Cách đọc an toàn cho kịch bản:** "Bản gốc thường được kể là cổ, nhưng báo chí 1979 là dấu vết sớm nhất có ngày tháng." Không nên viết là "truyện Heian".
+- **Cách đọc an toàn cho kịch bản:** "Bản gốc thường được kể là cổ, nhưng báo chí 1979 là dấu vết sớm nhất có ngày tháng." Không nên viết là "truyện Heian" hay "từ thời Edo" như sự thật; dùng "legend says" hoặc "some folklorists trace it to the Edo period".
 
 ## 5. Quy tắc / lời nguyền / cái giá
 
@@ -58,13 +62,55 @@ Các chi tiết dưới đây đến từ **bài tổng hợp thứ cấp** (k�
 
 Ghi chú cho Boss: Kịch bản dùng "**so-so / mazumaza**" đúng như brief là có nguồn ở mức biến thể. "Pomade ×3" là biến thể mạnh nhất. Bekko-ame có hai bản đối lập.
 
-## 7. Tạo hình theo các bản kể
+## 7. Nguồn gốc (bổ sung)
 
-- **Đã thấy ở nhiều nguồn:** phụ nữ trẻ, đẹp, đeo khẩu trang y tế để che miệng ([All That's Interesting](https://allthatsinteresting.com/kuchisake-onna); [tổng hợp tìm kiếm](https://en.wikipedia.org/wiki/Kuchisake-onna)). Có bản dùng quạt che nửa mặt thay khẩu trang.
-- **Kéo:** nhiều nguồn phổ biến nói có kéo. **Chưa xác minh nguồn gốc.**
-- **Chiều cao, màu áo khoác (trench beige/đỏ đậm), tốc độ chạy 100 m trong vài giây:** **Không có trong các kết quả tìm được.** Những chi tiết này **[ƯỚC ĐOÁN]** là phổ biến trong bản kể online; không thể xác minh. Nên xem như tùy chọn hình ảnh, không phải dữ kiện.
-- **Đứng chờ ở góc phố:** không tìm thấy nguồn. **[ƯỚC ĐOÁN]**, thuộc phần truyền miệng.
-- **Miệng:** rạch từ mang tai tới khóe miệng. Các nguồn đều mô tả vết rạch, không mô tả máu cụ thể. Hợp với yêu cầu không máu trong brief.
+*Mục này bổ sung cho kịch bản 95–110 s. Lưu ý: số mục trùng với mục "Tạo hình" ở trên, theo yêu cầu brief. Phiên này không mở được các host nguồn chính (yokai.jp, nippon.com, tokyoweekender, nikkan-gendai, matthewmeyer.net, japantimes, atlasobscura lỗi DNS). Mọi ý dưới đây dựa trên **snippet tìm kiếm**, không đọc nguyên văn.*
+
+### 7.1 Bản Edo / Heian: ai in đầu tiên?
+- **[CHƯA CÓ NGUỒN IN ĐẦU TIÊN]** Không tìm được bản in Edo nào chứa cô gái rạch miệng. Không xác định được người in đầu tiên.
+- **[CÓ NGUỒN, thứ cấp]** Matthew Meyer (folklorist, blog A-Yokai-A-Day) cho rằng gốc thuộc Edo; ông nêu *Kaidan rou no tsue* và *Ehon sayo shigure* là nguồn Edo ([matthewmeyer.net/?p=4990](https://matthewmeyer.net/?p=4990); [blog 2009/10/19](https://matthewmeyer.net/blog/2009/10/19/)). Năm 1801 cho *Ehon sayo shigure* là [CHƯA XÁC MINH].
+- **[GIAI THOẠI HIỆN ĐẠI]** Bản "vợ samurai bị chồng rạch miệng" (mục 4) không tìm thấy nguồn gốc ngoài một tham chiếu thứ cấp.
+- **Điểm an toàn:** "Folklorist Matthew Meyer traces the roots to the Edo period, but names no earliest text he has actually read in this search." Không dùng "truyện Edo 1801" như dữ kiện.
+
+### 7.2 Các bản gốc khác (1979 trở về trước)
+- **Tai nạn y khoa / phẫu thuật hỏng: [CÓ NGUỒN biến thể]** Một số bản kể rằng cô bị hủy dung nhan do tai nạn trong phẫu thuật hoặc nha khoa ([Wikipedia mirror, qua tìm kiếm](https://wikiwand.com/en/articles/Kuchisake-onna); [dic.nicovideo.jp](https://dic.nicovideo.jp/t/a/%E5%8F%A3%E8%A3%82%E3%81%91%E5%A5%B3), snippet tiếng Nhật, nêu cả "rắn" và "phẫu thuật thất bại"). **Thời điểm xuất hiện: [CHƯA XÁC MINH]**, không tìm được bản 1979.
+- **Tai nạn xe: [CHƯA CÓ NGUỒN]** Không thấy trong kết quả nào.
+- **Mẹ của ba chị em: [CHƯA CÓ NGUỒN]** Không thấy trong kết quả nào.
+- **Trốn viện tâm thần: [CHƯA CÓ NGUỒN]** Không thấy trong kết quả nào.
+- **Bản 1979 đầu tiên (xác nhận lại):** Báo Gifu Nichi Nichi, 26/01/1979 ([Nikkan Gendai, snippet](https://www.nikkan-gendai.com/articles/view/geino/274198); [Baidu Baike](https://baike.baidu.com/en/item/Kuchisake-onna/1537704)). Nội dung: tin địa phương Gifu, một bà già trong thôn kể gặp người phụ nữ miệng rách tới tai. **Vị trí Yaotsu (八百津町) là [CHƯA XÁC MINH], chỉ có một nguồn tiếng Nhật.**
+- **Ý Yoshida Yuki (tóm tắt tiếng Nhật, [Bunshun](https://bunshun.jp/articles/-/53564) snippet):** tin đồn đã có trước 1979 ở cấp quốc gia, và đặc điểm như ghét pomade, thích bekko-ame đã xuất hiện lẻ tẻ trước đại dịch 1979 rồi mới cố định. **[CÓ NGUỒN thứ cấp]**.
+
+### 7.3 Vì sao pomade làm cô sợ
+- **[CÓ NGUỒN biến thể, GIAI THOẠI]** Một nguồn ([Creepypasta/Japanpowered, snippet](https://www.japanpowered.com/folklore-and-urban-legends/kuchisake-onna-the-slit-mouthed-woman)) nói cô ghét pomade vì bác sĩ đã gây thương tích có mùi pomade. Chỉ là **một bản kể**, không phải luật chung.
+- **[CHƯA CÓ NGUỒN]** Không tìm thấy bằng chứng bác sĩ phẫu thuật dùng pomade trong bản 1979. Nguồn tiếng Nhật ghi "ポマード苦手" đã xuất hiện lẻ tẻ trước 1979 nhưng không nêu lý do.
+- **Đề xuất cho kịch bản:** Nói "some say the doctor who cut her smelled of pomade" hoặc "legend says". Không nói là nguyên nhân.
+
+### 7.4 Hoảng loạn 1979: chi tiết đủ dựng 10 s
+- **Nơi bắt đầu:** Gifu (báo địa phương Gifu Nichi Nichi); một bản nêu Yaotsu [CHƯA XÁC MINH].
+- **Cách lan:** Trẻ kể nhau; báo tuần và tạp chí phụ nữ (Shukan Asahi, Shukan Shincho, theo Nikkan Gendai) đẩy tin đi ([nippon.com](https://www.nippon.com/en/japan-topics/g00789/), snippet). Lan tới Aichi, Kanto trong vài tháng; nguồn khác nói trong sáu tháng tới Aomori và Kagoshima. **Mạng lưới juku/học thêm** là giả thuyết của Iikura ([nippon.com](https://www.nippon.com/en/japan-topics/g00789/), snippet), **[CHƯA XÁC MINH chi tiết]**.
+- **Cảnh sát tuần tra:** Tăng tuần tra ở nhiều nơi; nêu cụ thể Koriyama (Fukushima), Hiratsuka (Kanagawa), Kasugai (Aichi) (mục 3) — **[CHƯA XÁC MINH bằng báo gốc]**.
+- **Học sinh về theo nhóm (集団下校):** Phụ huynh, hội PTA hoặc giáo viên đi cùng; một số trường đóng cửa tạm thời (snippet tổng hợp, [Wikipedia mirror](https://wikiwand.com/en/articles/Kuchisake-onna)). **Nguồn yếu, không gọi là sự thật.** Chỉ dùng "schools had children walk home in groups" hoặc "some say". Chưa có bằng chứng cụ thể cho Gifu.
+- **Ca bắt giữ "phụ nữ đeo khẩu trang mang dao":** Tìm kiếm không thấy xác nhận. Ca Himeji 21/06/1979 trong mục 3 vẫn là **[CHƯA XÁC MINH]**. **Không dùng trong kịch bản như sự kiện thật.**
+- **Tắt:** Tháng 8/1979, khi nghỉ hè, mạng truyền miệng của trẻ tan ra ([nippon.com](https://www.nippon.com/en/japan-topics/g00789/); [Nikkan Gendai](https://www.nikkan-gendai.com/articles/view/geino/274198)). **[CÓ NGUỒN, hai bài thứ cấp]**.
+- **Báo đưa tin:** Gifu Nichi Nichi (26/01/1979), Shukan Asahi (23/03/1979), Shukan Shincho (05/04/1979), tạp chí phụ nữ (theo Nikkan Gendai), Akita Sakigake (15/06/1979, kaidan). **Chỉ Akita có tiêu đề qua NDL; các ngày khác là tổng hợp.**
+
+### 7.5 Câu "lời truyền" an toàn cho lời dẫn
+- "Legend says a Japanese newspaper first reported her in January 1979." [CÓ NGUỒN thứ cấp]
+- "Some say she was once a woman whose face was ruined by a botched surgery." [CÓ NGUỒN biến thể]
+- "Some say the doctor who cut her smelled of pomade, which is why saying the word three times makes her flee." [GIAI THOẠI hiện đại]
+- "Kids walked home in groups that summer, and parents came along. Some say the panic faded when school let out." [CÓ NGUỒN thứ cấp; phần "some say"]
+- "Scholars trace her roots to the Edo period, though no one can point to the first text." [ƯỚC ĐOÁN phần "no one", cần Boss duyệt]
+
+### 7.6 Nguồn mới đã dùng (phiên này)
+1. [Matthew Meyer, A-Yokai-A-Day (?p=4990)](https://matthewmeyer.net/?p=4990) — snippet, host không mở được.
+2. [Matthew Meyer, blog 2009/10/19](https://matthewmeyer.net/blog/2009/10/19/) — snippet.
+3. [Nikkan Gendai (tiếng Nhật)](https://www.nikkan-gendai.com/articles/view/geino/274198) — snippet, host không mở được.
+4. [Bunshun Online (tiếng Nhật)](https://bunshun.jp/articles/-/53564) — snippet.
+5. [dic.nicovideo.jp (tiếng Nhật, wiki người dùng, nguồn yếu)](https://dic.nicovideo.jp/t/a/%E5%8F%A3%E8%A3%82%E3%81%91%E5%A5%B3) — snippet.
+6. [Tokyo Weekender](https://www.tokyoweekender.com/art_and_culture/history/kuchisake-onna-slit-mouthed-woman/) — snippet (Konjaku), host không mở được.
+7. [Japanpowered](https://www.japanpowered.com/folklore-and-urban-legends/kuchisake-onna-the-slit-mouthed-woman) — snippet.
+
+**Các host bị chặn (cần Boss mở):** matthewmeyer.net, www.nippon.com, www.tokyoweekender.com, www.nikkan-gendai.com, www.japantimes.co.jp, www.atlasobscura.com, yokai.jp.
 
 ## 8. Biến thể
 
@@ -101,6 +147,6 @@ Yêu cầu tối thiểu ba nguồn khác nhau: **đáp ứng** (mục 1, 2, 6, 
 
 ## 11. Việc cần làm tiếp (đề xuất)
 
-1. Cho phép `en.wikipedia.org`, `ja.wikipedia.org`, `yokai.com`, `nippon.com`, `bunshun.jp`, `folklore.usc.edu` để kiểm chứng trực tiếp.
+1. Cho phép `en.wikipedia.org`, `ja.wikipedia.org`, `yokai.com`, `yokai.jp`, `nippon.com`, `bunshun.jp`, `folklore.usc.edu`, `matthewmeyer.net`, `www.nikkan-gendai.com`, `www.tokyoweekender.com` để kiểm chứng trực tiếp.
 2. Tìm bản gốc 1979 (Gifu Nichi Nichi, Shukan Asahi 23/03/1979) qua NDL Digital hoặc Yomidasu.
-3. Tìm sách của Matthew Meyer và Iikura Yoshiyuki để có trích dẫn học thuật.
+3. Tìm sách của Matthew Meyer và Iikura Yoshiyuki (*Gendai Kaidan-kō*) để có trích dẫn học thuật; kiểm tra *Ehon sayo shigure* và *Kaidan rou no tsue* trên NDL/Waseda.
