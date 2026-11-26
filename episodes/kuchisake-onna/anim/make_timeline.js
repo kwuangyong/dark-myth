@@ -187,6 +187,8 @@ S(1.75, 'low', { x: 540, zoom: 0.95, ground: 0.86, dutch: 4, dutchTo: 2, hand: 2
 // story: street 1979
 S(T.japan, 'wide', { scene: DU, cx: 540, cy: 900, zoom: 1.0 });
 S(T.y1979 - 0.15, 'insert', { cx: 770, cy: 800, zoom: 2.1 });
+S(T.gifu - 0.05, 'low', { x: 760, zoom: 1.5, ground: 0.9, dutch: 2 });
+S(T.rumor - 0.05, 'reaction', { actor: 'kid', fill: 0.7, dutch: -3 });
 S(T.schools - 0.4, 'follow', { actor: 'teacher', dx: 120, dy: -220, zoom: 1.0, ...whip(1) });
 S(T.children, 'reaction', { actor: 'kidB', fill: 0.7, dutch: 2 });
 S(T.that - 0.05, 'high', { x: 900, zoom: 1.0, ground: 0.6 });
@@ -223,6 +225,7 @@ S(T.shears - 0.3, 'reaction', { actor: 'kid', fill: 0.8, dutch: -4 });
 S(T.gleamed - 0.05, 'ecu', { actor: 'kuchi', at: 'tip', zoom: 2.2 });
 FX('glint', T.gleamed, { actor: 'kuchi', at: 'tip', color: '#ffffff', r: 140, dur: 0.5 }); FL(T.gleamed, 0.1, 0.7); SH(T.gleamed, 0.3, 6);
 // turning point
+S(T.corn - 1.9, 'low', { actor: 'kuchi', dx: 140, zoom: 1.35, ground: 0.88, dutch: -4, hand: 3 });
 S(T.corn - 0.05, 'cu', { actor: 'kid', fill: 0.7, dx: -70, dy: 80, dutch: -5, hand: 3 });
 S(T.gran2 - 0.05, 'low', { scene: KW, actor: 'gran', zoom: 2.0, ground: 0.8, dutch: 4 });
 S(T.p1 - 0.08, 'ecu', { scene: NI, actor: 'kid', at: 'head', dy: 36, zoom: 4.2, push: 1.15, hand: 2 });
@@ -242,6 +245,8 @@ S(T.wearing - 0.1, 'cu', { actor: 'mom', fill: 0.85, dutch: 6, hand: 2 });
 S(T.am2 - 0.05, 'ecu', { actor: 'mom', at: 'eye', zoom: 3.4, hand: 2 });
 S(T.now2 - 0.1, 'low', { actor: 'mom', dx: 60, zoom: 1.4, ground: 0.88, dutch: -5, hand: 2 });
 S(T.what - 0.05, 'wide', { cx: 560, cy: 880, zoom: 1.0 });
+S(T.comment - 0.6, 'cu', { actor: 'kid', fill: 0.8, dutch: 3, hand: 2 });
+S(T.comment + 0.9, 'ecu', { actor: 'mom', at: 'eye', zoom: 3.2, hand: 2 });
 
 // ================================================================ effects
 // hook UI + rewind

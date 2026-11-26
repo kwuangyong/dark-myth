@@ -14,7 +14,9 @@ import re
 H=3.0
 def ts(x):
     h,m,s=x.split(':'); return int(h)*3600+int(m)*60+float(s)
-out=[l for l in open('$AU/captions.ass',encoding='utf-8') if not (l.startswith('Dialogue:') and ts(l.split(',',2)[1])<H-0.05)]
+import json
+WH=[w for w in json.load(open('$AU/words.json')) if w['word'].lower()=='what'][-1]['start']   # CTA is on screen as UI text: drop its captions too
+out=[l.replace(',Bebas Neue,92,',',Bebas Neue,80,') for l in open('$AU/captions.ass',encoding='utf-8') if not (l.startswith('Dialogue:') and (ts(l.split(',',2)[1])<H-0.05 or ts(l.split(',',2)[1])>=WH-0.05))]
 open('$B/captions.ass','w',encoding='utf-8').write(''.join(out))
 PY
 python3 "$TOOLS/anim/captions_dyn.py" "$B/captions.ass" "$HERE/anim/timeline.json" "$B/captions-dyn.ass"

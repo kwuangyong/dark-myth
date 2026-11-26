@@ -17,3 +17,9 @@ Câu hỏi, quy tắc, cách thoát "pomade" ×3, đợt hoảng loạn 1979 (Gi
 ## Cổng 2c · Rig: ĐẠT, kèm 1 sửa
 Đúng phong cách flat-vector không viền, áo đỏ đậm nổi trên nền tím, khẩu trang treo một tai rất tốt, mẹ quay lại đeo khẩu trang + mắt đen hiệu quả.
 **Sửa**: quầng đỏ quanh miệng ở `unmask`/`raise-scissors`/`twitch` trông như vết máu loang → bỏ quầng đỏ, chỉ giữ đường khâu tối + má tái. Dùng `variant` 0 (áo đỏ) cho cả tập.
+
+## Cổng 3 · Bản dựng v1: TRẢ LẠI (1 lỗi nặng, 2 nhẹ)
+Đạt: hook mạnh, 57 cảnh, 51% cận mặt, không 2 cảnh liền cùng loại, 180-RULE OK, −14.0 LUFS, 67.3 s, không máu/HP/ảnh tĩnh, đèn tắt + kéo + giật đầu đẹp.
+1. **Nặng — cú lửng không lộ diện**: 59.9 s mẹ chỉ thấy lưng, khẩu trang không thấy; CTA 64.2 s lại là mặt bé. Phải: mẹ quay lại (turn) → cu/ecu mặt mẹ đeo khẩu trang + mắt đen kịt trong lúc thì thầm 61.0–62.8, CTA đặt trên mặt mẹ (hoặc khẩu trang hạ dần lộ khóe miệng khâu — mờ, không máu).
+2. Nhẹ: mặt bé ở mọi cận cảnh đều cùng biểu cảm "o" → cảnh cower/Pomade cần mắt run, lông mày nhíu, miệng méo sợ.
+3. Nhẹ: phụ đề tách "CAME FIRST:" đứng một mình — gộp cụm theo câu. Cảnh cu bé 44.8 s lệch khung: căn lại.
