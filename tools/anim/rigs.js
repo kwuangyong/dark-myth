@@ -980,9 +980,9 @@
   KUCHI.fade = KUCHI.idle;
 
   // =============================================================== MOTHER (middle-aged Japanese housewife, 1979, bun + apron; can wear the white mask)
-  function buildMother() {
+  function buildMother(variant = 0) {
     const rig = newRig(); const root = $('g'); const lift = $('g', {}, root);
-    const BLO = rgb(226, 208, 176), BLOD = rgb(190, 170, 140), APR = rgb(240, 236, 218), APRD = rgb(206, 200, 178), APRP = rgb(120, 170, 190), SKR = rgb(78, 66, 104), SKRD = rgb(54, 44, 76), SKIN = rgb(244, 214, 188), SKIND = rgb(212, 172, 148), HAIR = rgb(40, 28, 36), HAIRL = rgb(78, 60, 70), SLIP = rgb(150, 90, 80), MASK = rgb(246, 246, 250), MASKD = rgb(200, 204, 216), INK = rgb(30, 24, 40);
+    const GR = variant === 1, BLO = GR ? rgb(96, 104, 134) : rgb(226, 208, 176), BLOD = GR ? rgb(70, 76, 104) : rgb(190, 170, 140), APR = GR ? rgb(196, 188, 170) : rgb(240, 236, 218), APRD = GR ? rgb(160, 152, 138) : rgb(206, 200, 178), APRP = rgb(120, 170, 190), SKR = rgb(78, 66, 104), SKRD = rgb(54, 44, 76), SKIN = rgb(244, 214, 188), SKIND = rgb(212, 172, 148), HAIR = GR ? rgb(176, 174, 186) : rgb(40, 28, 36), HAIRL = GR ? rgb(222, 220, 230) : rgb(78, 60, 70), SLIP = rgb(150, 90, 80), MASK = rgb(246, 246, 250), MASKD = rgb(200, 204, 216), INK = rgb(30, 24, 40);
     const body = joint(lift, 0, -250); rig.body = body; const B = body.c;
     const leg = (hx) => { const th = joint(B, hx, -250); limb(th.c, [hx, -250], [hx, -120], 40, 30, SKIND); const sh = joint(th.c, hx, -120); limb(sh.c, [hx, -120], [hx, -12], 30, 24, SKIN); ell(sh.c, hx + 10, -6, 28, 11, SLIP); return { th, sh }; };
     rig.lB = leg(-22); rig.lF = leg(22);
@@ -1037,6 +1037,8 @@
     turn: (c) => { const u = c.u, e = EASE.inOut(clamp(u)), sw = Math.abs(Math.cos(Math.PI * e)); return { back: e < 0.5 ? 1 : 0, sx: 0.28 + 0.72 * sw, bodyRot: -6 * Math.sin(Math.PI * e), head: 10 * Math.sin(Math.PI * e) - 4 * (1 - e), aR: [34 * (1 - e) + 6 * e, 56 * (1 - e) + 10 * e], aL: [18 * (1 - e) - 6 * e, 90 * (1 - e) - 4 * e], mask: c.p.mask || 0, eyeDark: (c.p.eyeDark || 0), shakeX: 0, brow: 0.2 * e }; },
     talk: (c) => { const a = c.amp || 0; return { sy: 1 + 0.006 * Math.sin(c.t * 1.8), head: 2 * Math.sin(c.t * 1.5) - 1.5 * a, mouth: 0.08 + 0.8 * a, smile: 0.5, aL: [-6, -4], aR: [10, 14], mask: c.p.mask || 0, eyeDark: c.p.eyeDark || 0, brow: 0.2 + 0.2 * a }; },
   };
+  MOTHER.walk = (c) => { const f = 2 * Math.PI * (c.p.speed || 0.9) * c.lt; return { bodyY: 3 * Math.abs(Math.sin(f)), bodyRot: 1.5, head: 2 * Math.sin(f * 0.5), lF: legPh(f, 0, 18, 20), lB: legPh(f + Math.PI, 0, 18, 20), aL: [-10 * Math.sin(f) - 6, -4], aR: [10 * Math.sin(f) + 6, 10], mask: c.p.mask || 0, eyeDark: c.p.eyeDark || 0 }; };
+  MOTHER.warn = (c) => { const e = env(c.lt, 0.3), w = Math.sin(c.t * 5); return { head: 6 * e + 2 * w * e, mouth: 0.1 + 0.4 * Math.abs(w) * e, aR: [140 * e + 6 * (1 - e), 150 * e + 10 * (1 - e)], aL: [-6, -4], brow: 0.5 * e, bodyRot: 2 * e, mask: 0 }; };
   MOTHER.fade = MOTHER.idle;
 
   const ACTIONS = { grim: GRIM, vry: VRY, kid: KID, cerberus: CERB, bec: BEC, apep: APEP, thor: THOR, kuchisake: KUCHI, mother: MOTHER };

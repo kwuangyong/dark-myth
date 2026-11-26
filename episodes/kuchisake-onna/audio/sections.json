@@ -1,74 +1,74 @@
 {
- "duration": 65.32997916666666,
+ "duration": 65.79816666666666,
  "sentences": [
   {
    "speaker": "narrator",
    "text": "Answer wrong, and she keeps your face.",
    "start": 0.35,
-   "end": 2.65,
+   "end": 2.38,
    "anchor": 0.35
   },
   {
    "speaker": "narrator",
    "text": "Japan, 1979.",
    "start": 3.0,
-   "end": 5.08,
+   "end": 5.31,
    "anchor": 3.0
   },
   {
    "speaker": "narrator",
    "text": "A Gifu paper printed her rumor, and panic spread;",
-   "start": 5.4,
-   "end": 8.41,
+   "start": 5.63,
+   "end": 8.56,
    "anchor": 4.5
   },
   {
    "speaker": "narrator",
    "text": "schools sent children home in groups.",
-   "start": 8.73,
-   "end": 10.8,
+   "start": 8.88,
+   "end": 11.11,
    "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "That dusk, one kid walked home alone.",
-   "start": 11.12,
-   "end": 13.56,
+   "start": 11.43,
+   "end": 13.78,
    "anchor": 9.5
   },
   {
    "speaker": "narrator",
    "text": "Grandma's warning came first: if the woman comes, say pomade, three times.",
-   "start": 13.88,
-   "end": 18.86,
+   "start": 14.1,
+   "end": 18.42,
    "anchor": 12.3
   },
   {
    "speaker": "narrator",
    "text": "Then a tall woman in a mask stepped out of the fog.",
-   "start": 19.18,
-   "end": 21.87,
+   "start": 18.74,
+   "end": 21.31,
    "anchor": 17.2
   },
   {
    "speaker": "kuchi",
    "text": "Am I pretty?",
-   "start": 22.25,
-   "end": 23.17,
+   "start": 22.0,
+   "end": 22.92,
    "anchor": 22.0
   },
   {
    "speaker": "narrator",
    "text": "Say no, and you die.",
    "start": 23.5,
-   "end": 25.15,
+   "end": 25.02,
    "anchor": 23.5
   },
   {
    "speaker": "narrator",
    "text": "Say yes, and she lowers the mask.",
-   "start": 25.47,
-   "end": 27.86,
+   "start": 25.34,
+   "end": 27.39,
    "anchor": 25.0
   },
   {
@@ -82,105 +82,105 @@
    "speaker": "narrator",
    "text": "Say yes again, and she makes you match.",
    "start": 29.56,
-   "end": 31.94,
+   "end": 31.64,
    "anchor": 29.4
   },
   {
    "speaker": "narrator",
    "text": "The kid ran, but she was already waiting at the next corner, impossibly fast.",
-   "start": 32.26,
-   "end": 36.68,
+   "start": 31.96,
+   "end": 36.17,
    "anchor": 31.0
   },
   {
    "speaker": "narrator",
    "text": "Then the streetlights went dark, one by one.",
-   "start": 37.0,
-   "end": 39.57,
+   "start": 36.49,
+   "end": 39.07,
    "anchor": 36.3
   },
   {
    "speaker": "narrator",
    "text": "And from her sleeve, a pair of shears gleamed.",
-   "start": 39.89,
-   "end": 42.56,
+   "start": 39.8,
+   "end": 42.21,
    "anchor": 39.8
   },
   {
    "speaker": "narrator",
    "text": "Cornered, the kid remembered Grandma's warning.",
    "start": 44.8,
-   "end": 47.3,
+   "end": 47.43,
    "anchor": 44.8
   },
   {
    "speaker": "kid",
    "text": "Pomade.",
-   "start": 47.54,
-   "end": 48.35,
+   "start": 47.67,
+   "end": 48.49,
    "anchor": 47.2
   },
   {
    "speaker": "kid",
    "text": "Pomade.",
-   "start": 48.55,
-   "end": 49.37,
+   "start": 48.69,
+   "end": 49.51,
    "anchor": null
   },
   {
    "speaker": "kid",
    "text": "Pomade.",
-   "start": 49.57,
-   "end": 50.39,
+   "start": 49.71,
+   "end": 50.53,
    "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "She flinched, head jerking, as if the word still hurt.",
-   "start": 50.71,
-   "end": 54.02,
+   "start": 50.85,
+   "end": 53.73,
    "anchor": 48.6
   },
   {
    "speaker": "narrator",
    "text": "The kid ran home, and Mom was humming in the kitchen.",
    "start": 54.4,
-   "end": 57.21,
+   "end": 57.45,
    "anchor": 54.4
   },
   {
    "speaker": "narrator",
    "text": "Safe.",
-   "start": 57.53,
-   "end": 58.24,
+   "start": 57.77,
+   "end": 58.4,
    "anchor": 56.6
   },
   {
    "speaker": "narrator",
    "text": "But Mom was wearing a mask.",
-   "start": 58.56,
-   "end": 60.22,
+   "start": 58.72,
+   "end": 60.43,
    "anchor": 57.6
   },
   {
    "speaker": "mom",
    "text": "Am I pretty... now?",
-   "start": 60.82,
-   "end": 62.57,
+   "start": 61.03,
+   "end": 62.78,
    "anchor": 60.0
   },
   {
    "speaker": "narrator",
    "text": "What would YOU answer?",
-   "start": 62.89,
-   "end": 63.85,
+   "start": 63.1,
+   "end": 64.29,
    "anchor": 62.2
   },
   {
    "speaker": "narrator",
    "text": "Comment.",
-   "start": 64.17,
-   "end": 64.83,
+   "start": 64.61,
+   "end": 65.3,
    "anchor": null
   }
  ]

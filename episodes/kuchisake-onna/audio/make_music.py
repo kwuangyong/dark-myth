@@ -99,7 +99,7 @@ t_cut = t_but - 0.06                                  # HARD CUT right before th
 fm = 48 + 2*np.sin(2*np.pi*0.04*t_all)
 drone = np.sin(2*np.pi*np.cumsum(fm)/SR)*0.5 + 0.30*np.sin(2*np.pi*np.cumsum(fm*1.5*(1+0.003*np.sin(2*np.pi*0.09*t_all)))/SR) + 0.2*np.sin(2*np.pi*np.cumsum(fm*0.5)/SR)
 minor = 0.12*np.sin(2*np.pi*np.cumsum(fm*2.378)/SR)*(0.5+0.5*np.sin(2*np.pi*0.07*t_all))   # dissonant minor-3rd shimmer
-wind = lp(noise(len(t_all)/SR), 700, 2)*9*(0.5+0.5*np.sin(2*np.pi*0.11*t_all+2))**1.7 + hp(lp(noise(len(t_all)/SR), 2600, 1), 900)*5*(0.4+0.6*np.sin(2*np.pi*0.17*t_all)**2)
+wind = lp(noise(len(t_all)/SR+1e-6), 700, 2)*9*(0.5+0.5*np.sin(2*np.pi*0.11*t_all+2))**1.7 + hp(lp(noise(len(t_all)/SR+1e-6), 2600, 1), 900)*5*(0.4+0.6*np.sin(2*np.pi*0.17*t_all)**2)
 lvl = np.interp(t_all, [0, 3, t_story, t_rule, t_en, t_dark, t_corn, t_p3+0.8, t_flinch+1.5, t_home, t_safe, t_cut-0.1, t_cut, TOTAL],
                        [0.55, .45, .4, .45, .6, .8, .9, .35, .6, .3, .25, .3, 0, 0])
 buf += (drone*0.5 + minor + wind*0.28)*lvl
