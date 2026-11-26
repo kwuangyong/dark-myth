@@ -9,17 +9,20 @@ Phiên chính chạy **Opus** và đóng vai **Boss**: lập kế hoạch, giao 
 - [`docs/05-giong-doc-tram.md`](docs/05-giong-doc-tram.md): giọng đọc.
 - Engine: [`tools/anim/README.md`](tools/anim/README.md). Phong cách vẽ giữ nguyên từ repo `horror-short`. Lưu ý: `sakuga.js`, `episode_kit.js`, `validate.js` mang luật Battle Spin (180°, beam, Split-Roll); khi dùng cho format này, bỏ qua các kiểm tra đó hoặc giao `producer` viết bản kiểm tra riêng.
 
+Dàn nhạc + bảng cổng: [`docs/03-dan-nhac.md`](docs/03-dan-nhac.md) (Haiku tìm, Sonnet làm, Opus duyệt).
+
 ## Đội hình
 | Agent | Model | Việc | Ghi ra |
 |---|---|---|---|
 | **Boss** | Opus | Chọn chuyện, brief, duyệt 3 cổng | `00-brief.md`, `review.md`, `episodes/_registry.md` |
-| `scout` | Haiku | Lore có nguồn, góc "ít ai biết", nhạc/SFX có giấy phép, xu hướng | `01-research.md`, `02-assets.md` |
+| `scout` | Haiku | Săn chuyện (`stories`), lore có nguồn, góc "ít ai biết", nhạc/SFX có giấy phép, xu hướng | `01-research.md`, `02-assets.md` |
 | `writer` | Sonnet | Kịch bản tiếng Anh có [SHOT]/[ANIM]/[FX], SHOT LIST 30–40 cảnh, hook, tiêu đề | `script.md`, `hooks.md` |
 | `producer` | Sonnet | Âm thanh, rig mới, timeline, dựng, QC | `audio/`, `anim/`, `qc.md`, `preview/` |
 
 Mọi tập nằm trong `episodes/<slug>/`. Agent trao đổi qua file; trả Boss tóm tắt ngắn.
 
 ## Quy trình
+0. **Kho chuyện + Cổng 0**: 3 `scout stories` song song theo vùng → Boss chọn (docs/03).
 1. **Brief**: Boss chọn chuyện (theo tỉ lệ vùng ở docs/01 mục 3), ghi `_registry.md`, viết `00-brief.md` (góc kể, quy tắc sẽ trả giá, cú lửng dự kiến).
 2. **Trinh sát**: `scout` lore + nguồn.
 3. **Cổng 1**: ≥ 3 nguồn, chi tiết cốt lõi có nguồn, không chủ đề tránh. Thiếu → giao lại.

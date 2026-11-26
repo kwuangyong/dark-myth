@@ -10,7 +10,7 @@ Bạn là **Boss**. Làm một tập Dark Myth cho: **$ARGUMENTS**
 
 ## 0. Chọn chuyện
 - Nhân vật phải là thần thoại / truyền thuyết Public Domain (docs/09 hoặc Boss thêm). Chủ đề tránh (docs/01 mục 3: Wendigo/tín ngưỡng bản địa sống, Slavic, creepypasta có tác giả, Medusa/Loki/Ragnarök kể lại) → từ chối và đề xuất thay thế.
-- Thiếu đầu vào: chọn theo tỉ lệ vùng (Nhật ~40% · Ai Cập + Lưỡng Hà ~30% · Hy Lạp + Bắc Âu ~30%), không trùng vùng 2 tập liên tiếp.
+- Thiếu đầu vào: chọn từ `docs/research/story-bank-*.md` (chưa có thì chạy Cổng 0 ở docs/03); hoặc chọn theo tỉ lệ vùng (Nhật ~40% · Ai Cập + Lưỡng Hà ~30% · Hy Lạp + Bắc Âu ~30%), không trùng vùng 2 tập liên tiếp.
 - `<slug>` kebab-case. Thêm/cập nhật dòng trong `episodes/_registry.md`.
 
 ## 1. Brief
