@@ -40,3 +40,7 @@ Dùng được, luôn kể dạng "legend says / some say": (a) Edo — vợ sam
 
 ## Cổng 2 · Kịch bản v4 (bản đầy đủ 106 s): 9/10 → ĐẠT
 Hook 2 · Tempo 2 (262 từ, ~106 s, mạch liền: Edo → phẫu thuật/pomade → 1979 → "But she never left" → Kenji) · Lore 2 (giai thoại ghi rõ "legend/others say", không cảnh sát/bắt giữ) · Phân cảnh 2 (65 cảnh, 52% cận mặt, đánh dấu mới/tái dùng) · Kết 1 (cú lửng giữ; pomade giờ được gài 2 lần — tốt, nhưng câu 87 hơi lặp ý câu 56).
+
+## Cổng 3 · Bản dựng v4 (98.7 s): ĐẠT, gửi người dùng (kèm lỗi nhỏ)
+75 cảnh · 49% cận mặt · −13.9 LUFS · 180-RULE OK. Đoạn Edo đẹp (đèn lồng, shoji, kimono), chồng nguyền bằng silhouette, không cảnh rạch; 1979 → "never left" mắt đỏ lóe nối mạch tốt; 4 lỗi v3 đã sửa.
+Nhỏ: (1) 10.6 s khung "tay che" xám nhòe; (2) 80.1 s cận Pomade mặt Kenji bị cắt ở mép trái; (3) cận học sinh/bác sĩ tối; (4) phụ đề sát cằm cận chồng; (5) validate.js 3 FAIL là luật Battle Spin — bỏ qua theo CLAUDE.md.
