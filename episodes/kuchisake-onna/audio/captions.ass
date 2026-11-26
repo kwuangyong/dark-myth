@@ -11,56 +11,68 @@ Style: Cap,Bebas Neue,92,&H00EBF2F5&,&H00EBF2F5&,&H00000000,&H96000000,-1,0,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.37,0:00:01.00,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ANSWER WRONG
+Dialogue: 0,0:00:01.00,0:00:01.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND SHE
+Dialogue: 0,0:00:01.41,0:00:02.85,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}KEEPS YOUR {\c&H002F26E3&}FACE{\c&H00EBF2F5&}
 Dialogue: 0,0:00:03.02,0:00:05.65,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}JAPAN 1979
-Dialogue: 0,0:00:05.65,0:00:06.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A GIFU PAPER
-Dialogue: 0,0:00:06.66,0:00:07.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}PRINTED HER {\c&H002F26E3&}RUMOR{\c&H00EBF2F5&}
-Dialogue: 0,0:00:07.67,0:00:08.90,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND PANIC SPREAD
-Dialogue: 0,0:00:08.90,0:00:09.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SCHOOLS SENT CHILDREN
-Dialogue: 0,0:00:09.96,0:00:11.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HOME IN GROUPS
-Dialogue: 0,0:00:11.45,0:00:12.20,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THAT DUSK ONE
-Dialogue: 0,0:00:12.20,0:00:14.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}KID WALKED HOME ALONE
-Dialogue: 0,0:00:14.12,0:00:14.93,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GRANDMA'S WARNING
-Dialogue: 0,0:00:14.93,0:00:15.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CAME FIRST:
-Dialogue: 0,0:00:15.53,0:00:16.91,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IF THE WOMAN COMES
-Dialogue: 0,0:00:16.91,0:00:18.76,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAY {\c&H002F26E3&}POMADE{\c&H00EBF2F5&} THREE TIMES
-Dialogue: 0,0:00:18.76,0:00:19.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN A TALL WOMAN
-Dialogue: 0,0:00:19.64,0:00:20.52,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN A MASK STEPPED
-Dialogue: 0,0:00:20.52,0:00:21.83,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OUT OF THE {\c&H002F26E3&}FOG{\c&H00EBF2F5&}
-Dialogue: 0,0:00:22.00,0:00:23.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}AM I PRETTY
-Dialogue: 0,0:00:23.52,0:00:24.08,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAY NO
-Dialogue: 0,0:00:24.08,0:00:25.36,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND YOU DIE
-Dialogue: 0,0:00:25.36,0:00:26.32,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAY YES AND SHE
-Dialogue: 0,0:00:26.32,0:00:27.88,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LOWERS THE {\c&H002F26E3&}MASK{\c&H00EBF2F5&}
-Dialogue: 0,0:00:28.30,0:00:29.58,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}EVEN NOW
-Dialogue: 0,0:00:29.58,0:00:30.36,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAY YES AGAIN
-Dialogue: 0,0:00:30.36,0:00:30.75,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND SHE
-Dialogue: 0,0:00:30.75,0:00:31.98,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MAKES YOU {\c&H002F26E3&}MATCH{\c&H00EBF2F5&}
-Dialogue: 0,0:00:31.98,0:00:32.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE KID RAN
-Dialogue: 0,0:00:32.53,0:00:33.65,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT SHE WAS ALREADY
-Dialogue: 0,0:00:33.65,0:00:34.57,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAITING AT THE NEXT
-Dialogue: 0,0:00:34.57,0:00:36.51,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CORNER IMPOSSIBLY {\c&H002F26E3&}FAST{\c&H00EBF2F5&}
-Dialogue: 0,0:00:36.51,0:00:37.40,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN THE STREETLIGHTS
-Dialogue: 0,0:00:37.40,0:00:37.84,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WENT {\c&H002F26E3&}DARK{\c&H00EBF2F5&}
-Dialogue: 0,0:00:37.84,0:00:39.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ONE BY ONE
-Dialogue: 0,0:00:39.82,0:00:40.86,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND FROM HER SLEEVE
-Dialogue: 0,0:00:40.86,0:00:41.28,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A PAIR
-Dialogue: 0,0:00:41.28,0:00:42.71,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OF {\c&H002F26E3&}SHEARS{\c&H00EBF2F5&} GLEAMED
-Dialogue: 0,0:00:44.82,0:00:45.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CORNERED
-Dialogue: 0,0:00:45.41,0:00:46.58,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE KID REMEMBERED
-Dialogue: 0,0:00:46.58,0:00:47.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GRANDMA'S WARNING
-Dialogue: 0,0:00:47.67,0:00:48.69,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}{\i1}POMADE
-Dialogue: 0,0:00:48.69,0:00:49.71,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}{\i1}POMADE
-Dialogue: 0,0:00:49.71,0:00:50.87,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}{\i1}POMADE
-Dialogue: 0,0:00:50.87,0:00:51.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE FLINCHED
-Dialogue: 0,0:00:51.55,0:00:52.69,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HEAD JERKING AS IF
-Dialogue: 0,0:00:52.69,0:00:54.20,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE WORD STILL {\c&H002F26E3&}HURT{\c&H00EBF2F5&}
-Dialogue: 0,0:00:54.42,0:00:55.46,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE KID RAN HOME
-Dialogue: 0,0:00:55.46,0:00:56.51,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND MOM WAS HUMMING
-Dialogue: 0,0:00:56.51,0:00:57.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN THE KITCHEN
-Dialogue: 0,0:00:57.79,0:00:58.73,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAFE
-Dialogue: 0,0:00:58.73,0:00:59.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT MOM WAS
-Dialogue: 0,0:00:59.41,0:01:00.92,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WEARING A {\c&H002F26E3&}MASK{\c&H00EBF2F5&}
-Dialogue: 0,0:01:01.03,0:01:02.18,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}AM I PRETTY
-Dialogue: 0,0:01:02.18,0:01:03.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}NOW
-Dialogue: 0,0:01:03.12,0:01:04.63,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WHAT WOULD YOU ANSWER
-Dialogue: 0,0:01:04.63,0:01:05.68,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT
+Dialogue: 0,0:00:05.65,0:00:06.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A GIFU PAPER
+Dialogue: 0,0:00:06.67,0:00:07.88,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}PRINTED HER {\c&H002F26E3&}RUMOR{\c&H00EBF2F5&}
+Dialogue: 0,0:00:07.88,0:00:08.29,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND SCHOOLS
+Dialogue: 0,0:00:08.29,0:00:08.90,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SENT CHILDREN
+Dialogue: 0,0:00:08.90,0:00:10.14,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HOME IN GROUPS
+Dialogue: 0,0:00:10.14,0:00:11.24,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}KENJI LAUGHED IT
+Dialogue: 0,0:00:11.24,0:00:12.72,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OFF AS KID STUFF
+Dialogue: 0,0:00:14.02,0:00:14.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THAT NIGHT
+Dialogue: 0,0:00:14.41,0:00:15.58,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE WAITED ALONE
+Dialogue: 0,0:00:15.58,0:00:16.80,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FOR THE LAST TRAIN
+Dialogue: 0,0:00:16.80,0:00:17.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}EARLIER AN OLD
+Dialogue: 0,0:00:17.54,0:00:18.09,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BAR OWNER
+Dialogue: 0,0:00:18.09,0:00:19.09,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HAD WARNED HIM:
+Dialogue: 0,0:00:19.09,0:00:20.19,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IF THE WOMAN COMES
+Dialogue: 0,0:00:20.19,0:00:20.93,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAY {\c&H002F26E3&}POMADE{\c&H00EBF2F5&}
+Dialogue: 0,0:00:20.93,0:00:22.08,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THREE TIMES
+Dialogue: 0,0:00:22.21,0:00:23.09,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN A TALL WOMAN
+Dialogue: 0,0:00:23.09,0:00:23.97,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN A MASK STEPPED
+Dialogue: 0,0:00:23.97,0:00:25.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OUT OF THE {\c&H002F26E3&}SHADOWS{\c&H00EBF2F5&}
+Dialogue: 0,0:00:26.00,0:00:27.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}AM I PRETTY
+Dialogue: 0,0:00:27.62,0:00:28.18,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAY NO
+Dialogue: 0,0:00:28.18,0:00:29.63,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND YOU DIE
+Dialogue: 0,0:00:30.62,0:00:31.58,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAY YES AND SHE
+Dialogue: 0,0:00:31.58,0:00:33.03,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LOWERS THE {\c&H002F26E3&}MASK{\c&H00EBF2F5&}
+Dialogue: 0,0:00:33.03,0:00:34.30,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}EVEN NOW
+Dialogue: 0,0:00:34.30,0:00:35.09,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAY YES AGAIN
+Dialogue: 0,0:00:35.09,0:00:35.48,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND SHE
+Dialogue: 0,0:00:35.48,0:00:36.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MAKES YOU {\c&H002F26E3&}MATCH{\c&H00EBF2F5&}
+Dialogue: 0,0:00:36.70,0:00:37.26,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}KENJI RAN
+Dialogue: 0,0:00:37.26,0:00:37.82,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT SHE WAS
+Dialogue: 0,0:00:37.82,0:00:38.76,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ALREADY WAITING
+Dialogue: 0,0:00:38.76,0:00:39.92,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AT THE FAR EXIT
+Dialogue: 0,0:00:39.92,0:00:41.29,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IMPOSSIBLY {\c&H002F26E3&}FAST{\c&H00EBF2F5&}
+Dialogue: 0,0:00:41.29,0:00:41.48,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN
+Dialogue: 0,0:00:41.48,0:00:42.25,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE FLUORESCENT
+Dialogue: 0,0:00:42.25,0:00:42.83,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LIGHTS WENT {\c&H002F26E3&}OUT{\c&H00EBF2F5&}
+Dialogue: 0,0:00:42.83,0:00:44.57,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ONE BY ONE
+Dialogue: 0,0:00:44.82,0:00:45.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND FROM HER
+Dialogue: 0,0:00:45.45,0:00:46.28,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SLEEVE A PAIR
+Dialogue: 0,0:00:46.28,0:00:47.71,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OF {\c&H002F26E3&}SHEARS{\c&H00EBF2F5&} GLEAMED
+Dialogue: 0,0:00:48.32,0:00:49.02,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CORNERED HE
+Dialogue: 0,0:00:49.02,0:00:50.06,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}REMEMBERED THE OLD
+Dialogue: 0,0:00:50.06,0:00:51.10,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MAN'S VOICE
+Dialogue: 0,0:00:51.10,0:00:52.31,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}POMADE
+Dialogue: 0,0:00:52.31,0:00:53.59,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}POMADE
+Dialogue: 0,0:00:53.59,0:00:55.02,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}POMADE
+Dialogue: 0,0:00:55.02,0:00:55.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE FLINCHED
+Dialogue: 0,0:00:55.67,0:00:56.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AS IF THE WORD
+Dialogue: 0,0:00:56.54,0:00:57.44,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}STILL {\c&H002F26E3&}HURT{\c&H00EBF2F5&}
+Dialogue: 0,0:00:57.44,0:00:58.18,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE RAN HOME
+Dialogue: 0,0:00:58.18,0:00:58.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND HIS
+Dialogue: 0,0:00:58.55,0:00:59.47,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WIFE WAS HUMMING
+Dialogue: 0,0:00:59.47,0:01:00.65,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN THE KITCHEN
+Dialogue: 0,0:01:00.65,0:01:01.61,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAFE
+Dialogue: 0,0:01:01.61,0:01:02.19,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT SHE WAS
+Dialogue: 0,0:01:02.19,0:01:03.58,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WEARING A {\c&H002F26E3&}MASK{\c&H00EBF2F5&}
+Dialogue: 0,0:01:03.69,0:01:04.83,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}AM I PRETTY
+Dialogue: 0,0:01:04.83,0:01:05.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}NOW
+Dialogue: 0,0:01:05.78,0:01:06.19,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WHAT WOULD
+Dialogue: 0,0:01:06.19,0:01:07.23,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YOU ANSWER
+Dialogue: 0,0:01:07.23,0:01:08.28,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT

@@ -23,3 +23,6 @@ Câu hỏi, quy tắc, cách thoát "pomade" ×3, đợt hoảng loạn 1979 (Gi
 1. **Nặng — cú lửng không lộ diện**: 59.9 s mẹ chỉ thấy lưng, khẩu trang không thấy; CTA 64.2 s lại là mặt bé. Phải: mẹ quay lại (turn) → cu/ecu mặt mẹ đeo khẩu trang + mắt đen kịt trong lúc thì thầm 61.0–62.8, CTA đặt trên mặt mẹ (hoặc khẩu trang hạ dần lộ khóe miệng khâu — mờ, không máu).
 2. Nhẹ: mặt bé ở mọi cận cảnh đều cùng biểu cảm "o" → cảnh cower/Pomade cần mắt run, lông mày nhíu, miệng méo sợ.
 3. Nhẹ: phụ đề tách "CAME FIRST:" đứng một mình — gộp cụm theo câu. Cảnh cu bé 44.8 s lệch khung: căn lại.
+
+## Cổng 2 · Kịch bản v3 (Kenji, ga mưa/hầm): 9/10 → ĐẠT
+Hook 2 · Tempo 2 (167 từ, 67 s) · Lore 2 (1979 có nguồn, pomade ×3 có nguồn, ông chủ quán = story) · Phân cảnh 2 (41 cảnh theo công thức 4b, 49% cận mặt, Kuchisake mờ hậu cảnh 5 lần, nhịp cắt nhanh dần, hold trước cú) · Kết 1 (cú lửng vợ đúng; "Say no, and you die" hơi thẳng nhưng không hình). 41 cảnh > 30–40 của docs/01 — chấp nhận theo công thức mới. Không còn trẻ con trên hình.
