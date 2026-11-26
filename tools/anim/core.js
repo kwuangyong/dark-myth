@@ -17,6 +17,7 @@
     inCubic: (t) => t * t * t, outCubic: (t) => 1 - Math.pow(1 - t, 3),
     inOutCubic: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
     smooth: (t) => t * t * (3 - 2 * t),
+    soft: (t) => 0.5 * t + 0.5 * t * t * (3 - 2 * t),   // gentle in-out: keeps ~half the speed at both ends so a camera move does not stop dead at every cut
     outBack: (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
     outElastic: (t) => (t === 0 ? 0 : t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1),
     outQuart: (t) => 1 - Math.pow(1 - t, 4),

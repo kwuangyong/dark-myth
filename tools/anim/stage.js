@@ -427,7 +427,7 @@
     const at = (c) => { const lt = ta - c.t0, dur = Math.max(1e-3, c.t1 - c.t0); const fn = acts[c.action] || acts.idle; return Object.assign({}, N, d.pose || {}, fn({ t: ta, lt, dur, u: clamp(lt / dur), p: c.params || {}, amp: ampAt(c.params && c.params.voice, ta) }), (c.params && c.params.pose) || {}); };
     if (idx < 0) return Object.assign({}, N, acts.idle({ t: ta, lt: ta, dur: 1, u: 0, p: {} }));
     let P = at(cues[idx]);
-    if (idx > 0) { const bl = (cues[idx].params && cues[idx].params.blend) || 0.18, lt = ta - cues[idx].t0; if (lt < bl) P = mixP(at(cues[idx - 1]), P, EASE.smooth(lt / bl)); }
+    if (idx > 0) { const bl = (cues[idx].params && cues[idx].params.blend) || 0.2, lt = ta - cues[idx].t0; if (lt < bl) P = mixP(at(cues[idx - 1]), P, EASE.smooth(lt / bl)); }
     return P;
   }
   function updateActors(t, ta) {
@@ -438,7 +438,9 @@
       const x = track(a, 'x', ta, d.x), y = track(a, 'y', ta, d.y, 'y'), sc = track(a, 'scale', ta, d.scale || 1), al = track(a, 'alpha', ta, 1), rot = track(a, 'rot', ta, 0);
       let flip = d.flip || 1; for (const c of a) if (c.t0 <= ta && c.params && c.params.flip !== undefined) flip = c.params.flip;
       const rc = d.rotC || -150;
-      d.rig.root.setAttribute('transform', `translate(${f2(x)} ${f2(y)}) scale(${f2(flip * sc)} ${f2(sc)}) rotate(${f2(rot)} 0 ${rc})`);
+      const lf = TL.life === false ? 0 : (TL.life || 1), lph = hash(name.length * 13.7 + name.charCodeAt(0)) * 6.28;   // always-on life: slow breathing + weight shift so nothing is ever frozen between cues
+      const lY = lf * 2.2 * Math.sin(ta * 1.65 + lph), lR = lf * 0.45 * Math.sin(ta * 1.05 + lph * 1.7), lS = 1 + lf * 0.005 * Math.sin(ta * 1.65 + lph + 0.8);
+      d.rig.root.setAttribute('transform', `translate(${f2(x)} ${f2(y + lY * sc)}) scale(${f2(flip * sc)} ${f2(sc * lS)}) rotate(${f2(rot + lR)} 0 ${rc})`);
       d.wrap.setAttribute('opacity', al);
       let clip = null; for (const c of a) if (c.t0 <= ta && ta <= c.t1 + 0.4 && c.params && c.params.clipY !== undefined) clip = c.params.clipY;
       if (clip !== null) { document.getElementById('clipRiseR').setAttribute('height', clip + 3000); d.wrap.setAttribute('clip-path', 'url(#clipRise)'); } else if (!(a.some((c) => c.t0 <= ta && c.params && c.params.clipRect !== undefined))) d.wrap.removeAttribute('clip-path');
@@ -697,11 +699,12 @@
       case 'high': { const x = s.x !== undefined ? s.x : (P ? P.x : 540), feet = P ? P.y : 1080; cx = x + (s.dx || 0); zoom = s.zoom || 1.5; sy = s.sy || 0.74; cy = feet - ((s.ground || 0.62) * 1920 - 960) / (zoom * sy) ; break; }
       default: break;     // wide / establish / insert / ots / versus fallbacks use cx,cy,zoom
     }
-    if (s.push) zoom *= 1 + (s.push - 1) * ease(s.pushEase || 'inOut', u);
-    if (s.pan) { cx += s.pan[0] * ease('inOut', u); cy += s.pan[1] * ease('inOut', u); }
-    if (s.anchor) { const an = s.anchor, zz = zoom * (s.crash && t >= s.crash.at ? 1 + (s.crash.k - 1) * EASE.outCubic(clamp((t - s.crash.at) / (s.crash.dur || 0.12))) : 1) * (s.push ? 1 + (s.push - 1) * ease(s.pushEase || 'inOut', u) : 1), mk = markerWorld(an.actor, an.at || 'body'); if (mk) { cx = mk.x - ((an.sx === undefined ? 540 : an.sx) - 540) / zz + (s.pan ? 0 : 0); cy = mk.y - ((an.sy === undefined ? 960 : an.sy) - 960) / zz; } }
+    if (s.push) zoom *= 1 + (s.push - 1) * ease(s.pushEase || 'soft', u);
+    if (s.pan) { const pe = ease(s.panEase || 'soft', u); cx += s.pan[0] * pe; cy += s.pan[1] * pe; }
+    if (s.anchor) { const an = s.anchor, zz = zoom * (s.crash && t >= s.crash.at ? 1 + (s.crash.k - 1) * EASE.outCubic(clamp((t - s.crash.at) / (s.crash.dur || 0.12))) : 1) * (s.push ? 1 + (s.push - 1) * ease(s.pushEase || 'soft', u) : 1), mk = markerWorld(an.actor, an.at || 'body'); if (mk) { cx = mk.x - ((an.sx === undefined ? 540 : an.sx) - 540) / zz + (s.pan ? 0 : 0); cy = mk.y - ((an.sy === undefined ? 960 : an.sy) - 960) / zz; } }
     if (s.dutch !== undefined) rot = lerp(s.dutch, s.dutchTo === undefined ? s.dutch : s.dutchTo, u);
-    if (s.hand) { const a = s.hand; cx += a * (Math.sin(t * 1.9) + 0.5 * Math.sin(t * 4.3 + 1)); cy += a * (Math.sin(t * 1.3 + 2) + 0.5 * Math.sin(t * 3.7)); rot += a * 0.05 * Math.sin(t * 1.1 + 1); }
+    { const a = s.hand === undefined ? 1.5 : s.hand; if (a) {
+      /* handheld drift on by default (s.hand:0 = locked off) */ cx += a * (Math.sin(t * 1.9) + 0.5 * Math.sin(t * 4.3 + 1)); cy += a * (Math.sin(t * 1.3 + 2) + 0.5 * Math.sin(t * 3.7)); rot += a * 0.05 * Math.sin(t * 1.1 + 1); } }
     let crash = 0;
     if (s.crash) { const q = clamp((t - s.crash.at) / (s.crash.dur || 0.12)); if (t >= s.crash.at) { zoom *= 1 + (s.crash.k - 1) * EASE.outCubic(q); crash = clamp(1 - (t - s.crash.at) / 0.4) * 1; } }
     return { cx, cy, zoom, rot, sy, crash, whip: s.whip && lt < s.whip ? 1 - lt / s.whip : 0, whipDir: s.whipDir || 1, rack: s.rack || null };
