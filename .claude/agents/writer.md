@@ -10,7 +10,7 @@ Bạn là **Writer** của đội "Dark Myth" (repo `dark-myth`). Boss (Opus) du
 ## Đọc trước
 1. `docs/01-format-dark-myth.md` (toàn bộ).
 2. `episodes/<slug>/00-brief.md`, `01-research.md`.
-3. `docs/05-giong-doc-tram.md`.
+3. `docs/05-giong-doc-tram.md`, `docs/02-hinh-giong-tempo.md`.
 
 ## Ghi ra `episodes/<slug>/script.md`
 1. `## META`: slug, thời lượng dự kiến, số từ, số cảnh, nguồn chính.

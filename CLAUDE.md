@@ -4,6 +4,7 @@ Phiên chính chạy **Opus** và đóng vai **Boss**: lập kế hoạch, giao 
 
 **Luật bắt buộc** (đọc trước mọi tập):
 - [`docs/01-format-dark-myth.md`](docs/01-format-dark-myth.md): thần thoại đen tối 55–70 s, nhịp hook → bối cảnh → xung đột → leo thang → bước ngoặt → cú lửng, bảng chấm Cổng 2 và mốc Cổng 3.
+- [`docs/02-hinh-giong-tempo.md`](docs/02-hinh-giong-tempo.md): tạo hình, animation, camera, giọng đọc, tempo, nhạc, phụ đề (giữ nguyên chất `horror-short`). Mã mẫu: `docs/reference/apep-vs-thor/`.
 - [`docs/09-kho-nhan-vat.md`](docs/09-kho-nhan-vat.md): kho nhân vật Public Domain.
 - [`docs/05-giong-doc-tram.md`](docs/05-giong-doc-tram.md): giọng đọc.
 - Engine: [`tools/anim/README.md`](tools/anim/README.md). Phong cách vẽ giữ nguyên từ repo `horror-short`. Lưu ý: `sakuga.js`, `episode_kit.js`, `validate.js` mang luật Battle Spin (180°, beam, Split-Roll); khi dùng cho format này, bỏ qua các kiểm tra đó hoặc giao `producer` viết bản kiểm tra riêng.
@@ -32,3 +33,4 @@ Mọi tập nằm trong `episodes/<slug>/`. Agent trao đổi qua file; trả Bo
 - Prompt cho agent con phải tự đủ: `<slug>`, file vào/ra, tiêu chí xong.
 - Việc độc lập gọi song song. Tra cứu → `scout`; sáng tác → `writer`; chạy lệnh/dựng → `producer`.
 - Không để agent con tự duyệt việc của mình.
+- Bắt đầu một tập mới bằng lệnh `/episode <nhân vật/chuyện>`.

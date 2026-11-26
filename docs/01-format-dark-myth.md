@@ -24,6 +24,7 @@ Kênh Shorts/TikTok tiếng Anh, hoạt hình khớp xương 2D (engine `tools/a
 - Tỉ lệ vùng: Nhật ~40% · Ai Cập + Lưỡng Hà ~30% · Hy Lạp + Bắc Âu ~30% (chỉ chuyện ít biết/đen tối; không Medusa, Loki, Ragnarök kể lại).
 
 ## 4. Âm thanh
+- Chi tiết giọng, tempo, nhạc, phụ đề, tạo hình: `docs/02-hinh-giong-tempo.md`.
 - Ambient drone + tim đập/gió, không trống chiến trận. Stinger tại hook, bước ngoặt và lộ diện. Nhạc tắt phụt trước câu thì thầm.
 - Mix −14 LUFS. Phụ đề động, không đè mặt.
 
