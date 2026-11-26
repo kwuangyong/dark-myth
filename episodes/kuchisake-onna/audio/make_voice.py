@@ -2,7 +2,7 @@
 """kuchisake-onna v4 voice units. Parses `>` lines of ../script.md (parenthetical notes NOT spoken), builds units.json.
 Narrator audio: make_narrator_kokoro.py (Kokoro am_onyx 0.6 + bm_george 0.4, speed 1.2, voice_fx deep).
 Kuchisake ("Am I pretty?", "Even now?") and wife ("Am I pretty... now?" whisper + faint Kuchisake layer): multilayer clips cached in char_cache/
-(edge-tts Aria/Jenny + rubberband layers, built earlier). Kenji ("Pomade." x3): adult male, Kokoro am_michael slowed, vibrato, each repeat louder + higher."""
+(edge-tts Aria/Jenny + rubberband layers, built earlier). Kenji ("Pomade." x3): adult male, Kokoro am_michael, clean (v5: no vibrato/rubberband), each repeat louder by level + slightly higher."""
 import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f"{HERE}/../../..")
@@ -41,12 +41,16 @@ for i, u in enumerate(units):
             from kokoro_onnx import Kokoro
             c = os.path.expanduser("~/.cache/horror-short/kokoro"); kk = Kokoro(f"{c}/kokoro-v1.0.onnx", f"{c}/voices-v1.0.bin")
         r = u["rep"]; raw = f"{CL}/u_{i:02d}_raw.wav"
-        a, sr = kk.create("Pomade.", voice="am_michael", speed=0.85, lang="en-us"); sf.write(raw, a, sr)
-        p = 1.0 + 0.045*r; v = 1.1 + 0.9*r
-        ff("-i", raw, "-af", f"aresample=48000,rubberband=pitch={p}:formant=preserved,vibrato=f=6.5:d={0.12+0.05*r},highpass=f=90,"
-           f"acompressor=threshold=-24dB:ratio=3:makeup=4,aecho=0.8:0.5:60:{0.10+0.04*r},volume={v},alimiter=limit=0.85", "-ar", "48000", fx)
-        x, s = sf.read(fx); x = x if x.ndim == 1 else x[:, 0]; idx = np.where(np.abs(x) > 0.01)[0]
-        x = x[max(idx[0]-int(.02*s), 0): idx[-1]+int(.08*s)]; sf.write(fx, x.astype(np.float32), s)
+        # v5 (clean): NO vibrato / rubberband / limiter auto-level. Fear = faster + slightly higher (tape-style resample <= 7%), each repeat louder by LEVEL (peak -9/-6/-3.5 dBFS), punctuation for emphasis.
+        a, sr = kk.create(["Pomade.", "Pomade!", "Pomade!!"][r], voice="am_michael", speed=[0.88, 0.95, 1.0][r], lang="en-us"); sf.write(raw, a, sr)
+        k = [1.0, 1.035, 1.07][r]
+        ff("-i", raw, "-af", f"aresample=48000,asetrate={int(48000*k)},aresample=48000,highpass=f=85,lowpass=f=9500,"
+           f"acompressor=threshold=-26dB:ratio=5:attack=3:release=80:makeup=1,aecho=0.85:0.4:55|120:0.16|0.09,acompressor=threshold=-18dB:ratio=3:attack=1:release=40,alimiter=limit=0.9:level=disabled", "-ar", "48000", fx)
+        x, s = sf.read(fx); x = x if x.ndim == 1 else x[:, 0]; idx = np.where(np.abs(x) > 0.005)[0]
+        x = x[max(idx[0]-int(.02*s), 0): idx[-1]+int(.08*s)]
+        pk = 10 ** ([-9.5, -5.8, -3.5][r] / 20); x = x / np.abs(x).max() * pk; n = int(0.01*s); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)   # exact peak, 10 ms fades
+        x = np.concatenate([x, np.zeros(max(0, int([1.01, 1.084, 1.084][r]*s) - len(x)))])   # keep v4 clip length (timeline/music timings unchanged)
+        sf.write(fx, x.astype(np.float32), s)
         u["words"] = [{"word": "Pomade", "start": 0.0, "end": len(x)/s}]
     else: u["words"] = []
     if spk != "narrator": u["dur"] = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", fx]))

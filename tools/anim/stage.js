@@ -45,6 +45,10 @@
     for (const w of (V.words || [])) if (t >= w[0] && t <= w[1]) { const e = Math.min(clamp((t - w[0]) / 0.05), clamp((w[1] - t) / 0.07)); return clamp((0.45 + 0.55 * Math.abs(Math.sin(t * 17 + w[0] * 9))) * e); }
     return 0;
   }
+  // smoothed voice amplitude (mean over +-0.25 s): gestures/arms/brows follow this, only the mouth uses the raw (fast) value -> no arm twitch per syllable
+  function ampSmooth(name, t) { if (!name) return 0; let m = 0; for (let k = -3; k <= 3; k++) m += ampAt(name, t + k * 0.083); return m / 7; }
+  // continuous value noise (cosine-lattice, `rate` points/s): the only random source for camera/shake - never one random number per frame
+  const vnoise = (t, seed) => { const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f), a = hash(i * 12.9898 + seed * 78.233) - 0.5, b = hash((i + 1) * 12.9898 + seed * 78.233) - 0.5; return (a + (b - a) * u) * 2; };
   function actorTime(t) {
     let ta = t; for (const f of (TL.freeze || [])) if (t >= f.t0 && t < f.t0 + f.dur) ta = f.t0;
     for (const w of (TL.slow || [])) {            // slow-mo: actor time lags inside [t0,t1], then catches up smoothly (exp decay)
@@ -425,10 +429,10 @@
   function poseFor(d, ta) {
     const cues = d.cues; let idx = -1; for (let i = 0; i < cues.length; i++) if (cues[i].t0 <= ta) idx = i;
     const N = d.rig.N, acts = ACTIONS[d.kind];
-    const at = (c) => { const lt = ta - c.t0, dur = Math.max(1e-3, c.t1 - c.t0); const fn = acts[c.action] || acts.idle; return Object.assign({}, N, d.pose || {}, fn({ t: ta, lt, dur, u: clamp(lt / dur), p: c.params || {}, amp: ampAt(c.params && c.params.voice, ta) }), (c.params && c.params.pose) || {}); };
+    const at = (c) => { const lt = ta - c.t0, dur = Math.max(1e-3, c.t1 - c.t0); const fn = acts[c.action] || acts.idle; return Object.assign({}, N, d.pose || {}, fn({ t: ta, lt, dur, u: clamp(lt / dur), p: c.params || {}, amp: ampAt(c.params && c.params.voice, ta), ampS: ampSmooth(c.params && c.params.voice, ta) }), (c.params && c.params.pose) || {}); };
     if (idx < 0) return Object.assign({}, N, acts.idle({ t: ta, lt: ta, dur: 1, u: 0, p: {} }));
     let P = at(cues[idx]);
-    if (idx > 0) { const bl = (cues[idx].params && cues[idx].params.blend) || 0.2, lt = ta - cues[idx].t0; if (lt < bl) P = mixP(at(cues[idx - 1]), P, EASE.smooth(lt / bl)); }
+    if (idx > 0) { const bl = (cues[idx].params && cues[idx].params.blend !== undefined ? cues[idx].params.blend : (TL.blend === undefined ? 0.35 : TL.blend)), lt = ta - cues[idx].t0; if (lt < bl) P = mixP(at(cues[idx - 1]), P, EASE.smooth(lt / bl)); }
     return P;
   }
   function updateActors(t, ta) {
@@ -672,7 +676,7 @@
   }
   function shakeAt(t) {
     let dx = 0, dy = 0; const fr = Math.floor(t * 30);
-    for (const s of (TL.shake || [])) { const lt = t - s.t0; if (lt >= 0 && lt < s.dur) { const a = (s.amp || 20) * Math.pow(1 - lt / s.dur, s.hold ? 0.3 : 1.5); dx += (hash(fr * 1.37 + 1) - 0.5) * 2 * a; dy += (hash(fr * 2.11 + 7) - 0.5) * 2 * a * 0.8; } }
+    for (const s of (TL.shake || [])) { const lt = t - s.t0; if (lt >= 0 && lt < s.dur) { const a = (s.amp || 20) * Math.pow(1 - lt / s.dur, s.hold ? 0.3 : 1.5); dx += vnoise(t * 11, s.t0 * 1.37 + 1) * a; dy += vnoise(t * 11, s.t0 * 2.11 + 7) * a * 0.8; } }
     return [dx, dy];
   }
 
@@ -705,7 +709,7 @@
     if (s.pan) { const pe = ease(s.panEase || 'soft', u); cx += s.pan[0] * pe; cy += s.pan[1] * pe; }
     if (s.anchor) { const an = s.anchor, zz = zoom * (s.crash && t >= s.crash.at ? 1 + (s.crash.k - 1) * EASE.outCubic(clamp((t - s.crash.at) / (s.crash.dur || 0.12))) : 1) * (s.push ? 1 + (s.push - 1) * ease(s.pushEase || 'soft', u) : 1), mk = markerWorld(an.actor, an.at || 'body'); if (mk) { cx = mk.x - ((an.sx === undefined ? 540 : an.sx) - 540) / zz + (s.pan ? 0 : 0); cy = mk.y - ((an.sy === undefined ? 960 : an.sy) - 960) / zz; } }
     if (s.dutch !== undefined) rot = lerp(s.dutch, s.dutchTo === undefined ? s.dutch : s.dutchTo, u);
-    { const a = s.hand === undefined ? 1.5 : s.hand; if (a) {
+    { const a = s.hand === undefined ? (TL.hand === undefined ? 0.4 : TL.hand) : Math.min(s.hand, TL.handMax === undefined ? 1.2 : TL.handMax); if (a) {
       /* handheld drift on by default (s.hand:0 = locked off) */ cx += a * (Math.sin(t * 1.9) + 0.5 * Math.sin(t * 4.3 + 1)); cy += a * (Math.sin(t * 1.3 + 2) + 0.5 * Math.sin(t * 3.7)); rot += a * 0.05 * Math.sin(t * 1.1 + 1); } }
     let crash = 0;
     if (s.crash) { const q = clamp((t - s.crash.at) / (s.crash.dur || 0.12)); if (t >= s.crash.at) { zoom *= 1 + (s.crash.k - 1) * EASE.outCubic(q); crash = clamp(1 - (t - s.crash.at) / 0.4) * 1; } }
@@ -856,7 +860,9 @@
     }
     return out;
   }
-  G.markerAt = (t, actor, name) => { G.renderFrame(t); return markerWorld(actor, name); };   // debug: world position of a rig marker at time t
+  G.markerAt = (t, actor, name) => { G.renderFrame(t); return markerWorld(actor, name); };
+  G.camAt = (t) => { G.renderFrame(t); return curShot ? { cx: curShot.cx, cy: curShot.cy, zoom: curShot.zoom, rot: curShot.rot, sk: shakeAt(t) } : null; };   // debug: camera state
+  G.markerScreen = (t, actor, name) => { G.renderFrame(t); const d = TL.actors[actor]; if (!d || !d.rig || !d.rig.mk || !d.rig.mk[name] || d.wrap.getAttribute('display') === 'none') return null; const r = d.rig.mk[name].getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };   // debug: screen px of a marker (camera included)   // debug: world position of a rig marker at time t
   G.checkSides = function () {        // 180-degree rule report: frames of VERSUS shots where `left` actor is not on the left
     const sd = TL.sides, bad = []; if (!sd) return bad;
     for (let t = 0; t < TL.duration; t += 0.1) { const info = shotInfo(t); if (!info || info.s.type !== 'versus') continue; G.renderFrame(t); const a = TL.actors[sd.left], b = TL.actors[sd.right]; if (a.pos && b.pos) { const leftOnScreen = TL.__mirrored ? a.pos.x > b.pos.x : a.pos.x < b.pos.x; if (!leftOnScreen) bad.push([+t.toFixed(2), Math.round(a.pos.x), Math.round(b.pos.x), TL.__mirrored ? 'mirrored' : 'NOT mirrored']); } }

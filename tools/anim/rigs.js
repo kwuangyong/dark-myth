@@ -207,6 +207,10 @@
   // =============================================================== ACTIONS
   // action(ctx) -> partial pose. ctx: {t: actor time, lt: seconds since cue start, dur, u: progress 0..1, p: cue params}
   const env = (lt, a) => EASE.smooth(clamp(lt / a));
+  // smooth tremor (<= ~2 Hz, two incommensurate sines) replaces the old 5-7 Hz sin(t*30..40) shakes: fear reads as a slow shiver, not jitter
+  const shiv = (t, k = 1) => 0.6 * Math.sin(t * 11 * k) + 0.4 * Math.sin(t * 7.3 * k + 1.3);
+  // smooth value-noise in [-1,1] (cosine-interpolated lattice, rate in lattice points/s): continuous, never per-frame random
+  const snoise = (t, seed = 0) => { const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f), a = hash(i * 12.9898 + seed * 78.233) * 2 - 1, b = hash((i + 1) * 12.9898 + seed * 78.233) * 2 - 1; return a + (b - a) * u; };
   const legPh = (phi, c, A, Bd) => { const a1 = c + A * Math.sin(phi), lift = Math.max(0, Math.cos(phi)); return [a1, a1 - Bd * lift]; };
   const GRIM = {
     idle: (c) => ({ bodyY: 2 * Math.sin(c.t * 2.2), head: 3 * Math.sin(c.t * 1.6), tail1: 6 * Math.sin(c.t * 1.2), jaw: 0.06 + 0.03 * Math.sin(c.t * 2.2), hackle: 1 }),
@@ -991,8 +995,11 @@
     'raise-scissors': (c) => KO(c.u, [[0, { aR: [5, 7], scissors: 0, mask: 0, head: 14, hx: 7, smile: 1, eyeGlow: 1, aura: 0.8, bodyRot: 3 }],
       [0.15, { scissors: 1, aR: [10, 12] }], [0.4, { aR: [-26, -14], bodyRot: -7, head: 4, eyeGlow: 1.2, sOpen: 0.2 }],
       [0.62, { aR: [150, 168], bodyRot: 7, head: -12, sOpen: 1, sGlint: 1, eyeGlow: 1.6, aura: 1.2, mouth: 0.4, coat: 3, hair: 6 }], [1, { aR: [162, 176], bodyRot: 6, head: -14, sOpen: 1, sGlint: 0.8, eyeGlow: 1.6, aura: 1.2, mouth: 0.3, coat: 2 }]], 'inOut'),
-    twitch: (c) => { const ang = [0, 20, -4, 32, 14, 40, 6, 28], i = Math.floor(c.lt * 9), a = ang[i % 8], jit = Math.sin(c.lt * 70); return { head: a + 1.2 * jit, hx: a * 0.25, bodyRot: a * 0.08, eyeW: 1.12, eyeGlow: 0.8 + 0.4 * (i % 2), mouth: i % 3 === 0 ? 0.35 : 0.1, smile: 0.8, mask: c.p.mask === undefined ? 0 : c.p.mask, scissors: c.p.scissors === undefined ? 1 : c.p.scissors, aR: c.p.scissors === 0 ? [5, 7] : [14, 16 + 3 * jit], sOpen: 0.5, shakeX: 1.4 * jit, aura: 1, aL: [-4 + 6 * (i % 2), -2] }; },
-    talk: (c) => { const a = c.amp || 0; return { head: 6 + 2 * Math.sin(c.t * 1.7) - 2 * a, hx: 3, mouth: 0.08 + 0.8 * a, smile: 0.4, mask: c.p.mask === undefined ? 1 : c.p.mask, scissors: c.p.scissors || 0, aL: [-4, -2], aR: [5, 7], eyeGlow: 0.3, aura: 0.6, sy: 1 + 0.005 * Math.sin(c.t * 1.7) }; },
+    // twitch (v5): near-still, very slow breathing + a slow smooth head lean every ~2 s. No vibration. The sharp snaps live in `jerk` (use at 2-3 chosen beats only).
+    twitch: (c) => { const ang = [0, 9, -3, 14, 5, 12, 2, 10], i = Math.floor(c.lt / 2.2), q = EASE.smooth(clamp((c.lt - i * 2.2) / 0.9)), a = ang[i % 8] + (ang[(i + 1) % 8] - ang[i % 8]) * q; return { head: a + 1.2 * Math.sin(c.t * 0.9), hx: a * 0.2, bodyRot: a * 0.06, sy: 1 + 0.004 * Math.sin(c.t * 1.3), eyeW: 1.08, eyeGlow: 0.85 + 0.12 * Math.sin(c.t * 1.1), mouth: 0.1, smile: 0.8, mask: c.p.mask === undefined ? 0 : c.p.mask, scissors: c.p.scissors === undefined ? 1 : c.p.scissors, aR: c.p.scissors === 0 ? [5, 7] : [14, 16], sOpen: 0.4, aura: 1, aL: [-4, -2] }; },
+    // jerk: deliberate uncanny snaps (head pops to a new angle in 0.09 s, holds ~0.7 s), amplitude capped; cue param n = snaps
+    jerk: (c) => { const ang = [0, 22, -6, 30, 12, 36], per = c.p.per || 0.75, i = Math.floor(c.lt / per), k = EASE.outCubic(clamp((c.lt - i * per) / 0.09)), cur = ang[(i + 1) % 6], prev = i === 0 ? 0 : ang[i % 6], a = prev + (cur - prev) * k; return { head: a, hx: a * 0.22, bodyRot: a * 0.07, eyeW: 1.12, eyeGlow: 0.9 + 0.3 * (i % 2), mouth: i % 3 === 0 ? 0.3 : 0.1, smile: 0.8, mask: c.p.mask === undefined ? 0 : c.p.mask, scissors: c.p.scissors === undefined ? 1 : c.p.scissors, aR: c.p.scissors === 0 ? [5, 7] : [14, 16], sOpen: 0.5, aura: 1, aL: [-4 + 5 * (i % 2), -2] }; },
+    talk: (c) => { const a = c.amp || 0; return { head: 6 + 2 * Math.sin(c.t * 1.7) - 2 * (c.ampS || 0), hx: 3, mouth: 0.08 + 0.8 * a, smile: 0.4, mask: c.p.mask === undefined ? 1 : c.p.mask, scissors: c.p.scissors || 0, aL: [-4, -2], aR: [5, 7], eyeGlow: 0.3, aura: 0.6, sy: 1 + 0.005 * Math.sin(c.t * 1.7) }; },
   };
   KUCHI.fade = KUCHI.idle;
 
@@ -1052,7 +1059,7 @@
     idle: (c) => ({ sy: 1 + 0.007 * Math.sin(c.t * 1.8), bodyY: 1.2 * Math.sin(c.t * 1.8), head: 1.5 * Math.sin(c.t * 0.8), aL: [-6, -4 + Math.sin(c.t * 1.4)], aR: [6, 10], mask: c.p.mask || 0, eyeDark: c.p.eyeDark || 0, back: c.p.back || 0 }),
     cook: (c) => { const st = Math.sin(c.t * 4.2); return { back: 1, mask: 0, sy: 1 + 0.006 * Math.sin(c.t * 1.8), bodyRot: 1.5 * st, head: -2 + 1.5 * Math.sin(c.t * 1.1), aR: [34 + 10 * st, 56 + 14 * Math.sin(c.t * 4.2 + 1)], aL: [18, 90 + 4 * Math.sin(c.t * 2)], bodyY: 1 * Math.sin(c.t * 1.8) }; },
     turn: (c) => { const u = c.u, e = EASE.inOut(clamp(u)), sw = Math.abs(Math.cos(Math.PI * e)); return { back: e < 0.5 ? 1 : 0, sx: 0.28 + 0.72 * sw, bodyRot: -6 * Math.sin(Math.PI * e), head: 10 * Math.sin(Math.PI * e) - 4 * (1 - e), aR: [34 * (1 - e) + 6 * e, 56 * (1 - e) + 10 * e], aL: [18 * (1 - e) - 6 * e, 90 * (1 - e) - 4 * e], mask: c.p.mask || 0, eyeDark: (c.p.eyeDark || 0), shakeX: 0, brow: 0.2 * e }; },
-    talk: (c) => { const a = c.amp || 0; return { sy: 1 + 0.006 * Math.sin(c.t * 1.8), head: 2 * Math.sin(c.t * 1.5) - 1.5 * a, mouth: 0.08 + 0.8 * a, smile: 0.5, aL: [-6, -4], aR: [10, 14], mask: c.p.mask || 0, eyeDark: c.p.eyeDark || 0, brow: 0.2 + 0.2 * a }; },
+    talk: (c) => { const a = c.amp || 0; return { sy: 1 + 0.006 * Math.sin(c.t * 1.8), head: 2 * Math.sin(c.t * 1.5) - 1.5 * (c.ampS || 0), mouth: 0.08 + 0.8 * a, smile: 0.5, aL: [-6, -4], aR: [10, 14], mask: c.p.mask || 0, eyeDark: c.p.eyeDark || 0, brow: 0.2 + 0.2 * (c.ampS || 0) }; },
   };
   WIFE.walk = (c) => { const f = 2 * Math.PI * (c.p.speed || 0.9) * c.lt; return { bodyY: 3 * Math.abs(Math.sin(f)), bodyRot: 1.5, head: 2 * Math.sin(f * 0.5), lF: legPh(f, 0, 18, 20), lB: legPh(f + Math.PI, 0, 18, 20), aL: [-10 * Math.sin(f) - 6, -4], aR: [10 * Math.sin(f) + 6, 10], mask: c.p.mask || 0, eyeDark: c.p.eyeDark || 0 }; };
   WIFE.warn = (c) => { const e = env(c.lt, 0.3), w = Math.sin(c.t * 5); return { head: 6 * e + 2 * w * e, mouth: 0.1 + 0.4 * Math.abs(w) * e, aR: [140 * e + 6 * (1 - e), 150 * e + 10 * (1 - e)], aL: [-6, -4], brow: 0.5 * e, bodyRot: 2 * e, mask: 0 }; };
@@ -1083,12 +1090,12 @@
     const fear = clamp(P.fear), hy = f.hy, my = f.my, sq = clamp(P.squint);
     const tr = clamp(P.turn, -1, 1); f.fj.set(0, 1 - 0.1 * Math.abs(tr), 1, 0, 0); f.Ft.setAttribute('transform', `translate(${f2(tr * 15)} 0)`);
     const bl = P.eye * (1 - blink(t + f.hy * 0.01, 4.4));
-    f.eyes.forEach((E) => { const jx = fear * 1.6 * Math.sin(t * 41 + E.s), jy = fear * 1.1 * Math.sin(t * 37 + 2 * E.s); E.j.set(0, 1, Math.max(0.08, bl * (1 - 0.8 * sq)) * (1 + 0.35 * fear) , jx * 0.4, jy * 0.4);
+    f.eyes.forEach((E) => { const jx = fear * 1.6 * Math.sin(t * 13 + E.s), jy = fear * 1.1 * Math.sin(t * 9.5 + 2 * E.s); E.j.set(0, 1, Math.max(0.08, bl * (1 - 0.8 * sq)) * (1 + 0.35 * fear) , jx * 0.4, jy * 0.4);
       E.ir.setAttribute('cx', f2(E.cx + P.look * 3.2 + jx)); E.ir.setAttribute('cy', f2(E.cy + (P.lookY || 0) * 2.5 + jy)); E.pu.setAttribute('cx', f2(E.cx + P.look * 3.6 + jx)); E.pu.setAttribute('cy', f2(E.cy + (P.lookY || 0) * 2.8 + jy)); E.pu.setAttribute('rx', f2(2.6 * (1 - 0.35 * fear))); E.pu.setAttribute('ry', f2(2.8 * (1 - 0.35 * fear)));
       E.gl.setAttribute('cx', f2(E.cx - 1.8 + P.look * 3.2 + jx)); E.gl.setAttribute('cy', f2(E.cy - 2 + jy)); });
     f.brows.forEach((B) => { const br = clamp(P.brow, -1.4, 1.4) - 0.55 * fear; B.j.set(B.s * br * -9, 1, 1, -B.s * fear * 3, -(fear * 7 + Math.max(0, -P.brow) * 3) + Math.max(0, P.brow) * 2.5 + sq * 3); });
     // mouth polygon
-    const wob = fear * 1.6 * Math.sin(t * 43), op = clamp(P.mouth, 0, 1.3) * 17 + fear * 3, sm = clamp(P.smile, -1.2, 1.2) - 0.7 * fear, wm = 17 + 5 * Math.max(0, sm) - 5 * fear + 3 * clamp(P.mouth, 0, 1) * (P.shoutW || 0);
+    const wob = fear * 1.0 * Math.sin(t * 11), op = clamp(P.mouth, 0, 1.3) * 17 + fear * 3, sm = clamp(P.smile, -1.2, 1.2) - 0.7 * fear, wm = 17 + 5 * Math.max(0, sm) - 5 * fear + 3 * clamp(P.mouth, 0, 1) * (P.shoutW || 0);
     const N = 10, up = [], dn = [];
     for (let i = 0; i <= N; i++) { const u = i / N, x = -wm + 2 * wm * u, cu = 1 - Math.pow(2 * u - 1, 2), corner = my - sm * 6 + wob * (i % 2 ? 1 : -1) * 0.6; up.push([x, corner + (-3 - (-sm * 6)) * cu * 0.0 + (my - 2 - corner) * cu]); dn.push([x, corner + (my + 3 + op + Math.max(0, sm) * 3 - corner) * 0 + (my + 3 + op - corner + Math.max(0, sm) * 3) * cu]); }
     const fmt = (a) => a.map((q) => f2(q[0]) + ',' + f2(q[1])).join(' ');
@@ -1196,12 +1203,12 @@
     idle: (c) => cmn(c, { sy: 1 + 0.007 * Math.sin(c.t * 1.8), bodyY: 1.5 * Math.sin(c.t * 1.8), head: 1.5 * Math.sin(c.t * 0.8), headX: 0.8 * Math.sin(c.t * 0.8), aL: [-4 + 1.2 * Math.sin(c.t * 1.4), -3], aR: umbArm(c, [4 + Math.sin(c.t * 1.2), 5]), smile: 0.1, brow: 0.05 * Math.sin(c.t * 0.5) }),
     walk: (c) => { const f = 2 * Math.PI * (c.p.speed || 1) * c.lt; return cmn(c, { bodyY: 6 * Math.abs(Math.sin(f)), bodyRot: 2 + 1.2 * Math.sin(f), head: 2 * Math.sin(f * 0.5) , lF: legPh(f, 0, 24, 26), lB: legPh(f + Math.PI, 0, 24, 26), aL: [-14 * Math.sin(f) - 4, -6 - 6 * Math.max(0, Math.sin(f))], aR: umbArm(c, [14 * Math.sin(f) + 4, 6 + 8 * Math.max(0, Math.sin(f))]), tieS: 6 * Math.sin(f), smile: 0.1 }); },
     run: (c) => { const f = 2 * Math.PI * (c.p.speed || 1.7) * c.lt; return cmn(c, { bodyY: 16 * Math.abs(Math.sin(f)) - 6, bodyRot: 11 + 2 * Math.sin(f * 2), head: -3 + 2 * Math.sin(f), lF: legPh(f, 14, 52, 58), lB: legPh(f + Math.PI, 14, 52, 58), aL: [-56 * Math.sin(f) + 10, -90 - 20 * Math.sin(f)], aR: umbArm(c, [56 * Math.sin(f) + 10, 90 + 20 * Math.sin(f)]), tieS: 24 + 8 * Math.sin(f * 2), fear: c.p.fear === undefined ? 0.5 : c.p.fear, mouth: 0.35 + 0.15 * Math.sin(f * 2), smile: -0.2, brow: -0.2, sy: 1 + 0.01 * Math.sin(f * 2) }); },
-    laugh: (c) => { const l = Math.sin(c.t * 17), e = env(c.lt, 0.25); return cmn(c, { head: (-9 + 2 * l) * e, headX: -2 * e, bodyRot: -4 * e + 1.2 * l * e, shakeY: 3.2 * Math.abs(l) * e, sy: 1 + 0.012 * l * e, aR: umbArm(c, [30 * e + 4, 90 * e + 5]), aL: [-12 * e - 4, 8 * e - 3], mouth: (0.75 + 0.25 * Math.abs(l)) * e, smile: 1.1 * e, squint: 0.85 * e, brow: -0.25 * e, tieS: 8 * l * e, lookY: -0.5 }); },
+    laugh: (c) => { const l = Math.sin(c.t * 11), e = env(c.lt, 0.25); return cmn(c, { head: (-9 + 2 * l) * e, headX: -2 * e, bodyRot: -4 * e + 1.2 * l * e, shakeY: 3.2 * Math.abs(l) * e, sy: 1 + 0.012 * l * e, aR: umbArm(c, [30 * e + 4, 90 * e + 5]), aL: [-12 * e - 4, 8 * e - 3], mouth: (0.75 + 0.25 * Math.abs(l)) * e, smile: 1.1 * e, squint: 0.85 * e, brow: -0.25 * e, tieS: 8 * l * e, lookY: -0.5 }); },
     'look-back': (c) => { const u = c.u, a = EASE.inOut(clamp(u / 0.55)), b = EASE.inOut(clamp((u - 0.4) / 0.6)), sw = Math.abs(Math.cos(Math.PI * a)); return cmn(c, { back: a > 0.5 ? 1 : 0, hback: a > 0.5 && b < 0.2 ? 1 : 0, sx: 0.3 + 0.7 * sw, bodyRot: -5 * Math.sin(Math.PI * a) + 3 * b, head: 6 * Math.sin(Math.PI * a) - 6 * b, headX: -6 * b, turn: -0.9 * b, look: -0.9 * b, lF: legPh(c.t * 3, 0, 8, 8), lB: legPh(c.t * 3 + Math.PI, 0, 8, 8), aL: [-6, -4], aR: umbArm(c, [6, 8]), fear: c.p.fear === undefined ? 0.35 * b : c.p.fear, brow: -0.35 * b, tieS: 10 * b }); },
-    freeze: (c) => { const e = env(c.lt, 0.12); return cmn(c, { fear: Math.max(c.p.fear || 0, 0.85) * e, sy: 1 + 0.004 * Math.sin(c.t * 3), bodyRot: -3 * e, head: -3 * e, headX: -3 * e, shakeX: 0.8 * Math.sin(c.t * 38) * e, aL: [8 * e - 4, 18 * e - 3], aR: umbArm(c, [8 * e + 4, 22 * e + 5]), smile: -0.4 * e, mouth: 0.18 * e, eye: 1, brow: -0.8 * e, look: c.p.look || 0, tieS: -4 * e }); },
-    cower: (c) => { const e = env(c.lt, 0.35); return cmn(c, { fear: Math.max(c.p.fear || 0, 1) * e, bodyY: 150 * e, bodyRot: 20 * e, head: 18 * e + 2 * Math.sin(c.t * 30) * e, headX: 6 * e, lF: [82 * e, 6 * e], lB: [70 * e, -4 * e], aL: [150 * e - 4 * (1 - e), 172 * e - 3 * (1 - e)], aR: [128 * e + 4 * (1 - e), 170 * e + 5 * (1 - e)], shakeX: 1.8 * Math.sin(c.t * 34) * e, shakeY: 1.2 * Math.sin(c.t * 29) * e, smile: -0.8 * e, mouth: 0.2 * e, squint: 0.35 * e, brow: -1 * e, tieS: 20 * e, look: 0 }); },
-    shout: (c) => { const e = env(c.lt, 0.15), s = Math.sin(c.t * 14); return cmn(c, { head: -6 * e + s, headX: 5 * e, bodyRot: 8 * e, mouth: (1.05 + 0.1 * s) * e, smile: -0.1, brow: 0.9 * e, squint: 0.2 * e, aR: umbArm(c, [112 * e + 4, 170 * e + 5]), aL: [96 * e - 4, 164 * e - 3], shakeY: 1.4 * Math.abs(s) * e, tieS: 14 * e, shoutW: 1, fear: c.p.fear || 0.2 * e, lF: [10 * e, 4 * e], lB: [-8 * e, -4 * e] }); },
-    talk: (c) => { const a = c.amp || 0, g = Math.sin(c.t * 2.3); return cmn(c, { sy: 1 + 0.006 * Math.sin(c.t * 1.8), head: 2 * Math.sin(c.t * 1.5) - 1.2 * a, mouth: 0.08 + 0.8 * a, smile: 0.2, brow: 0.1 + 0.25 * a * Math.sin(c.t * 5), aL: [-4, -3], aR: umbArm(c, [10 + 14 * a * (1 + g) * 0.5, 24 + 40 * a]), tieS: 2 * a }); },
+    freeze: (c) => { const e = env(c.lt, 0.12); return cmn(c, { fear: Math.max(c.p.fear || 0, 0.85) * e, sy: 1 + 0.004 * Math.sin(c.t * 3), bodyRot: -3 * e, head: -3 * e, headX: -3 * e, shakeX: 0.6 * shiv(c.t) * e, aL: [8 * e - 4, 18 * e - 3], aR: umbArm(c, [8 * e + 4, 22 * e + 5]), smile: -0.4 * e, mouth: 0.18 * e, eye: 1, brow: -0.8 * e, look: c.p.look || 0, tieS: -4 * e }); },
+    cower: (c) => { const e = env(c.lt, 0.35); return cmn(c, { fear: Math.max(c.p.fear || 0, 1) * e, bodyY: 150 * e, bodyRot: 20 * e, head: 18 * e + 1.2 * shiv(c.t, 0.8) * e, headX: 6 * e, lF: [82 * e, 6 * e], lB: [70 * e, -4 * e], aL: [150 * e - 4 * (1 - e), 172 * e - 3 * (1 - e)], aR: [128 * e + 4 * (1 - e), 170 * e + 5 * (1 - e)], shakeX: 1.1 * shiv(c.t, 0.9) * e, shakeY: 0.7 * shiv(c.t + 2, 0.7) * e, smile: -0.8 * e, mouth: 0.2 * e, squint: 0.35 * e, brow: -1 * e, tieS: 20 * e, look: 0 }); },
+    shout: (c) => { const e = env(c.lt, 0.15), s = Math.sin(c.t * 9); return cmn(c, { head: -6 * e + s, headX: 5 * e, bodyRot: 8 * e, mouth: (1.05 + 0.1 * s) * e, smile: -0.1, brow: 0.9 * e, squint: 0.2 * e, aR: umbArm(c, [112 * e + 4, 170 * e + 5]), aL: [96 * e - 4, 164 * e - 3], shakeY: 1.4 * Math.abs(s) * e, tieS: 14 * e, shoutW: 1, fear: c.p.fear || 0.2 * e, lF: [10 * e, 4 * e], lB: [-8 * e, -4 * e] }); },
+    talk: (c) => { const a = c.amp || 0, g = Math.sin(c.t * 2.3); return cmn(c, { sy: 1 + 0.006 * Math.sin(c.t * 1.8), head: 2 * Math.sin(c.t * 1.5) - 1.2 * (c.ampS || 0), mouth: 0.08 + 0.8 * a, smile: 0.2, brow: 0.1 + 0.25 * (c.ampS || 0) * Math.sin(c.t * 2), aL: [-4, -3], aR: umbArm(c, [10 + 14 * (c.ampS || 0) * (1 + g) * 0.5, 24 + 40 * (c.ampS || 0)]), tieS: 2 * (c.ampS || 0) }); },
   };
   KENJI.fade = KENJI.idle;
 
@@ -1259,7 +1266,7 @@
     idle: (c) => bcm(c, { sy: 1 + 0.007 * Math.sin(c.t * 1.6), bodyRot: 2, bodyY: 1.2 * Math.sin(c.t * 1.6), head: 1.5 * Math.sin(c.t * 0.7), aL: [-6, -3], aR: [6, 8], brow: 0.1, smile: 0.1 }),
     wipe: (c) => { const w = Math.sin(c.t * 7); return bcm(c, { glass: 1, cloth: 1, glassRot: -4 * w, clothRot: 8 * w, bodyRot: 3, sy: 1 + 0.006 * Math.sin(c.t * 1.6), head: 4 + 1.5 * Math.sin(c.t * 0.9), lookY: 0.8, look: -0.2, aR: [30 + 3 * w, 122 + 6 * w], aL: [26 - 3 * w, 118 - 5 * w], smile: 0.05, brow: 0.05 }); },
     'lean-warn': (c) => { const e = env(c.lt, 0.45), s = Math.sin(c.t * 5); return bcm(c, { bodyRot: 4 + 12 * e, head: 4 * e + 1.5 * s * e, headX: 8 * e, brow: 0.7 * e, squint: 0.12 * e, mouth: (0.12 + 0.35 * Math.abs(s)) * e * (c.amp ? 1 : 0.6) + 0.5 * (c.amp || 0), smile: -0.2 * e, aR: [100 * e + 6 * (1 - e), 160 * e + 8 * (1 - e)], aL: [28 * e - 6 * (1 - e), 92 * e - 3 * (1 - e)], look: 0.4 * e, lookY: 0.2, fear: 0 }); },
-    talk: (c) => { const a = c.amp || 0; return bcm(c, { sy: 1 + 0.006 * Math.sin(c.t * 1.6), bodyRot: 2, head: 2 * Math.sin(c.t * 1.3) - 1.5 * a, mouth: 0.08 + 0.8 * a, smile: 0.1, brow: 0.15 + 0.2 * a, aL: [-6, -3], aR: [14 + 16 * a, 30 + 40 * a] }); },
+    talk: (c) => { const a = c.amp || 0; return bcm(c, { sy: 1 + 0.006 * Math.sin(c.t * 1.6), bodyRot: 2, head: 2 * Math.sin(c.t * 1.3) - 1.5 * (c.ampS || 0), mouth: 0.08 + 0.8 * a, smile: 0.1, brow: 0.15 + 0.2 * (c.ampS || 0), aL: [-6, -3], aR: [14 + 16 * (c.ampS || 0), 30 + 40 * (c.ampS || 0)] }); },
   };
   BARKEEP.fade = BARKEEP.idle;
 
@@ -1273,7 +1280,7 @@
   KA('look-mirror', (c) => { const e = env(c.lt, 0.5); return { head: 9 * e + 1.5 * Math.sin(c.t * 1.2), hx: 3 * e, bodyRot: 2 * e, smile: 0.3 + 0.35 * e, eye: 1 - 0.1 * e, look: 0.5 * e, aR: [30 + 10 * e, 118 + 24 * e + 3 * Math.sin(c.t * 1.6)], aL: [-4, -2], sy: 1 + 0.006 * Math.sin(c.t * 1.7), mouth: 0 }; });
   KA('recoil', (c) => { const e = EASE.outBack ? EASE.outBack(clamp(c.lt / 0.22)) : env(c.lt, 0.22), k = clamp(c.lt / 0.22); return { bodyRot: -15 * e, head: -9 * e, hx: -6 * e, shakeX: 2.2 * Math.sin(c.t * 36) * (1 - k * 0.5), eyeW: 1, eye: 1 + 0.1 * e, brow: 0.9 * e, smile: -0.6 * e, aR: [-30 * e + 5 * (1 - e), 150 * e + 7 * (1 - e)], aL: [34 * e - 4 * (1 - e), 60 * e - 2], coat: 3 * e, hair: -6 * e }; });
   KA('kneel-sob', (c) => { const e = env(c.lt, 0.45), s = Math.sin(c.t * 9); return { sy: 1 - 0.28 * e, bodyY: 92 * e + 1.5 * Math.abs(s) * e, bodyRot: 7 * e, head: 20 * e + 2 * s * e, hx: 5 * e, shakeY: 1.6 * Math.abs(s) * e, lF: [78 * e, -8 * e], lB: [64 * e, -12 * e], aR: [-50 * e + 5 * (1 - e), 167 * e + 7 * (1 - e)], aL: [26 * e - 4 * (1 - e), 70 * e - 2], smile: -0.7 * e, eye: 1 - 0.3 * e, brow: 1.1 * e, coat: 0.3, hair: 3 * Math.sin(c.t * 2) }; });
-  KA('flinch-eyes', (c) => { const e = env(c.lt, 0.18); return { eye: 1 - 0.55 * e, brow: 1.2 * e, head: -5 * e, hx: -3 * e, bodyRot: -3 * e, shakeX: 1.0 * Math.sin(c.t * 40) * e, smile: -0.5 * e, mouth: 0, look: 0.2 * e, sy: 1 + 0.004 * Math.sin(c.t * 3) }; });
+  KA('flinch-eyes', (c) => { const e = env(c.lt, 0.18); return { eye: 1 - 0.55 * e, brow: 1.2 * e, head: -5 * e, hx: -3 * e, bodyRot: -3 * e, shakeX: 0.6 * shiv(c.t) * e, smile: -0.5 * e, mouth: 0, look: 0.2 * e, sy: 1 + 0.004 * Math.sin(c.t * 3) }; });
   KA('sniff-recoil', (c) => { const e = env(c.lt, 0.2), s = Math.sin(c.t * 13); return { bodyRot: -9 * e, head: -8 * e + s * e, hx: -4 * e, shakeY: 1.8 * Math.abs(s) * e, eyeGlow: 0.5 * e, eyeW: 1.1, aR: [-50 * e + 5 * (1 - e), 167 * e + 7 * (1 - e)], coat: 2 * e, hair: -4 * e, mask: 1, aura: 0.6 + 0.3 * e, aL: [14 * e - 4, 26 * e - 2] }; });
   KA('lie', (c) => { const e = env(c.lt, 0.3); return { bodyRot: 84 * e, bodyY: 316 * e, head: 4 * e, sy: 1 + 0.01 * Math.sin(c.t * 1.9), aL: [10, 20], aR: [18, 30], smile: -0.3, eye: 1, brow: 0.3, lF: [4, 2], lB: [2, 0], coat: 0.2 }; });
   KA('cover-mouth', (c) => ({ head: 12 + 1.5 * Math.sin(c.t * 1.1), hx: 4, sy: 1 + 0.006 * Math.sin(c.t * 1.7), bodyY: 1.2 * Math.sin(c.t * 1.7), cover: 1, smile: -0.4, brow: 0.7, eye: 0.85, aR: [-50, 167], aL: [-4, -2], hair: 1 }));
@@ -1326,9 +1333,9 @@
   const SAMURAI = {
     idle: (c) => silBase(c, { aL: [-4, -2], aR: [18, 40], bodyRot: 1 }),
     walk: SIL_WALK(11), 'walk-away': SIL_WALK(11),
-    'raise-hand-shadow': (c) => { const e = env(c.lt, 0.35); return silBase(c, { aR: [18 + 140 * e, 40 + 130 * e], aL: [-4, -2], bodyRot: 4 * e, head: -4 * e, face: c.p.face || 0, shakeX: 0.6 * Math.sin(c.t * 30) * e }); },
+    'raise-hand-shadow': (c) => { const e = env(c.lt, 0.35); return silBase(c, { aR: [18 + 140 * e, 40 + 130 * e], aL: [-4, -2], bodyRot: 4 * e, head: -4 * e, face: c.p.face || 0, shakeX: 0.4 * shiv(c.t) * e }); },
     smirk: (c) => silBase(c, { aL: [-4, -2], aR: [18, 40], head: -6, face: 1, smirk: 1, bodyRot: 2 }),
-    talk: (c) => silBase(c, { aL: [-4, -2], aR: [18, 40], head: -3 * (c.amp || 0) }),
+    talk: (c) => silBase(c, { aL: [-4, -2], aR: [18, 40], head: -3 * (c.ampS || 0) }),
   };
   const DOCTOR = {
     idle: (c) => silBase(c, { aL: [8, 30], aR: [10, 36], bodyRot: 3 }),
@@ -1341,7 +1348,7 @@
     walk: SIL_WALK(14),
     huddle: (c) => { const e = env(c.lt, 0.4), s = Math.sin(c.t * 2.2); return silBase(c, { bodyRot: 12 * e, head: 10 * e + 2 * s * e, hx: 5 * e, aL: [30 * e - 4, 90 * e - 2], aR: [40 * e + 4, 120 * e + 6] }); },
     whisper: (c) => { const e = env(c.lt, 0.3), s = Math.sin(c.t * 5); return silBase(c, { bodyRot: -8 * e, head: -14 * e + 1.5 * s * e, hx: -6 * e, aR: [110 * e + 4, 170 * e + 6], aL: [-4, -2] }); },
-    'look-door': (c) => { const e = env(c.lt, 0.4); return silBase(c, { head: -12 * e, hx: -5 * e, bodyRot: -4 * e, shakeX: 0.5 * Math.sin(c.t * 33) * e }); },
+    'look-door': (c) => { const e = env(c.lt, 0.4); return silBase(c, { head: -12 * e, hx: -5 * e, bodyRot: -4 * e, shakeX: 0.3 * shiv(c.t) * e }); },
   };
   [SAMURAI, DOCTOR, STUDENT].forEach((T) => { T.fade = T.idle; });
 

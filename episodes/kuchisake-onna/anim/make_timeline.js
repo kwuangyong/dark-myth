@@ -99,9 +99,9 @@ tl.actors = {
   kuchi: { kind: 'kuchisake', variant: 0, x: KX, y: GY, scale: KS, flip: 1, z: 2, scenes: [ST, UP, MIST, SY, CL], rim: '#ffd0d4', rimPx: 5 },
   kim: { kind: 'kuchisake', variant: 2, x: 300, y: GY, scale: 0.9, flip: 1, z: 2, scenes: [EDO, CLN], rim: '#ffd8c0', rimPx: 4 },
   husb: { kind: 'samurai', x: 1050, y: GY, scale: 0.9, flip: -1, z: 3, scenes: [EDO], rim: '#ffb870', rimPx: 4 },
-  doc: { kind: 'doctor', x: 640, y: GY, scale: 0.88, flip: -1, z: 3, scenes: [CLN], rim: '#ffd890', rimPx: 4 },
-  stud1: { kind: 'student', variant: 0, x: 900, y: GY, scale: 0.8, flip: -1, z: 3, scenes: [GS, SY, CL], rim: '#c8b8e0', rimPx: 3 },
-  stud2: { kind: 'student', variant: 1, x: 800, y: GY, scale: 0.8, flip: 1, z: 3, scenes: [GS, SY, CL], rim: '#c8b8e0', rimPx: 3 },
+  doc: { kind: 'doctor', x: 640, y: GY, scale: 0.88, flip: -1, z: 3, scenes: [CLN], rim: '#ffe8b0', rimPx: 9 },
+  stud1: { kind: 'student', variant: 0, x: 900, y: GY, scale: 0.8, flip: -1, z: 3, scenes: [GS, SY, CL], rim: '#e4d8ff', rimPx: 8 },
+  stud2: { kind: 'student', variant: 1, x: 800, y: GY, scale: 0.8, flip: 1, z: 3, scenes: [GS, SY, CL], rim: '#e4d8ff', rimPx: 8 },
   kenji: { kind: 'kenji', x: DX, y: GY, scale: DS, flip: -1, z: 3, scenes: [ST, UP, IZ, AK, NT] },
   barkeep: { kind: 'barkeep', x: 150, y: GY, scale: 0.95, flip: 1, z: 2, scenes: [IZ] },
   wife: { kind: 'wife', x: 540, y: GY, scale: 0.95, flip: 1, z: 2, scenes: [AK] },
@@ -173,11 +173,11 @@ A('kenji', 'idle', M(29.0), M(29.5), { x: [DX, DX + 50], fear: 0.9, wet: 0.5, ca
 A('kenji', 'freeze', M(29.5), T.kenji2 - 0.2, { fear: 1, wet: 0.5, case: 1, umbrella: 1 });
 A('kuchi', 'unmask', M(29.7), M(33.0), { x: [KX, KX], y: [GY, GY], scale: KS, flip: 1 });
 A('kuchi', 'talk', T.even, T.even + 1.1, { voice: 'kuchi', mask: 0, scissors: 0, pose: { smile: 1, eyeGlow: 1.2, aura: 1 } });
-A('kuchi', 'twitch', T.even + 1.1, T.kenji2 + 0.8, { mask: 0, scissors: 0 });
+A('kuchi', 'jerk', T.even + 1.1, T.even + 2.3, { mask: 0, scissors: 0 }); A('kuchi', 'twitch', T.even + 2.3, T.kenji2 + 0.8, { mask: 0, scissors: 0 });   // jerk 1/3 (v5: only 3 deliberate snaps)
 A('kenji', 'run', T.kenji2 - 0.2, M(38.9), { x: [DX, 1900], y: [GY, GY], flip: 1, speed: 1.9, wet: 0.7, case: 0, umbrella: 0, fear: 1 });
 A('kuchi', 'stand-wait', T.kenji2 + 0.8, M(38.1), { x: [KX, KX], mask: 0, scissors: 0, pose: { head: 10, eyeGlow: 1, smile: 1, aura: 1 } });
 A('kuchi', 'stand-wait', M(38.1), M(38.9), { x: [700, 700], y: [GY - 30, GY - 30], scale: 0.5, alpha: [1, 0], blur: 3, dim: 0.5, sil: 0.5, mask: 0, scissors: 0 });
-A('kuchi', 'twitch', M(38.9), T.fast, { x: [KX, KX], y: [GY, GY], scale: KS, alpha: [1, 1], blur: 0, dim: 1, sil: 0, mask: 0, scissors: 0 });
+A('kuchi', 'jerk', M(38.9), M(38.9) + 1.0, { x: [KX, KX], y: [GY, GY], scale: KS, alpha: [1, 1], blur: 0, dim: 1, sil: 0, mask: 0, scissors: 0 }); A('kuchi', 'twitch', M(38.9) + 1.0, T.fast, { mask: 0, scissors: 0 });   // jerk 2/3 (pops into view)
 A('kenji', 'run', M(38.9), M(39.9), { x: [1560, 820], y: [GY, GY], scale: DS, flip: -1, speed: 2.0, wet: 0.7, fear: 1 });
 A('kenji', 'freeze', M(39.9), M(41.5), { x: [820, 790], fear: 1, wet: 0.7 });
 A('kuchi', 'stand-wait', T.fast, T.then2 + 0.3, { mask: 0, scissors: 0, pose: { head: 80, hx: 10, eyeGlow: 1.3, smile: 1, aura: 1 } });
@@ -192,7 +192,7 @@ A('kuchi', 'twitch', T.sleeve + 0.2, T.p1 - 0.3, { mask: 0, scissors: 1 });
 A('kenji', 'freeze', M(47.0), T.p1 - 0.6, { x: [DX, DX + 30], fear: 1, wet: 0.8 });
 A('kuchi', 'walk', T.p1 - 0.3, FLINCH, { x: [KX, 400], speed: 0.4, mask: 0, scissors: 1 });
 A('kenji', 'shout', T.p1 - 0.6, FLINCH + 0.3, { wet: 0.8, voice: 'kenji', fear: 0.5 });
-A('kuchi', 'twitch', FLINCH, FLINCH + 1.6, { x: [400, 200], mask: 0, scissors: 0, blur: 0 });
+A('kuchi', 'jerk', FLINCH, FLINCH + 1.0, { x: [400, 300], mask: 0, scissors: 0, blur: 0, per: 0.5 }); A('kuchi', 'twitch', FLINCH + 1.0, FLINCH + 1.6, { x: [300, 200], mask: 0, scissors: 0, blur: 0 });   // jerk 3/3 (the flinch)
 A('kenji', 'run', FLINCH + 1.0, T.he + 0.1, { x: [DX + 40, 1500], y: [GY, GY], flip: 1, speed: 2.2, wet: 0.9, fear: 1 });
 // Kuchisake staggers visibly (less blur, brighter, bigger) while Kenji runs out into the rain  [fix Cổng 3 v3 #3]
 A('kuchi', 'twitch', FLINCH + 1.6, T.he, { x: [470, 380], mask: 0, scissors: 0, blur: 1.2, dim: 0.85, sil: 0.12, scale: 0.9, y: [GY, GY], alpha: [1, 1] });
@@ -221,9 +221,9 @@ S(5.3, 'follow', { actor: 'kim', dx: 70, dy: -270, zoom: 1.25, push: 1.18, pan: 
 S(6.4, 'cu', { actor: 'kim', fill: 0.78, push: 1.16, dutch: -2, hand: 1 });                                                        // #6 mirror, gentle face
 S(T_JEAL, 'low', { x: 690, zoom: 0.86, ground: 0.86, dutch: 4, dutchTo: 1, push: 1.14, ...whip(1, 0.22) });                          // #7 husband's shadow
 S(T_SLIT - 0.05, 'ecu', { actor: 'kim', at: 'eye', zoom: 4.2, push: 1.25, hand: 2 });                                              // #8 knife glint in her eye
-S(T_SLIT + 0.8, 'insert', { cx: 360, cy: 1000, zoom: 1.75, push: 1.15, pan: [30, -10], ...whip(-1, 0.18) });                       // #9 blade + sleeve over mouth
+S(T_SLIT + 0.8, 'insert', { cx: 330, cy: 800, zoom: 2.0, push: 1.12, pan: [20, -6] });                       // #9 blade + sleeve over mouth
 S(T_SNEER + 0.2, 'follow', { actor: 'kim', dx: -10, dy: -170, zoom: 1.15, push: 1.12 });                                           // #10 kneel
-S(T_HUSB, 'cu', { actor: 'husb', fill: 0.85, dutch: -3, push: 1.1, slow: 0.8 });                                                   // #11 husband's cold face
+S(T_HUSB, 'cu', { actor: 'husb', fill: 0.85, dutch: -3, push: 1.1, slow: 0.8, cap: 'top' });                                                   // #11 husband's cold face
 S(T_HUSB + 1.6, 'low', { x: 900, zoom: 0.88, ground: 0.85, push: 1.12, pan: [-50, 8] });                                           // husband walks away
 // ---- clinic
 S(T_OTH, 'wide', { scene: CLN, cx: 420, cy: 830, zoom: 0.9, dutch: 3, dutchTo: 1, push: 1.14, ...whip(-1, 0.25) });                    // #12
@@ -281,7 +281,7 @@ S(T.corn - 0.05, 'cu', { actor: 'kenji', fill: 0.85, dy: 40, dutch: -5, hand: 4,
 const TOLD = T.p1 - 0.5;
 S(TOLD, 'insert', { scene: IZ, cx: 150, cy: 560, zoom: 2.2, ghost: 1, hand: 0, push: 1.05, pan: [4, 0] });                                // 3 frames: old man says "pomade"
 S(TOLD + 0.1, 'ecu', { scene: CLN, actor: 'doc', at: 'head', zoom: 2.4, hand: 0, push: 1.05, pan: [4, 0] });                            // 3 frames: the doctor
-S(TOLD + 0.2, 'cu', { scene: UP, actor: 'kenji', fill: 1.1, dy: 20, push: 1.25 });                                                      // pomade 1
+S(TOLD + 0.2, 'cu', { scene: UP, actor: 'kenji', fill: 0.95, dx: -60, dy: 45, push: 1.18, pan: [-10, 4] });                                                      // pomade 1
 S(M(52.2), 'ecu', { actor: 'kenji', at: 'mouth', zoom: 3.8, push: 1.3, dutch: 3 });
 S(M(53.45), 'cu', { actor: 'kenji', fill: 1.3, dy: 25, push: 1.35, pan: [10, 4] });
 S(FLINCH - 0.07, 'insert', { scene: CLN, cx: 640, cy: 560, zoom: 2.2, hand: 0, push: 1.05, pan: [4, 0] });                               // 2 frames: doctor in her eye
@@ -303,7 +303,7 @@ TX(0.15, 2.55, 'ANSWER WRONG.\nSHE KEEPS YOUR FACE.', 540, 330, 84, { anim: 'sla
 tl.glitch.push([HOOKEND - 0.3, HOOKEND + 0.2]); FL(HOOKEND - 0.1, 0.14, 0.85); FX('glint', 0.45, { actor: 'kuchi', at: 'eye', color: '#ffffff', r: 90, dur: 0.5 });
 FL(0.55, 0.1, 0.6); SH(0.5, 0.4, 6); SH(1.5, 0.5, 8);
 // Edo: blade flash, soft shakes
-FL(T_SLIT - 0.02, 0.07, 0.7, '#fff0d0'); SH(T_SLIT, 0.3, 4); FX('glint', T_SLIT + 0.0, { actor: 'kim', at: 'eye', color: '#ffffff', r: 100, dur: 0.4 });
+FL(T_SLIT - 0.02, 0.07, 0.7, '#fff0d0'); SH(T_SLIT, 0.3, 4); FX('glint', T_SLIT + 0.0, { actor: 'kim', at: 'eye', color: '#ffffff', r: 100, dur: 0.1 });
 FL(T_SLIT + 0.8, 0.06, 0.4); SH(T_SLIT + 0.8, 0.25, 3);
 FX('dust', T_OTH + 0.6, { x: 640, y: 900, n: 8, r: 60 });
 tl.freeze.push({ t0: T_HUSB - 0.02, dur: 0.07 });

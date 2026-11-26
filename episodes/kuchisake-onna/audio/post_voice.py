@@ -26,7 +26,7 @@ for u in U:
     prev_end = start + len(x)/SR
 end = prev_end + 0.5
 out = out[: int(end*SR)]
-subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(SR),"-ac","1","-i","pipe:0","-af","alimiter=limit=0.89","voice_dark.wav"], input=out.tobytes(), check=True, cwd=H)
+subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(SR),"-ac","1","-i","pipe:0","-af","alimiter=limit=0.89:level=disabled","voice_dark.wav"], input=out.tobytes(), check=True, cwd=H)
 json.dump(words, open(f"{H}/words.json","w"), ensure_ascii=False, indent=1)
 json.dump({"duration": end, "sentences": sents}, open(f"{H}/sections.json","w"), indent=1)
 for s in sents: print(f"{s['start']:6.2f}-{s['end']:6.2f} late {0 if s['anchor'] is None else s['start']-s['anchor']:5.2f} {s['speaker']:9s} {s['text'][:48]}")
