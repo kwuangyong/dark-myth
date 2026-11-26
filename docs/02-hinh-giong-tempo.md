@@ -31,14 +31,15 @@ Luật bắt buộc, chép từ `horror-short` docs/07 mục 8, 9, 11, 12, 13 v�
 - Pose override (`pose:{}`) để tăng `eyeGlow`, đổi tư thế mà không cần action mới.
 
 ## 4. Camera & continuity
+- **Đa góc (người dùng chốt)**: mỗi câu lời dẫn 2–3 góc; không hai cảnh liền nhau cùng loại shot; xoay wide → mid → cu → ecu → low → over-shoulder → pov → dutch; **≥ 40% cảnh là cận mặt** (cu/ecu: mắt, miệng, tay, biểu cảm).
 - **Không khung nào đứng máy**: mọi shot có `push` + `pan`; `dutch` khi điều dị thường xảy ra; `slow` + `crash` ở bước ngoặt; whip-pan nối cảnh theo hướng chuyển động.
 - Sau 2–3 cảnh cận phải có 1 cảnh rộng định vị. Giữ trục: thực thể một phía, người phía đối diện trong cùng chuỗi (luật 180° tinh thần như `render.js --check`).
 - Tối đa 2–3 địa điểm mỗi tập; cú lửng quay lại địa điểm đã thấy (khác giờ/ánh sáng).
 - Letterbox + embers/fog bật trong các nhịp căng.
 
 ## 5. Giọng đọc & tempo (tempo vừa, dễ hiểu)
-- Lời dẫn: edge-tts `en-US-ChristopherNeural` (`--proxy "$HTTPS_PROXY"`, host `speech.platform.bing.com`), pitch −10Hz, **rate +10–15% (mặc định +12%)**, nghỉ giữa câu **0.30–0.35 s**, rồi `tools/voice_fx.sh deep`. Chi tiết chất giọng: `docs/05-giong-doc-tram.md`.
-- **Offline**: Kokoro-82M blend `60% am_onyx + 40% bm_george` qua `tools/tts_kokoro.py --fx deep`; mốc từng từ bằng `tools/transcribe_words.py`.
+- **Lời dẫn mặc định (người dùng chốt 2026-11-26)**: Kokoro-82M blend **60% am_onyx + 40% bm_george** qua `tools/tts_kokoro.py --fx deep`, tempo ~ rate +12%, nghỉ 0.30–0.35 s; mốc từng từ bằng `tools/transcribe_words.py`.
+- Dự phòng: edge-tts `en-US-ChristopherNeural` (`--proxy "$HTTPS_PROXY"`, host `speech.platform.bing.com`), pitch −10Hz, **rate +10–15% (mặc định +12%)**, nghỉ giữa câu **0.30–0.35 s**, rồi `tools/voice_fx.sh deep`. Chi tiết chất giọng: `docs/05-giong-doc-tram.md`.
 - Giọng nhân vật đa tầng, chậm hơn lời dẫn ~20%: **thực thể** = giọng chính hạ pitch + lớp thì thầm lệch ~40 ms + lớp rít/méo + lớp bóng trầm; **thần** = trầm vang + reverb sảnh; **người** = giọng thường, khô; **trẻ con** = thì thầm.
 - Mật độ: **~2.5 từ/giây** (như `horror-short`: 200–240 từ / 85–100 s) → 150–180 từ cho 55–70 s; **~1.7–2 s/cảnh**.
 
