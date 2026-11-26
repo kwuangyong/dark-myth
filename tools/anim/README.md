@@ -132,7 +132,16 @@ Chẩn đoán tập kuchisake-onna: video đã đúng 30 fps CFR, 0% khung trùn
 Mặc định mới (tương thích timeline/rig cũ):
 - `render.js --blur 3 --shutter 0.5`: mỗi khung xuất ra = trung bình 3 mẫu thời gian (shutter 0.5 chu kỳ khung, ~180 độ) qua `tmix`; mẫu không bao giờ vượt qua một cú cắt shot (không bóng ma). `--blur 1` = như cũ (nhanh gấp 3). Thêm `--from s --to s` để dựng thử một đoạn.
 - Ease camera mặc định `soft` (in-out nhẹ, giữ ~50% tốc độ ở hai đầu) cho `push` và `pan` (`pushEase`, `panEase` ghi đè được).
-- Rung tay (`hand`) mặc định 1.5 khi shot không đặt; `hand: 0` = khóa máy.
+- Rung tay (`hand`) mặc định **0.4** (v5; trước 1.5), giá trị đặt trong shot bị chặn ở `timeline.handMax` (mặc định 1.2): chỉ nâng 0.8-1.2 ở cảnh căng; `hand: 0` = khóa máy. Tần số rung ≤ 0.7 Hz (sin chậm).
 - Mọi actor luôn "sống": thở/đung đưa liên tục (y ±2.2 px, xoay ±0.45°, scale ±0.5%), `timeline.life = 0|false` tắt, `life = 2` gấp đôi.
-- Blend pose khi đổi action mặc định 0.2 s (smoothstep); `params.blend` ghi đè.
+- Blend pose khi đổi action mặc định **0.35 s** (smoothstep in-out; `timeline.blend` đổi mặc định, `params.blend` ghi đè từng cue).
 - Khi encode cuối nên dùng `-maxrate 4000k -bufsize 8000k` (hoặc bỏ maxrate, crf 21) thay vì 1500k.
+
+### Độ mượt v5 (người dùng báo "giật, không tự nhiên", ep kuchisake-onna)
+Nguyên nhân đo được (vị trí marker đầu theo khung): (1) action `twitch` của Kuchisake đổi góc 9 lần/s + rung `sin(70t)` (11 Hz) dùng 7 cue ~15 s: đầu rms 23-39 px (thế giới), 61/69 khung có gia tốc > 3 px; (2) rung sợ `sin(t*30..43)` (5-7 Hz) của Kenji/silhouette, nhân với zoom ECU 3-4x thành 6-10 px; (3) `shake` dùng số ngẫu nhiên MỖI KHUNG (nhiễu trắng 30 Hz); (4) `talk` cho tay/lông mày/đầu theo biên độ lời nói thô (đổi mỗi âm tiết); (5) rung tay mặc định 1.5, nhiều shot đặt 2-5; (6) blend 0.2 s.
+Luật mới (engine, mọi tập):
+- Không dùng `sin(t*k)` với k > ~12 rad/s cho thân/đầu/tay. Run sợ = `shiv(t)` (rigs.js, 2 sin chậm ~1.2-1.8 Hz, biên độ <= 0.6 px); mắt/miệng run <= 2 Hz.
+- Nhiễu ngẫu nhiên phải là value-noise liên tục: `vnoise(t*rate, seed)` (stage.js, dùng cho `shake`), `snoise` (rigs.js). Cấm hash theo khung.
+- `talk`: chỉ miệng dùng `c.amp` (nhanh); tay/đầu/mày dùng `c.ampS` (trung bình +-0.25 s).
+- Kuchisake: `twitch` = đứng gần như im, đầu nghiêng chậm mỗi ~2 s; giật cục chỉ ở action `jerk` (snap 0.09 s rồi giữ 0.75 s, `per` đổi nhịp), dùng đúng 2-3 khoảnh khắc chủ ý.
+- Debug số liệu: `window.markerScreen(t,actor,marker)` (px màn hình), `window.camAt(t)`, `window.markerAt` (thế giới).
