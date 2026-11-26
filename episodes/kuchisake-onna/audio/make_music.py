@@ -84,15 +84,15 @@ def swell(freqs, d, g=1.0): return padchord(freqs, d, g, 0.8)
 # ---------- anchors ----------
 t_hookend = 3.0
 t_story = sent("Japan")["start"]
-t_rule = sent("Grandma")["start"]
+t_rule = sent("Earlier")["start"]
 t_fog = sent("Then a tall")["end"]
 t_ap = sent("Am I pretty?")["start"]; t_en = sent("Even now")["start"]
 t_no = sent("Say no")["start"]; t_low = fw("lowers")["start"]; t_match = sent("Say yes again")["start"]
-t_run = sent("The kid ran,")["start"]; t_dark = fw("dark")["start"]; t_shears = sent("And from")["start"]; t_sh = fw("shears")["start"]
+t_run = sent("Kenji ran,")["start"]; t_fl = sent("Then the fluorescent"); t_dark = fw("out", after=t_fl["start"])["start"]; t_shears = sent("And from")["start"]; t_sh = fw("shears")["start"]
 t_corn = sent("Cornered")["start"]
 p = [s for s in S["sentences"] if s["text"].startswith("Pomade")]; t_p1, t_p2, t_p3 = p[0]["start"], p[1]["start"], p[2]["start"]
-t_flinch = sent("She flinched")["start"]; t_home = sent("The kid ran home")["start"]
-t_safe = sent("Safe")["start"]; t_but = sent("But Mom")["start"]; t_mask_end = sent("But Mom")["end"]
+t_flinch = sent("She flinched")["start"]; t_home = sent("He ran home")["start"]
+t_safe = sent("Safe")["start"]; t_but = sent("But she")["start"]; t_mask_end = sent("But she")["end"]
 t_whisper = sent("Am I pretty... now")["start"]; t_whisper_end = sent("Am I pretty... now")["end"]
 t_cut = t_but - 0.06                                  # HARD CUT right before the line that precedes the whisper
 # ---------- bed: drone + wind ----------
@@ -103,6 +103,50 @@ wind = lp(noise(len(t_all)/SR+1e-6), 700, 2)*9*(0.5+0.5*np.sin(2*np.pi*0.11*t_al
 lvl = np.interp(t_all, [0, 3, t_story, t_rule, t_en, t_dark, t_corn, t_p3+0.8, t_flinch+1.5, t_home, t_safe, t_cut-0.1, t_cut, TOTAL],
                        [0.55, .45, .4, .45, .6, .8, .9, .35, .6, .3, .25, .3, 0, 0])
 buf += (drone*0.5 + minor + wind*0.28)*lvl
+# ---------- rain / train / fluorescent beds ----------
+def rain_raw(n): return hp(lp(noise(n), 7000, 1), 600)*6 + hp(lp(noise(n), 3000, 1), 300)*3
+RN = len(t_all)/SR
+rain = rain_raw(RN)
+tun = lp(rain, 2300, 2)
+for dly, gg in ((0.07, 0.55), (0.16, 0.4), (0.29, 0.28), (0.47, 0.18)):
+    k = int(dly*SR); tun[k:] += tun[:-k]*gg if False else 0
+tun2 = tun.copy()
+for dly, gg in ((0.07, 0.55), (0.16, 0.4), (0.29, 0.28), (0.47, 0.18)):
+    k = int(dly*SR); tun2[k:] += tun[:-k]*gg
+drip = np.zeros(len(t_all))
+for tt in np.sort(rng.uniform(21, 54, 70)):
+    i = int(tt*SR); d = tick(float(rng.uniform(900, 1800)), 0.04)*0.5
+    drip[i:i+len(d)] += d
+t_tun_in, t_tun_out = 21.0, 54.2
+t_rain_off = fw("home", after=t_home)["start"] + 0.2
+sm = lambda xs, ys: np.interp(t_all, xs, ys)
+g_out = sm([0, t_tun_in-0.4, t_tun_in+0.8, t_tun_out-0.2, t_tun_out+0.6, t_rain_off, t_rain_off+0.7, TOTAL], [1, 1, 0, 0, 1, 1, 0, 0])
+g_in = sm([0, t_tun_in-0.4, t_tun_in+0.8, t_tun_out-0.2, t_tun_out+0.6, TOTAL], [0, 0, 1, 1, 0, 0])
+g_in = g_in*(0.6+0.4*np.sin(2*np.pi*0.2*t_all)**2)
+station_gust = 0.8 + 0.2*np.sin(2*np.pi*0.13*t_all)
+buf += rain*0.06*g_out*station_gust + tun2*0.10*g_in + drip*0.35*g_in
+# fluorescent tube: hum + flicker; steps off at LIGHT_T
+LIGHT_T = [t_dark - 0.2, t_dark + 0.55, t_dark + 1.15, t_sh - 0.5]
+hum = (np.sin(2*np.pi*100*t_all) + 0.5*np.sin(2*np.pi*200*t_all) + 0.25*np.sin(2*np.pi*300*t_all) + hp(noise(RN), 2000)*0.15)*0.25
+flick = (rng.random(len(t_all)//2000+2) > 0.35).astype(float); flick = np.repeat(flick, 2000)[:len(t_all)]
+flick = lp(flick, 400, 1)
+on_a = np.where((t_all > t_tun_in) & (t_all < t_ap + 0.4), 1.0, 0.0)               # tunnel: tube flickers while she appears
+on_hook = np.where(t_all < 2.8, 1.0, 0.0)
+hum_gate = sm([0]+[x for tt in LIGHT_T for x in (tt-0.01, tt+0.04)]+[TOTAL], [0.0]+[v for j in range(4) for v in (1-0.25*j, 1-0.25*(j+1))]+[0])
+on_b = np.where((t_all > t_ap + 0.4) & (t_all < t_sh - 0.5 + 0.1), 1.0, 0.0)
+flick_all = np.where((on_a > 0) | (on_hook > 0), 0.5 + 0.5*flick, 1.0)
+buf += hum*0.10*flick_all*(on_a + on_hook + on_b*hum_gate)
+for tt in rng.uniform(21.2, t_ap, 7): put(tick(float(rng.uniform(1200, 3000)), 0.02), tt, 0.4)
+# distant last train at the station (rumble + clack + horn), leaves ~ shot 17
+t_tr = 17.3
+trn = T(5.0); env = np.exp(-((trn-1.8)**2)/(2*1.1**2))
+train = lp(noise(5.0), 220, 2)*14*env
+for q in np.arange(0.3, 4.6, 0.27 - 0.0): 
+    pass
+put(train, t_tr, 0.55)
+for q in np.arange(0.4, 4.4, 0.26): put(tick(520, 0.05), t_tr + q, 0.22*float(np.exp(-((q-1.8)**2)/(2*1.2**2))))
+hn = T(1.6); horn = (np.sin(2*np.pi*392*hn) + np.sin(2*np.pi*494*hn)*0.8)*np.minimum(hn/0.12, 1)*np.minimum((1.6-hn)/0.5, 1)*0.5
+put(lp(horn, 1500, 1), t_tr + 0.2, 0.28)
 # ---------- hook 0-3 ----------
 put(impact(), 0.0, 0.9); put(rumble(2.6), 0.0, 0.45); put(stinger_rit(), 0.05, 0.8)       # mask drop stinger
 put(tick(3000, 0.02), 0.95, 0.5); put(hiss(0.8), 1.0, 0.4)
@@ -118,7 +162,7 @@ while th < t_cut - 0.4:
 # ---------- story / rule ----------
 put(whoosh(0.9, 300, 2500, 0.5), t_story - 0.2, 0.35)
 put(swell([110, 164.8, 220], 3.0, 0.7), t_rule - 0.2, 0.5)             # warm-ish grandma kitchen, fragile
-put(hiss(1.2), fw("fog")["start"], 0.45); put(rumble(3.0, 0.8), t_fog - 1.5, 0.5)
+put(hiss(1.2), fw("shadows")["start"], 0.45); put(rumble(3.0, 0.8), t_fog - 1.5, 0.5)
 # ---------- she appears ----------
 put(boom(1.5, 70, 28), t_fog, 0.9); put(stinger_rit(0.9), t_fog + 0.05, 0.6)
 put(stinger_rit(), t_ap - 0.05, 0.75); put(impact(1.6), t_ap - 0.05, 0.4)           # "Am I pretty?"
@@ -129,11 +173,10 @@ put(impact(3.0), t_en - 0.03, 1.0); put(stinger_rit(1.6), t_en - 0.02, 1.0); put
 put(hiss(1.2), t_en + 0.1, 0.6)
 # ---------- escalation ----------
 put(whoosh(0.8, 200, 2500, 0.5), t_run, 0.6)                                # she runs / whip-pan
-t_cor = fw("corner")["start"]; put(boom(0.9, 90, 36), t_cor + 0.05, 0.8); put(tick(2500, 0.03), t_cor + 0.1, 0.5)   # she is already there
-# lights out, one by one: stepping down
-for j, tt in enumerate([t_dark - 0.15, t_dark + 0.55, t_dark + 1.15, t_dark + 1.75]):
-    put(tick(1400 - 150*j, 0.05), tt, 0.7); put(boom(0.5, 80 - 6*j, 34), tt, 0.4 + 0.1*j)
-    buf[int(tt*SR):] *= 0.93
+t_cor = fw("far", after=t_run)["start"]; put(boom(0.9, 90, 36), t_cor + 0.05, 0.8); put(tick(2500, 0.03), t_cor + 0.1, 0.5)   # she is already there
+# lights out, one by one (hum steps down, see fluorescent bed below)
+for j, tt in enumerate(LIGHT_T):
+    put(tick(1400 - 150*j, 0.05), tt, 0.7); put(boom(0.5, 80 - 6*j, 34), tt, 0.4 + 0.1*j); put(tick(300, 0.08), tt + 0.03, 0.5)
 # shears: glint
 put(tick(5200, 0.12), t_shears + 0.35, 0.8); put(hp(noise(0.5), 5000)*np.exp(-T(0.5)/0.12)*0.8, t_shears + 0.35, 0.6)   # metal slide
 put(tick(6800, 0.15), t_sh, 0.9); put(whoosh(0.4, 3000, 9000, 0.7), t_sh - 0.2, 0.4)
