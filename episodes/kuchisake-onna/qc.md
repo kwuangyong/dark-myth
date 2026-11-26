@@ -1,6 +1,6 @@
 # QC kuchisake-onna (build cuối, audio Kokoro onyx/george)
 - Thời lượng mp4: 67.27 s (audio mix-test.mp3 67.34 s) · 1080x1920 · 13.9 MB · LUFS tích hợp -14.0, LRA 4.0, peak -2.5 dBFS
-- Số cảnh: **57** (vượt 45–50 Boss gợi ý: thêm 5 cảnh để không có shot nào > ~3 s; Boss quyết nếu muốn gộp). Cận mặt (cu/ecu/reaction): 29/57 = 51%. Không hai cảnh liền nhau cùng loại (make_timeline.js tự kiểm). Mỗi shot có push + pan.
+- Số cảnh: **56** (vượt 45–50 Boss gợi ý: thêm 5 cảnh để không có shot nào > ~3 s; Boss quyết nếu muốn gộp). Cận mặt (cu/ecu/reaction): 29/56 = 52%. Không hai cảnh liền nhau cùng loại (make_timeline.js tự kiểm). Mỗi shot có push + pan.
 - `render.js --check`: **180-RULE OK** (Kuchisake TRÁI, bé PHẢI). Không HP/ROUND/split-roll/VS/beam. validate.js (luật Battle Spin) không chạy theo yêu cầu.
 - Rig: bỏ quầng đỏ quanh miệng khi mask<1 (glow mắt thu nhỏ còn ~12% khi tháo khẩu trang); variant 0 áo đỏ. Thêm `mother` variant 1 (bà, tóc bạc), action `walk` + `warn` cho mother.
 - Cảnh mới (dựng bằng domain + shape prop, không sửa stage.js): `domain-dusk` (phố 1979, bảng tin có tờ báo), `domain-night` (4 đèn đường tắt từng cột, nhà sáng đèn ở xa), `domain-kitchen` (ấm, hồi tưởng + về nhà), `domain-kitchenC` (cùng bếp, xanh lạnh, đèn chập chờn).
@@ -26,9 +26,9 @@
 | Giật đầu (cu slow 0.4 + crash-zoom + flash + shake + impact) | 50.8-52.2 |
 | Bé chạy về nhà (whip, đèn nhà bật) | 54.4-55.6 |
 | Bếp ấm, mẹ nấu / "Safe" (ots) | 55.6-58.7 |
-| Nhạc tắt, bếp xanh, mẹ quay + khẩu trang + mắt đen | 58.7-61.0 |
-| Thì thầm "Am I pretty... now?" (ecu mắt đen, low) | 61.0-63.1 |
-| CTA (UI "WHAT WOULD YOU ANSWER? COMMENT.") | 63.1-67.3 |
+| Nhạc tắt, bếp xanh, mẹ quay (turn 58.8-60.1, low → cu mặt + khẩu trang + mắt đen, stinger 60.05) | 58.7-61.0 |
+| Thì thầm "Am I pretty... now?" (ecu mắt đen push chậm → cu dutch) | 61.0-63.1 |
+| CTA hiện trên ecu mặt mẹ (khẩu trang + mắt đen) | 63.1-67.3 |
 
 ## Lỗi còn lại / lưu ý
 - Font Bebas Neue không cài được (apt không có) -> phụ đề dùng font dự phòng rộng hơn; đã hạ cỡ 92 -> 80 trong build.sh. Nên cài trên máy dựng cuối.
@@ -37,3 +37,9 @@
 - Cảnh cu bé lúc `cower` (44.8 s) hơi lệch khung do đầu nghiêng; chưa hoàn hảo.
 - Chưa chạy lại hết khung ở scale đầy đủ ngoài các mốc trong sheet; chưa kiểm từng khung giữa các mốc.
 - Không commit.
+
+## Sửa sau Cổng 3 v1
+- Cú lửng: mẹ `turn` 58.8-60.1 rồi cu/ecu mặt đeo khẩu trang + mắt đen suốt thì thầm; CTA nằm trên mặt mẹ (bỏ cảnh bé cuối).
+- Mặt bé sợ: thêm param `fear` cho rig kid (đồng tử run, mày nhíu xiên, miệng méo rung) + action `fear`, `fear-talk`; dùng ở cower, Pomade, chạy, đối mặt.
+- Phụ đề: gộp cụm lẻ ("GRANDMA'S WARNING CAME FIRST:", "AND SHE MAKES YOU MATCH"). Cu bé 44.8 s căn lại khung (vẫn hơi nghiêng vì pose cower).
+- Chưa làm: hạ khẩu trang lộ khóe miệng khâu (Boss ghi "có thể").

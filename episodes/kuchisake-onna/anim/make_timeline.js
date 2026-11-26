@@ -157,24 +157,24 @@ A('kuchi', 'walk', T.p1 - 0.3, T.p3 + 0.1, { x: [KX, 400], y: [GY, GY], speed: 0
 A('kuchi', 'twitch', T.she - 0.05, T.as_ + 0.2, { mask: 0, scissors: 0 });
 A('kuchi', 'twitch', T.as_ + 0.2, T.kid4 - 0.2, { x: [400, 160], y: [GY, GY], mask: 0, scissors: 0 });
 // ---- kid at night
-A('kid', 'idle-scared', T.then1 - 0.05, T.say3 + 0.2, { x: [DX, DX], y: [GY, GY], scale: DS, flip: -1, pose: { wide: 1 } });
-A('kid', 'scared-back', T.say3 + 0.2, T.say3 + 1.2, { x: [DX, 900] });
-A('kid', 'idle-scared', T.say3 + 1.2, T.kid2 - 0.12, { x: [900, 900] });
-A('kid', 'run', T.kid2 - 0.12, T.but + 0.3, { x: [900, 1560], y: [GY, GY], flip: 1, speed: 2.9 });
-A('kid', 'run', T.already - 0.1, T.corner, { x: [1480, 880], y: [GY, GY], flip: -1, speed: 2.9 });
-A('kid', 'scared-back', T.corner, T.corner + 0.9, { x: [880, 930] });
-A('kid', 'idle-scared', T.corner + 0.9, T.sleeve + 0.9, { x: [930, 930] });
-A('kid', 'cower', T.sleeve + 0.9, T.p1 - 0.35, { x: [930, 960] });
-A('kid', 'talk', T.p1 - 0.35, T.p3 + 0.9, { voice: 'kid', pose: { aR: 35, beam: 0, wide: 1 } });
-A('kid', 'run', T.as_ + 0.1, T.hurt + 0.9, { x: [960, 1560], y: [GY, GY], flip: 1, speed: 3.0 });
+A('kid', 'fear', T.then1 - 0.05, T.say3 + 0.2, { x: [DX, DX], y: [GY, GY], scale: DS, flip: -1 });
+A('kid', 'scared-back', T.say3 + 0.2, T.say3 + 1.2, { x: [DX, 900], pose: { fear: 1, mouth: 0.35 } });
+A('kid', 'fear', T.say3 + 1.2, T.kid2 - 0.12, { x: [900, 900] });
+A('kid', 'run', T.kid2 - 0.12, T.but + 0.3, { x: [900, 1560], y: [GY, GY], flip: 1, speed: 2.9, pose: { fear: 1, mouth: 0.4 } });
+A('kid', 'run', T.already - 0.1, T.corner, { x: [1480, 880], y: [GY, GY], flip: -1, speed: 2.9, pose: { fear: 1, mouth: 0.4 } });
+A('kid', 'scared-back', T.corner, T.corner + 0.9, { x: [880, 930], pose: { fear: 1, mouth: 0.35 } });
+A('kid', 'fear', T.corner + 0.9, T.sleeve + 0.9, { x: [930, 930] });
+A('kid', 'cower', T.sleeve + 0.9, T.p1 - 0.35, { x: [930, 960], pose: { fear: 1, mouth: 0.3, brow: 1 } });
+A('kid', 'fear-talk', T.p1 - 0.35, T.p3 + 0.9, { voice: 'kid' });
+A('kid', 'run', T.as_ + 0.1, T.hurt + 0.9, { x: [960, 1560], y: [GY, GY], flip: 1, speed: 3.0, pose: { fear: 1, mouth: 0.4 } });
 A('kid', 'run', T.kid4 - 0.2, T.mom1 - 0.35, { x: [250, 1360], y: [GY, GY], flip: 1, speed: 3.0 });
 // ---- home (warm kitchen, then the same kitchen cold)
-A('mom', 'cook', T.mom1 - 0.3, T.wearing, { x: [300, 300], y: [GY, GY], scale: 0.98, flip: 1, pose: { mask: 1, eyeDark: 1 } });
+A('mom', 'cook', T.mom1 - 0.3, T.wearing - 0.6, { x: [300, 300], y: [GY, GY], scale: 0.98, flip: 1, pose: { mask: 1, eyeDark: 1 } });
 A('kid', 'walk', T.mom1 - 0.3, T.humming + 0.3, { x: [1250, 840], y: [GY, GY], scale: DS, flip: -1, speed: 1.2, pose: { beam: 0 } });
 A('kid', 'idle-scared', T.humming + 0.3, T.DUR || DUR, { x: [840, 840], pose: { wide: 0.25, brow: 0, mouth: 0.1, beam: 0, shakeX: 0 } });
 A('kid', 'idle-scared', T.but2, DUR, { pose: { wide: 1, brow: 1, mouth: 0.1, beam: 0 } });
-A('mom', 'turn', T.wearing - 0.15, T.mask3 + 0.55, { mask: 1, eyeDark: 1, flip: 1 });
-A('mom', 'talk', T.mask3 + 0.55, DUR, { voice: 'mom', mask: 1, eyeDark: 1, pose: { head: 10, brow: 0.6 } });
+A('mom', 'turn', T.wearing - 0.6, T.mask3, { mask: 1, eyeDark: 1, flip: 1 });
+A('mom', 'talk', T.mask3, DUR, { voice: 'mom', mask: 1, eyeDark: 1, pose: { head: 8, brow: 0.7 } });
 FX('dust', 0, {});  // placeholder removed below
 tl.fx.pop();
 
@@ -226,7 +226,7 @@ S(T.gleamed - 0.05, 'ecu', { actor: 'kuchi', at: 'tip', zoom: 2.2 });
 FX('glint', T.gleamed, { actor: 'kuchi', at: 'tip', color: '#ffffff', r: 140, dur: 0.5 }); FL(T.gleamed, 0.1, 0.7); SH(T.gleamed, 0.3, 6);
 // turning point
 S(T.corn - 1.9, 'low', { actor: 'kuchi', dx: 140, zoom: 1.35, ground: 0.88, dutch: -4, hand: 3 });
-S(T.corn - 0.05, 'cu', { actor: 'kid', fill: 0.7, dx: -70, dy: 80, dutch: -5, hand: 3 });
+S(T.corn - 0.05, 'cu', { actor: 'kid', fill: 0.75, dx: -5, dy: 55, dutch: -5, hand: 3 });
 S(T.gran2 - 0.05, 'low', { scene: KW, actor: 'gran', zoom: 2.0, ground: 0.8, dutch: 4 });
 S(T.p1 - 0.08, 'ecu', { scene: NI, actor: 'kid', at: 'head', dy: 36, zoom: 4.2, push: 1.15, hand: 2 });
 S(T.p2 - 0.08, 'cu', { actor: 'kid', fill: 0.95, push: 1.22 });
@@ -241,12 +241,11 @@ S(T.humming, 'ecu', { actor: 'mom', at: 'hand', zoom: 2.8 });
 S(T.kitchen - 0.05, 'cu', { actor: 'kid', fill: 0.8 });
 S(T.safe - 0.05, 'ots', { side: 'right', cx: 330, cy: 800, zoom: 1.25, rack: { fg: 6, bg: 0 } });
 S(T.but2 - 0.05, 'wide', { scene: KC, cx: 560, cy: 880, zoom: 1.0, tr: { type: 'dip', dur: 0.12 } });
-S(T.wearing - 0.1, 'cu', { actor: 'mom', fill: 0.85, dutch: 6, hand: 2 });
-S(T.am2 - 0.05, 'ecu', { actor: 'mom', at: 'eye', zoom: 3.4, hand: 2 });
-S(T.now2 - 0.1, 'low', { actor: 'mom', dx: 60, zoom: 1.4, ground: 0.88, dutch: -5, hand: 2 });
-S(T.what - 0.05, 'wide', { cx: 560, cy: 880, zoom: 1.0 });
-S(T.comment - 0.6, 'cu', { actor: 'kid', fill: 0.8, dutch: 3, hand: 2 });
-S(T.comment + 0.9, 'ecu', { actor: 'mom', at: 'eye', zoom: 3.2, hand: 2 });
+S(T.wearing - 0.15, 'low', { actor: 'mom', dx: 40, zoom: 1.2, ground: 0.86, dutch: 5, hand: 2 });      // she turns (profile, mask)
+S(T.mask3 - 0.05, 'cu', { actor: 'mom', fill: 0.8, dutch: 6, push: 1.2, hand: 2 });                       // face + mask + black eyes (stinger)
+S(T.am2 - 0.05, 'ecu', { actor: 'mom', at: 'eye', zoom: 6.0, dy: 25, push: 1.25, pan: [6, -4], pushEase: 'out' }); // whisper, slow push in
+S(T.now2 - 0.25, 'cu', { actor: 'mom', fill: 1.0, dutch: -5, push: 1.25, hand: 2 });
+S(T.what - 0.05, 'ecu', { actor: 'mom', at: 'eye', zoom: 4.6, dy: 50, push: 1.15, pan: [-5, 3], hand: 2 });  // CTA over her face
 
 // ================================================================ effects
 // hook UI + rewind
@@ -256,7 +255,7 @@ FL(0.55, 0.1, 0.6); SH(0.5, 0.4, 6); SH(1.75, 0.5, 8);
 // stingers
 FL(T.even, 0.12, 0.9); SH(T.even, 0.5, 14); FL(T.am, 0.1, 0.5);
 FL(T.p3 + 0.35, 0.1, 0.6); FL(T.flinched - 0.02, 0.16, 1); SH(T.flinched - 0.02, 0.7, 20); FX('impact', T.flinched, { x: 330, y: 700, r: 160 });
-FL(T.mask3 + 0.3, 0.1, 0.5); SH(T.mask3 + 0.3, 0.4, 8);
+FL(T.mask3 - 0.05, 0.12, 0.7); SH(T.mask3 - 0.05, 0.5, 10);
 FL(T.already, 0.1, 0.6); SH(T.already, 0.4, 8); FX('dust', T.corner, { x: 880, y: GY - 6, n: 18, r: 80 });
 FX('speed', T.kid2, { x: 700, y: 900, n: 14 });
 FX('dust', T.ran1 + 0.2, { x: 900, y: GY - 6, n: 14, r: 70 });
@@ -270,7 +269,7 @@ tl.tints.push({ t0: T.gran1 - 0.1, t1: T.then1 - 0.1, a: 0.12, color: '#ff9a40',
 tl.cinema.push([0, HOOKEND], [T.then1 - 0.1, T.hurt + 0.4], [T.but2 - 0.1, DUR]);
 tl.embers.push([T.japan, T.gran1 - 0.1, '#ffb070'], [T.gran1 - 0.1, T.then1 - 0.1, '#ffd8a0'], [T.then1 - 0.1, T.hurt + 0.4, '#c8c8e8'], [T.mom1 - 0.1, T.but2, '#ffd8a0'], [T.but2, DUR, '#9ad0e8']);
 // CTA
-TX(T.what - 0.05, DUR - 0.2, 'WHAT WOULD YOU ANSWER?\nCOMMENT.', 540, 330, 62, { anim: 'blink', color: '#ff7a86', shadow: '#000' });
+TX(T.what - 0.05, DUR - 0.2, 'WHAT WOULD YOU ANSWER?\nCOMMENT.', 540, 300, 62, { anim: 'blink', color: '#ff7a86', shadow: '#000' });
 
 // ---------------------------------------------------------------- finish: shots sorted + validation
 tl.shots = SHOTS.sort((a, b) => a.t - b.t);
