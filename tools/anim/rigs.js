@@ -942,7 +942,7 @@
       hd.set(P.head + 0.5 * Math.sin(t * 1.3), 1, 1, P.hx, 0); hairB.set(P.hair + 1.8 * Math.sin(t * 1.1) + 0.5 * P.bodyRot * -1);
       rig.aura.setAttribute('opacity', f2(clamp(P.aura, 0, 1.4) * (0.85 + 0.15 * Math.sin(t * 2.3))));
       // eyes
-      const bl = P.eye * (1 - blink(t, 4.9)); rig.eyes.forEach((E) => { E.j.set(0, P.eyeW, Math.max(0.08, bl) * (0.9 + 0.1 * P.eyeW)); E.gl.setAttribute('opacity', f2(clamp(P.eyeGlow))); E.gl.setAttribute('r', f2(30 + 12 * P.eyeGlow)); E.g.setAttribute('cx', f2(E.cx + 4 + 3 * P.look)); });
+      const bl = P.eye * (1 - blink(t, 4.9)); rig.eyes.forEach((E) => { E.j.set(0, P.eyeW, Math.max(0.08, bl) * (0.9 + 0.1 * P.eyeW)); /* unmasked: tiny eye glow only (a big red glow read as blood around the mouth) */ const unm = 1 - clamp(P.mask, 0, 1); E.gl.setAttribute('opacity', f2(clamp(P.eyeGlow) * (1 - 0.88 * unm))); E.gl.setAttribute('r', f2(30 + 12 * P.eyeGlow - 20 * unm)); E.g.setAttribute('cx', f2(E.cx + 4 + 3 * P.look)); });
       rig.brows.forEach((E) => E.j.set(E.s * P.brow * -9, 1, 1, 0, -P.brow * 3));
       // scar + gap + ticks
       const pts = curve(P.smile), mo = clamp(P.mouth, 0, 1.2) * 20, gp = pts.map((p, i) => [p[0], p[1] + mo * Math.sin(Math.PI * i / 14)]);
