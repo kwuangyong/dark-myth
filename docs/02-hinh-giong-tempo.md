@@ -37,6 +37,18 @@ Luật bắt buộc, chép từ `horror-short` docs/07 mục 8, 9, 11, 12, 13 v�
 - Tối đa 2–3 địa điểm mỗi tập; cú lửng quay lại địa điểm đã thấy (khác giờ/ánh sáng).
 - Letterbox + embers/fog bật trong các nhịp căng.
 
+## 4b. Công thức góc máy kinh dị (Boss chốt từ `docs/research/horror-camera.md` mục 5)
+| Nhịp | Góc chính | Chuyển động | Nhịp cắt |
+|---|---|---|---|
+| Hook | ECU mắt/miệng thực thể, góc thấp | push nhanh → whip | 3 cảnh × 1.5–2 s |
+| Bối cảnh | Rộng, nhân vật nhỏ, **khoảng trống lớn** | push-in cực chậm (2–3%/3 s) | 2–2.5 s |
+| Cài quy tắc | Cận đạo cụ/tay; qua vai; **quay xuyên vật chắn** (cửa, cột, mành) | push chậm | 2–2.5 s |
+| Leo thang | **POV** xen **thực thể mờ ở hậu cảnh** (người xem thấy trước nhân vật); dutch; thấp/cao luân phiên | whip theo chuyển động, push-in POV | nhanh dần 2.0 → 1.6 → 1.2 s |
+| Bước ngoặt | Thấp ngang tầm thực thể + cận mặt nhân vật | **hold 2–3 khung** → slow-mo + crash, flash | 2–3 cảnh |
+| Cú lửng | Rộng quay lại nơi cũ khác ánh sáng → cận lộ diện | pull-out/push cực chậm, hold cuối 1.5–2 s, không flash | 2–3 cảnh |
+- **Ngoại lệ "đứng máy"**: cảnh tĩnh kiểu J-horror dùng push cực chậm 2–3% (không đứng hẳn).
+- **Khung dọc 9:16**: mắt nhân vật trên đường 1/3 trên; khoảng trống phía trên/sau lưng để thực thể có thể xuất hiện; dựng riêng cho dọc.
+
 ## 5. Giọng đọc & tempo (tempo vừa, dễ hiểu)
 - **Lời dẫn mặc định (người dùng chốt 2026-11-26)**: Kokoro-82M blend **60% am_onyx + 40% bm_george** qua `tools/tts_kokoro.py --fx deep`, tempo ~ rate +12%, nghỉ 0.30–0.35 s; mốc từng từ bằng `tools/transcribe_words.py`.
 - Dự phòng: edge-tts `en-US-ChristopherNeural` (`--proxy "$HTTPS_PROXY"`, host `speech.platform.bing.com`), pitch −10Hz, **rate +10–15% (mặc định +12%)**, nghỉ giữa câu **0.30–0.35 s**, rồi `tools/voice_fx.sh deep`. Chi tiết chất giọng: `docs/05-giong-doc-tram.md`.
