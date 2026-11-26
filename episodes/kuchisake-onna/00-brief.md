@@ -30,3 +30,9 @@ Cô hỏi "Am I pretty?" (Watashi, kirei?). "No" → chết. "Yes" → cô tháo
 
 ## An toàn
 Không máu, không cảnh rạch; vết thương chỉ là đường khâu cách điệu. Kinh dị bằng tư thế, mắt, im lặng.
+
+## Cổng 1: điều chỉnh của Boss (sau research)
+- **Bỏ** nguồn gốc Edo/Heian (không có văn bản cổ). Góc "ít ai biết" = **cơn hoảng loạn có thật 1979** (báo Gifu Nichi Nichi 26/01/1979; Shukan Asahi; Shukan Shincho; cảnh sát tuần tra, học sinh về theo nhóm ở nhiều nơi).
+- **Bước ngoặt đổi**: bé thoát bằng cách nói "**Pomade**" ba lần (cách thoát có nguồn, phổ biến nhất). Lời dặn của bà về "pomade" cài ở bối cảnh là (story). Không dùng "so-so"/"average".
+- Tạo hình: khẩu trang y tế trắng + kéo (có nguồn); chiều cao, áo trench, tốc độ là (story).
+- Không nói Himeji/bắt giữ, không Hàn Quốc. Tránh thiết kế phim *Carved* (2007).
