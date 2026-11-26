@@ -37,3 +37,6 @@ Nhỏ: (1) mảng đèn lồng đỏ lạ góc trên ECU kéo 46.9 s; (2) CTA ch
 
 ## Cổng 1 · Bổ sung nguồn gốc (bản 90–120 s): ĐẠT có điều kiện
 Dùng được, luôn kể dạng "legend says / some say": (a) Edo — vợ samurai bị chồng ghen rạch miệng (Matthew Meyer; không có bản in cổ xác minh); (b) phẫu thuật hỏng; (c) pomade — một bản kể nói bác sĩ phẫu thuật bôi pomade (giai thoại). 1979 có nguồn: Gifu Nichi Nichi 26/01/1979, lan qua trẻ em/lớp học thêm (juku), tắt khi nghỉ hè. **Không** nói cảnh sát tuần tra/bắt giữ Himeji/Konjaku Monogatari (nguồn yếu/sai).
+
+## Cổng 2 · Kịch bản v4 (bản đầy đủ 106 s): 9/10 → ĐẠT
+Hook 2 · Tempo 2 (262 từ, ~106 s, mạch liền: Edo → phẫu thuật/pomade → 1979 → "But she never left" → Kenji) · Lore 2 (giai thoại ghi rõ "legend/others say", không cảnh sát/bắt giữ) · Phân cảnh 2 (65 cảnh, 52% cận mặt, đánh dấu mới/tái dùng) · Kết 1 (cú lửng giữ; pomade giờ được gài 2 lần — tốt, nhưng câu 87 hơi lặp ý câu 56).
