@@ -46,7 +46,7 @@ for l in out:
             for k in range(1,len(ws)):
                 a=re.sub(r'\{[^}]*\}','',' '.join(ws[:k])); b=re.sub(r'\{[^}]*\}','',' '.join(ws[k:])); m=max(wid(a),wid(b))
                 if best is None or m<best[0]: best=(m,k)
-            k=best[1]; txt=' '.join(ws[:k])+'\\N'+' '.join(ws[k:]); pr[9]=tag+'}'+txt+'\n'; l=','.join(pr); nfix+=1
+            k=best[1]; txt=' '.join(ws[:k])+'\\\\N'+' '.join(ws[k:]); pr[9]=tag+'}'+txt+'\n'; l=','.join(pr); nfix+=1
     fixed.append(l)
 out=fixed; print('wrapped',nfix,'wide captions to 2 lines')
 open('$B/captions.ass','w',encoding='utf-8').write(''.join(out))
