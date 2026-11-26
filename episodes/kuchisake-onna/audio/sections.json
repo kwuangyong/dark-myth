@@ -1,186 +1,249 @@
 {
- "duration": 68.3963125,
+ "duration": 98.19999999999996,
  "sentences": [
   {
    "speaker": "narrator",
    "text": "Answer wrong, and she keeps your face.",
    "start": 0.35,
-   "end": 2.35,
+   "end": 2.38,
    "anchor": 0.35
   },
   {
    "speaker": "narrator",
+   "text": "Legend says she was a samurai's wife in Edo, the most beautiful woman in the province.",
+   "start": 3.3,
+   "end": 8.25,
+   "anchor": 3.3
+  },
+  {
+   "speaker": "narrator",
+   "text": "But her jealous husband slit her mouth ear to ear, and sneered:",
+   "start": 8.57,
+   "end": 11.88,
+   "anchor": null
+  },
+  {
+   "speaker": "husband",
+   "text": "Who will call you beautiful now?",
+   "start": 12.33,
+   "end": 15.08,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Others say a surgery went wrong, and the doctor's hair reeked of pomade.",
+   "start": 15.75,
+   "end": 19.61,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Either way, she hates that smell to this day.",
+   "start": 19.93,
+   "end": 22.35,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
    "text": "Japan, 1979.",
-   "start": 3.0,
-   "end": 5.31,
-   "anchor": 3.0
+   "start": 23.17,
+   "end": 25.49,
+   "anchor": null
   },
   {
    "speaker": "narrator",
-   "text": "A Gifu paper printed her rumor, and schools sent children home in groups.",
-   "start": 5.63,
-   "end": 9.8,
-   "anchor": 3.7
+   "text": "In January, a Gifu paper printed her rumor.",
+   "start": 25.81,
+   "end": 28.53,
+   "anchor": null
   },
   {
    "speaker": "narrator",
-   "text": "Kenji laughed it off as kid stuff.",
-   "start": 10.12,
-   "end": 12.24,
-   "anchor": 8.9
+   "text": "Children whispered it at school, and in cram classes across the country.",
+   "start": 28.85,
+   "end": 32.8,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then summer break came, and the whispers faded.",
+   "start": 33.12,
+   "end": 35.78,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "But she never left.",
+   "start": 36.25,
+   "end": 37.59,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "That autumn, a salesman named Kenji laughed it off as kid stuff.",
+   "start": 38.31,
+   "end": 42.02,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "That night, he waited alone for the last train.",
-   "start": 14.0,
-   "end": 16.46,
-   "anchor": 14.0
+   "start": 42.34,
+   "end": 44.76,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Earlier, an old bar owner had warned him: if the woman comes, say pomade, three times.",
-   "start": 16.78,
-   "end": 21.58,
-   "anchor": 15.1
+   "start": 45.08,
+   "end": 49.88,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "It was the doctor's smell, he said, and she still hates it.",
+   "start": 50.2,
+   "end": 53.15,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Then a tall woman in a mask stepped out of the shadows.",
-   "start": 22.2,
-   "end": 24.93,
-   "anchor": 22.2
+   "start": 53.97,
+   "end": 56.7,
+   "anchor": null
   },
   {
    "speaker": "kuchi",
    "text": "Am I pretty?",
-   "start": 26.0,
-   "end": 26.92,
-   "anchor": 26.0
+   "start": 57.08,
+   "end": 58.0,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Say no, and you die.",
-   "start": 27.6,
-   "end": 29.12,
-   "anchor": 27.6
+   "start": 58.42,
+   "end": 59.94,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Say yes, and she lowers the mask.",
-   "start": 30.6,
-   "end": 32.65,
-   "anchor": 30.6
+   "start": 60.26,
+   "end": 62.28,
+   "anchor": null
   },
   {
    "speaker": "kuchi",
    "text": "Even now?",
-   "start": 33.03,
-   "end": 33.97,
-   "anchor": 31.7
+   "start": 62.66,
+   "end": 63.6,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Say yes again, and she makes you match.",
-   "start": 34.29,
-   "end": 36.36,
-   "anchor": 33.1
+   "start": 63.92,
+   "end": 65.99,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Kenji ran, but she was already waiting at the far exit, impossibly fast.",
-   "start": 36.68,
-   "end": 40.96,
-   "anchor": 34.4
+   "start": 66.31,
+   "end": 70.59,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Then the fluorescent lights went out, one by one.",
-   "start": 41.28,
-   "end": 44.07,
-   "anchor": 41.2
+   "start": 70.91,
+   "end": 73.7,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "And from her sleeve, a pair of shears gleamed.",
-   "start": 44.8,
-   "end": 47.21,
-   "anchor": 44.8
+   "start": 74.02,
+   "end": 76.44,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Cornered, he remembered the old man's voice.",
-   "start": 48.3,
-   "end": 50.66,
-   "anchor": 48.3
-  },
-  {
-   "speaker": "kenji",
-   "text": "Pomade.",
-   "start": 51.1,
-   "end": 52.11,
-   "anchor": 51.1
-  },
-  {
-   "speaker": "kenji",
-   "text": "Pomade.",
-   "start": 52.31,
-   "end": 53.39,
+   "start": 76.96,
+   "end": 79.36,
    "anchor": null
   },
   {
    "speaker": "kenji",
    "text": "Pomade.",
-   "start": 53.59,
-   "end": 54.68,
+   "start": 79.6,
+   "end": 80.61,
+   "anchor": null
+  },
+  {
+   "speaker": "kenji",
+   "text": "Pomade.",
+   "start": 80.81,
+   "end": 81.9,
+   "anchor": null
+  },
+  {
+   "speaker": "kenji",
+   "text": "Pomade.",
+   "start": 82.1,
+   "end": 83.18,
    "anchor": null
   },
   {
    "speaker": "narrator",
-   "text": "She flinched, as if the word still hurt.",
-   "start": 55.0,
-   "end": 57.1,
-   "anchor": 52.7
+   "text": "She flinched, as if the doctor stood before her again.",
+   "start": 83.65,
+   "end": 86.52,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "He ran home, and his wife was humming in the kitchen.",
-   "start": 57.42,
-   "end": 60.31,
-   "anchor": 56.8
+   "start": 86.84,
+   "end": 89.81,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Safe.",
-   "start": 60.63,
-   "end": 61.27,
-   "anchor": 59.4
+   "start": 90.38,
+   "end": 91.01,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "But she was wearing a mask.",
-   "start": 61.59,
-   "end": 63.08,
-   "anchor": 60.8
+   "start": 91.33,
+   "end": 92.83,
+   "anchor": null
   },
   {
    "speaker": "wife",
    "text": "Am I pretty... now?",
-   "start": 63.68,
-   "end": 65.44,
-   "anchor": 62.6
+   "start": 93.43,
+   "end": 95.18,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "What would YOU answer?",
-   "start": 65.76,
-   "end": 66.89,
-   "anchor": 64.8
+   "start": 95.5,
+   "end": 96.69,
+   "anchor": null
   },
   {
    "speaker": "narrator",
    "text": "Comment.",
-   "start": 67.21,
-   "end": 67.9,
+   "start": 97.01,
+   "end": 97.7,
    "anchor": null
   }
  ]

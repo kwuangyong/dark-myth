@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kuchisake-onna v3 voice units. Parses `>` lines of ../script.md (parenthetical notes NOT spoken), builds units.json.
+"""kuchisake-onna v4 voice units. Parses `>` lines of ../script.md (parenthetical notes NOT spoken), builds units.json.
 Narrator audio: make_narrator_kokoro.py (Kokoro am_onyx 0.6 + bm_george 0.4, speed 1.2, voice_fx deep).
 Kuchisake ("Am I pretty?", "Even now?") and wife ("Am I pretty... now?" whisper + faint Kuchisake layer): multilayer clips cached in char_cache/
 (edge-tts Aria/Jenny + rubberband layers, built earlier). Kenji ("Pomade." x3): adult male, Kokoro am_michael slowed, vibrato, each repeat louder + higher."""
@@ -7,10 +7,7 @@ import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f"{HERE}/../../..")
 CL = f"{HERE}/clips"; CC = f"{HERE}/char_cache"; os.makedirs(CL, exist_ok=True)
-ANCH = {"Answer wrong": 0.35, "Japan": 3.0, "A Gifu": 3.7, "Kenji laughed": 8.9, "That night": 14.0, "Earlier": 15.1, "Then a tall": 22.2,
-        "Am I pretty?": 26.0, "Say no": 27.6, "Say yes, and": 30.6, "Even now": 31.7, "Say yes again": 33.1, "Kenji ran": 34.4,
-        "Then the fluorescent": 41.2, "And from": 44.8, "Cornered": 48.3, "Pomade": 51.1, "She flinched": 52.7,
-        "He ran home": 56.8, "Safe": 59.4, "But she": 60.8, "Am I pretty... now": 62.6, "What would": 64.8}
+ANCH = {"Answer wrong": 0.35, "Legend says": 3.3}
 items = []; started = False
 for line in open(f"{HERE}/../script.md", encoding="utf-8"):
     if line.startswith("## STORY"): started = True
@@ -21,13 +18,14 @@ for line in open(f"{HERE}/../script.md", encoding="utf-8"):
         quoted = body.startswith('"'); body = body.replace('"', "").strip()
         if not body: continue
         spk = "narrator"
-        if quoted and "pretty... now" in body: spk = "wife"
+        if quoted and "beautiful now" in body: spk = "husband"
+        elif quoted and "pretty... now" in body: spk = "wife"
         elif quoted and body.lower().startswith("pomade"): spk = "kenji"
         elif quoted: spk = "kuchi"
         items.append((body, spk))
 units = []
 for t, spk in items:
-    parts = [t] if spk in ("kuchi", "wife") else [p for p in re.split(r"(?<=[.?!])\s+", t) if p]
+    parts = [t] if spk in ("kuchi", "wife", "husband") else [p for p in re.split(r"(?<=[.?!])\s+", t) if p]
     for k, p in enumerate(parts): units.append({"text": p, "speaker": spk, "line_first": k == 0, "rep": k if spk == "kenji" else 0})
 def ff(*a): subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 CW = json.load(open(f"{CC}/words.json")); kk = None
@@ -36,6 +34,8 @@ for i, u in enumerate(units):
     if spk in ("kuchi", "wife"):
         key = "wife_now" if spk == "wife" else ("kuchi_pretty" if u["text"].startswith("Am I") else "kuchi_evennow")
         subprocess.run(["cp", f"{CC}/{key}.wav", fx], check=True); u["words"] = CW[key]
+    elif spk == "husband":
+        subprocess.run(["cp", f"{CC}/husband.wav", fx], check=True); u["words"] = CW["husband"]
     elif spk == "kenji":
         if kk is None:
             from kokoro_onnx import Kokoro

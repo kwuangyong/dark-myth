@@ -7,13 +7,16 @@ U = json.load(open(f"{H}/units.json"))
 def load(p):
     r = subprocess.run(["ffmpeg","-v","error","-i",p,"-f","f32le","-ac","1","-ar",str(SR),"pipe:1"], capture_output=True, check=True)
     return np.frombuffer(r.stdout, dtype=np.float32)
+BONUS = {"Japan": 0.5, "Others say": 0.35, "That autumn": 0.4, "Then a tall": 0.5, "Cornered": 0.2, "She flinched": 0.15, "Safe": 0.25, "But she never": 0.15, "Say no": 0.1}   # scene-change breaths
 out = np.zeros(int(130*SR), np.float32); words = []; sents = []; prev_end = None
 for u in U:
     x = load(f"{H}/clips/{u['file']}"); sp = u["speaker"]
     if prev_end is None: start = u["anchor"] or 0.0
     else:
-        gap = {"narrator": 0.32, "kuchi": 0.38, "kenji": 0.24, "wife": 0.6}[sp]     # mom: heartbeat stops, ~0.6 s silence before the whisper
+        gap = {"narrator": 0.32, "kuchi": 0.38, "kenji": 0.24, "wife": 0.6, "husband": 0.45}[sp]     # mom: heartbeat stops, ~0.6 s silence before the whisper
         if sp == "kenji" and not u["line_first"]: gap = 0.2
+        for pre, b in BONUS.items():
+            if u["text"].startswith(pre): gap += b
         start = prev_end + gap
         if u["anchor"] is not None: start = max(start, u["anchor"])
     out[int(start*SR): int(start*SR)+len(x)] += x

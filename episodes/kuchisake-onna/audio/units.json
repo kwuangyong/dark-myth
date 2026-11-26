@@ -7,43 +7,378 @@
   "words": [
    {
     "word": "Answer",
-    "start": 0.02,
-    "end": 0.4377777777777778
+    "start": 0.01,
+    "end": 0.4344444444444444
    },
    {
     "word": "wrong",
-    "start": 0.4377777777777778,
-    "end": 0.6466666666666667
+    "start": 0.4344444444444444,
+    "end": 0.6466666666666666
    },
    {
     "word": "and",
-    "start": 0.6466666666666667,
-    "end": 0.8555555555555556
+    "start": 0.6466666666666666,
+    "end": 0.8588888888888888
    },
    {
     "word": "she",
-    "start": 0.8555555555555556,
-    "end": 1.0644444444444445
+    "start": 0.8588888888888888,
+    "end": 1.0711111111111111
    },
    {
     "word": "keeps",
-    "start": 1.0644444444444445,
-    "end": 1.2733333333333334
+    "start": 1.0711111111111111,
+    "end": 1.2833333333333332
    },
    {
     "word": "your",
-    "start": 1.2733333333333334,
-    "end": 1.4822222222222223
+    "start": 1.2833333333333332,
+    "end": 1.4955555555555555
    },
    {
     "word": "face",
-    "start": 1.4822222222222223,
-    "end": 1.9000000000000001
+    "start": 1.4955555555555555,
+    "end": 1.92
    }
   ],
   "file": "u_00.wav",
   "anchor": 0.35,
-  "dur": 1.9993333333333334
+  "dur": 2.0271041666666667
+ },
+ {
+  "text": "Legend says she was a samurai's wife in Edo, the most beautiful woman in the province.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "words": [
+   {
+    "word": "Legend",
+    "start": 0.02,
+    "end": 0.3715384615384616
+   },
+   {
+    "word": "says",
+    "start": 0.3715384615384616,
+    "end": 0.5473076923076924
+   },
+   {
+    "word": "she",
+    "start": 0.5473076923076924,
+    "end": 0.7230769230769232
+   },
+   {
+    "word": "was",
+    "start": 0.7230769230769232,
+    "end": 0.898846153846154
+   },
+   {
+    "word": "a",
+    "start": 0.898846153846154,
+    "end": 1.0746153846153847
+   },
+   {
+    "word": "samurai's",
+    "start": 1.0746153846153847,
+    "end": 1.601923076923077
+   },
+   {
+    "word": "wife",
+    "start": 1.601923076923077,
+    "end": 1.9534615384615386
+   },
+   {
+    "word": "in",
+    "start": 1.9534615384615386,
+    "end": 2.1292307692307695
+   },
+   {
+    "word": "Edo",
+    "start": 2.1292307692307695,
+    "end": 2.480769230769231
+   },
+   {
+    "word": "the",
+    "start": 2.480769230769231,
+    "end": 2.9265384615384615
+   },
+   {
+    "word": "most",
+    "start": 2.9265384615384615,
+    "end": 3.1023076923076927
+   },
+   {
+    "word": "beautiful",
+    "start": 3.1023076923076927,
+    "end": 3.6296153846153847
+   },
+   {
+    "word": "woman",
+    "start": 3.6296153846153847,
+    "end": 3.9811538461538465
+   },
+   {
+    "word": "in",
+    "start": 3.9811538461538465,
+    "end": 4.156923076923077
+   },
+   {
+    "word": "the",
+    "start": 4.156923076923077,
+    "end": 4.332692307692308
+   },
+   {
+    "word": "province",
+    "start": 4.332692307692308,
+    "end": 4.86
+   }
+  ],
+  "file": "u_01.wav",
+  "anchor": 3.3,
+  "dur": 4.954354166666667
+ },
+ {
+  "text": "But her jealous husband slit her mouth ear to ear, and sneered:",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "words": [
+   {
+    "word": "But",
+    "start": 0.02,
+    "end": 0.21666666666666667
+   },
+   {
+    "word": "her",
+    "start": 0.21666666666666667,
+    "end": 0.4133333333333334
+   },
+   {
+    "word": "jealous",
+    "start": 0.4133333333333334,
+    "end": 0.8066666666666668
+   },
+   {
+    "word": "husband",
+    "start": 0.8066666666666668,
+    "end": 1.2000000000000002
+   },
+   {
+    "word": "slit",
+    "start": 1.2000000000000002,
+    "end": 1.3966666666666667
+   },
+   {
+    "word": "her",
+    "start": 1.3966666666666667,
+    "end": 1.5933333333333335
+   },
+   {
+    "word": "mouth",
+    "start": 1.5933333333333335,
+    "end": 1.79
+   },
+   {
+    "word": "ear",
+    "start": 1.79,
+    "end": 1.9866666666666668
+   },
+   {
+    "word": "to",
+    "start": 1.9866666666666668,
+    "end": 2.183333333333333
+   },
+   {
+    "word": "ear",
+    "start": 2.183333333333333,
+    "end": 2.6100000000000003
+   },
+   {
+    "word": "and",
+    "start": 2.6100000000000003,
+    "end": 2.806666666666667
+   },
+   {
+    "word": "sneered:",
+    "start": 2.806666666666667,
+    "end": 3.2
+   }
+  ],
+  "file": "u_02.wav",
+  "anchor": null,
+  "dur": 3.3033125
+ },
+ {
+  "text": "Who will call you beautiful now?",
+  "speaker": "husband",
+  "line_first": true,
+  "rep": 0,
+  "words": [
+   {
+    "word": "Who",
+    "start": 0.02,
+    "end": 0.3177213541666667
+   },
+   {
+    "word": "will",
+    "start": 0.3177213541666667,
+    "end": 0.6154427083333334
+   },
+   {
+    "word": "call",
+    "start": 0.6154427083333334,
+    "end": 0.9131640625
+   },
+   {
+    "word": "you",
+    "start": 0.9131640625,
+    "end": 1.2108854166666667
+   },
+   {
+    "word": "beautiful",
+    "start": 1.2108854166666667,
+    "end": 2.1040494791666666
+   },
+   {
+    "word": "now",
+    "start": 2.1040494791666666,
+    "end": 2.4017708333333334
+   }
+  ],
+  "dur": 2.751771,
+  "file": "u_03.wav",
+  "anchor": null
+ },
+ {
+  "text": "Others say a surgery went wrong, and the doctor's hair reeked of pomade.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "words": [
+   {
+    "word": "Others",
+    "start": 0.02,
+    "end": 0.376
+   },
+   {
+    "word": "say",
+    "start": 0.376,
+    "end": 0.5539999999999999
+   },
+   {
+    "word": "a",
+    "start": 0.5539999999999999,
+    "end": 0.732
+   },
+   {
+    "word": "surgery",
+    "start": 0.732,
+    "end": 1.2659999999999998
+   },
+   {
+    "word": "went",
+    "start": 1.2659999999999998,
+    "end": 1.444
+   },
+   {
+    "word": "wrong",
+    "start": 1.444,
+    "end": 1.6219999999999999
+   },
+   {
+    "word": "and",
+    "start": 1.6219999999999999,
+    "end": 1.97
+   },
+   {
+    "word": "the",
+    "start": 1.97,
+    "end": 2.148
+   },
+   {
+    "word": "doctor's",
+    "start": 2.148,
+    "end": 2.5039999999999996
+   },
+   {
+    "word": "hair",
+    "start": 2.5039999999999996,
+    "end": 2.6819999999999995
+   },
+   {
+    "word": "reeked",
+    "start": 2.6819999999999995,
+    "end": 3.0380000000000003
+   },
+   {
+    "word": "of",
+    "start": 3.0380000000000003,
+    "end": 3.216
+   },
+   {
+    "word": "pomade",
+    "start": 3.216,
+    "end": 3.75
+   }
+  ],
+  "file": "u_04.wav",
+  "anchor": null,
+  "dur": 3.8590416666666667
+ },
+ {
+  "text": "Either way, she hates that smell to this day.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "words": [
+   {
+    "word": "Either",
+    "start": 0.02,
+    "end": 0.44181818181818183
+   },
+   {
+    "word": "way",
+    "start": 0.44181818181818183,
+    "end": 0.6527272727272726
+   },
+   {
+    "word": "she",
+    "start": 0.6527272727272726,
+    "end": 0.8636363636363636
+   },
+   {
+    "word": "hates",
+    "start": 0.8636363636363636,
+    "end": 1.2854545454545452
+   },
+   {
+    "word": "that",
+    "start": 1.2854545454545452,
+    "end": 1.4963636363636363
+   },
+   {
+    "word": "smell",
+    "start": 1.4963636363636363,
+    "end": 1.7072727272727273
+   },
+   {
+    "word": "to",
+    "start": 1.7072727272727273,
+    "end": 1.9181818181818182
+   },
+   {
+    "word": "this",
+    "start": 1.9181818181818182,
+    "end": 2.129090909090909
+   },
+   {
+    "word": "day",
+    "start": 2.129090909090909,
+    "end": 2.34
+   }
+  ],
+  "file": "u_05.wav",
+  "anchor": null,
+  "dur": 2.4246666666666665
  },
  {
   "text": "Japan, 1979.",
@@ -62,131 +397,284 @@
     "end": 2.21
    }
   ],
-  "file": "u_01.wav",
-  "anchor": 3.0,
+  "file": "u_06.wav",
+  "anchor": null,
   "dur": 2.3130625
  },
  {
-  "text": "A Gifu paper printed her rumor, and schools sent children home in groups.",
+  "text": "In January, a Gifu paper printed her rumor.",
   "speaker": "narrator",
   "line_first": true,
   "rep": 0,
   "words": [
    {
-    "word": "A",
+    "word": "In",
     "start": 0.02,
-    "end": 0.22368421052631576
+    "end": 0.2064285714285714
+   },
+   {
+    "word": "January",
+    "start": 0.2064285714285714,
+    "end": 0.7657142857142857
+   },
+   {
+    "word": "a",
+    "start": 0.7657142857142857,
+    "end": 0.9521428571428572
    },
    {
     "word": "Gifu",
-    "start": 0.22368421052631576,
-    "end": 0.6310526315789474
+    "start": 0.9521428571428572,
+    "end": 1.325
    },
    {
     "word": "paper",
-    "start": 0.6310526315789474,
-    "end": 1.038421052631579
+    "start": 1.325,
+    "end": 1.697857142857143
    },
    {
     "word": "printed",
-    "start": 1.038421052631579,
-    "end": 1.4457894736842105
+    "start": 1.697857142857143,
+    "end": 2.0707142857142857
    },
    {
     "word": "her",
-    "start": 1.4457894736842105,
-    "end": 1.6494736842105262
+    "start": 2.0707142857142857,
+    "end": 2.257142857142857
    },
    {
     "word": "rumor",
-    "start": 1.6494736842105262,
-    "end": 2.246842105263158
-   },
-   {
-    "word": "and",
-    "start": 2.246842105263158,
-    "end": 2.4505263157894737
-   },
-   {
-    "word": "schools",
-    "start": 2.4505263157894737,
-    "end": 2.65421052631579
-   },
-   {
-    "word": "sent",
-    "start": 2.65421052631579,
-    "end": 2.8578947368421055
-   },
-   {
-    "word": "children",
-    "start": 2.8578947368421055,
-    "end": 3.2652631578947373
-   },
-   {
-    "word": "home",
-    "start": 3.2652631578947373,
-    "end": 3.672631578947369
-   },
-   {
-    "word": "in",
-    "start": 3.672631578947369,
-    "end": 3.8763157894736846
-   },
-   {
-    "word": "groups",
-    "start": 3.8763157894736846,
-    "end": 4.08
+    "start": 2.257142857142857,
+    "end": 2.63
    }
   ],
-  "file": "u_02.wav",
-  "anchor": 3.7,
-  "dur": 4.168604166666666
+  "file": "u_07.wav",
+  "anchor": null,
+  "dur": 2.7265625
  },
  {
-  "text": "Kenji laughed it off as kid stuff.",
+  "text": "Children whispered it at school, and in cram classes across the country.",
   "speaker": "narrator",
   "line_first": true,
   "rep": 0,
   "words": [
    {
-    "word": "Kenji",
+    "word": "Children",
     "start": 0.02,
-    "end": 0.45999999999999996
+    "end": 0.4255555555555555
    },
    {
-    "word": "laughed",
-    "start": 0.45999999999999996,
-    "end": 0.8999999999999999
+    "word": "whispered",
+    "start": 0.4255555555555555,
+    "end": 1.0338888888888889
    },
    {
     "word": "it",
-    "start": 0.8999999999999999,
-    "end": 1.12
+    "start": 1.0338888888888889,
+    "end": 1.2366666666666666
+   },
+   {
+    "word": "at",
+    "start": 1.2366666666666666,
+    "end": 1.4394444444444445
+   },
+   {
+    "word": "school",
+    "start": 1.4394444444444445,
+    "end": 1.812222222222222
+   },
+   {
+    "word": "and",
+    "start": 1.812222222222222,
+    "end": 2.0149999999999997
+   },
+   {
+    "word": "in",
+    "start": 2.0149999999999997,
+    "end": 2.2177777777777776
+   },
+   {
+    "word": "cram",
+    "start": 2.2177777777777776,
+    "end": 2.4205555555555556
+   },
+   {
+    "word": "classes",
+    "start": 2.4205555555555556,
+    "end": 2.826111111111111
+   },
+   {
+    "word": "across",
+    "start": 2.826111111111111,
+    "end": 3.2316666666666665
+   },
+   {
+    "word": "the",
+    "start": 3.2316666666666665,
+    "end": 3.434444444444444
+   },
+   {
+    "word": "country",
+    "start": 3.434444444444444,
+    "end": 3.84
+   }
+  ],
+  "file": "u_08.wav",
+  "anchor": null,
+  "dur": 3.950854166666667
+ },
+ {
+  "text": "Then summer break came, and the whispers faded.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "words": [
+   {
+    "word": "Then",
+    "start": 0.02,
+    "end": 0.23083333333333333
+   },
+   {
+    "word": "summer",
+    "start": 0.23083333333333333,
+    "end": 0.6525000000000001
+   },
+   {
+    "word": "break",
+    "start": 0.6525000000000001,
+    "end": 0.8633333333333334
+   },
+   {
+    "word": "came",
+    "start": 0.8633333333333334,
+    "end": 1.2850000000000001
+   },
+   {
+    "word": "and",
+    "start": 1.2850000000000001,
+    "end": 1.4958333333333336
+   },
+   {
+    "word": "the",
+    "start": 1.4958333333333336,
+    "end": 1.7066666666666668
+   },
+   {
+    "word": "whispers",
+    "start": 1.7066666666666668,
+    "end": 2.128333333333334
+   },
+   {
+    "word": "faded",
+    "start": 2.128333333333334,
+    "end": 2.5500000000000003
+   }
+  ],
+  "file": "u_09.wav",
+  "anchor": null,
+  "dur": 2.6540833333333333
+ },
+ {
+  "text": "But she never left.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "words": [
+   {
+    "word": "But",
+    "start": 0.02,
+    "end": 0.256
+   },
+   {
+    "word": "she",
+    "start": 0.256,
+    "end": 0.492
+   },
+   {
+    "word": "never",
+    "start": 0.492,
+    "end": 0.964
+   },
+   {
+    "word": "left",
+    "start": 0.964,
+    "end": 1.2
+   }
+  ],
+  "file": "u_10.wav",
+  "anchor": null,
+  "dur": 1.3387708333333332
+ },
+ {
+  "text": "That autumn, a salesman named Kenji laughed it off as kid stuff.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "words": [
+   {
+    "word": "That",
+    "start": 0.02,
+    "end": 0.2183333333333333
+   },
+   {
+    "word": "autumn",
+    "start": 0.2183333333333333,
+    "end": 0.615
+   },
+   {
+    "word": "a",
+    "start": 0.615,
+    "end": 0.8133333333333332
+   },
+   {
+    "word": "salesman",
+    "start": 0.8133333333333332,
+    "end": 1.4083333333333332
+   },
+   {
+    "word": "named",
+    "start": 1.4083333333333332,
+    "end": 1.805
+   },
+   {
+    "word": "Kenji",
+    "start": 1.805,
+    "end": 2.2016666666666667
+   },
+   {
+    "word": "laughed",
+    "start": 2.2016666666666667,
+    "end": 2.598333333333333
+   },
+   {
+    "word": "it",
+    "start": 2.598333333333333,
+    "end": 2.7966666666666664
    },
    {
     "word": "off",
-    "start": 1.12,
-    "end": 1.3399999999999999
+    "start": 2.7966666666666664,
+    "end": 2.995
    },
    {
     "word": "as",
-    "start": 1.3399999999999999,
-    "end": 1.56
+    "start": 2.995,
+    "end": 3.193333333333333
    },
    {
     "word": "kid",
-    "start": 1.56,
-    "end": 1.7799999999999998
+    "start": 3.193333333333333,
+    "end": 3.3916666666666666
    },
    {
     "word": "stuff",
-    "start": 1.7799999999999998,
-    "end": 2.0
+    "start": 3.3916666666666666,
+    "end": 3.59
    }
   ],
-  "file": "u_03.wav",
-  "anchor": 8.9,
-  "dur": 2.1175
+  "file": "u_11.wav",
+  "anchor": null,
+  "dur": 3.7146458333333334
  },
  {
   "text": "That night, he waited alone for the last train.",
@@ -197,52 +685,52 @@
    {
     "word": "That",
     "start": 0.02,
-    "end": 0.21499999999999997
+    "end": 0.2125
    },
    {
     "word": "night",
-    "start": 0.21499999999999997,
-    "end": 0.41
+    "start": 0.2125,
+    "end": 0.405
    },
    {
     "word": "he",
-    "start": 0.41,
-    "end": 0.605
+    "start": 0.405,
+    "end": 0.5975
    },
    {
     "word": "waited",
-    "start": 0.605,
-    "end": 0.995
+    "start": 0.5975,
+    "end": 0.9825
    },
    {
     "word": "alone",
-    "start": 0.995,
-    "end": 1.5799999999999998
+    "start": 0.9825,
+    "end": 1.56
    },
    {
     "word": "for",
-    "start": 1.5799999999999998,
-    "end": 1.775
+    "start": 1.56,
+    "end": 1.7525
    },
    {
     "word": "the",
-    "start": 1.775,
-    "end": 1.97
+    "start": 1.7525,
+    "end": 1.945
    },
    {
     "word": "last",
-    "start": 1.97,
-    "end": 2.1649999999999996
+    "start": 1.945,
+    "end": 2.1375
    },
    {
     "word": "train",
-    "start": 2.1649999999999996,
-    "end": 2.36
+    "start": 2.1375,
+    "end": 2.33
    }
   ],
-  "file": "u_04.wav",
-  "anchor": 14.0,
-  "dur": 2.45975
+  "file": "u_12.wav",
+  "anchor": null,
+  "dur": 2.4166041666666667
  },
  {
   "text": "Earlier, an old bar owner had warned him: if the woman comes, say pomade, three times.",
@@ -331,9 +819,80 @@
     "end": 4.7
    }
   ],
-  "file": "u_05.wav",
-  "anchor": 15.1,
+  "file": "u_13.wav",
+  "anchor": null,
   "dur": 4.7988333333333335
+ },
+ {
+  "text": "It was the doctor's smell, he said, and she still hates it.",
+  "speaker": "narrator",
+  "line_first": true,
+  "rep": 0,
+  "words": [
+   {
+    "word": "It",
+    "start": 0.02,
+    "end": 0.21142857142857138
+   },
+   {
+    "word": "was",
+    "start": 0.21142857142857138,
+    "end": 0.4028571428571428
+   },
+   {
+    "word": "the",
+    "start": 0.4028571428571428,
+    "end": 0.5942857142857142
+   },
+   {
+    "word": "doctor's",
+    "start": 0.5942857142857142,
+    "end": 0.9771428571428571
+   },
+   {
+    "word": "smell",
+    "start": 0.9771428571428571,
+    "end": 1.1685714285714284
+   },
+   {
+    "word": "he",
+    "start": 1.1685714285714284,
+    "end": 1.3599999999999999
+   },
+   {
+    "word": "said",
+    "start": 1.3599999999999999,
+    "end": 1.5514285714285712
+   },
+   {
+    "word": "and",
+    "start": 1.5514285714285712,
+    "end": 1.902857142857143
+   },
+   {
+    "word": "she",
+    "start": 1.902857142857143,
+    "end": 2.0942857142857143
+   },
+   {
+    "word": "still",
+    "start": 2.0942857142857143,
+    "end": 2.2857142857142856
+   },
+   {
+    "word": "hates",
+    "start": 2.2857142857142856,
+    "end": 2.6685714285714286
+   },
+   {
+    "word": "it",
+    "start": 2.6685714285714286,
+    "end": 2.86
+   }
+  ],
+  "file": "u_14.wav",
+  "anchor": null,
+  "dur": 2.9515208333333334
  },
  {
   "text": "Then a tall woman in a mask stepped out of the shadows.",
@@ -402,8 +961,8 @@
     "end": 2.65
    }
   ],
-  "file": "u_06.wav",
-  "anchor": 22.2,
+  "file": "u_15.wav",
+  "anchor": null,
   "dur": 2.7297291666666665
  },
  {
@@ -429,8 +988,8 @@
    }
   ],
   "dur": 0.922542,
-  "file": "u_07.wav",
-  "anchor": 26.0
+  "file": "u_16.wav",
+  "anchor": null
  },
  {
   "text": "Say no, and you die.",
@@ -464,8 +1023,8 @@
     "end": 1.43
    }
   ],
-  "file": "u_08.wav",
-  "anchor": 27.6,
+  "file": "u_17.wav",
+  "anchor": null,
   "dur": 1.5201666666666667
  },
  {
@@ -477,42 +1036,42 @@
    {
     "word": "Say",
     "start": 0.02,
-    "end": 0.26
+    "end": 0.2575
    },
    {
     "word": "yes",
-    "start": 0.26,
-    "end": 0.5
+    "start": 0.2575,
+    "end": 0.495
    },
    {
     "word": "and",
-    "start": 0.5,
-    "end": 0.74
+    "start": 0.495,
+    "end": 0.7324999999999999
    },
    {
     "word": "she",
-    "start": 0.74,
-    "end": 0.98
+    "start": 0.7324999999999999,
+    "end": 0.97
    },
    {
     "word": "lowers",
-    "start": 0.98,
-    "end": 1.46
+    "start": 0.97,
+    "end": 1.4449999999999998
    },
    {
     "word": "the",
-    "start": 1.46,
-    "end": 1.7
+    "start": 1.4449999999999998,
+    "end": 1.6824999999999999
    },
    {
     "word": "mask",
-    "start": 1.7,
-    "end": 1.94
+    "start": 1.6824999999999999,
+    "end": 1.92
    }
   ],
-  "file": "u_09.wav",
-  "anchor": 30.6,
-  "dur": 2.0460833333333333
+  "file": "u_18.wav",
+  "anchor": null,
+  "dur": 2.0167083333333333
  },
  {
   "text": "Even now?",
@@ -532,8 +1091,8 @@
    }
   ],
   "dur": 0.939271,
-  "file": "u_10.wav",
-  "anchor": 31.7
+  "file": "u_19.wav",
+  "anchor": null
  },
  {
   "text": "Say yes again, and she makes you match.",
@@ -582,8 +1141,8 @@
     "end": 1.98
    }
   ],
-  "file": "u_11.wav",
-  "anchor": 33.1,
+  "file": "u_20.wav",
+  "anchor": null,
   "dur": 2.078375
  },
  {
@@ -658,8 +1217,8 @@
     "end": 4.17
    }
   ],
-  "file": "u_12.wav",
-  "anchor": 34.4,
+  "file": "u_21.wav",
+  "anchor": null,
   "dur": 4.278291666666667
  },
  {
@@ -714,8 +1273,8 @@
     "end": 2.69
    }
   ],
-  "file": "u_13.wav",
-  "anchor": 41.2,
+  "file": "u_22.wav",
+  "anchor": null,
   "dur": 2.7879791666666667
  },
  {
@@ -727,52 +1286,52 @@
    {
     "word": "And",
     "start": 0.02,
-    "end": 0.22818181818181818
+    "end": 0.22909090909090907
    },
    {
     "word": "from",
-    "start": 0.22818181818181818,
-    "end": 0.4363636363636364
+    "start": 0.22909090909090907,
+    "end": 0.4381818181818182
    },
    {
     "word": "her",
-    "start": 0.4363636363636364,
-    "end": 0.6445454545454545
+    "start": 0.4381818181818182,
+    "end": 0.6472727272727272
    },
    {
     "word": "sleeve",
-    "start": 0.6445454545454545,
-    "end": 1.0609090909090908
+    "start": 0.6472727272727272,
+    "end": 1.0654545454545454
    },
    {
     "word": "a",
-    "start": 1.0609090909090908,
-    "end": 1.269090909090909
+    "start": 1.0654545454545454,
+    "end": 1.2745454545454544
    },
    {
     "word": "pair",
-    "start": 1.269090909090909,
-    "end": 1.4772727272727273
+    "start": 1.2745454545454544,
+    "end": 1.4836363636363634
    },
    {
     "word": "of",
-    "start": 1.4772727272727273,
-    "end": 1.6854545454545455
+    "start": 1.4836363636363634,
+    "end": 1.6927272727272726
    },
    {
     "word": "shears",
-    "start": 1.6854545454545455,
-    "end": 1.8936363636363638
+    "start": 1.6927272727272726,
+    "end": 1.9018181818181819
    },
    {
     "word": "gleamed",
-    "start": 1.8936363636363638,
-    "end": 2.31
+    "start": 1.9018181818181819,
+    "end": 2.32
    }
   ],
-  "file": "u_14.wav",
-  "anchor": 44.8,
-  "dur": 2.4050625
+  "file": "u_23.wav",
+  "anchor": null,
+  "dur": 2.422833333333333
  },
  {
   "text": "Cornered, he remembered the old man's voice.",
@@ -783,42 +1342,42 @@
    {
     "word": "Cornered",
     "start": 0.02,
-    "end": 0.5415384615384616
+    "end": 0.5484615384615386
    },
    {
     "word": "he",
-    "start": 0.5415384615384616,
-    "end": 0.7153846153846155
+    "start": 0.5484615384615386,
+    "end": 0.7246153846153847
    },
    {
     "word": "remembered",
-    "start": 0.7153846153846155,
-    "end": 1.410769230769231
+    "start": 0.7246153846153847,
+    "end": 1.4292307692307693
    },
    {
     "word": "the",
-    "start": 1.410769230769231,
-    "end": 1.5846153846153848
+    "start": 1.4292307692307693,
+    "end": 1.6053846153846154
    },
    {
     "word": "old",
-    "start": 1.5846153846153848,
-    "end": 1.7584615384615387
+    "start": 1.6053846153846154,
+    "end": 1.7815384615384617
    },
    {
     "word": "man's",
-    "start": 1.7584615384615387,
-    "end": 1.9323076923076925
+    "start": 1.7815384615384617,
+    "end": 1.9576923076923076
    },
    {
     "word": "voice",
-    "start": 1.9323076923076925,
-    "end": 2.2800000000000002
+    "start": 1.9576923076923076,
+    "end": 2.31
    }
   ],
-  "file": "u_15.wav",
-  "anchor": 48.3,
-  "dur": 2.36075
+  "file": "u_24.wav",
+  "anchor": null,
+  "dur": 2.3983958333333333
  },
  {
   "text": "Pomade.",
@@ -833,8 +1392,8 @@
    }
   ],
   "dur": 1.009333,
-  "file": "u_16.wav",
-  "anchor": 51.1
+  "file": "u_25.wav",
+  "anchor": null
  },
  {
   "text": "Pomade.",
@@ -849,7 +1408,7 @@
    }
   ],
   "dur": 1.084,
-  "file": "u_17.wav",
+  "file": "u_26.wav",
   "anchor": null
  },
  {
@@ -865,11 +1424,11 @@
    }
   ],
   "dur": 1.084,
-  "file": "u_18.wav",
+  "file": "u_27.wav",
   "anchor": null
  },
  {
-  "text": "She flinched, as if the word still hurt.",
+  "text": "She flinched, as if the doctor stood before her again.",
   "speaker": "narrator",
   "line_first": true,
   "rep": 0,
@@ -877,47 +1436,57 @@
    {
     "word": "She",
     "start": 0.02,
-    "end": 0.23777777777777775
+    "end": 0.20400000000000001
    },
    {
     "word": "flinched",
-    "start": 0.23777777777777775,
-    "end": 0.6733333333333333
+    "start": 0.20400000000000001,
+    "end": 0.5720000000000001
    },
    {
     "word": "as",
-    "start": 0.6733333333333333,
-    "end": 0.8911111111111111
+    "start": 0.5720000000000001,
+    "end": 0.7560000000000001
    },
    {
     "word": "if",
-    "start": 0.8911111111111111,
-    "end": 1.108888888888889
+    "start": 0.7560000000000001,
+    "end": 0.9400000000000001
    },
    {
     "word": "the",
-    "start": 1.108888888888889,
-    "end": 1.3266666666666667
+    "start": 0.9400000000000001,
+    "end": 1.124
    },
    {
-    "word": "word",
-    "start": 1.3266666666666667,
-    "end": 1.5444444444444445
+    "word": "doctor",
+    "start": 1.124,
+    "end": 1.4920000000000002
    },
    {
-    "word": "still",
-    "start": 1.5444444444444445,
-    "end": 1.7622222222222221
+    "word": "stood",
+    "start": 1.4920000000000002,
+    "end": 1.6760000000000002
    },
    {
-    "word": "hurt",
-    "start": 1.7622222222222221,
-    "end": 1.98
+    "word": "before",
+    "start": 1.6760000000000002,
+    "end": 2.228
+   },
+   {
+    "word": "her",
+    "start": 2.228,
+    "end": 2.4120000000000004
+   },
+   {
+    "word": "again",
+    "start": 2.4120000000000004,
+    "end": 2.7800000000000002
    }
   ],
-  "file": "u_19.wav",
-  "anchor": 52.7,
-  "dur": 2.1011041666666666
+  "file": "u_28.wav",
+  "anchor": null,
+  "dur": 2.8653958333333334
  },
  {
   "text": "He ran home, and his wife was humming in the kitchen.",
@@ -928,62 +1497,62 @@
    {
     "word": "He",
     "start": 0.02,
-    "end": 0.20466666666666666
+    "end": 0.21
    },
    {
     "word": "ran",
-    "start": 0.20466666666666666,
-    "end": 0.38933333333333336
+    "start": 0.21,
+    "end": 0.4
    },
    {
     "word": "home",
-    "start": 0.38933333333333336,
-    "end": 0.7586666666666667
+    "start": 0.4,
+    "end": 0.78
    },
    {
     "word": "and",
-    "start": 0.7586666666666667,
-    "end": 0.9433333333333334
+    "start": 0.78,
+    "end": 0.97
    },
    {
     "word": "his",
-    "start": 0.9433333333333334,
-    "end": 1.1280000000000001
+    "start": 0.97,
+    "end": 1.1600000000000001
    },
    {
     "word": "wife",
-    "start": 1.1280000000000001,
-    "end": 1.4973333333333334
+    "start": 1.1600000000000001,
+    "end": 1.54
    },
    {
     "word": "was",
-    "start": 1.4973333333333334,
-    "end": 1.682
+    "start": 1.54,
+    "end": 1.73
    },
    {
     "word": "humming",
-    "start": 1.682,
-    "end": 2.051333333333333
+    "start": 1.73,
+    "end": 2.11
    },
    {
     "word": "in",
-    "start": 2.051333333333333,
-    "end": 2.236
+    "start": 2.11,
+    "end": 2.3000000000000003
    },
    {
     "word": "the",
-    "start": 2.236,
-    "end": 2.420666666666667
+    "start": 2.3000000000000003,
+    "end": 2.49
    },
    {
     "word": "kitchen",
-    "start": 2.420666666666667,
-    "end": 2.79
+    "start": 2.49,
+    "end": 2.87
    }
   ],
-  "file": "u_20.wav",
-  "anchor": 56.8,
-  "dur": 2.8941458333333334
+  "file": "u_29.wav",
+  "anchor": null,
+  "dur": 2.97575
  },
  {
   "text": "Safe.",
@@ -997,8 +1566,8 @@
     "end": 0.56
    }
   ],
-  "file": "u_21.wav",
-  "anchor": 59.4,
+  "file": "u_30.wav",
+  "anchor": null,
   "dur": 0.6333541666666667
  },
  {
@@ -1038,8 +1607,8 @@
     "end": 1.3900000000000001
    }
   ],
-  "file": "u_22.wav",
-  "anchor": 60.8,
+  "file": "u_31.wav",
+  "anchor": null,
   "dur": 1.4989166666666667
  },
  {
@@ -1070,8 +1639,8 @@
    }
   ],
   "dur": 1.750583,
-  "file": "u_23.wav",
-  "anchor": 62.6
+  "file": "u_32.wav",
+  "anchor": null
  },
  {
   "text": "What would YOU answer?",
@@ -1082,27 +1651,27 @@
    {
     "word": "What",
     "start": 0.02,
-    "end": 0.226
+    "end": 0.232
    },
    {
     "word": "would",
-    "start": 0.226,
-    "end": 0.43200000000000005
+    "start": 0.232,
+    "end": 0.44400000000000006
    },
    {
     "word": "YOU",
-    "start": 0.43200000000000005,
-    "end": 0.638
+    "start": 0.44400000000000006,
+    "end": 0.656
    },
    {
     "word": "answer",
-    "start": 0.638,
-    "end": 1.05
+    "start": 0.656,
+    "end": 1.08
    }
   ],
-  "file": "u_24.wav",
-  "anchor": 64.8,
-  "dur": 1.1356041666666667
+  "file": "u_33.wav",
+  "anchor": null,
+  "dur": 1.1888958333333333
  },
  {
   "text": "Comment.",
@@ -1113,11 +1682,11 @@
    {
     "word": "Comment",
     "start": 0.02,
-    "end": 0.5700000000000001
+    "end": 0.54
    }
   ],
-  "file": "u_25.wav",
+  "file": "u_34.wav",
   "anchor": null,
-  "dur": 0.6852708333333334
+  "dur": 0.6873958333333333
  }
 ]

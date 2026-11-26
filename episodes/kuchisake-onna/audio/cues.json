@@ -1,22 +1,26 @@
 {
  "hook": 0.0,
  "rewind": 2.8,
- "story": 3.0,
- "rule": 16.78,
- "appear": 24.93,
- "am_i_pretty": 26.0,
- "even_now": 33.03,
- "run": 36.68,
- "lights_out": 42.64,
- "shears": 46.48,
+ "edo": 3.3,
+ "slit": 10.48,
+ "husband": 12.33,
+ "story": 23.17,
+ "kenji": 38.31,
+ "rule": 45.08,
+ "appear": 56.7,
+ "am_i_pretty": 57.08,
+ "even_now": 62.66,
+ "run": 66.31,
+ "lights_out": 72.27,
+ "shears": 75.71,
  "pomade": [
-  51.1,
-  52.31,
-  53.59
+  79.6,
+  80.81,
+  82.1
  ],
- "flinch_stinger_subdrop": 54.17,
- "home": 57.42,
- "music_cut": 61.53,
- "mom_reveal_stinger": 62.73,
- "whisper": 63.68
+ "flinch_stinger_subdrop": 82.68,
+ "home": 86.84,
+ "music_cut": 91.27,
+ "mom_reveal_stinger": 92.48,
+ "whisper": 93.43
 }

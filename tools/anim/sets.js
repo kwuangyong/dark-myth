@@ -1,4 +1,4 @@
-// sets.js - kuchisake-onna v3 backdrops (loaded after sakuga.js): scenes 'station-rain', 'underpass', 'izakaya', 'apartment-kitchen'.
+// sets.js - kuchisake-onna backdrops (loaded after sakuga.js): scenes 'station-rain', 'underpass', 'izakaya', 'apartment-kitchen' (v3) + 'edo-night', 'clinic', 'classroom-1979', 'gifu-street', 'schoolyard', 'school-gate' (v4).
 // Each scene = 5 parallax layers: bg (0.3) / far (0.65) / gr (1, ground + back wall) / [actors] / near (1, over actors, e.g. counter) / fg (1.5, occluders: pillars, noren).
 // Timeline config (all optional):  sets:{ 'station-rain':{ clock:[h,m], clockRate, fg:[{type:'pillar',x,w}] }, underpass:{ lamps:{n,x0,dx}, flickerLamps:[3,6], fg:[..] },
 //   izakaya:{ counter:{x0,x1}, fg:[{type:'noren',x,w,y}] }, 'apartment-kitchen':{ fg:[..] } }
@@ -34,6 +34,7 @@
       if (it.type === 'noren') { const g = $('g', {}, L.fg), w = it.w || 420, y = it.y === undefined ? 60 : it.y, n = it.n || 4, pw = w / n; $('rect', { x: it.x - 8, y: y - 14, width: w + 16, height: 16, fill: '#2a1a10' }, g); const strips = [];
         for (let i = 0; i < n; i++) { const sg = $('g', {}, g), px = it.x + i * pw, ln = it.len || 520; R(sg, px + 4, y, pw - 8, ln, '#1c2b52'); R(sg, px + 4, y, 10, ln, '#101a38', { opacity: 0.6 }); R(sg, px + 4, y + ln - 14, pw - 8, 14, '#101a38', { opacity: 0.7 }); TX(sg, px + pw / 2, y + ln * 0.5, Math.min(pw * 0.8, 120), '#e8e4d6', ['酒', 'の', 'み', '処'][i % 4], { opacity: 0.92 }); strips.push({ sg, px, ph: i * 1.3 + (it.x % 7), y }); }
         o.fgN.push({ k: 'noren', strips }); }
+      else if (it.type === 'shoji') { const g = $('g', {}, L.fg), w = it.w || 300, h = it.h || 3000, y0 = it.y === undefined ? -800 : it.y; if (it.paper !== 0) R(g, it.x, y0, w, h, '#e8d4a0', { opacity: it.paper === undefined ? 0.2 : it.paper }); for (let a = 0; a * 120 < h; a++) R(g, it.x, y0 + a * 120, w, 7, '#120a06'); const nc = Math.max(2, Math.round(w / 100)); for (let a = 0; a <= nc; a++) R(g, it.x + a * (w - 9) / nc, y0, 9, h, '#120a06'); o.fgN.push({ k: 'shoji' }); }
       else { const g = $('g', {}, L.fg), w = it.w || 150; R(g, it.x, -1200, w, 3600, col, {}); R(g, it.x, -1200, w * 0.22, 3600, '#ffffff', { opacity: 0.05 }); R(g, it.x + w * 0.78, -1200, w * 0.22, 3600, '#000', { opacity: 0.35 }); if (it.base !== false) R(g, it.x - 6, 1060, w + 12, 40, '#000', { opacity: 0.35 }); o.fgN.push({ k: 'pillar' }); }
     }
   }
@@ -181,7 +182,123 @@
     function glowFill(e, col) { let g = e.__g; if (!g) { const id = gid('stK'); g = e.__g = $('radialGradient', { id }, C.defs); [[0, 0.5], [0.6, 0.16], [1, 0]].forEach(([o2, a]) => $('stop', { offset: o2, 'stop-color': col, 'stop-opacity': a }, g)); g.__id = id; } Array.from(g.children).forEach((s) => s.setAttribute('stop-color', col)); return `url(#${g.__id})`; }
     return o;
   }
-  const BUILD = { 'station-rain': buildStation, underpass: buildUnderpass, izakaya: buildIzakaya, 'apartment-kitchen': buildKitchen };
+  // ----------------------------------------------------------------------------------------------- v4 (ep kuchisake-onna Edo + 1979): edo-night, clinic, classroom-1979, gifu-street, schoolyard, school-gate
+  // Tracks: lantFlick (0..1, default 1) lantern flutter; lampSwing (clinic round lamp, default 1); lightFlick (classroom tubes). Config: sets:{ 'edo-night':{fg:[{type:'shoji',x,w,paper}]}, classroom-1979:{...} }
+  function lantern(g, x, y, s, col, o) {   // paper lantern: returns {sw, glow}
+    const sw = $('g', {}, g); $('line', { x1: x, y1: y - 120, x2: x, y2: y - 36 * s, stroke: '#150c08', 'stroke-width': 3 }, sw);
+    const glow = E(sw, x, y, 150 * s, 170 * s, rad(col, [[0, 0.6], [0.5, 0.2], [1, 0]]));
+    E(sw, x, y, 34 * s, 46 * s, '#c8281c'); E(sw, x - 8 * s, y - 8 * s, 12 * s, 26 * s, '#ff8a60', { opacity: 0.45 }); for (const k of [-24, -12, 0, 12, 24]) R(sw, x - 33 * s, y + k * s, 66 * s, 2.4, '#5a0e10', { opacity: 0.6 });
+    R(sw, x - 16 * s, y - 50 * s, 32 * s, 8 * s, '#1a0e08'); R(sw, x - 16 * s, y + 42 * s, 32 * s, 8 * s, '#1a0e08'); return { sw, glow, x, y0: y - 120, ph: (x % 17) * 0.37 };
+  }
+  function buildEdo(cfg) {
+    const L = mkLayers('edo-night'), o = { key: 'edo-night', lan: [], mist: [] }, r = mulberry(21);
+    R(L.bg, X0, -1600, X1 - X0, 2900, lin([[0, '#04050e'], [0.5, '#12132a'], [1, '#2a2038']]));
+    for (let i = 0; i < 90; i++) E(L.bg, X0 + r() * (X1 - X0), -200 + r() * 700, 1.2 + r() * 1.6, 1.2 + r() * 1.6, '#e8ecff', { opacity: 0.2 + 0.6 * r() });
+    E(L.bg, 1500, 250, 330, 330, rad('#d8e0ff', [[0, 0.3], [0.5, 0.1], [1, 0]])); E(L.bg, 1500, 250, 92, 92, '#f0f2ff'); E(L.bg, 1470, 232, 92, 92, '#f0f2ff', { opacity: 0 }); E(L.bg, 1522, 270, 24, 20, '#c8cce6', { opacity: 0.5 });
+    const roofs = $('g', { style: 'filter:blur(2px)' }, L.bg); for (let x = X0; x < X1; x += 260 + r() * 140) { const h = 120 + r() * 140; PG(roofs, [[x, 760], [x + 40, 760 - h], [x + 360, 760 - h], [x + 400, 760]], '#0a0a16'); R(roofs, x + 40, 760 - h, 320, 14, '#171828'); }
+    // far: two rows of machiya + street lanterns + mansion gate
+    R(L.far, X0, 560, X1 - X0, 480, '#0c0a14', { opacity: 0.75 });
+    for (let x = -1400; x < 2900; x += 330) { if (r() < 0.2) continue; const h = 300 + r() * 120; R(L.far, x, 780 - h, 300, h + 240, '#15101c'); PG(L.far, [[x - 30, 790 - h], [x + 150, 700 - h], [x + 330, 790 - h]], '#0b0912'); R(L.far, x - 30, 786 - h, 360, 8, '#2a2036');
+      for (let k = 0; k < 6; k++) R(L.far, x + 30 + k * 40, 800 - h + 110, 5, 150, '#2a1c14'); R(L.far, x + 20, 800 - h + 110, 250, 150, '#e8a860', { opacity: 0.22 + 0.2 * r() }); for (let k = 0; k < 6; k++) R(L.far, x + 20 + k * 42, 800 - h + 110, 3, 150, '#1a1008', { opacity: 0.8 }); R(L.far, x + 20, 800 - h + 190, 250, 3, '#1a1008', { opacity: 0.8 }); }
+    for (let x = -1300; x < 2800; x += 210) { const lan = lantern(L.far, x + (x % 3) * 20, 640 + (x % 5) * 8, 0.62, '#ff7a3a'); o.lan.push(lan); }
+    const gate = $('g', {}, L.far); R(gate, -330, 540, 70, 520, '#0a0710'); R(gate, 150, 540, 70, 520, '#0a0710'); R(gate, -380, 520, 650, 50, '#0e0a14'); PG(gate, [[-460, 520], [-280, 430], [200, 430], [380, 520]], '#07050c'); R(gate, -260, 600, 410, 460, '#14101a'); R(gate, -90, 600, 6, 460, '#07050c'); for (let k = 0; k < 8; k++) R(gate, -260 + k * 51, 640, 3, 400, '#07050c', { opacity: 0.7 }); E(gate, -60, 980, 360, 36, rad('#ff8a40', [[0, 0.28], [1, 0]]));
+    for (const gx of [-300, 190]) o.lan.push(lantern(gate, gx, 640, 0.9, '#ff7a3a'));
+    for (let i = 0; i < 4; i++) o.mist.push({ e: E(L.far, -600 + i * 1000, 960, 900, 90, rad('#a8a8d0', [[0, 0.22], [1, 0]])), x: -600 + i * 1000, ph: i * 1.3 });
+    // gr: shoji wall + eaves + posts + engawa
+    R(L.gr, X0, 940, X1 - X0, 700, lin([[0, '#1c1410'], [1, '#0a0806']])); R(L.gr, X0, 1004, X1 - X0, 6, '#05030a');
+    const wood = pattern(gid('pt'), 220, 60, (p) => { R(p, 0, 0, 220, 60, '#4a3022'); R(p, 0, 0, 220, 3, '#1a0e08'); R(p, 90, 0, 3, 60, '#1a0e08'); R(p, 0, 20, 220, 1.5, '#5e3e2a', { opacity: 0.7 }); R(p, 0, 42, 220, 1.5, '#5e3e2a', { opacity: 0.5 }); });
+    R(L.gr, 560, 1010, X1 - 560, 700, wood); R(L.gr, 560, 1010, X1 - 560, 700, lin([[0, '#000', 0.15], [1, '#000', 0.7]])); R(L.gr, 560, 1004, X1 - 560, 12, '#6a4a30'); R(L.gr, 560, 1016, X1 - 560, 6, '#000', { opacity: 0.4 });
+    for (const [x0, x1] of [[560, 640]]) { R(L.gr, x0, 1010, x1 - x0, 90, '#322c34'); R(L.gr, x0, 1010, x1 - x0, 6, '#5a5260'); }
+    E(L.gr, -300, 1120, 900, 50, rad('#ff8a40', [[0, 0.3], [1, 0]]));
+    const wall = $('g', {}, L.gr); R(wall, 640, 330, 1500, 680, '#1a120e'); R(wall, 640, 330, 1500, 24, '#07050a'); R(wall, 640, 990, 1500, 20, '#07050a');
+    const panels = []; for (let k = 0; k < 6; k++) { const px = 700 + k * 230, pg = $('g', {}, wall), lit = [0.55, 0.9, 0.75, 0.4, 0.8, 0.6][k]; R(pg, px, 372, 214, 610, '#e8d4a0', { opacity: lit }); E(pg, px + 107, 700, 190, 330, rad('#ffc070', [[0, 0.5], [1, 0]])); for (let a = 0; a < 5; a++) R(pg, px, 372 + a * 122, 214, 5, '#2a1a10'); for (let a = 0; a < 3; a++) R(pg, px + a * 107, 372, 5, 610, '#2a1a10'); R(pg, px - 5, 366, 224, 12, '#1a0e08'); R(pg, px - 5, 976, 224, 12, '#1a0e08'); panels.push(pg); }
+    o.shoji = panels;
+    R(L.gr, 640, 330, 12, 700, '#120a06'); for (const px of [1000, 1460, 1920]) { R(L.gr, px, 200, 56, 840, '#24160e'); R(L.gr, px, 200, 12, 840, '#fff', { opacity: 0.04 }); R(L.gr, px + 44, 200, 12, 840, '#000', { opacity: 0.4 }); }
+    R(L.gr, X0 + 1800, 190, 3900, 70, '#07050a'); PG(L.gr, [[560, 260], [2300, 260], [2500, 190], [560, 190]], '#07050a'); R(L.gr, 560, 255, 1900, 8, '#2a1a10');
+    for (const gx of [800, 1280, 1740]) o.lan.push(lantern(L.gr, gx, 380, 1.0, '#ff7a3a'));
+    // near: low rail + paper-lantern floor lamp glow; fg: occluders
+    E(L.near, 1200, 1100, 900, 50, rad('#ffb870', [[0, 0.22], [1, 0]]));
+    fgItems(L, cfg, [], '#0d0804', o);
+    o.upd = (t, tr) => { const fk = tr('lantFlick', 1), wind = tr('wind', 1); o.lan.forEach((l, i) => { l.sw.setAttribute('transform', `rotate(${f2((2.4 + 1.2 * Math.sin(t * 0.5 + i)) * wind * Math.sin(t * 1.3 + l.ph * 3))} ${l.x} ${l.y0})`); l.glow.setAttribute('opacity', f2(clamp(1 - fk * 0.18 * (hash(Math.floor(t * 14) + i * 7.7) > 0.8 ? 1 : 0.2) - fk * 0.05 * Math.sin(t * 9 + i)))); });
+      o.mist.forEach((m) => { m.e.setAttribute('cx', f2(m.x + 80 * Math.sin(t * 0.12 + m.ph))); m.e.setAttribute('opacity', f2(0.7 + 0.3 * Math.sin(t * 0.2 + m.ph))); });
+      o.shoji.forEach((p, i) => p.setAttribute('opacity', f2(1 - fk * 0.1 * (hash(Math.floor(t * 12) * 1.3 + i) > 0.85 ? 1 : 0)))); };
+    return o;
+  }
+  function buildClinic(cfg) {
+    const L = mkLayers('clinic'), o = { key: 'clinic' }, r = mulberry(31);
+    R(L.bg, X0, -1600, X1 - X0, 3200, lin([[0, '#050306'], [1, '#150c0c']]));
+    R(L.far, X0, 200, X1 - X0, 820, lin([[0, '#1c1210'], [1, '#0e0806']])); for (let x = -1400; x < 2900; x += 140) R(L.far, x, 200, 5, 820, '#07040a', { opacity: 0.7 });
+    // medicine chest (kusuri-dansu): grid of small drawers
+    const ch = $('g', {}, L.far); R(ch, 80, 380, 620, 560, '#3a2416'); for (let a = 0; a < 6; a++) for (let b = 0; b < 8; b++) { R(ch, 94 + b * 74, 394 + a * 88, 66, 78, '#4a301c'); R(ch, 118 + b * 74, 418 + a * 88, 18, 6, '#c8a050'); R(ch, 94 + b * 74, 394 + a * 88, 66, 5, '#000', { opacity: 0.4 }); } R(ch, 80, 380, 620, 560, '#000', { opacity: 0.4 });
+    // shelf with jars + scrolls
+    R(L.far, 860, 520, 520, 14, '#4a2e1a'); R(L.far, 860, 700, 520, 14, '#4a2e1a'); for (const [x, y, c] of [[880, 520, '#7a4a2a'], [930, 520, '#cfc8b0'], [996, 520, '#6a7a58'], [1066, 520, '#7a4a2a'], [1130, 520, '#c8c0a8'], [1200, 520, '#4a5a68'], [900, 700, '#a8a090'], [980, 700, '#7a4a2a'], [1060, 700, '#6a7a58'], [1150, 700, '#c8c0a8'], [1260, 700, '#7a4a2a']]) { const h = 60 + (x % 5) * 8; E(L.far, x + 24, y - h / 2, 28, h / 2, c, { opacity: 0.85 }); R(L.far, x + 12, y - h - 8, 24, 10, '#1a0e08'); }
+    const win = $('g', {}, L.far); E(win, 1640, 520, 190, 190, '#0a1226'); E(win, 1640, 520, 190, 190, 'none', { stroke: '#2a1a10', 'stroke-width': 16, fill: 'none' }); E(win, 1700, 480, 60, 60, '#e8eaff', { opacity: 0.8 }); E(win, 1640, 520, 260, 260, rad('#a8b8ff', [[0, 0.22], [1, 0]])); R(win, 1630, 330, 12, 380, '#2a1a10'); R(win, 1450, 514, 380, 12, '#2a1a10');
+    // gr: tatami floor, futon, round surgical lamp, oil lamp
+    R(L.gr, X0, 1000, X1 - X0, 900, pattern(gid('pt'), 200, 100, (p) => { R(p, 0, 0, 200, 100, '#5a5a3a'); R(p, 0, 0, 200, 4, '#1a1a0e'); R(p, 100, 0, 3, 100, '#1a1a0e', { opacity: 0.8 }); for (let k = 0; k < 6; k++) R(p, 0, 14 + k * 14, 200, 1.5, '#7a7a52', { opacity: 0.4 }); })); R(L.gr, X0, 1000, X1 - X0, 900, lin([[0, '#000', 0.25], [1, '#000', 0.75]])); R(L.gr, X0, 996, X1 - X0, 8, '#0a0604');
+    R(L.gr, -260, 1036, 700, 70, '#2a2a3c'); R(L.gr, -260, 1036, 700, 12, '#c8c8d8', { opacity: 0.55 }); R(L.gr, -260, 1096, 700, 14, '#000', { opacity: 0.4 }); R(L.gr, -240, 1010, 160, 30, '#d8d4c8'); E(L.gr, 100, 1100, 520, 26, '#000', { opacity: 0.3 });
+    o.cone = PG(L.gr, [[-20, 330], [220, 330], [520, 1040], [-320, 1040]], lin([[0, '#fff0c8', 0.5], [1, '#fff0c8', 0.05]]));
+    o.pool = E(L.gr, 100, 1060, 420, 54, rad('#fff0c8', [[0, 0.6], [1, 0]])); o.wallg = E(L.gr, 100, 640, 640, 420, rad('#ffd890', [[0, 0.22], [1, 0]]));
+    o.lamp = $('g', {}, L.gr); $('line', { x1: 100, y1: -200, x2: 100, y2: 250, stroke: '#0a0604', 'stroke-width': 5 }, o.lamp); E(o.lamp, 100, 310, 170, 70, '#2a2018'); E(o.lamp, 100, 316, 160, 62, '#ffe6a8'); E(o.lamp, 100, 322, 112, 34, '#fffbe8'); R(o.lamp, 76, 244, 48, 40, '#1a1008'); o.lampGlow = E(o.lamp, 100, 360, 360, 220, rad('#ffd890', [[0, 0.7], [0.5, 0.2], [1, 0]]));
+    const an = $('g', {}, L.gr); R(an, 1180, 880, 120, 130, '#cbb890', { opacity: 0.35 }); R(an, 1176, 872, 128, 12, '#2a1a10'); R(an, 1176, 1002, 128, 12, '#2a1a10'); o.oil = E(an, 1240, 940, 160, 160, rad('#ff9a40', [[0, 0.55], [1, 0]])); E(an, 1240, 950, 16, 28, '#ffc060');
+    // near: low tray table with jar (pomade) + silhouettes of instruments (empty here; props add jar)
+    R(L.near, 900, 1060, 540, 22, '#2e1c10'); R(L.near, 920, 1080, 18, 90, '#1a0e08'); R(L.near, 1400, 1080, 18, 90, '#1a0e08'); R(L.near, 900, 1060, 540, 4, '#7a5430', { opacity: 0.8 });
+    fgItems(L, cfg, [{ type: 'pillar', x: -430, w: 120 }], '#0a0604', o);
+    o.upd = (t, tr) => { const sw = tr('lampSwing', 1), a = 3.2 * sw * Math.sin(t * 1.15); o.lamp.setAttribute('transform', `rotate(${f2(a)} 100 -200)`); const fl = 1 - 0.12 * (hash(Math.floor(t * 13) * 1.9) > 0.8 ? 1 : 0) - 0.04 * Math.sin(t * 8); o.lampGlow.setAttribute('opacity', f2(fl)); o.cone.setAttribute('opacity', f2(fl)); o.pool.setAttribute('opacity', f2(fl)); o.oil.setAttribute('opacity', f2(0.8 + 0.2 * Math.sin(t * 11) * Math.sin(t * 3.7))); };
+    return o;
+  }
+  function buildClassroom(cfg) {
+    const L = mkLayers('classroom-1979'), o = { key: 'classroom-1979', lamps: [] }, r = mulberry(41);
+    R(L.bg, X0, -1600, X1 - X0, 3200, '#0a0e0c');
+    R(L.far, X0, 150, X1 - X0, 880, lin([[0, '#5a6a5c'], [1, '#3a4a40']])); R(L.far, X0, 150, X1 - X0, 880, '#04080a', { opacity: 0.45 });
+    for (let x = -1400; x < 2900; x += 130) R(L.far, x, 150, 3, 880, '#2a342c', { opacity: 0.6 }); R(L.far, X0, 700, X1 - X0, 10, '#1c241e'); R(L.far, X0, 300, X1 - X0, 8, '#1c241e');
+    // blackboard + chalk scribbles + calendar + clock
+    R(L.far, 480, 360, 760, 330, '#1c2a24'); R(L.far, 468, 348, 784, 14, '#6a4a2c'); R(L.far, 468, 688, 784, 14, '#6a4a2c'); for (let k = 0; k < 7; k++) R(L.far, 520 + (k * 83) % 600, 400 + k * 38, 120 + (k * 53) % 260, 4, '#d8d8cc', { opacity: 0.55 }); for (let k = 0; k < 5; k++) TX(L.far, 560 + k * 130, 450 + (k % 2) * 90, 60, '#d8d8cc', ['口', '女', '赤', '耳', '怖'][k], { opacity: 0.4 }); R(L.far, 560, 650, 400, 8, '#e8e8e0', { opacity: 0.5 });
+    const ck = $('g', {}, L.far); E(ck, 1330, 400, 52, 52, '#e8e4d4'); E(ck, 1330, 400, 52, 52, 'none', { stroke: '#2a2a2a', 'stroke-width': 6, fill: 'none' }); $('line', { x1: 1330, y1: 400, x2: 1330, y2: 366, stroke: '#14161e', 'stroke-width': 4 }, ck); $('line', { x1: 1330, y1: 400, x2: 1354, y2: 410, stroke: '#14161e', 'stroke-width': 4 }, ck);
+    const win = $('g', {}, L.far); for (let k = 0; k < 3; k++) { const wx = 1480 + k * 260; R(win, wx, 320, 230, 380, lin([[0, '#0a1020'], [1, '#1c2a46']])); R(win, wx, 320, 230, 380, 'none', { stroke: '#7a8a80', 'stroke-width': 8, fill: 'none' }); R(win, wx + 112, 320, 6, 380, '#7a8a80'); R(win, wx, 500, 230, 6, '#7a8a80'); }
+    // door to the dark corridor (left)
+    const dr = $('g', {}, L.gr); R(dr, -520, 240, 340, 780, '#020304'); E(dr, -350, 640, 120, 200, rad('#a8f0c8', [[0, 0.1], [1, 0]])); R(dr, -540, 230, 28, 800, '#7a8a80'); R(dr, -190, 230, 28, 800, '#7a8a80'); R(dr, -540, 222, 378, 28, '#7a8a80'); R(dr, -420, 120, 140, 70, '#0a2a18'); TX(dr, -350, 170, 38, '#7affb0', '非常口', {}); E(dr, -350, 150, 140, 70, rad('#3aff8a', [[0, 0.3], [1, 0]]));
+    // floor + desks rows
+    R(L.gr, X0, 1000, X1 - X0, 900, pattern(gid('pt'), 180, 70, (p) => { R(p, 0, 0, 180, 70, '#5a3e26'); R(p, 0, 0, 180, 3, '#1a0e08'); R(p, 90, 0, 3, 70, '#1a0e08', { opacity: 0.8 }); })); R(L.gr, X0, 1000, X1 - X0, 900, lin([[0, '#000', 0.15], [1, '#000', 0.7]])); R(L.gr, X0, 996, X1 - X0, 8, '#0a0604');
+    for (const [x, y, s] of [[120, 940, 0.9], [520, 940, 0.9], [920, 940, 0.9], [1320, 940, 0.9], [1720, 940, 0.9], [320, 900, 0.78], [720, 900, 0.78], [1120, 900, 0.78], [1520, 900, 0.78]]) { const d = $('g', { transform: `translate(${x} ${y}) scale(${s})` }, L.gr); R(d, 0, 0, 220, 16, '#8a6a42'); R(d, 0, 0, 220, 5, '#c8a470', { opacity: 0.6 }); R(d, 12, 16, 8, 90, '#1a1410'); R(d, 200, 16, 8, 90, '#1a1410'); R(d, 20, 70, 180, 8, '#1a1410', { opacity: 0.6 }); R(d, 50, 60, 110, 70, '#2a1c12', { opacity: 0.0 }); R(d, 40, -78, 140, 10, '#8a6a42'); R(d, 40, -78, 8, 84, '#1a1410'); R(d, 172, -78, 8, 84, '#1a1410'); R(d, 30, 106, 160, 8, '#000', { opacity: 0.0 }); }
+    // fluorescent tubes (flicker via lightFlick)
+    for (let i = 0; i < 4; i++) { const x = 0 + i * 520, g = $('g', {}, L.gr); R(g, x - 4, 150, 8, 70, '#10161f'); R(g, x - 110, 214, 220, 18, '#2a3240'); const tube = R(g, x - 98, 220, 196, 8, '#e8f4ff'); const cone = PG(g, [[x - 98, 228], [x + 98, 228], [x + 360, 960], [x - 360, 960]], lin([[0, '#c8ecff', 0.26], [1, '#c8ecff', 0.0]])); const pool = E(g, x, 1000, 380, 40, rad('#c8ecff', [[0, 0.4], [1, 0]])); o.lamps.push({ tube, cone, pool, i }); }
+    // near: front desk with the newspaper (insert prop can be added in the timeline)
+    R(L.near, 1200, 1000, 700, 26, '#8a6a42'); R(L.near, 1200, 1000, 700, 8, '#d8b480', { opacity: 0.6 }); R(L.near, 1230, 1026, 16, 220, '#1a1410'); R(L.near, 1860, 1026, 16, 220, '#1a1410'); R(L.near, 1200, 1026, 700, 6, '#000', { opacity: 0.4 });
+    fgItems(L, cfg, [], '#0a0e0c', o);
+    o.upd = (t, tr) => { const fl = tr('lightFlick', 1); o.lamps.forEach((l, i) => { const bad = i === 1 ? 1 : i === 3 ? 0.5 : 0.08; const v = clamp(1 - fl * bad * (hash(Math.floor(t * 22) * 1.7 + i * 9.1) > 0.8 ? 0.85 : 0) - fl * bad * 0.06 * Math.sin(t * 95 + i)); l.cone.setAttribute('opacity', f2(v)); l.pool.setAttribute('opacity', f2(v)); l.tube.setAttribute('opacity', f2(0.3 + 0.7 * v)); }); };
+    return o;
+  }
+  function buildExterior(mode) {   // 'gifu-street' (dusk shopping street), 'schoolyard' (afternoon yard), 'school-gate' (empty summer gate, orange sun)
+    return (cfg) => {
+      const key = mode, L = mkLayers(key), o = { key, sway: [] }, r = mulberry(51 + mode.length), SUM = mode === 'school-gate';
+      const sky = SUM ? [[0, '#6a3a22'], [0.5, '#e08a3a'], [1, '#f6c068']] : mode === 'gifu-street' ? [[0, '#1a1830'], [0.45, '#7a4a58'], [1, '#e89a58']] : [[0, '#2a3a5a'], [0.5, '#8a8aa0'], [1, '#e8b890']];
+      R(L.bg, X0, -1600, X1 - X0, 2700, lin(sky)); E(L.bg, 1200, 780, SUM ? 150 : 100, SUM ? 150 : 100, SUM ? '#fff0c0' : '#ffd0a0', { opacity: 0.9 }); E(L.bg, 1200, 780, 700, 500, rad(SUM ? '#ffd890' : '#ffb070', [[0, 0.5], [1, 0]]));
+      const hz = $('g', { style: 'filter:blur(2px)' }, L.bg); for (let x = X0; x < X1; x += 100 + r() * 100) { const h = 90 + r() * 260; R(hz, x, 960 - h, 80 + r() * 100, h, SUM ? '#2a1a14' : '#1c1a2a'); }
+      if (mode === 'gifu-street') {
+        for (let x = -1400; x < 2900; x += 360) { const h = 300 + (x % 7) * 20, g = $('g', {}, L.far); R(g, x, 980 - h, 340, h, '#241c26'); R(g, x, 980 - h, 340, 14, '#0e0a12'); for (let a = 0; a < 2; a++) for (let b = 0; b < 3; b++) R(g, x + 24 + b * 100, 980 - h + 40 + a * 90, 70, 56, r() < 0.5 ? '#ffd890' : '#10101c', { opacity: 0.9 }); R(g, x + 20, 900, 300, 80, '#e8dcc0', { opacity: 0.85 }); TX(g, x + 170, 955, 54, '#2a1a14', ['薬', '食堂', '酒', '本', '喫茶'][Math.abs(Math.round(x / 360)) % 5], {}); R(g, x + 20, 900, 300, 80, '#000', { opacity: 0.25 }); }
+        for (let x = -1200; x < 2900; x += 640) { R(L.gr, x, 300, 18, 720, '#120e14'); R(L.gr, x - 90, 340, 200, 8, '#120e14'); for (const dy of [0, 36]) $('path', { d: `M${x - 90} ${344 + dy} Q${x + 270} ${380 + dy} ${x + 550} ${344 + dy}`, stroke: '#140f16', 'stroke-width': 2.5, fill: 'none' }, L.gr); }
+        const vm = $('g', {}, L.gr); R(vm, 1500, 780, 150, 230, '#d8d8e0'); R(vm, 1512, 794, 126, 120, '#a8e0ff', { opacity: 0.9 }); E(vm, 1575, 880, 260, 220, rad('#a8e0ff', [[0, 0.3], [1, 0]]));
+      } else if (mode === 'schoolyard') {
+        const sb = $('g', {}, L.far); R(sb, -1000, 380, 2900, 620, '#8a8070'); R(sb, -1000, 380, 2900, 620, '#1a1226', { opacity: 0.35 }); R(sb, -1000, 360, 2900, 28, '#4a4234'); for (let a = 0; a < 3; a++) for (let b = 0; b < 16; b++) { R(sb, -940 + b * 180, 430 + a * 180, 110, 120, '#1a2236'); R(sb, -940 + b * 180, 430 + a * 180, 110, 120, 'none', { stroke: '#c8c0a8', 'stroke-width': 5, fill: 'none' }); R(sb, -886 + b * 180, 430 + a * 180, 4, 120, '#c8c0a8'); if ((a * 7 + b) % 5 === 0) R(sb, -934 + b * 180, 436 + a * 180, 98, 108, '#ffd890', { opacity: 0.4 }); }
+        for (let x = -1200; x < 2900; x += 28) R(L.gr, x, 870, 3, 140, '#20202a'); R(L.gr, X0, 870, X1 - X0, 4, '#20202a'); R(L.gr, X0, 930, X1 - X0, 4, '#20202a');
+        const tr = $('g', {}, L.gr); R(tr, 1700, 350, 36, 660, '#1a1210'); E(tr, 1718, 330, 260, 200, '#1c241a'); E(tr, 1640, 400, 160, 120, '#222c1e'); o.sway.push(tr);
+      } else {
+        R(L.far, X0, 780, X1 - X0, 240, '#2a1c14', { opacity: 0.9 }); const tr = $('g', {}, L.far); R(tr, 1500, 260, 44, 760, '#1a100c'); E(tr, 1522, 250, 340, 240, '#24301a'); E(tr, 1380, 330, 200, 140, '#2c3a20'); E(tr, 1660, 330, 190, 150, '#2c3a20'); o.sway.push(tr);
+        for (let x = -1200; x < 2900; x += 38) R(L.gr, x, 840, 4, 170, '#1a1a22'); R(L.gr, X0, 840, X1 - X0, 5, '#1a1a22');
+        for (const px of [120, 660]) { R(L.gr, px, 560, 90, 450, '#8a8478'); R(L.gr, px, 560, 90, 450, '#000', { opacity: 0.25 }); R(L.gr, px - 10, 540, 110, 30, '#6a645a'); R(L.gr, px + 70, 560, 20, 450, '#000', { opacity: 0.3 }); }
+        R(L.gr, 210, 640, 450, 10, '#2a2a30'); R(L.gr, 210, 880, 450, 10, '#2a2a30'); for (let k = 0; k < 14; k++) R(L.gr, 224 + k * 32, 640, 6, 250, '#2a2a30'); for (let k = 0; k < 4; k++) E(L.gr, 436 + k * 4, 770 + k * 8, 18, 12, 'none', { stroke: '#8a8478', 'stroke-width': 4, fill: 'none' });
+        TX(L.gr, 100, 1040, 40, '#000', '', {});
+      }
+      R(L.gr, X0, 1000, X1 - X0, 900, lin(SUM ? [[0, '#6a5a44'], [1, '#2a2218']] : mode === 'gifu-street' ? [[0, '#2a2630'], [1, '#0e0c12']] : [[0, '#7a6a52'], [1, '#2a2218']])); R(L.gr, X0, 996, X1 - X0, 8, '#0a0808', { opacity: 0.6 });
+      if (mode === 'gifu-street') for (let x = -1400; x < 2900; x += 160) R(L.gr, x, 1210, 90, 12, '#d8d4c0', { opacity: 0.35 });
+      E(L.gr, 900, 1080, 800, 60, rad(SUM ? '#ffd890' : '#ffb070', [[0, 0.25], [1, 0]]));
+      o.dust = [0, 1, 2, 3, 4, 5].map((i) => ({ e: E(L.fg, 200 + i * 300, 900, 4, 4, SUM ? '#ffe8b0' : '#e8d8c0', { opacity: 0.5 }), x: 200 + i * 300, ph: i * 0.43 }));
+      fgItems(L, cfg, [], '#0a0808', o);
+      o.upd = (t, tr) => { o.sway.forEach((g) => g.setAttribute('transform', `rotate(${f2(0.7 * Math.sin(t * 0.8))} 1520 900)`)); o.dust.forEach((d) => { const q = (t * 0.12 + d.ph) % 1; d.e.setAttribute('cx', f2(d.x + 120 * Math.sin(q * 6.28 + d.ph * 5))); d.e.setAttribute('cy', f2(1000 - q * 460)); d.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * 0.55)); }); };
+      return o;
+    };
+  }
+  const BUILD = { 'station-rain': buildStation, underpass: buildUnderpass, izakaya: buildIzakaya, 'apartment-kitchen': buildKitchen, 'edo-night': buildEdo, clinic: buildClinic, 'classroom-1979': buildClassroom, 'gifu-street': buildExterior('gifu-street'), schoolyard: buildExterior('schoolyard'), 'school-gate': buildExterior('school-gate') };
   G.SETS = {
     init(ctx) { C = ctx; SET = {}; },
     build() { const cfg = C.TL.sets || {}; for (const k in BUILD) { const s = BUILD[k](cfg[k] || {}); s.ev = normEv(C.TL.lightsOut || []); SET[k] = s; } },
