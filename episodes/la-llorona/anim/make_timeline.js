@@ -188,7 +188,7 @@ tl.props.push({ type: 'shape', x: 0, y: 0, scale: 1, z: 0.6, scene: CA, vis: [[5
 tl.props.push({ type: 'shape', x: 0, y: 0, scale: 1, z: 0.3, scene: RC, vis: [[31.4, 32.8]], shapes: [...[[820, 944], [880, 950]].map(([x, y]) => ({ k: 'ell', cx: x, cy: y - 24, rx: 12, ry: 30, fill: '#cfe0f4', op: 0.4, track: 'wf2', txTrack: 'ros', txK: 2 })), ...[[820, 944], [880, 950]].map(([x, y]) => ({ k: 'ell', cx: x, cy: y - 62, rx: 8, ry: 9, fill: '#cfe0f4', op: 0.4, track: 'wf2' })), { k: 'glow', cx: 850, cy: 930, r: 160, color: '#cfe0ff', op: 0.3, track: 'wf2' }] });
 // grandmother's three fingers on the wall (shadow) (insert #33)
 const FING = (x, tr) => [{ k: 'poly', pts: [[x - 26, 1100], [x + 26, 1100], [x + 20, 760], [x - 20, 760]], fill: '#3a2012', syTrack: tr, pivot: [x, 1100], sxTrack: tr }, { k: 'ell', cx: x, cy: 770, rx: 24, ry: 32, fill: '#3a2012', syTrack: tr, pivot: [x, 1100], sxTrack: tr }];
-prop(WRM, [[53.13, 55.2]], [{ k: 'poly', pts: R(-300, 300, 1700, 1500), fill: '#2a1a0e' }, { k: 'glow', cx: 560, cy: 900, r: 700, color: '#ffb050', op: 0.35, flick: 0.4 }, ...Array.from({ length: 9 }, (_, i) => ({ k: 'ell', cx: 100 + ((i * 211) % 900), cy: 500 + ((i * 173) % 900), rx: 90 + (i % 3) * 40, ry: 60 + (i % 4) * 30, fill: i % 2 ? '#4a2c18' : '#8a5a34', op: 0.14 })),
+prop(WRM, [[53.13, 53.13]], [{ k: 'poly', pts: R(-300, 300, 1700, 1500), fill: '#2a1a0e' }, { k: 'glow', cx: 560, cy: 900, r: 700, color: '#ffb050', op: 0.35, flick: 0.4 }, ...Array.from({ length: 9 }, (_, i) => ({ k: 'ell', cx: 100 + ((i * 211) % 900), cy: 500 + ((i * 173) % 900), rx: 90 + (i % 3) * 40, ry: 60 + (i % 4) * 30, fill: i % 2 ? '#4a2c18' : '#8a5a34', op: 0.14 })),
   { k: 'poly', pts: [[160, 1500], [220, 1160], [920, 1160], [960, 1500]], fill: '#3a2012', op: 0.55 }, { k: 'poly', pts: [[240, 1180], [900, 1180], [880, 1100], [260, 1100]], fill: '#2a180c' },
   ...FING(360, 'hold3').map((s) => Object.assign({}, s, { op: 1 })), ...FING(480, 'hold2'), ...FING(600, 'hold'), { k: 'poly', pts: [[300, 1100], [720, 1100], [740, 1300], [280, 1300]], fill: '#3a2012' }, { k: 'poly', pts: [[310, 1100], [440, 1100], [420, 1300], [296, 1300]], fill: '#5a381c', op: 0.5 }]);
 // sweat drop for ecu eye (cab) and mouth-vapour breath (inserted as props in the cab scene)
@@ -209,8 +209,8 @@ tl.actors = {
   gua: { kind: 'guard', x: 900, y: GY, scale: 0.75, flip: -1, z: 3, scenes: [TN], rim: '#ffb870', rimPx: 4 },
   rid1: { kind: 'rider', x: 1100, y: GY, scale: 0.55, flip: 1, z: 3, scenes: [TN], rim: '#cfd8e8', rimPx: 4 }, rid2: { kind: 'rider', x: 1300, y: GY, scale: 0.5, flip: 1, z: 3, scenes: [TN], rim: '#cfd8e8', rimPx: 4 },
 };
-tl.actors.mat.vis = [[45.95, 48.2], [50.4, 53.13], [59.2, 60.7], [66.3, 69.0 + 0.5], [69.5, 77.9], [80.2, 91.4], [96.0, 97.7], [99.79, DUR]];
-tl.actors.lloB.vis = [[24.95, 29.92], [31.4, 32.8]]; tl.actors.abu.vis = [[50.4, 52.2], [55.2, 56.65]];
+tl.actors.mat.vis = [[45.95, 48.2], [50.4, 55.2], [59.2, 60.7], [66.3, 69.0 + 0.5], [69.5, 77.9], [80.2, 91.4], [96.0, 97.7], [99.79, DUR]];
+tl.actors.lloB.vis = [[24.95, 29.92], [31.4, 32.8]]; tl.actors.abu.vis = [[50.4, 52.2], [53.13, 56.65]];
 tl.actors.nob.vis = [[24.95, 29.92]]; tl.actors.rid1.vis = [[22.6, 25.0]]; tl.actors.rid2.vis = [[22.6, 25.0]]; tl.actors.gua.vis = [[0, 0.01]];
 tl.actors.f1.vis = [[40.5, 42.5]]; tl.actors.f2.vis = [[40.5, 42.5]]; tl.actors.f3.vis = [[40.5, 42.5]];
 tl.actors.llo.vis = [[0, 3.83], [3.83, 22.6], [20.5, 22.0], [22.6, 24.0], [24.95, 28.1], [29.92, 31.4], [34.2, 40.5], [44.2, 45.95], [60.7, 62.4], [64.1, 66.3], [70.8, 72.3], [87.2, 96.0], [107.59, DUR]];
@@ -261,6 +261,8 @@ A('mat', 'smirk-laugh', ST[29], ST[30], LP(700, 700, 1300, 1.1, -1));
 A('mat', 'smirk', ST[30] - 0.0, ST[31], LP(700, 700, 1300, 1.1, -1));
 A('mat', 'smile-fade', ST[31], ST[32], { x: [780, 780], y: [GY, GY], scale: 0.85, flip: -1, cap: 0 });
 A('abu', 'grip-wrist', ST[31], ST[32], { x: [330, 330], y: [GY, GY], scale: 0.85, flip: 1 });
+A('abu', 'grip-wrist', ST[33], ST[34], { x: [330, 330], y: [GY, GY], scale: 0.85, flip: 1 });
+A('mat', 'fear', ST[33], ST[34], { x: [780, 780], y: [GY, GY], scale: 0.85, flip: -1, cap: 0 });
 A('abu', 'wag-finger', ST[34], ST[35], { x: [900, 900], y: [GY, GY], scale: 0.9, flip: -1 });
 A('mat', 'smirk', ST[36], ST[37], LP(700, 700, 1300, 1.1, -1));
 A('llo', 'idle-sway', ST[37], ST[38], LP(-200, -200, 985, 0.5, 1, { alpha: [0.6, 0.7] }));
@@ -326,7 +328,7 @@ S(ST[29], 'cu', { scene: CAB, actor: 'mat', fill: 0.6, dy: -60, push: 1.14, pan:
 S(ST[30], 'insert', { cx: 560, cy: 1000, zoom: 1.4, push: 1.2, pan: [-40, 10], hand: 0.9 });                                                                                 // 30 radio dial, static
 S(ST[31], 'wide', { scene: CA, cx: 540, cy: 800, zoom: 1.15, push: 1.14, pan: [20, 12] });                                                                                    // 31 memory: grandmother grips his wrist
 S(ST[32], 'insert', { scene: WRM, cx: 540, cy: 900, zoom: 1.7, push: 1.22, pan: [-24, -8] });                                                                                // 32 her old eyes, candle
-S(ST[33], 'ecu', { cx: 560, cy: 1050, zoom: 1.2, push: 1.2, pan: [30, -30] });                                                                                                // 33 three fingers (shadow on adobe)
+S(ST[33], 'cu', { scene: CA, cx: 640, cy: 700, zoom: 1.5, push: 1.12, pan: [20, -10] });                                                                                                // 33 three fingers (shadow on adobe)
 S(ST[34], 'low', { scene: CA, cx: 800, cy: 640, zoom: 1.2, ground: 0.9, push: 1.1, pan: [40, 0] });                                                                         // 34 through the window: far river, small white shape
 S(ST[35], 'ecu', { scene: WRM, cx: 520, cy: 920, zoom: 1.5, push: 1.2, pan: [20, -12] });                                                                                    // 35 lips whisper, candle leans
 S(ST[36], 'cu', { scene: CAB, actor: 'mat', fill: 0.62, dy: -70, push: 1.14, pan: [20, 10], dutch: -2, dutchTo: 1 });                                                       // 36 smirk; faint white in the mirror
@@ -335,7 +337,7 @@ S(ST[38], 'insert', { scene: RC, cx: 584, cy: 1020, zoom: 2.4, push: 1.1, pan: [
 S(ST[39], 'wide', { scene: RC, cx: 260, cy: 830, zoom: 0.9, push: 1.14, pan: [-40, -8], dutch: 3, dutchTo: 1 });                                                            // 39 far across the water she weeps; rings
 S(ST[40], 'cu', { scene: CAB, actor: 'mat', fill: 0.6, dy: -60, push: 1.16, pan: [-18, 10], hand: 0.8 });                                                                    // 40 smile dies, radio lowered
 S(ST[41], 'insert', { scene: CAB, cx: 540, cy: 1060, zoom: 1.25, push: 1.2, pan: [20, 10], hand: 1.2 });                                                                     // 41 dash dies
-S(ST[42], 'ecu', { scene: CAB, actor: 'mat', at: 'eye', zoom: 4.2, push: 1.26, dutch: 4, dutchTo: 2, hand: 1.0 });                                                          // 42 eyes widen, a whisper calls his name
+S(ST[42], 'ecu', { scene: CAB, actor: 'mat', at: 'eye', zoom: 6.0, push: 1.2, dutch: 4, dutchTo: 2, hand: 1.0 });                                                          // 42 eyes widen, a whisper calls his name
 S(ST[43], 'low', { scene: RC, actor: 'llo', dx: 220, zoom: 1.0, ground: 0.9, push: 1.12, dutch: 5, dutchTo: 2, hand: 1.0, ...whip(1, 0.2) });                              // 43 closer, half her body on the water
 S(ST[44], 'insert', { scene: RD, cx: 540, cy: 1000, zoom: 1.1, push: 1.16, pan: [20, 90] });                                                                                  // 44 wet footprints appear
 S(ST[45], 'wide', { scene: CAB, cx: 440, cy: 760, zoom: 1.2, push: 1.14, pan: [-40, 20], hand: 0.8 });                                                                      // 45 through the fogged glass, prints at his door
@@ -375,7 +377,6 @@ FX('ripple', ST[43], { x: -90, y: 1010, dur: 1.6, r: 420, color: '#cfe6ff' });
 FX('dust', ST[28], { x: 560, y: 1060, n: 10, r: 60 }); FX('dust', ST[37], { x: 560, y: 1060, n: 8, r: 60 });
 FX('dust', ST[38] + 0.2, { x: 590, y: 1050, n: 14, r: 70 });
 FX('glint', ST[19] + 0.3, { actor: 'llo', at: 'eye', color: '#ffd8a0', r: 70, dur: 0.6 });
-FX('glint', ST[63] + 0.15, { actor: 'llo', at: 'eye', color: '#cfe6ff', r: 80, dur: 0.7 });
 // escalation
 SH(68.16, 0.4, 3); FL(68.16, 0.08, 0.4, '#ffd890');
 SH(ST[47], 0.5, 2); FL(CUES.fainter ? 81.75 : 81.7, 0.1, 0.55, '#ffd08a'); tl.glitch.push([81.72, 81.86]);

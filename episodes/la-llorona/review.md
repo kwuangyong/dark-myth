@@ -20,3 +20,7 @@ Llorona: hơi giống Sadako. Sửa: (1) thêm khăn voan ren trắng mờ (velo
 ## Cổng 3 · Bản dựng v1 (115.9 s): ĐẠT, gửi người dùng (kèm lỗi nhỏ)
 64 cảnh · 64% cận · −14.0 LUFS · 14.5 MB · 180-RULE OK. Hook bóng trắng trên sông + chữ slam, 1509 Tenochtitlan, plaza thuộc địa, Mateo, dấu chân ướt, slow-mo + crash, lộ mặt sau rèm + CTA đều đạt. Không trẻ con, không máu.
 Nhỏ (vòng sau nếu cần): (1) khung "Never answer her" (bà ngoại) quá tối/nhòe; (2) khung "His name" gần như trống; (3) flash chữ thập che mặt Llorona đầu #63; (4) cụm phụ đề "NOT TURN AND HE" ngắt xấu; (5) Llorona ở PHẢI cú lửng (ngược quy ước, chấp nhận).
+
+## Cổng 3 · Bản dựng v2: ĐẠT
+4 lỗi v1 đã sửa (bà ngoại sáng rõ, ecu mắt Mateo ở "His name", bỏ flare #63, phụ đề theo cụm nghĩa). 115.9 s · −14.0 LUFS · 64 cảnh · 13.9 MB.
+Nhỏ còn lại: đèn lồng giấy đỏ kiểu Nhật ở plaza thuộc địa (sót từ asset Kuchisake); vài chỗ xuống dòng phụ đề sát cụm.

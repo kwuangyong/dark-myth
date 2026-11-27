@@ -34,6 +34,26 @@ while i<len(ev):
             ev[i+1]=merge(a,b); i+=1; continue
     res.append(a); i+=1
 out=hdr+res
+# regroup cues into meaning phrases (never cut mid-clause): flatten to words, re-chunk by phrase list
+PHR="""IN 1509|TEN YEARS BEFORE|CORTÉS LANDED|TENOCHTITLAN HEARD|A WOMAN WEEPING|IN THE NIGHT|OH MY CHILDREN|SHE CRIED|WHERE SHALL I TAKE YOU|THE FLORENTINE CODEX RECORDS IT|AS THE SIXTH OMEN|OF THE EMPIRE'S FALL|SOME SCHOLARS LINK HER|TO THE GODDESS CIHUACOATL|THEN THE SPANISH CAME|AND THE STORY CHANGED|LEGEND SAYS|SHE LOVED A NOBLEMAN|WHO ABANDONED HER|GRIEF TOOK HER MIND|AND SHE LOST HER CHILDREN|BESIDE THE RIVER|NOW SHE MUST WALK THE WATER|FOREVER SEARCHING|NINETEENTH-CENTURY TELLERS|CALLED HER LUISA|OR ROSALÍA|EVERYWHERE|THE CRY IS THE SAME:|AY MIS HIJOS|TODAY IN A RIVER VILLAGE|A DRIVER NAMED MATEO|LAUGHED AT THE OLD WARNINGS|HIS GRANDMOTHER|HAD MADE HIM SWEAR|NEVER ANSWER HER|NEVER FOLLOW HER|AND NEVER TURN AROUND|THEY SAY|THE FAINTER SHE SOUNDS|THE CLOSER SHE STANDS|MATEO ONLY SMILED|AND DROVE HOME|ALONG THE DARK RIVER ROAD|THEN FAR ACROSS THE WATER|A WOMAN BEGAN TO WEEP|HIS ENGINE DIED|THE CRY CALLED A NAME|HIS NAME|WET FOOTPRINTS CREPT|ACROSS THE ROAD|TOWARD HIS DOOR|THE CRY GREW FAINTER|FAINTER|FAINTER|AND MATEO FINALLY UNDERSTOOD|FAINTER MEANT CLOSER|HE STOPPED BREATHING|HE DID NOT TURN|AND HE DID NOT ANSWER|SOMETHING COLD AND WHITE|SLID PAST HIS SHOULDER|THEN DISSOLVED|THE CRY FADED|INTO THE RIVER|AND MATEO LIVED|HE REACHED HIS HOUSE|AND EVERYTHING WAS QUIET|SAFE|THEN FROM THE CEILING|WATER BEGAN TO DRIP|BEHIND THE CURTAIN|SHE LIFTED HER HEAD|DÓNDE ESTÁN""".split('|')
+def nw(t): return re.sub(r"[^A-Z0-9ÉÍÓÁÚÑ'-]",'',re.sub(r'\{[^}]*\}','',t).upper())
+PH=[[nw(w) for w in p.split()] for p in PHR]
+PH.sort(key=len,reverse=True)
+def fmt(x): h=int(x//3600); m=int(x%3600//60); return '%d:%02d:%05.2f'%(h,m,x%60)
+hd2=[l for l in out if not l.startswith('Dialogue:')]; W=[]
+for l in out:
+    if not l.startswith('Dialogue:'): continue
+    pr=l.split(',',9); a=ts(pr[1]); b=ts(pr[2]); tg=pr[9].split('}',1)[0]+'}'; tk=pr[9].split('}',1)[1].replace('\\\\N',' ').split()
+    n=len(tk)
+    for k,t in enumerate(tk): W.append((a+(b-a)*k/n, a+(b-a)*(k+1)/n, t, tg, l))
+i=0; res2=[]
+while i<len(W):
+    L=1
+    for ph in PH:
+        if [nw(W[i+k][2]) for k in range(min(len(ph),len(W)-i))]==ph: L=len(ph); break
+    g=W[i:i+L]; pr=g[0][4].split(',',9); pr[1]=fmt(g[0][0]); pr[2]=fmt(g[-1][1]); pr[9]=g[0][3]+' '.join(x[2] for x in g)+'\n'
+    res2.append(','.join(pr)); i+=L
+out=hd2+res2
 # width check with the real fallback font (Inter Bold): break into 2 lines when wider than 90% of the frame (incl. 104% pop overshoot)
 from PIL import ImageFont
 FT=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf',80)
@@ -45,7 +65,7 @@ for l in out:
         if wid(plain_t)>0.9*1080:
             ws=txt.split(' '); best=None
             for k in range(1,len(ws)):
-                a=re.sub(r'\{[^}]*\}','',' '.join(ws[:k])); b=re.sub(r'\{[^}]*\}','',' '.join(ws[k:])); m=max(wid(a),wid(b))
+                a=re.sub(r'\{[^}]*\}','',' '.join(ws[:k])); b=re.sub(r'\{[^}]*\}','',' '.join(ws[k:])); m=max(wid(a),wid(b))+(400 if ws[k-1].strip('{}').upper().split('}')[-1] in ('A','THE','WHO','AND','TO','OF','HIS','HER','IN','OR','THEN','AS','FROM','HE','SHE') else 0)+(300 if len(ws[k:])==1 and len(b)<=4 else 0)
                 if best is None or m<best[0]: best=(m,k)
             k=best[1]; txt=' '.join(ws[:k])+'\\\\N'+' '.join(ws[k:]); pr[9]=tag+'}'+txt+'\n'; l=','.join(pr); nfix+=1
     fixed.append(l)

@@ -1,6 +1,6 @@
 # QC · la-llorona
 
-- Video: `preview/la-llorona.mp4` 1080x1920, 30 fps, 115.93 s, 14.5 MB (H.264 ~0.9 Mbps, đạt < 15 MB). Bản chất lượng cao: `preview/la-llorona-hq.mp4` 26.7 MB (crf 23, maxrate 4M).
+- Video: `preview/la-llorona.mp4` 1080x1920, 30 fps, 115.93 s, 13.9 MB (H.264 ~0.9 Mbps, đạt < 15 MB). Bản chất lượng cao: `preview/la-llorona-hq.mp4` 26.8 MB (crf 23, maxrate 4M).
 - Audio: `audio/mix-test.mp3` (người dùng đã nghe), tích hợp -14.0 LUFS (đo trên mp4 cuối). Khớp thời lượng với audio (video 115.93 s / mix 115.99 s).
 - Số cảnh: 64 (đúng SHOT LIST). Dài nhất #64 3.59 s (hold cuối), còn lại <= 2.7 s; trung bình 1.81 s; ngắn nhất 0.93 s (#3).
 - Cận (cu/ecu/insert): 41/64 = 64%. Không có hai cảnh liền cùng loại.
@@ -18,3 +18,10 @@
 - Nhân vật phụ (bà ngoại, quý tộc, lính, kỵ binh) là silhouette; mắt/môi/bàn tay inset vẽ bằng shape vector đơn giản.
 - Nền casa-adobe ở cú lửng hơi trắng-xanh (tint lạnh dày); có thể giảm `cold` nếu Boss thấy mặt Mateo mất chi tiết.
 - Rig llorona sửa theo Cổng 2c (voan ren mờ, tóc gợn sóng, cổ cao ren, tay áo bó, ống tay mảnh): `preview/rigs-sheet.png`. Thêm action `lean-close`, `reach-fall`.
+
+## Sửa v2 (Cổng 3 lỗi nhỏ), audio giữ nguyên
+- #33 (53.13 s, "Never answer her"): bỏ insert ba-ngón tối; nay cảnh adobe sáng nến, bà ngoại (silhouette) nắm cổ tay Mateo, mặt Mateo rõ.
+- #42 (69.5 s): ecu mắt Mateo zoom 6.0; #43 giữ Llorona lớn hơn trên nước (giữ nguyên).
+- #63 (110.3 s): bỏ glint/flare chữ thập; mặt Llorona lộ ngay.
+- Phụ đề: `build.sh` thêm bước gom cụm theo nghĩa (danh sách phrase): "HE DID NOT TURN" / "AND HE DID NOT ANSWER", "GRIEF TOOK HER MIND", "THE CRY IS THE SAME:", ...; wrap 2 dòng tránh ngắt sau a/the/and. Còn vài chỗ xuống dòng gần (vd. "WHO ABANDONED / HER", "THEN FROM / THE CEILING") nhưng không cắt cụm.
+- Sheet `preview/la-llorona-sheet.jpg` nay 12 khung: #31, #33 (x2), #42 (x2), #43, #52 ("HE DID NOT TURN"), #63 (x3), 2 khung phụ đề.
