@@ -1363,25 +1363,29 @@
     const DR = BUN ? rgb(228, 216, 192) : rgb(226, 234, 242), DRD = BUN ? rgb(176, 162, 138) : rgb(142, 166, 190), DRW = rgb(110, 142, 172), DRL = BUN ? rgb(250, 242, 224) : rgb(246, 250, 255);
     const SKIN = BUN ? rgb(224, 192, 166) : rgb(158, 180, 192), SKIND = BUN ? rgb(184, 146, 122) : rgb(104, 128, 144), SKINL = BUN ? rgb(240, 214, 190) : rgb(196, 216, 226), ALG = rgb(30, 58, 52), ALGL = rgb(58, 96, 80);
     const HAIR = rgb(9, 11, 17), HAIRL = BUN ? rgb(58, 44, 52) : rgb(44, 62, 84), SOCK = rgb(8, 12, 20), TEAR = rgb(206, 236, 250), REB = rgb(34, 56, 70), REBD = rgb(22, 38, 50);
+    // wavy(): subdivide a polygon and add a slow side-to-side wave (wet wavy hair, not straight). lace(): scalloped hem points.
+    const wavy = (pts, amp, ph) => { const o = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; for (let k = 0; k < 4; k++) { const u = k / 4, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u; o.push([x + amp * Math.sin(y * 0.052 + ph) * Math.min(1, Math.hypot(b[0] - a[0], b[1] - a[1]) / 40), y]); } } return o; };
+    const scallop = (x0, x1, y, n, d) => { const o = []; for (let i = 0; i <= n * 2; i++) o.push([x0 + (x1 - x0) * i / (n * 2), y + (i % 2 ? d : 0)]); return o; };
+    const LACE = rgb(240, 246, 252);
     rig.aura = $('ellipse', { cx: 0, cy: -350, rx: 250, ry: 480, fill: 'url(#gLloAura)', opacity: 0.5 }, lift);
     const body = joint(lift, 0, -380); rig.body = body; const B = body.c;
     // long hair behind the body (ghost) / nape hair (bun)
     const hairB = joint(B, 0, -588); rig.hairB = hairB; const HB = hairB.c;
     if (!BUN) {
-      poly(HB, [[-58, -690], [58, -690], [78, -600], [84, -470], [86, -330], [74, -230], [58, -150], [44, -196], [30, -120], [14, -186], [-2, -110], [-18, -190], [-34, -126], [-46, -200], [-62, -150], [-78, -240], [-90, -340], [-86, -470], [-78, -600]], HAIR);
-      for (const x of [-58, -30, 4, 36, 62]) poly(HB, [[x - 3, -640], [x + 3, -640], [x + 8, -240], [x - 2, -240]], HAIRL, { opacity: 0.5 });
+      poly(HB, wavy([[-58, -690], [58, -690], [78, -600], [84, -470], [86, -330], [74, -230], [58, -150], [44, -196], [30, -120], [14, -186], [-2, -110], [-18, -190], [-34, -126], [-46, -200], [-62, -150], [-78, -240], [-90, -340], [-86, -470], [-78, -600]], 7, 0.4), HAIR);
+      for (const x of [-58, -30, 4, 36, 62]) poly(HB, wavy([[x - 3, -640], [x + 3, -640], [x + 8, -240], [x - 2, -240]], 6, x * 0.1), HAIRL, { opacity: 0.5 });
     } else poly(HB, [[-40, -640], [40, -640], [30, -560], [-30, -560]], HAIR);
     // far arm (behind dress)
     const arm = (sx, sy, parent, col, far) => {
-      const up = joint(parent, sx, sy); limb(up.c, [sx, sy], [sx, sy + 128], 26, 19, col);
-      const fo = joint(up.c, sx, sy + 128); limb(fo.c, [sx, sy + 128], [sx, sy + 270], 19, 14, col);
-      // long bell sleeve (tattered hem) over the upper arm + half of the forearm
-      poly(up.c, [[sx - 22, sy - 6], [sx + 22, sy - 6], [sx + 24, sy + 124], [sx - 24, sy + 124]], far ? DRD : DR); poly(up.c, [[sx - 22, sy - 6], [sx - 6, sy - 6], [sx - 8, sy + 124], [sx - 24, sy + 124]], DRD, { opacity: 0.4 });
-      poly(fo.c, [[sx - 24, sy + 118], [sx + 24, sy + 118], [sx + 40, sy + 196], [sx + 24, sy + 188], [sx + 14, sy + 214], [sx + 2, sy + 190], [sx - 10, sy + 220], [sx - 22, sy + 190], [sx - 40, sy + 200]], far ? DRD : DR);
-      poly(fo.c, [[sx - 24, sy + 118], [sx - 6, sy + 118], [sx - 18, sy + 196], [sx - 40, sy + 200]], DRW, { opacity: 0.35 });
-      limb(fo.c, [sx, sy + 270], [sx, sy + 296], 13, 12, col);
-      ell(fo.c, sx, sy + 304, 12, 15, col);
-      for (const dx of [-8, -2.5, 3, 8]) poly(fo.c, [[sx + dx - 2.2, sy + 310], [sx + dx + 2.2, sy + 310], [sx + dx * 1.35 + 1, sy + 362 - Math.abs(dx)], [sx + dx * 1.35 - 1, sy + 362 - Math.abs(dx)]], col);
+      const up = joint(parent, sx, sy); limb(up.c, [sx, sy], [sx, sy + 128], 19, 14, col);
+      const fo = joint(up.c, sx, sy + 128); limb(fo.c, [sx, sy + 128], [sx, sy + 270], 14, 10, col);
+      // long fitted sleeve (shoulder -> wrist), lace cuff at the wrist
+      poly(up.c, [[sx - 14, sy - 6], [sx + 14, sy - 6], [sx + 12, sy + 126], [sx - 12, sy + 126]], far ? DRD : DR); poly(up.c, [[sx - 14, sy - 6], [sx - 4, sy - 6], [sx - 5, sy + 126], [sx - 12, sy + 126]], DRD, { opacity: 0.4 });
+      poly(fo.c, [[sx - 12, sy + 120], [sx + 12, sy + 120], [sx + 9, sy + 262], [sx - 9, sy + 262]], far ? DRD : DR); poly(fo.c, [[sx - 12, sy + 120], [sx - 4, sy + 120], [sx - 5, sy + 262], [sx - 9, sy + 262]], DRW, { opacity: 0.35 });
+      poly(fo.c, [[sx - 11, sy + 252], [sx + 11, sy + 252]].concat(scallop(sx + 13, sx - 13, sy + 266, 4, 9)), LACE, { opacity: far ? 0.55 : 0.8 });
+      limb(fo.c, [sx, sy + 270], [sx, sy + 296], 9, 8, col);
+      ell(fo.c, sx, sy + 304, 9, 13, col);
+      for (const dx of [-6, -2, 2, 6]) poly(fo.c, [[sx + dx - 1.6, sy + 310], [sx + dx + 1.6, sy + 310], [sx + dx * 1.35 + 0.8, sy + 364 - Math.abs(dx)], [sx + dx * 1.35 - 0.8, sy + 364 - Math.abs(dx)]], col);
       return { up, fo, sx, sy };
     };
     rig.aL = arm(-44, -548, B, SKIND, true);
@@ -1400,11 +1404,14 @@
     if (!BUN) poly(B, [[-18, -558], [18, -558], [0, -500]], SKIND, { opacity: 0.85 });
     rig.backC = $('g', {}, B); poly(rig.backC, [[-46, -556], [46, -556], [40, -480], [36, -410], [-36, -410], [-40, -480]], DR); poly(rig.backC, [[-3, -556], [3, -556], [3, -410], [-3, -410]], DRD, { opacity: 0.6 });
     if (!BUN) {   // wet locks over the shoulders + river-weed strands tangled in hair / sleeves (water, not blood)
-      for (const s of [-1, 1]) { poly(B, [[s * 22, -566], [s * 44, -560], [s * 50, -470], [s * 40, -392], [s * 34, -300], [s * 28, -392], [s * 24, -470]], HAIR); poly(B, [[s * 36, -556], [s * 40, -556], [s * 44, -420], [s * 38, -420]], HAIRL, { opacity: 0.45 }); }
+      for (const s of [-1, 1]) { poly(B, wavy([[s * 22, -566], [s * 44, -560], [s * 50, -470], [s * 40, -392], [s * 34, -300], [s * 28, -392], [s * 24, -470]], 6, s), HAIR); poly(B, wavy([[s * 36, -556], [s * 40, -556], [s * 44, -420], [s * 38, -420]], 5, s * 2), HAIRL, { opacity: 0.45 }); }
       rig.weeds = [[-66, -540, 130], [58, -500, 110], [-84, -420, 150], [90, -380, 120]].map(([x, y, l], i) => { const j = joint(B, x, y); poly(j.c, [[x - 3, y], [x + 3, y], [x + 8, y + l * 0.5], [x - 2, y + l], [x - 6, y + l * 0.5]], i % 2 ? ALG : ALGL, { opacity: 0.9 }); poly(j.c, [[x + 6, y + 10], [x + 12, y + 20], [x + 22, y + l * 0.6], [x + 10, y + l * 0.5]], ALG); return j; });
     }
     // neck + head
     poly(B, [[-10, -604], [10, -604], [13, -552], [-13, -552]], SKIND);
+    // high lace collar + lace yoke (ghost dress)
+    poly(B, [[-15, -552], [15, -552], [14, -598]].concat(scallop(14, -14, -598, 4, -7), [[-14, -598]]), BUN ? DR : LACE, { opacity: BUN ? 0.9 : 0.85 }); poly(B, [[-15, -552], [-5, -552], [-6, -598], [-14, -598]], DRD, { opacity: 0.3 });
+    if (!BUN) { poly(B, [[-40, -556], [40, -556], [30, -520]].concat(scallop(30, -30, -520, 6, 11), [[-40, -556]]), LACE, { opacity: 0.4 }); for (let i = 0; i < 7; i++) ell(B, -28 + i * 9.3, -542 + (i % 2) * 6, 2.2, 2.2, DRW, { opacity: 0.55 }); }
     const hd = joint(B, 0, -588); rig.head = hd; const H = hd.c; const hy = -654;
     rig.backH = $('g', {}, H); ell(rig.backH, 0, hy + 4, 56, 66, HAIR); poly(rig.backH, [[-56, hy + 10], [56, hy + 10], [60, hy + 120], [-60, hy + 120]], HAIR); poly(rig.backH, [[-14, hy - 50], [-6, hy - 50], [-4, hy + 110], [-14, hy + 110]], HAIRL, { opacity: 0.4 });
     ell(H, 0, hy + 4, 56, 66, BUN ? HAIR : HAIR);
@@ -1425,10 +1432,18 @@
     } else { for (const s of [-1, 1]) ell(F, s * 27, hy + 24, 9, 5, rgb(226, 140, 130), { opacity: 0.35 }); rig.mouth = ell(F, 0, hy + 42, 8, 2.6, rgb(160, 70, 76)); }
     // hair: ghost = curtains that part (cover 1 = closed over the face); bun = pinned up
     rig.curt = [-1, 1].map((s) => { const j = joint(H, s * 2, hy - 64); const c = j.c;
-      poly(c, [[s * 58, hy - 36], [s * 30, hy - 68], [s * -4, hy - 72], [s * -10, hy - 20], [s * -12, hy + 40], [s * -8, hy + 110], [s * 6, hy + 170], [s * 20, hy + 124], [s * 34, hy + 196], [s * 46, hy + 130], [s * 62, hy + 176], [s * 66, hy + 40]], HAIR);
-      poly(c, [[s * 30, hy - 56], [s * 36, hy - 30], [s * 40, hy + 120], [s * 34, hy + 60]], HAIRL, { opacity: 0.4 });
+      poly(c, wavy([[s * 58, hy - 36], [s * 30, hy - 68], [s * -4, hy - 72], [s * -10, hy - 20], [s * -12, hy + 40], [s * -8, hy + 110], [s * 6, hy + 170], [s * 20, hy + 124], [s * 34, hy + 196], [s * 46, hy + 130], [s * 62, hy + 176], [s * 66, hy + 40]], 5, s * 1.3), HAIR);
+      poly(c, wavy([[s * 30, hy - 56], [s * 36, hy - 30], [s * 40, hy + 120], [s * 34, hy + 60]], 4, 1 + s), HAIRL, { opacity: 0.4 }); poly(c, wavy([[s * 48, hy - 20], [s * 52, hy - 14], [s * 54, hy + 130], [s * 50, hy + 90]], 4, 2 + s), HAIRL, { opacity: 0.25 });
       return { j, s }; });
     rig.crown = $('g', {}, H); poly(rig.crown, [[-54, hy - 4], [-50, hy - 46], [-24, hy - 68], [10, hy - 72], [40, hy - 58], [54, hy - 18], [54, hy + 10], [40, hy - 14], [18, hy - 40], [-6, hy - 44], [-30, hy - 30], [-44, hy + 10]], HAIR); poly(rig.crown, [[-30, hy - 62], [-14, hy - 52], [-26, hy - 36]], HAIRL, { opacity: 0.5 });
+    if (!BUN) {   // lace veil (velo): translucent white, over the head, draping past the shoulders; hem scalloped. Drawn above the hair curtains (see rig.veil, appended later).
+      rig.veil = $('g', {}, H);
+      poly(rig.veil, [[-4, hy - 82], [30, hy - 76], [62, hy - 50], [84, hy + 10], [96, hy + 90], [104, hy + 150]].concat(scallop(104, -104, hy + 150, 9, 12), [[-96, hy + 90], [-84, hy + 10], [-62, hy - 50], [-30, hy - 76]]), LACE, { opacity: 0.2 });
+      poly(rig.veil, [[-4, hy - 82], [30, hy - 76], [62, hy - 50], [84, hy + 10], [96, hy + 90], [104, hy + 150], [88, hy + 150], [76, hy + 90], [60, hy + 10], [38, hy - 52], [10, hy - 70]], LACE, { opacity: 0.22 });
+      poly(rig.veil, scallop(-104, 104, hy + 150, 9, 12).concat([[100, hy + 142], [-100, hy + 142]]), LACE, { opacity: 0.5 });
+      for (const [x, y] of [[-70, hy + 40], [-48, hy + 100], [-80, hy + 110], [56, hy + 60], [78, hy + 120], [40, hy + 128], [-20, hy - 56], [24, hy - 48], [-60, hy - 20], [66, hy - 10]]) ell(rig.veil, x, y, 4, 4, LACE, { opacity: 0.4 });
+      for (const s2 of [-1, 1]) poly(rig.veil, [[s2 * 74, hy + 20], [s2 * 82, hy + 20], [s2 * 98, hy + 148], [s2 * 90, hy + 148]], DRW, { opacity: 0.22 });
+    }
     if (BUN) { ell(rig.crown, -34, hy - 56, 26, 22, HAIR); ell(rig.crown, -40, hy - 62, 12, 8, HAIRL, { opacity: 0.5 }); poly(rig.crown, [[-14, hy - 76], [14, hy - 82], [12, hy - 76], [-12, hy - 70]], rgb(206, 164, 90)); poly(rig.crown, [[-50, hy - 6], [-44, hy + 20], [-52, hy + 36], [-56, hy + 4]], HAIR); }
     rig.mk = {}; const mkr = (n, p, x, y) => { rig.mk[n] = $('circle', { cx: x, cy: y, r: 1, fill: 'none' }, p); };
     // near arm last (in front of the dress)
@@ -1476,6 +1491,8 @@
     'look-up': (c) => ({ head: -10 + 1.5 * Math.sin(c.t * 0.8), hx: -3, bodyRot: -1, aL: [3, 5], aR: [6, 12], cover: 0, smile: 0.1, look: -0.3, sy: 1 + 0.006 * Math.sin(c.t * 1.3) }),
     'fade-back': (c) => ({ bodyRot: -3, head: 4, aL: [3, 5], aR: [3, 5], trail: -16, hem: 0.8, cover: 1, aura: 0.45 }),
     talk: (c) => ({ head: 3, mouth: 0.1 + 0.4 * (c.amp || 0), cover: 0.2, hem: 0.3, brow: 0.2 }),
+    'lean-close': (c) => { const e = env(c.lt, 0.35); return { bodyRot: 11 * e, head: 16 * e + 1.2 * Math.sin(c.t * 0.9), hx: 6 * e, cover: 1, aura: 0.6 + 0.4 * e, hair: -8 * e, trail: 10 * e, aL: [6 * e + 3, 12 * e + 5], aR: [10 * e + 3, 18 * e + 5], hem: 0.9, eyeGlow: 0.9 }; },
+    'reach-fall': (c) => { const e = env(c.lt, 0.6), f = EASE.inOut(clamp((c.lt - 0.9) / 0.8)); return { bodyRot: 7 * e * (1 - 0.6 * f), head: 9 * e + 6 * f, hx: 4 * e, aR: [100 * e * (1 - f) + 4, 108 * e * (1 - f) + 6], aL: [3, 5], cover: c.p.cover === undefined ? (c.p.bun ? 0 : 0.8) : c.p.cover, hem: 0.7, aura: 0.6 }; },
     whisper: (c) => ({ head: 8 + Math.sin(c.t * 0.7), hx: 3, cover: 0, mouth: 0.18 + 0.2 * (c.amp || 0), eyeGlow: 1, aura: 0.9, brow: 0.5, aR: [10, 18], aL: [3, 5] }),
   };
   LLO.fade = LLO.idle;
