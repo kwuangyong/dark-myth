@@ -12,3 +12,7 @@
 ## Cổng 2 · Kịch bản v1 (bản đầy đủ ~107 s): 9/10 → ĐẠT
 Hook 2 (khung có thật + câu "far = behind" rõ) · Tempo 2 (265 từ, mạch 1509 → thuộc địa → Mateo liền ý) · Lore 2 (đủ điều kiện Cổng 1, giai thoại ghi rõ) · Phân cảnh 2 (64 cảnh, 59% cận, slow-mo + crash #51–52) · Kết 1 (quy tắc trả đúng; nhưng "never turn around" được cài mà cú lửng lại để Mateo nhìn thấy nó trước mặt — chấp nhận được, CTA nối lại).
 Ghi cho producer: #56 giữ **đêm** (bỏ "bình minh") để cú lửng còn xanh lạnh; #63 mặt lộ: hốc mắt tối, không máu, không thiết kế phim 2019.
+
+## Cổng 2c · Rig + sets: ĐẠT có sửa
+Mateo, silhouette, 4 sets đạt (Tenochtitlan đuốc + trăng, đường sông + xe, adobe ấm/lạnh, plaza đẹp).
+Llorona: hơi giống Sadako. Sửa: (1) thêm khăn voan ren trắng mờ (velo/rebozo) phủ đầu, rủ qua vai; (2) tóc gợn sóng ướt, không thẳng đuột; (3) váy cổ cao ren, tay áo dài bó, ống tay mảnh hơn (bớt thô); (4) mặt lộ giữ hốc mắt tối, không máu. Ngựa kỵ binh chỉ xuất hiện ngược sáng nhanh, chấp nhận.

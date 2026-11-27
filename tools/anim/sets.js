@@ -1,4 +1,4 @@
-// sets.js - kuchisake-onna backdrops (loaded after sakuga.js): scenes 'station-rain', 'underpass', 'izakaya', 'apartment-kitchen' (v3) + 'edo-night', 'clinic', 'classroom-1979', 'gifu-street', 'schoolyard', 'school-gate' (v4).
+// sets.js - kuchisake-onna backdrops (loaded after sakuga.js): scenes 'station-rain', 'underpass', 'izakaya', 'apartment-kitchen' (v3) + 'edo-night', 'clinic', 'classroom-1979', 'gifu-street', 'schoolyard', 'school-gate' (v4) + 'tenochtitlan-night', 'rio-camino', 'casa-adobe', 'plaza-colonial' (v5, ep la-llorona).
 // Each scene = 5 parallax layers: bg (0.3) / far (0.65) / gr (1, ground + back wall) / [actors] / near (1, over actors, e.g. counter) / fg (1.5, occluders: pillars, noren).
 // Timeline config (all optional):  sets:{ 'station-rain':{ clock:[h,m], clockRate, fg:[{type:'pillar',x,w}] }, underpass:{ lamps:{n,x0,dx}, flickerLamps:[3,6], fg:[..] },
 //   izakaya:{ counter:{x0,x1}, fg:[{type:'noren',x,w,y}] }, 'apartment-kitchen':{ fg:[..] } }
@@ -298,7 +298,159 @@
       return o;
     };
   }
-  const BUILD = { 'station-rain': buildStation, underpass: buildUnderpass, izakaya: buildIzakaya, 'apartment-kitchen': buildKitchen, 'edo-night': buildEdo, clinic: buildClinic, 'classroom-1979': buildClassroom, 'gifu-street': buildExterior('gifu-street'), schoolyard: buildExterior('schoolyard'), 'school-gate': buildExterior('school-gate') };
+  // ----------------------------------------------------------------------------------------------- v5 (ep la-llorona): tenochtitlan-night, rio-camino, casa-adobe, plaza-colonial
+  // Tracks: tenochtitlan-night: wind (torch/reed sway 0..1, default 1), mist; rio-camino: head (pickup headlights 0..1, default 1; flickers below 1), mist, wind;
+  //         casa-adobe: cold (0 warm .. 1 cold blue), curtain (billow 0..1, default .3), part (curtain parts 0..1), drip (ceiling drip on/off 0..1), puddle (0..1);
+  //         plaza-colonial: lantFlick, wind.  Config: sets:{ 'rio-camino':{ truck:{x} } }
+  function flame(g, x, y, s, o) {   // torch flame: 2 polygons + glow, animated in upd via o.torches
+    const glow = E(g, x, y - 30 * s, 130 * s, 150 * s, rad('#ff9a40', [[0, 0.6], [0.5, 0.2], [1, 0]])), fl = $('polygon', { points: '', fill: '#ff9a3a' }, g), fl2 = $('polygon', { points: '', fill: '#fff0b8' }, g);
+    o.torches.push({ glow, fl, fl2, x, y, s, ph: (x * 0.0137) % 6.28 }); return glow;
+  }
+  function tickTorches(o, t, wind) {
+    o.torches.forEach((q) => { const a = Math.sin(t * 6.3 + q.ph) * 0.5 + Math.sin(t * 9.1 + q.ph * 2) * 0.3 + Math.sin(t * 2.3 + q.ph) * 0.4, s = q.s, x = q.x, y = q.y, k = 1 + 0.16 * a, sw = a * 5 * wind * s;
+      q.fl.setAttribute('points', [[x - 11 * s, y], [x - 8 * s, y - 24 * s], [x + sw * 0.4, y - 56 * s * k], [x + 8 * s, y - 22 * s], [x + 11 * s, y]].map((p) => f2(p[0]) + ',' + f2(p[1])).join(' '));
+      q.fl2.setAttribute('points', [[x - 5 * s, y], [x - 3 * s, y - 14 * s], [x + sw * 0.25, y - 32 * s * k], [x + 4 * s, y - 12 * s], [x + 5 * s, y]].map((p) => f2(p[0]) + ',' + f2(p[1])).join(' '));
+      q.glow.setAttribute('opacity', f2(clamp(0.82 + 0.18 * a))); });
+  }
+  const mistTick = (o, t) => o.mist.forEach((m) => { m.e.setAttribute('cx', f2(m.x + 90 * Math.sin(t * 0.1 + m.ph))); m.e.setAttribute('opacity', f2(0.7 + 0.3 * Math.sin(t * 0.17 + m.ph))); });
+  function stars(g, r, n, y0, y1, col) { for (let i = 0; i < n; i++) E(g, X0 + r() * (X1 - X0), y0 + r() * (y1 - y0), 1 + r() * 1.5, 1 + r() * 1.5, col || '#e8f0ff', { opacity: 0.2 + 0.6 * r() }); }
+
+  function buildTeno(cfg) {   // Tenochtitlan 1509-ish: lake at night, stone causeway (actors stand on it, feet y~1080), Templo Mayor on an island, torches, smoke
+    const L = mkLayers('tenochtitlan-night'), o = { key: 'tenochtitlan-night', torches: [], mist: [], smoke: [], moonR: [], reeds: [] }, r = mulberry(61);
+    R(L.bg, X0, -1600, X1 - X0, 2800, lin([[0, '#02040a'], [0.45, '#0b1626'], [0.72, '#1f3550'], [1, '#4c6e88']]));
+    stars(L.bg, r, 110, -300, 640); E(L.bg, 780, 300, 360, 360, rad('#cfe0ff', [[0, 0.34], [0.5, 0.1], [1, 0]])); E(L.bg, 780, 300, 80, 80, '#eef4ff'); E(L.bg, 800, 320, 22, 18, '#c4d2ec', { opacity: 0.5 }); E(L.bg, 756, 282, 14, 12, '#c4d2ec', { opacity: 0.4 });
+    const mt = $('g', { style: 'filter:blur(2px)' }, L.bg); PG(mt, [[-1500, 900], [-900, 800], [-400, 700], [-120, 640], [60, 700], [240, 650], [420, 760], [700, 830], [1000, 800], [1300, 760], [1500, 880], [2000, 900], [3000, 900]], '#0a1220');
+    PG(mt, [[1380, 900], [1560, 700], [1640, 640], [1700, 628], [1760, 640], [1830, 700], [2050, 900]], '#0b1424'); E(mt, 1700, 560, 70, 110, rad('#9ab0cc', [[0, 0.3], [1, 0]]), {}); o.smoke.push({ e: E(L.bg, 1710, 560, 40, 70, rad('#a8b8d0', [[0, 0.4], [1, 0]])), x: 1710, y: 560, ph: 0 }, { e: E(L.bg, 1730, 470, 60, 90, rad('#a8b8d0', [[0, 0.3], [1, 0]])), x: 1730, y: 470, ph: 2 });
+    E(L.bg, 540, 900, 1800, 120, rad('#7a9cc0', [[0, 0.34], [1, 0]]));
+    // far: city on the water (low white-stone blocks with a few torches) + ripples of light
+    R(L.far, X0, 880, X1 - X0, 40, '#0a121c', { opacity: 0.8 });
+    for (let x = X0; x < X1; x += 70 + r() * 80) { const w = 50 + r() * 90, h = 24 + r() * 56; R(L.far, x, 884 - h, w, h + 12, '#1c2a3c'); R(L.far, x, 884 - h, w, 4, '#6a84a4', { opacity: 0.6 }); if (r() < 0.4) R(L.far, x + w * 0.3, 884 - h * 0.6, 8, 10, '#ffb860', { opacity: 0.8 }); }
+    for (let i = 0; i < 9; i++) { const x = -1300 + i * 420 + r() * 120; E(L.far, x, 880, 60, 24, rad('#ff9a40', [[0, 0.45], [1, 0]])); }
+    // gr: lake, Templo Mayor island, causeway to it, foreground causeway strip with torches
+    R(L.gr, X0, 900, X1 - X0, 800, lin([[0, '#223a54'], [0.2, '#142638'], [1, '#070d16']]));
+    for (let i = 0; i < 16; i++) { const y = 928 + i * 8 + i * i * 0.9, w = 18 + i * 12; o.moonR.push({ e: E(L.gr, 780, y, w, 2 + i * 0.25, '#dfeaff', { opacity: 0.5 - i * 0.025 }), x: 780, ph: i * 0.7 }); }
+    const T = $('g', {}, L.gr); R(T, 460, 930, 700, 18, '#12202e'); E(T, 800, 934, 380, 14, '#000', { opacity: 0.35 });
+    const tiers = [[490, 1110, 880, '#2a3446'], [530, 1070, 830, '#303a4e'], [580, 1020, 780, '#364256'], [640, 960, 735, '#3c4a60'], [700, 900, 692, '#42526a']];
+    for (const [x0, x1, y0, c] of tiers) { R(T, x0, y0, x1 - x0, 934 - y0 + 4, c); R(T, x0, y0, x1 - x0, 6, '#8aa4c4', { opacity: 0.55 }); R(T, x1 - 60, y0, 60, 934 - y0, '#000', { opacity: 0.25 }); }
+    PG(T, [[760, 934], [840, 934], [818, 692], [782, 692]], '#566a86'); for (let k = 0; k < 14; k++) R(T, 764 + k * 0.9, 696 + k * 17, 72 - k * 1.8, 3, '#1a2434', { opacity: 0.7 });
+    R(T, 716, 640, 88, 56, '#242e40'); R(T, 716, 636, 88, 8, '#7a2a30'); R(T, 836, 640, 88, 56, '#242e40'); R(T, 836, 636, 88, 8, '#2a5a8a'); R(T, 806, 660, 28, 36, '#07090f');
+    for (const [x, y] of [[500, 880], [1100, 880], [540, 830], [1060, 830], [590, 780], [1010, 780], [700, 692], [900, 692], [760, 640]]) { R(T, x - 2, y - 26, 4, 26, '#1a1208'); flame(T, x, y - 26, 0.42, o); }
+    for (let k = 0; k < 3; k++) o.smoke.push({ e: E(L.gr, 810, 600, 46, 70, rad('#b8c8dc', [[0, 0.32], [1, 0]])), x: 810, y: 620, ph: k * 2.1 });
+    PG(L.gr, [[420, 1056], [760, 1056], [860, 940], [820, 940]], '#2e3a4c'); PG(L.gr, [[560, 1056], [680, 1056], [846, 940], [832, 940]], '#3a4a60', { opacity: 0.8 });
+    for (let i = 0; i < 6; i++) { const u = i / 5, x = lerp(600, 840, u) + 28 * (1 - u), y = lerp(1050, 948, u); flame(L.gr, x - 30 * (1 - u) - 6, y - 16 * (1 - u) - 4, 0.22 + 0.2 * (1 - u), o); }
+    // foreground causeway (stone deck, actors stand here) + torches
+    R(L.gr, X0, 1050, X1 - X0, 84, lin([[0, '#586878'], [1, '#34404e']])); R(L.gr, X0, 1050, X1 - X0, 5, '#b4c6dc', { opacity: 0.6 }); R(L.gr, X0, 1134, X1 - X0, 70, lin([[0, '#1c242e'], [1, '#080c12']]));
+    for (let x = X0; x < X1; x += 130) { R(L.gr, x, 1055, 3, 79, '#1c2430', { opacity: 0.7 }); } for (let x = X0 + 60; x < X1; x += 130) R(L.gr, x, 1134, 3, 70, '#0a0e14', { opacity: 0.8 }); R(L.gr, X0, 1092, X1 - X0, 3, '#1c2430', { opacity: 0.6 });
+    for (let x = -1000; x < 2800; x += 440) { const px = x + (x % 3) * 10; R(L.gr, px - 7, 860, 14, 200, '#2a1a10'); R(L.gr, px - 22, 848, 44, 14, '#3a2418'); R(L.gr, px - 7, 860, 4, 200, '#000', { opacity: 0.4 }); flame(L.gr, px, 848, 1.0, o); }
+    E(L.gr, 540, 1060, 1500, 36, rad('#ff9a40', [[0, 0.16], [1, 0]]));
+    for (let i = 0; i < 4; i++) o.mist.push({ e: E(L.near, -600 + i * 1000, 1000, 800, 70, rad('#9fb8d8', [[0, 0.3], [1, 0]])), x: -600 + i * 1000, ph: i * 1.4 });
+    const rg = $('g', {}, L.fg); for (const [x, h, s] of [[-420, 520, 1], [-380, 400, 0.8], [-340, 620, 1.1], [-470, 330, 0.7], [1420, 540, 1], [1470, 420, 0.8]]) { const j = $('g', {}, rg); poly2(j, [[x - 3, 1200], [x + 3, 1200], [x + 2, 1200 - h], [x - 2, 1200 - h]], '#060a10'); E(j, x, 1200 - h + 24, 8, 36, '#0a0e16'); o.reeds.push({ g: j, x, y: 1200, ph: x * 0.01, s }); }
+    o.upd = (t, tr) => { const w = tr('wind', 1); tickTorches(o, t, w); mistTick(o, t); o.moonR.forEach((m, i) => m.e.setAttribute('opacity', f2((0.5 - i * 0.025) * (0.6 + 0.4 * Math.sin(t * 1.3 + m.ph))))); o.smoke.forEach((s) => { const q = (t * 0.07 + s.ph * 0.3) % 1; s.e.setAttribute('cy', f2(s.y - q * 220)); s.e.setAttribute('cx', f2(s.x + 40 * q + 10 * Math.sin(t * 0.5 + s.ph))); s.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * 0.9)); });
+      o.reeds.forEach((q) => q.g.setAttribute('transform', `rotate(${f2((2.2 + 1.2 * Math.sin(t * 0.4 + q.ph)) * w * Math.sin(t * 0.9 + q.ph * 3))} ${q.x} ${q.y})`)); };
+    return o;
+  }
+  const poly2 = (p, pts, fill, ex) => PG(p, pts, fill, ex);
+
+  function buildRio(cfg) {   // rural Mexico, night: dirt road, slow river, old pickup with headlights, hills with agave + cactus, village lights
+    const L = mkLayers('rio-camino'), o = { key: 'rio-camino', mist: [], reeds: [], flies: [] }, r = mulberry(71), TX0 = ((cfg && cfg.truck) || {}).x === undefined ? 760 : cfg.truck.x;
+    R(L.bg, X0, -1600, X1 - X0, 2800, lin([[0, '#02050c'], [0.5, '#0a1a2c'], [0.78, '#16384a'], [1, '#2a5a6a']]));
+    stars(L.bg, r, 130, -300, 640); E(L.bg, 300, 270, 380, 380, rad('#d8e8ff', [[0, 0.32], [0.5, 0.1], [1, 0]])); E(L.bg, 300, 270, 74, 74, '#f2f6ff'); E(L.bg, 280, 252, 18, 16, '#c4d4ee', { opacity: 0.5 });
+    for (let i = 0; i < 5; i++) E(L.bg, -400 + i * 600 + r() * 200, 380 + r() * 200, 240 + r() * 120, 24 + r() * 14, '#9ab4d4', { opacity: 0.1, style: 'filter:blur(8px)' });
+    const hl = $('g', { style: 'filter:blur(2px)' }, L.bg); PG(hl, [[-1500, 900], [-1100, 760], [-700, 800], [-300, 700], [100, 790], [500, 740], [900, 820], [1300, 730], [1700, 800], [2100, 750], [3000, 900]], '#0a1624');
+    const fh = $('g', {}, L.far); PG(fh, [[-1500, 930], [-1000, 840], [-600, 870], [-200, 820], [300, 880], [700, 850], [1200, 890], [1700, 830], [2200, 880], [3000, 930]], '#0c1c24');
+    for (let x = -1400; x < 2800; x += 150 + r() * 220) { const h = 40 + r() * 90, y = 880 + r() * 24; if (r() < 0.55) { R(fh, x - 3, y - h, 7, h, '#08141a'); R(fh, x - 18, y - h * 0.6, 12, 6, '#08141a'); R(fh, x - 18, y - h * 0.6 - 22, 6, 24, '#08141a'); R(fh, x + 6, y - h * 0.75, 14, 6, '#08141a'); R(fh, x + 15, y - h * 0.75 - 26, 6, 28, '#08141a'); } else for (let k = -3; k <= 3; k++) PG(fh, [[x, y], [x + k * 10 - 3, y - 30 - Math.abs(k) * -3], [x + k * 10 + 3, y - 30 - Math.abs(k) * -3]], '#0a1c22'); }
+    for (let k = 0; k < 8; k++) { const x = 1100 + k * 46 + r() * 20, y = 872 + r() * 14; R(fh, x, y - 20, 22, 20, '#0a1218'); PG(fh, [[x - 3, y - 20], [x + 11, y - 30], [x + 25, y - 20]], '#080e14'); if (r() < 0.7) R(fh, x + 8, y - 12, 5, 6, '#ffc870', { opacity: 0.85 }); } R(fh, 1478, 840, 20, 56, '#0a1218'); PG(fh, [[1474, 840], [1488, 820], [1502, 840]], '#080e14');
+    for (let x = -1300; x < 2800; x += 560) { R(fh, x, 780, 8, 130, '#06101a'); R(fh, x - 36, 790, 80, 5, '#06101a'); $('path', { d: `M${x - 36} 794Q${x + 250} 840 ${x + 524} 794`, stroke: '#06101a', 'stroke-width': 2, fill: 'none' }, fh); }
+    // gr: river band + reflection + near bank, road, fence, truck
+    R(L.gr, X0, 925, X1 - X0, 110, lin([[0, '#1c4252'], [1, '#0c2230']])); for (let i = 0; i < 9; i++) { const y = 934 + i * 11; o.mist.push({ e: E(L.gr, 300 + (i % 2 ? 14 : -14), y, 20 + i * 14, 1.8 + i * 0.12, '#e8f2ff', { opacity: 0.46 - i * 0.03 }), x: 300, ph: i * 0.9, isRef: true }); }
+    for (let i = 0; i < 18; i++) E(L.gr, -1000 + i * 190 + r() * 80, 940 + r() * 80, 40 + r() * 50, 1.6, '#aac8e0', { opacity: 0.25 });
+    for (let x = -1300; x < 2800; x += 22 + r() * 40) { const h = 24 + r() * 50, g = $('g', {}, L.gr); poly2(g, [[x - 2, 936], [x + 2, 936], [x + 1, 936 - h], [x - 1, 936 - h]], '#071218'); if (r() < 0.4) E(g, x, 936 - h + 5, 3, 9, '#0a1a20'); }
+    R(L.gr, X0, 1008, X1 - X0, 700, lin([[0, '#42382a'], [0.25, '#2e281e'], [1, '#100e0a']])); R(L.gr, X0, 1004, X1 - X0, 10, '#1a2218');
+    PG(L.gr, [[-300, 1190], [1500, 1190], [1500, 1130], [-300, 1130]], '#52463a', { opacity: 0.5 });
+    for (const dy of [0, 36]) $('path', { d: `M${X0} ${1086 + dy}Q540 ${1070 + dy} ${X1} ${1090 + dy}`, stroke: '#14100a', 'stroke-width': 7, fill: 'none', opacity: 0.55 }, L.gr);
+    for (let i = 0; i < 60; i++) E(L.gr, X0 + r() * (X1 - X0), 1030 + r() * 160, 3 + r() * 6, 2 + r() * 2, r() < 0.5 ? '#6a5c48' : '#241e16', { opacity: 0.7 });
+    for (let x = -1300; x < 2800; x += 150) { R(L.gr, x, 958, 7, 66, '#1c1610'); } $('path', { d: `M${X0} 972L${X1} 972M${X0} 992L${X1} 992`, stroke: '#0a0806', 'stroke-width': 2, fill: 'none' }, L.gr);
+    for (const x of [-700, 420, 1900]) { const g = $('g', {}, L.gr); for (let k = -4; k <= 4; k++) PG(g, [[x, 1010], [x + k * 24 - 6, 960 - Math.abs(k) * -4 - 20], [x + k * 24 + 6, 960 - Math.abs(k) * -4 - 20]], '#0a1a18'); }
+    // pickup (faces LEFT: hood left, bed right); origin = ground under the middle. Headlights light the road leftwards.
+    const tk = $('g', { transform: `translate(${TX0} 1086)` }, L.gr); const TB = '#2c5a64', TBD = '#1a3a44', TBL = '#6aa0ac';
+    E(tk, 0, 6, 330, 22, '#000', { opacity: 0.45 });
+    R(tk, -250, -118, 500, 70, TB); PG(tk, [[-250, -118], [-206, -128], [-190, -150], [-150, -150], [-150, -118]], TB); R(tk, -250, -118, 500, 8, TBL, { opacity: 0.45 }); R(tk, -250, -64, 500, 18, TBD);
+    PG(tk, [[-150, -118], [-110, -188], [-20, -192], [40, -188], [66, -118]], TB); PG(tk, [[-132, -122], [-102, -178], [-28, -182], [-24, -122]], '#0a1822'); PG(tk, [[-14, -122], [-12, -182], [36, -178], [54, -122]], '#0a1822'); PG(tk, [[-132, -122], [-102, -178], [-84, -178], [-114, -122]], '#9ac0d4', { opacity: 0.28 });
+    R(tk, 96, -128, 154, 12, TBD); R(tk, 96, -148, 6, 28, TBD); R(tk, 244, -148, 6, 28, TBD);
+    E(tk, -176, -52, 46, 46, '#08090c'); E(tk, -176, -52, 22, 22, '#46505a'); E(tk, 150, -52, 46, 46, '#08090c'); E(tk, 150, -52, 22, 22, '#46505a'); E(tk, -176, -52, 54, 20, TBD, { opacity: 0 });
+    PG(tk, [[-268, -90], [-250, -90], [-250, -50], [-272, -50]], '#9aa4ac'); R(tk, -252, -104, 12, 22, '#e8f0ff');
+    R(tk, 246, -108, 8, 24, '#c02a2a'); E(tk, 250, -96, 36, 30, rad('#ff3030', [[0, 0.5], [1, 0]]));
+    R(tk, -128, -176, 5, 30, '#0a1218'); E(tk, -122, -150, 5, 5, '#8a2a2a');
+    o.cone = PG(L.gr, [[TX0 - 262, 986], [TX0 - 262, 1010], [TX0 - 1100, 1190], [TX0 - 1100, 900]], lin([[0, '#fff0b8', 0], [1, '#fff0b8', 0.55]], 1, 0)); o.spill = E(L.gr, TX0 - 640, 1100, 560, 70, rad('#fff0b8', [[0, 0.5], [1, 0]])); o.hl = E(tk, -262, -96, 70, 70, rad('#fff0c0', [[0, 0.9], [0.4, 0.3], [1, 0]]));
+    // near + fg: roadside grass, tall blades, mist, fireflies
+    for (let i = 0; i < 3; i++) o.mist.push({ e: E(L.near, -500 + i * 1100, 1010, 900, 60, rad('#9fc0d0', [[0, 0.28], [1, 0]])), x: -500 + i * 1100, ph: i * 1.1 });
+    for (let x = -1300; x < 2800; x += 70 + r() * 60) { const g = $('g', {}, L.fg), h = 60 + r() * 120; for (let k = -2; k <= 2; k++) PG(g, [[x + k * 8 - 3, 1250], [x + k * 8 + 3, 1250], [x + k * 14, 1250 - h * (1 - Math.abs(k) * 0.16)]], '#050a0c'); o.reeds.push({ g, x, y: 1250, ph: x * 0.01 }); }
+    o.flies = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ e: E(L.near, 0, 0, 3, 3, '#e8ffa0', { opacity: 0 }), x: -200 + i * 190, y: 960 + (i % 3) * 40, ph: i * 1.7 }));
+    o.upd = (t, tr) => { const w = tr('wind', 1), hd = tr('head', 1), fk = hd < 0.995 ? hd * (0.55 + 0.45 * (hash(Math.floor(t * 11) * 1.7) > 0.45 ? 1 : 0)) : 1; o.cone.setAttribute('opacity', f2(fk)); o.spill.setAttribute('opacity', f2(fk)); o.hl.setAttribute('opacity', f2(fk));
+      o.mist.forEach((m) => { if (m.isRef) { m.e.setAttribute('cx', f2(m.x + 9 * Math.sin(t * 0.9 + m.ph))); m.e.setAttribute('opacity', f2((0.46 - 0.03 * m.ph / 0.9) * (0.6 + 0.4 * Math.sin(t * 1.6 + m.ph)))); } else { m.e.setAttribute('cx', f2(m.x + 90 * Math.sin(t * 0.1 + m.ph))); m.e.setAttribute('opacity', f2(0.7 + 0.3 * Math.sin(t * 0.17 + m.ph))); } });
+      o.reeds.forEach((q) => q.g.setAttribute('transform', `rotate(${f2((1.6 + 0.8 * Math.sin(t * 0.4 + q.ph)) * w * Math.sin(t * 0.8 + q.ph * 3))} ${q.x} ${q.y})`));
+      o.flies.forEach((f) => { const q = t * 0.25 + f.ph; f.e.setAttribute('cx', f2(f.x + 60 * Math.sin(q * 1.3))); f.e.setAttribute('cy', f2(f.y + 30 * Math.sin(q * 1.9 + 1))); f.e.setAttribute('opacity', f2(0.2 + 0.8 * Math.max(0, Math.sin(t * 1.6 + f.ph * 3)))); }); };
+    return o;
+  }
+
+  function buildCasa(cfg) {   // adobe house interior: warm lamp light <-> cold blue (track cold), window, cloth curtain in front (near layer, translucent), ceiling drip + puddle
+    const L = mkLayers('casa-adobe'), o = { key: 'casa-adobe', warm: [], drip: null }, r = mulberry(81);
+    R(L.bg, X0, -1600, X1 - X0, 3200, '#0a0604');
+    R(L.far, X0, 150, X1 - X0, 880, lin([[0, '#6a4e36'], [0.5, '#8a6a4a'], [1, '#4a3626']]));
+    for (let i = 0; i < 70; i++) E(L.far, X0 + r() * (X1 - X0), 260 + r() * 700, 40 + r() * 120, 18 + r() * 50, r() < 0.5 ? '#b89a76' : '#3a281c', { opacity: 0.1 + 0.14 * r() });
+    R(L.far, X0, 780, X1 - X0, 250, '#c8b698', { opacity: 0.22 }); R(L.far, X0, 774, X1 - X0, 8, '#2a1c12', { opacity: 0.5 });
+    R(L.far, X0, 150, X1 - X0, 110, lin([[0, '#1c120a'], [1, '#2a1a10']])); for (let x = -1400; x < 2900; x += 200) { R(L.far, x, 150, 150, 110, '#3a2416'); R(L.far, x, 150, 150, 8, '#5a3c26', { opacity: 0.6 }); E(L.far, x + 75, 262, 62, 8, '#000', { opacity: 0.3 }); }
+    const dr = $('g', {}, L.far); PG(dr, [[-190, 1004], [-190, 420], [-120, 330], [-30, 300], [60, 330], [130, 420], [130, 1004]], '#050a18'); E(dr, -30, 700, 150, 360, rad('#4a78b8', [[0, 0.3], [1, 0]])); for (const x of [-30]) { E(dr, x, 420, 40, 40, '#dfeaff', { opacity: 0.7 }); } PG(dr, [[-210, 1004], [-210, 410], [-120, 310], [-30, 280], [60, 310], [150, 410], [150, 1004], [130, 1004], [130, 420], [60, 330], [-30, 300], [-120, 330], [-190, 420], [-190, 1004]], '#4a3422');
+    const win = $('g', {}, L.far); R(win, 700, 340, 320, 400, lin([[0, '#06101e'], [1, '#14284a']])); E(win, 940, 430, 40, 40, '#e0ecff', { opacity: 0.8 }); E(win, 860, 540, 320, 320, rad('#6a98d8', [[0, 0.26], [1, 0]])); for (const [x, y, w, h] of [[690, 330, 340, 14], [690, 726, 340, 14], [690, 330, 14, 410], [1016, 330, 14, 410], [854, 340, 10, 400], [700, 534, 320, 10]]) R(win, x, y, w, h, '#3a2416'); R(win, 680, 740, 360, 18, '#4a2e1c');
+    const sh = $('g', {}, L.far); R(sh, 250, 480, 300, 14, '#4a2e1c'); R(sh, 270, 494, 10, 40, '#2a1a10'); R(sh, 520, 494, 10, 40, '#2a1a10');
+    for (const [x, c] of [[300, '#8a2a24'], [370, '#c8b890'], [440, '#4a6a58']]) { E(sh, x, 458, 22, 24, c, { opacity: 0.9 }); R(sh, x - 10, 430, 20, 8, '#1a100a'); }
+    const vl = $('g', {}, L.far); R(vl, 480, 400, 36, 80, '#c8d4e0', { opacity: 0.35 }); o.warm.push(E(L.far, 498, 420, 130, 150, rad('#ffb050', [[0, 0.6], [1, 0]]))); E(vl, 498, 440, 4, 4, '#ffd890'); R(vl, 496, 410, 5, 16, '#ffe0a0');
+    R(L.far, 150, 560, 10, 90, '#2a1a10'); R(L.far, 120, 584, 70, 10, '#2a1a10'); for (let k = 0; k < 7; k++) E(L.far, 1100 + (k % 2) * 6, 380 + k * 28, 9, 15, '#a82a20', { opacity: 0.95 }); R(L.far, 1098, 360, 4, 220, '#2a1a10');
+    // gr: floor, table, lamp, bench
+    R(L.gr, X0, 1004, X1 - X0, 900, pattern(gid('pt'), 160, 90, (p) => { R(p, 0, 0, 160, 90, '#7a4a30'); R(p, 0, 0, 160, 4, '#2a160c'); R(p, 80, 0, 4, 90, '#2a160c'); R(p, 0, 45, 160, 2, '#a06a48', { opacity: 0.4 }); })); R(L.gr, X0, 1004, X1 - X0, 900, lin([[0, '#000', 0.2], [1, '#000', 0.75]])); R(L.gr, X0, 1000, X1 - X0, 8, '#1a0e08');
+    R(L.gr, 100, 900, 380, 20, '#5a3a24'); R(L.gr, 100, 900, 380, 5, '#9a6c46', { opacity: 0.7 }); R(L.gr, 120, 920, 16, 110, '#2a1a10'); R(L.gr, 444, 920, 16, 110, '#2a1a10'); E(L.gr, 290, 1040, 220, 16, '#000', { opacity: 0.3 });
+    R(L.gr, 330, 866, 40, 34, '#c8d0d0'); R(L.gr, 330, 866, 40, 5, '#6a7a80'); E(L.gr, 296, 884, 34, 30, '#3a4a58');
+    const lp = $('g', {}, L.gr); R(lp, 192, 868, 38, 32, '#2a1a10'); E(lp, 211, 856, 20, 22, '#ffe6a8'); E(lp, 211, 850, 8, 12, '#fff8e0'); o.warm.push(E(lp, 211, 850, 300, 280, rad('#ffb050', [[0, 0.65], [0.4, 0.22], [1, 0]]))); o.warm.push(E(L.gr, 290, 1040, 460, 50, rad('#ffb050', [[0, 0.4], [1, 0]])));
+    PG(L.gr, [[1100, 1010], [1100, 930], [1580, 930], [1580, 1010]], '#3a2616'); R(L.gr, 1090, 920, 500, 14, '#5a3a24'); PG(L.gr, [[1130, 928], [1560, 928], [1540, 880], [1150, 880]], '#8a3a2a', { opacity: 0.85 });
+    o.puddle = E(L.gr, 420, 1062, 10, 3, '#8ab0d4', { opacity: 0 }); o.drop = E(L.gr, 420, 270, 4, 7, '#cfe4f6', { opacity: 0 });
+    // near: curtain (two halves) + cold light overlay
+    o.cur = [-1, 1].map((s) => ({ s, p: PG(L.near, [[0, 0]], '#e8e0cc', { opacity: 0.58 }), d: PG(L.near, [[0, 0]], '#b8b0a0', { opacity: 0.22 }) }));
+    R(L.near, 690, 250, 340, 12, '#3a2416'); for (let k = 0; k < 8; k++) E(L.near, 700 + k * 44, 256, 8, 8, '#8a6a46');
+    o.cold = R(L.near, X0, -1600, X1 - X0, 3600, '#3a68a8', { opacity: 0 }); o.coldG = E(L.near, 860, 560, 700, 800, rad('#8ab8f0', [[0, 0.5], [1, 0]]), { opacity: 0 });
+    fgItems(L, cfg, [{ type: 'pillar', x: -520, w: 110 }], '#120a06', o);
+    o.upd = (t, tr) => { const cd = clamp(tr('cold', 0)), cu = tr('curtain', 0.3), pt = clamp(tr('part', 0)), dp = tr('drip', 0), pd = clamp(tr('puddle', 0));
+      const fl = 1 - 0.1 * (hash(Math.floor(t * 12) * 1.9) > 0.8 ? 1 : 0) - 0.04 * Math.sin(t * 8); o.warm.forEach((e, i) => e.setAttribute('opacity', f2((1 - 0.85 * cd) * fl)));
+      o.cold.setAttribute('opacity', f2(0.34 * cd)); o.coldG.setAttribute('opacity', f2(0.7 * cd));
+      o.cur.forEach((c) => { const s = c.s, x0 = 860 + s * 0 - (s < 0 ? 170 : 0), w = 170, off = s * pt * 120, pts = [], pb = []; const N = 9; for (let i = 0; i <= N; i++) { const u = i / N, x = x0 + u * w + off, sw = cu * 10 * Math.sin(t * 0.9 + u * 3 + s), hm = 1010 + 8 * Math.sin(t * 1.1 + u * 5 + s * 2) * cu - Math.abs(Math.sin(u * 9)) * 14; pts.push([x + sw, hm]); }
+        const pp = [[x0 + off, 262], [x0 + w + off, 262]].concat(pts.slice().reverse()); c.p.setAttribute('points', pp.map((q) => f2(q[0]) + ',' + f2(q[1])).join(' '));
+        const folds = []; for (let i = 0; i < 4; i++) { const u = i / 4 + 0.12; folds.push([x0 + u * w + off, 262], [x0 + u * w + off + 10, 262], [x0 + u * w + off + 14 + cu * 8 * Math.sin(t + i), 1008], [x0 + u * w + off + 4, 1008]); } c.d.setAttribute('points', folds.slice(0, 4).map((q) => f2(q[0]) + ',' + f2(q[1])).join(' ')); });
+      const q = (t * 0.55) % 1; o.drop.setAttribute('cy', f2(270 + q * q * 780)); o.drop.setAttribute('opacity', f2(clamp(dp) * (q < 0.97 ? 0.85 : 0))); o.puddle.setAttribute('rx', f2(10 + 150 * pd)); o.puddle.setAttribute('ry', f2(3 + 16 * pd)); o.puddle.setAttribute('opacity', f2(0.65 * pd)); };
+    return o;
+  }
+  function buildPlaza(cfg) {   // colonial plaza at night: arcaded buildings, church, fountain, iron lanterns, cobbles
+    const L = mkLayers('plaza-colonial'), o = { key: 'plaza-colonial', lan: [], mist: [], drops: [] }, r = mulberry(91);
+    R(L.bg, X0, -1600, X1 - X0, 2800, lin([[0, '#04040e'], [0.5, '#161430'], [1, '#3a2a48']])); stars(L.bg, r, 90, -300, 560, '#f0ecff'); E(L.bg, 1400, 260, 300, 300, rad('#e8e0ff', [[0, 0.3], [1, 0]])); E(L.bg, 1400, 260, 64, 64, '#f2f0ff'); E(L.bg, 1420, 248, 64, 64, '#161430', { opacity: 0.0 });
+    const sk = $('g', { style: 'filter:blur(2px)' }, L.bg); for (const [x, w, h] of [[-300, 120, 360], [-80, 160, 260], [1500, 140, 420], [1700, 220, 280]]) { R(sk, x, 800 - h, w, h + 200, '#0a0a18'); PG(sk, [[x - 8, 800 - h], [x + w / 2, 800 - h - 70], [x + w + 8, 800 - h]], '#0a0a18'); }
+    E(sk, 1280, 480, 150, 120, '#0a0a18'); R(sk, 1130, 560, 300, 300, '#0a0a18');
+    // far: two-storey colonial row with balconies and an arcade
+    for (let x = -1400; x < 2800; x += 360) { const k = Math.abs(Math.round(x / 360)) % 4, col = ['#5a3a34', '#6a5236', '#44505a', '#6a3a40'][k], g = $('g', {}, L.far); R(g, x, 560, 350, 450, col); R(g, x, 560, 350, 450, '#08060e', { opacity: 0.5 }); R(g, x - 6, 552, 362, 14, '#1c1018'); for (let i = 0; i < 3; i++) { const wx = x + 36 + i * 100, lit = r() < 0.55; R(g, wx, 620, 54, 100, lit ? '#ffcb80' : '#0a0a14', { opacity: lit ? 0.7 : 0.95 }); R(g, wx - 4, 616, 62, 6, '#1c1018'); R(g, wx - 8, 700, 70, 6, '#0a0810'); for (let b = 0; b < 8; b++) R(g, wx - 6 + b * 9, 686, 2.4, 20, '#0a0810'); }
+      for (let i = 0; i < 3; i++) { const ax = x + 14 + i * 110; $('path', { d: `M${ax} 1010V860Q${ax} 800 ${ax + 46} 800Q${ax + 92} 800 ${ax + 92} 860V1010Z`, fill: '#07050c' }, g); R(g, ax - 4, 860, 8, 150, '#2a1c20'); R(g, ax + 88, 860, 8, 150, '#2a1c20'); } R(g, x, 1000, 350, 14, '#1c1418'); }
+    const ch = $('g', {}, L.far); R(ch, 820, 420, 420, 590, '#5a4a40'); R(ch, 820, 420, 420, 590, '#08060e', { opacity: 0.45 }); PG(ch, [[800, 420], [1030, 330], [1260, 420]], '#4a3a34'); R(ch, 760, 480, 70, 530, '#4a3a34'); R(ch, 1230, 480, 70, 530, '#4a3a34'); PG(ch, [[750, 480], [795, 400], [840, 480]], '#3a2c28'); PG(ch, [[1220, 480], [1265, 400], [1310, 480]], '#3a2c28');
+    $('path', { d: 'M960 1010V760Q960 700 1030 700Q1100 700 1100 760V1010Z', fill: '#04030a' }, ch); E(ch, 1030, 560, 46, 46, '#0a0814'); E(ch, 1030, 560, 46, 46, 'none', { stroke: '#2a1e20', 'stroke-width': 6, fill: 'none' }); R(ch, 1026, 514, 8, 92, '#2a1e20'); R(ch, 984, 556, 92, 8, '#2a1e20'); E(ch, 1030, 880, 220, 160, rad('#ffb870', [[0, 0.28], [1, 0]])); R(ch, 1022, 340, 16, 60, '#2a1e20'); R(ch, 1008, 356, 44, 8, '#2a1e20');
+    for (let i = 0; i < 3; i++) o.mist.push({ e: E(L.far, -600 + i * 1000, 990, 900, 80, rad('#a8a0d0', [[0, 0.22], [1, 0]])), x: -600 + i * 1000, ph: i * 1.3 });
+    // gr: cobbles, fountain (octagonal basin + tiered spout), farol lamp posts
+    R(L.gr, X0, 1004, X1 - X0, 900, pattern(gid('pt'), 90, 50, (p) => { R(p, 0, 0, 90, 50, '#5a5262'); for (const [x, y, w, h, c] of [[2, 2, 40, 22, '#6a6274'], [46, 2, 40, 22, '#4a4254'], [24, 26, 40, 22, '#625a6c'], [-20, 26, 40, 22, '#4a4254'], [68, 26, 40, 22, '#6a6274']]) R(p, x, y, w, h, c, { opacity: 0.9 }); R(p, 0, 0, 90, 2, '#0a0810', { opacity: 0.6 }); R(p, 0, 24, 90, 2, '#0a0810', { opacity: 0.6 }); })); R(L.gr, X0, 1004, X1 - X0, 900, lin([[0, '#06040c', 0.2], [1, '#06040c', 0.8]])); R(L.gr, X0, 1000, X1 - X0, 8, '#0a0810');
+    const fo = $('g', {}, L.gr); E(fo, 540, 1030, 220, 46, '#2a2432'); E(fo, 540, 1018, 214, 38, '#3a3446'); E(fo, 540, 1016, 190, 30, '#1c3448'); E(fo, 540, 1014, 190, 30, rad('#a8d0f0', [[0, 0.3], [1, 0]])); R(fo, 530, 920, 20, 100, '#3a3446'); E(fo, 540, 920, 52, 14, '#4a4458'); R(fo, 534, 860, 12, 60, '#3a3446'); E(fo, 540, 860, 30, 9, '#4a4458'); R(fo, 536, 810, 8, 50, '#4a4458'); E(fo, 540, 806, 8, 10, '#6a6a7a');
+    for (let i = 0; i < 6; i++) o.drops.push({ e: E(fo, 540, 810, 2.6, 4.6, '#cfe4f8', { opacity: 0 }), side: i % 2 ? 1 : -1, ph: i / 6 });
+    for (const x of [-120, 1180, 2200, -1200]) { R(L.gr, x - 6, 470, 12, 540, '#0e0a12'); R(L.gr, x - 20, 1000, 40, 16, '#1a1420'); R(L.gr, x - 40, 466, 80, 6, '#0e0a12'); o.lan.push(lantern(L.gr, x, 540, 1.1, '#ffb870')); }
+    E(L.gr, 540, 1050, 900, 40, rad('#ffb870', [[0, 0.16], [1, 0]]));
+    E(L.near, 540, 1100, 1100, 60, rad('#a8c0e8', [[0, 0.16], [1, 0]]));
+    fgItems(L, cfg, [{ type: 'pillar', x: -460, w: 150 }], '#08060c', o);
+    o.upd = (t, tr) => { const fk = tr('lantFlick', 1), wind = tr('wind', 1); o.lan.forEach((l, i) => { l.sw.setAttribute('transform', `rotate(${f2((2 + 1.2 * Math.sin(t * 0.5 + i)) * wind * Math.sin(t * 1.3 + l.ph * 3))} ${l.x} ${l.y0})`); l.glow.setAttribute('opacity', f2(clamp(1 - fk * 0.18 * (hash(Math.floor(t * 14) + i * 7.7) > 0.8 ? 1 : 0.2) - fk * 0.05 * Math.sin(t * 9 + i)))); }); mistTick(o, t);
+      o.drops.forEach((d) => { const q = (t * 0.8 + d.ph) % 1; d.e.setAttribute('cx', f2(540 + d.side * (6 + q * 70))); d.e.setAttribute('cy', f2(806 + (q * 2 - 0.4) * (q * 2 - 0.4) * 60 + q * 90)); d.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * 0.8)); }); };
+    return o;
+  }
+  const BUILD = { 'station-rain': buildStation, underpass: buildUnderpass, izakaya: buildIzakaya, 'apartment-kitchen': buildKitchen, 'edo-night': buildEdo, clinic: buildClinic, 'classroom-1979': buildClassroom, 'gifu-street': buildExterior('gifu-street'), schoolyard: buildExterior('schoolyard'), 'school-gate': buildExterior('school-gate'), 'tenochtitlan-night': buildTeno, 'rio-camino': buildRio, 'casa-adobe': buildCasa, 'plaza-colonial': buildPlaza };
   G.SETS = {
     init(ctx) { C = ctx; SET = {}; },
     build() { const cfg = C.TL.sets || {}; for (const k in BUILD) { const s = BUILD[k](cfg[k] || {}); s.ev = normEv(C.TL.lightsOut || []); SET[k] = s; } },
