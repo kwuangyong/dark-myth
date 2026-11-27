@@ -1,0 +1,1712 @@
+[
+ {
+  "text": "If her cry sounds far away, she is already behind you.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "If",
+    "start": 0.0,
+    "end": 0.08065124113475179
+   },
+   {
+    "word": "her",
+    "start": 0.09253102836879436,
+    "end": 0.22311613475177305
+   },
+   {
+    "word": "cry",
+    "start": 0.2350395390070922,
+    "end": 0.5318480496453901
+   },
+   {
+    "word": "sounds",
+    "start": 0.5437278368794327,
+    "end": 0.8999331560283688
+   },
+   {
+    "word": "far",
+    "start": 0.9118129432624112,
+    "end": 1.1255097517730497
+   },
+   {
+    "word": "away",
+    "start": 1.1373884751773051,
+    "end": 1.5054735815602838
+   },
+   {
+    "word": "she",
+    "start": 1.7547650709219857,
+    "end": 1.9091086879432626
+   },
+   {
+    "word": "is",
+    "start": 1.920988475177305,
+    "end": 2.051573581560284
+   },
+   {
+    "word": "already",
+    "start": 2.0634969858156027,
+    "end": 2.4434171985815607
+   },
+   {
+    "word": "behind",
+    "start": 2.455296985815603,
+    "end": 2.847095921985816
+   },
+   {
+    "word": "you",
+    "start": 2.8589757092198584,
+    "end": 3.1201895390070926
+   }
+  ],
+  "dur": 3.219583,
+  "file": "u_00.wav"
+ },
+ {
+  "text": "In 1509, ten years before Cortés landed, Tenochtitlan heard a woman weeping in the night.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "In 1509",
+    "start": 0.0,
+    "end": 1.056360815602837
+   },
+   {
+    "word": "ten",
+    "start": 1.2819810283687942,
+    "end": 1.4838427304964539
+   },
+   {
+    "word": "years",
+    "start": 1.4957225177304965,
+    "end": 1.7925310283687945
+   },
+   {
+    "word": "before",
+    "start": 1.8044097517730497,
+    "end": 2.148735283687943
+   },
+   {
+    "word": "Cortés",
+    "start": 2.160616134751773,
+    "end": 2.6355267730496457
+   },
+   {
+    "word": "landed",
+    "start": 2.647406560283688,
+    "end": 3.0273267730496456
+   },
+   {
+    "word": "Tenochtitlan",
+    "start": 3.2766618794326243,
+    "end": 4.060305496453901
+   },
+   {
+    "word": "heard",
+    "start": 4.0721852836879435,
+    "end": 4.26216719858156
+   },
+   {
+    "word": "a",
+    "start": 4.274002304964539,
+    "end": 4.333354432624113
+   },
+   {
+    "word": "woman",
+    "start": 4.345234219858156,
+    "end": 4.630207624113475
+   },
+   {
+    "word": "weeping",
+    "start": 4.642087411347519,
+    "end": 4.950774645390071
+   },
+   {
+    "word": "in",
+    "start": 4.962654432624114,
+    "end": 5.010127836879433
+   },
+   {
+    "word": "the",
+    "start": 5.022007624113476,
+    "end": 5.081359751773049
+   },
+   {
+    "word": "night",
+    "start": 5.093239539007093,
+    "end": 5.4613246453900715
+   }
+  ],
+  "dur": 5.582438,
+  "file": "u_01.wav"
+ },
+ {
+  "text": "Oh, my children,",
+  "speaker": "llorona_cry",
+  "mode": "cry",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Oh",
+    "start": 0,
+    "end": 0.246333
+   },
+   {
+    "word": "my",
+    "start": 0.614958,
+    "end": 0.775208
+   },
+   {
+    "word": "children",
+    "start": 0.79125,
+    "end": 1.496375
+   }
+  ],
+  "dur": 2.079854,
+  "file": "u_02.wav"
+ },
+ {
+  "text": "she cried, where shall I take you?",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "she",
+    "start": 0.0,
+    "end": 0.15855425531914896
+   },
+   {
+    "word": "cried",
+    "start": 0.17047872340425535,
+    "end": 0.6097957446808511
+   },
+   {
+    "word": "where",
+    "start": 0.8116127659574469,
+    "end": 0.9897148936170214
+   },
+   {
+    "word": "shall",
+    "start": 1.001595744680851,
+    "end": 1.1678191489361702
+   },
+   {
+    "word": "I",
+    "start": 1.1796542553191491,
+    "end": 1.2390063829787237
+   },
+   {
+    "word": "take",
+    "start": 1.25093085106383,
+    "end": 1.5002659574468087
+   },
+   {
+    "word": "you",
+    "start": 1.5121010638297874,
+    "end": 1.761436170212766
+   }
+  ],
+  "dur": 1.869833,
+  "file": "u_03.wav"
+ },
+ {
+  "text": "The Florentine Codex records it as the sixth omen of the empire's fall.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "The",
+    "start": 0.0,
+    "end": 0.05979539007092198
+   },
+   {
+    "word": "Florentine",
+    "start": 0.07171985815602835,
+    "end": 0.7009751773049646
+   },
+   {
+    "word": "Codex",
+    "start": 0.71285390070922,
+    "end": 1.1402911347517732
+   },
+   {
+    "word": "records",
+    "start": 1.1521719858156028,
+    "end": 1.5202570921985814
+   },
+   {
+    "word": "it",
+    "start": 1.5320921985815605,
+    "end": 1.6508421985815602
+   },
+   {
+    "word": "as",
+    "start": 1.6626773049645391,
+    "end": 1.8407794326241134
+   },
+   {
+    "word": "the",
+    "start": 1.852659219858156,
+    "end": 1.9476496453900711
+   },
+   {
+    "word": "sixth",
+    "start": 1.9595294326241135,
+    "end": 2.3513283687943263
+   },
+   {
+    "word": "omen",
+    "start": 2.363209219858156,
+    "end": 2.6718964539007093
+   },
+   {
+    "word": "of",
+    "start": 2.6837762411347517,
+    "end": 2.790646453900709
+   },
+   {
+    "word": "the",
+    "start": 2.8025262411347516,
+    "end": 2.8499996453900707
+   },
+   {
+    "word": "empire's",
+    "start": 2.8618794326241135,
+    "end": 3.431781560283688
+   },
+   {
+    "word": "fall",
+    "start": 3.4436613475177302,
+    "end": 3.8473400709219856
+   }
+  ],
+  "dur": 3.929313,
+  "file": "u_04.wav"
+ },
+ {
+  "text": "Some scholars link her to the goddess Cihuacoatl.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Some",
+    "start": 0.0,
+    "end": 0.22960921985815605
+   },
+   {
+    "word": "scholars",
+    "start": 0.24153368794326247,
+    "end": 0.7402039007092199
+   },
+   {
+    "word": "link",
+    "start": 0.7520390070921986,
+    "end": 0.9301411347517731
+   },
+   {
+    "word": "her",
+    "start": 0.9420209219858156,
+    "end": 1.0370113475177305
+   },
+   {
+    "word": "to",
+    "start": 1.048891134751773,
+    "end": 1.1320028368794328
+   },
+   {
+    "word": "the",
+    "start": 1.1438826241134752,
+    "end": 1.2388730496453901
+   },
+   {
+    "word": "goddess",
+    "start": 1.250709219858156,
+    "end": 1.5831560283687944
+   },
+   {
+    "word": "Cihuacoatl",
+    "start": 1.5950347517730497,
+    "end": 2.271807092198582
+   }
+  ],
+  "dur": 2.345354,
+  "file": "u_05.wav"
+ },
+ {
+  "text": "Then the Spanish came, and the story changed.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Then",
+    "start": 0.0,
+    "end": 0.17996453900709222
+   },
+   {
+    "word": "the",
+    "start": 0.19184326241134755,
+    "end": 0.2868336879432624
+   },
+   {
+    "word": "Spanish",
+    "start": 0.2987145390070922,
+    "end": 0.7499113475177305
+   },
+   {
+    "word": "came",
+    "start": 0.7617464539007093,
+    "end": 1.0941932624113475
+   },
+   {
+    "word": "and",
+    "start": 1.3316932624113476,
+    "end": 1.414804964539007
+   },
+   {
+    "word": "the",
+    "start": 1.426640070921986,
+    "end": 1.5097517730496455
+   },
+   {
+    "word": "story",
+    "start": 1.521630496453901,
+    "end": 1.877835815602837
+   },
+   {
+    "word": "changed",
+    "start": 1.8897156028368796,
+    "end": 2.483376241134752
+   }
+  ],
+  "dur": 2.607083,
+  "file": "u_06.wav"
+ },
+ {
+  "text": "Legend says she loved a nobleman, who abandoned her.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Legend",
+    "start": 0.0,
+    "end": 0.3744015957446809
+   },
+   {
+    "word": "says",
+    "start": 0.38628031914893624,
+    "end": 0.635615425531915
+   },
+   {
+    "word": "she",
+    "start": 0.6474952127659575,
+    "end": 0.8018388297872341
+   },
+   {
+    "word": "loved",
+    "start": 0.8137186170212766,
+    "end": 1.0986920212765958
+   },
+   {
+    "word": "a",
+    "start": 1.1105271276595743,
+    "end": 1.1342855319148937
+   },
+   {
+    "word": "nobleman",
+    "start": 1.146165425531915,
+    "end": 1.6567143617021276
+   },
+   {
+    "word": "who",
+    "start": 1.8941707446808511,
+    "end": 2.012920744680851
+   },
+   {
+    "word": "abandoned",
+    "start": 2.02475585106383,
+    "end": 2.4877877659574468
+   },
+   {
+    "word": "her",
+    "start": 2.49966755319149,
+    "end": 2.7846409574468085
+   }
+  ],
+  "dur": 2.857833,
+  "file": "u_07.wav"
+ },
+ {
+  "text": "Grief took her mind, and she lost her children beside the river.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Grief",
+    "start": 0.0,
+    "end": 0.26948067375886525
+   },
+   {
+    "word": "took",
+    "start": 0.2813604609929078,
+    "end": 0.4594625886524823
+   },
+   {
+    "word": "her",
+    "start": 0.4713423758865249,
+    "end": 0.5663328014184397
+   },
+   {
+    "word": "mind",
+    "start": 0.5782136524822695,
+    "end": 0.9581338652482271
+   },
+   {
+    "word": "and",
+    "start": 1.2074689716312057,
+    "end": 1.3380540780141845
+   },
+   {
+    "word": "she",
+    "start": 1.3499328014184397,
+    "end": 1.5042764184397164
+   },
+   {
+    "word": "lost",
+    "start": 1.516156205673759,
+    "end": 1.824843439716312
+   },
+   {
+    "word": "her",
+    "start": 1.836724290780142,
+    "end": 1.9198359929078015
+   },
+   {
+    "word": "children",
+    "start": 1.9317147163120567,
+    "end": 2.3353934397163125
+   },
+   {
+    "word": "beside",
+    "start": 2.3472732269503545,
+    "end": 2.7390721631205674
+   },
+   {
+    "word": "the",
+    "start": 2.7509530141843976,
+    "end": 2.8103051418439713
+   },
+   {
+    "word": "river",
+    "start": 2.822229609929078,
+    "end": 3.2140285460992906
+   }
+  ],
+  "dur": 3.274792,
+  "file": "u_08.wav"
+ },
+ {
+  "text": "Now she must walk the water forever, searching.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Now",
+    "start": 0.0,
+    "end": 0.22983156028368795
+   },
+   {
+    "word": "she",
+    "start": 0.2417549645390071,
+    "end": 0.4079783687943263
+   },
+   {
+    "word": "must",
+    "start": 0.4198581560283689,
+    "end": 0.6810719858156029
+   },
+   {
+    "word": "walk",
+    "start": 0.6929070921985816,
+    "end": 0.9303624113475178
+   },
+   {
+    "word": "the",
+    "start": 0.9422421985815603,
+    "end": 1.0372326241134753
+   },
+   {
+    "word": "water",
+    "start": 1.049113475177305,
+    "end": 1.357800709219858
+   },
+   {
+    "word": "forever",
+    "start": 1.3696804964539007,
+    "end": 1.8564709219858155
+   },
+   {
+    "word": "searching",
+    "start": 2.1058060283687943,
+    "end": 2.675708156028369
+   }
+  ],
+  "dur": 2.804167,
+  "file": "u_09.wav"
+ },
+ {
+  "text": "Nineteenth-century tellers called her Luisa, or Rosalía.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Nineteenth-century",
+    "start": 0.0,
+    "end": 0.8557402482269504
+   },
+   {
+    "word": "tellers",
+    "start": 0.8676189716312057,
+    "end": 1.2831774822695035
+   },
+   {
+    "word": "called",
+    "start": 1.295057269503546,
+    "end": 1.5443923758865248
+   },
+   {
+    "word": "her",
+    "start": 1.5562721631205674,
+    "end": 1.6750221631205673
+   },
+   {
+    "word": "Luisa",
+    "start": 1.686857269503546,
+    "end": 2.197406205673759
+   },
+   {
+    "word": "or",
+    "start": 2.3992679078014185,
+    "end": 2.5654913120567375
+   },
+   {
+    "word": "Rosalía",
+    "start": 2.5773710992907803,
+    "end": 3.242264716312057
+   }
+  ],
+  "dur": 3.326063,
+  "file": "u_10.wav"
+ },
+ {
+  "text": "Everywhere, the cry is the same:",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Everywhere",
+    "start": 0.0,
+    "end": 0.5130312056737588
+   },
+   {
+    "word": "the",
+    "start": 0.6911343971631206,
+    "end": 0.7861248226950355
+   },
+   {
+    "word": "cry",
+    "start": 0.7980046099290781,
+    "end": 1.1898035460992908
+   },
+   {
+    "word": "is",
+    "start": 1.2016843971631206,
+    "end": 1.3560280141843972
+   },
+   {
+    "word": "the",
+    "start": 1.3679078014184398,
+    "end": 1.4628982269503548
+   },
+   {
+    "word": "same",
+    "start": 1.4747780141843971,
+    "end": 1.9378099290780142
+   }
+  ],
+  "dur": 2.077833,
+  "file": "u_11.wav"
+ },
+ {
+  "text": "Ay, mis hijos.",
+  "speaker": "llorona_cry",
+  "mode": "cry",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Ay",
+    "start": 0,
+    "end": 0.3569163333333334
+   },
+   {
+    "word": "mis",
+    "start": 0.6614163333333334,
+    "end": 0.9819163333333333
+   },
+   {
+    "word": "hijos",
+    "start": 0.9979583333333334,
+    "end": 1.6870413333333332
+   }
+  ],
+  "dur": 2.277313,
+  "file": "u_12.wav"
+ },
+ {
+  "text": "Today, in a river village, a driver named Mateo laughed at the old warnings.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Today",
+    "start": 0.0,
+    "end": 0.3854609929078015
+   },
+   {
+    "word": "in",
+    "start": 0.563563120567376,
+    "end": 0.6941482269503546
+   },
+   {
+    "word": "a",
+    "start": 0.7060280141843972,
+    "end": 0.7535014184397164
+   },
+   {
+    "word": "river",
+    "start": 0.7653812056737589,
+    "end": 1.0147163120567375
+   },
+   {
+    "word": "village",
+    "start": 1.026595035460993,
+    "end": 1.4540322695035461
+   },
+   {
+    "word": "a",
+    "start": 1.6440152482269506,
+    "end": 1.7152471631205675
+   },
+   {
+    "word": "driver",
+    "start": 1.72712695035461,
+    "end": 2.0833322695035466
+   },
+   {
+    "word": "named",
+    "start": 2.0951684397163124,
+    "end": 2.332623758865248
+   },
+   {
+    "word": "Mateo",
+    "start": 2.3445035460992907,
+    "end": 2.760062056737589
+   },
+   {
+    "word": "laughed",
+    "start": 2.771940780141844,
+    "end": 3.1400258865248225
+   },
+   {
+    "word": "at",
+    "start": 3.1519056737588653,
+    "end": 3.21125780141844
+   },
+   {
+    "word": "the",
+    "start": 3.2231375886524822,
+    "end": 3.318128014184397
+   },
+   {
+    "word": "old",
+    "start": 3.3300088652482267,
+    "end": 3.5555843971631207
+   },
+   {
+    "word": "warnings",
+    "start": 3.567464184397163,
+    "end": 4.137366312056738
+   }
+  ],
+  "dur": 4.232146,
+  "file": "u_13.wav"
+ },
+ {
+  "text": "His grandmother had made him swear.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "His",
+    "start": 0.0,
+    "end": 0.13074024822695035
+   },
+   {
+    "word": "grandmother",
+    "start": 0.14261897163120568,
+    "end": 0.6887625886524823
+   },
+   {
+    "word": "had",
+    "start": 0.7006423758865248,
+    "end": 0.8549859929078015
+   },
+   {
+    "word": "made",
+    "start": 0.866865780141844,
+    "end": 1.0449679078014185
+   },
+   {
+    "word": "him",
+    "start": 1.056847695035461,
+    "end": 1.175597695035461
+   },
+   {
+    "word": "swear",
+    "start": 1.1874328014184399,
+    "end": 1.6979817375886526
+   }
+  ],
+  "dur": 1.754896,
+  "file": "u_14.wav"
+ },
+ {
+  "text": "Never answer her, never follow her, and never turn around.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Never",
+    "start": 0.0,
+    "end": 0.3120345744680851
+   },
+   {
+    "word": "answer",
+    "start": 0.32395797872340426,
+    "end": 0.6445250000000001
+   },
+   {
+    "word": "her",
+    "start": 0.6564047872340426,
+    "end": 0.8463867021276597
+   },
+   {
+    "word": "never",
+    "start": 1.083843085106383,
+    "end": 1.3569367021276597
+   },
+   {
+    "word": "follow",
+    "start": 1.3687718085106382,
+    "end": 1.7012186170212766
+   },
+   {
+    "word": "her",
+    "start": 1.7130984042553192,
+    "end": 1.9505537234042554
+   },
+   {
+    "word": "and",
+    "start": 2.164295212765958,
+    "end": 2.294880319148936
+   },
+   {
+    "word": "never",
+    "start": 2.306759042553192,
+    "end": 2.5679728723404254
+   },
+   {
+    "word": "turn",
+    "start": 2.5798537234042556,
+    "end": 2.7935505319148937
+   },
+   {
+    "word": "around",
+    "start": 2.8054292553191496,
+    "end": 3.3278579787234044
+   }
+  ],
+  "dur": 3.429979,
+  "file": "u_15.wav"
+ },
+ {
+  "text": "They say the fainter she sounds, the closer she stands.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "They",
+    "start": 0.0,
+    "end": 0.09479095744680854
+   },
+   {
+    "word": "say",
+    "start": 0.10667074468085108,
+    "end": 0.3678845744680852
+   },
+   {
+    "word": "the",
+    "start": 0.3797643617021278,
+    "end": 0.48663457446808517
+   },
+   {
+    "word": "fainter",
+    "start": 0.49847074468085106,
+    "end": 0.8783909574468086
+   },
+   {
+    "word": "she",
+    "start": 0.8903143617021277,
+    "end": 1.0327781914893617
+   },
+   {
+    "word": "sounds",
+    "start": 1.0446579787234045,
+    "end": 1.5670867021276598
+   },
+   {
+    "word": "the",
+    "start": 1.733311170212766,
+    "end": 1.852061170212766
+   },
+   {
+    "word": "closer",
+    "start": 1.863896276595745,
+    "end": 2.2913335106382977
+   },
+   {
+    "word": "she",
+    "start": 2.3032132978723405,
+    "end": 2.4694367021276595
+   },
+   {
+    "word": "stands",
+    "start": 2.481316489361702,
+    "end": 3.0987367021276597
+   }
+  ],
+  "dur": 3.207042,
+  "file": "u_16.wav"
+ },
+ {
+  "text": "Mateo only smiled, and drove home along the dark river road.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Mateo",
+    "start": 0.0,
+    "end": 0.5206560283687943
+   },
+   {
+    "word": "only",
+    "start": 0.5325347517730497,
+    "end": 0.8056283687943263
+   },
+   {
+    "word": "smiled",
+    "start": 0.8175081560283689,
+    "end": 1.3161783687943263
+   },
+   {
+    "word": "and",
+    "start": 1.541754964539007,
+    "end": 1.672340070921986
+   },
+   {
+    "word": "drove",
+    "start": 1.6842198581560284,
+    "end": 1.9810283687943264
+   },
+   {
+    "word": "home",
+    "start": 1.9929517730496455,
+    "end": 2.2660453900709223
+   },
+   {
+    "word": "along",
+    "start": 2.2778804964539012,
+    "end": 2.56285390070922
+   },
+   {
+    "word": "the",
+    "start": 2.574733687943263,
+    "end": 2.6697241134751777
+   },
+   {
+    "word": "dark",
+    "start": 2.681560283687944,
+    "end": 2.95465390070922
+   },
+   {
+    "word": "river",
+    "start": 2.9665336879432624,
+    "end": 3.251507092198582
+   },
+   {
+    "word": "road",
+    "start": 3.2633421985815607,
+    "end": 3.6314273049645394
+   }
+  ],
+  "dur": 3.737896,
+  "file": "u_17.wav"
+ },
+ {
+  "text": "Then, far across the water, a woman began to weep.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Then",
+    "start": 0.0,
+    "end": 0.31912606382978725
+   },
+   {
+    "word": "far",
+    "start": 0.4259973404255319,
+    "end": 0.687211170212766
+   },
+   {
+    "word": "across",
+    "start": 0.6990909574468085,
+    "end": 1.0552962765957448
+   },
+   {
+    "word": "the",
+    "start": 1.0671760638297874,
+    "end": 1.1621664893617023
+   },
+   {
+    "word": "water",
+    "start": 1.1740026595744681,
+    "end": 1.542087765957447
+   },
+   {
+    "word": "a",
+    "start": 1.7557845744680851,
+    "end": 1.8032579787234044
+   },
+   {
+    "word": "woman",
+    "start": 1.8151813829787236,
+    "end": 2.123868617021277
+   },
+   {
+    "word": "began",
+    "start": 2.1357484042553194,
+    "end": 2.480073936170213
+   },
+   {
+    "word": "to",
+    "start": 2.4919547872340426,
+    "end": 2.586945212765958
+   },
+   {
+    "word": "weep",
+    "start": 2.5987803191489363,
+    "end": 2.9905792553191493
+   }
+  ],
+  "dur": 3.083,
+  "file": "u_18.wav"
+ },
+ {
+  "text": "His engine died.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "His",
+    "start": 0.0,
+    "end": 0.1777700354609929
+   },
+   {
+    "word": "engine",
+    "start": 0.1896498226950355,
+    "end": 0.5220966312056737
+   },
+   {
+    "word": "died",
+    "start": 0.5339753546099291,
+    "end": 0.9851721631205674
+   }
+  ],
+  "dur": 1.081458,
+  "file": "u_19.wav"
+ },
+ {
+  "text": "The cry called a name.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "The",
+    "start": 0.0,
+    "end": 0.05924202127659575
+   },
+   {
+    "word": "cry",
+    "start": 0.07116542553191489,
+    "end": 0.4392505319148936
+   },
+   {
+    "word": "called",
+    "start": 0.4510856382978724,
+    "end": 0.7360590425531915
+   },
+   {
+    "word": "a",
+    "start": 0.7479388297872341,
+    "end": 0.7716972340425533
+   },
+   {
+    "word": "name",
+    "start": 0.7835324468085108,
+    "end": 1.234729255319149
+   }
+  ],
+  "dur": 1.362917,
+  "file": "u_20.wav"
+ },
+ {
+  "text": "His name.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": false,
+  "words": [
+   {
+    "word": "His",
+    "start": 0.0,
+    "end": 0.1549423758865248
+   },
+   {
+    "word": "name",
+    "start": 0.16686578014184394,
+    "end": 0.6061828014184397
+   }
+  ],
+  "dur": 0.7365,
+  "file": "u_21.wav"
+ },
+ {
+  "text": "Wet footprints crept across the road toward his door.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Wet",
+    "start": 0.0,
+    "end": 0.1432617021276596
+   },
+   {
+    "word": "footprints",
+    "start": 0.155186170212766,
+    "end": 0.6894946808510639
+   },
+   {
+    "word": "crept",
+    "start": 0.7013297872340427,
+    "end": 0.9981382978723405
+   },
+   {
+    "word": "across",
+    "start": 1.0100170212765958,
+    "end": 1.3781021276595746
+   },
+   {
+    "word": "the",
+    "start": 1.3899819148936172,
+    "end": 1.4968521276595745
+   },
+   {
+    "word": "road",
+    "start": 1.5086872340425532,
+    "end": 1.829254255319149
+   },
+   {
+    "word": "toward",
+    "start": 1.8411340425531917,
+    "end": 2.09046914893617
+   },
+   {
+    "word": "his",
+    "start": 2.102348936170213,
+    "end": 2.244812765957447
+   },
+   {
+    "word": "door",
+    "start": 2.256692553191489,
+    "end": 2.6722510638297874
+   }
+  ],
+  "dur": 2.769146,
+  "file": "u_22.wav"
+ },
+ {
+  "text": "The cry grew fainter.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "The",
+    "start": 0.0,
+    "end": 0.05627216312056738
+   },
+   {
+    "word": "cry",
+    "start": 0.06819556737588653,
+    "end": 0.4125210992907801
+   },
+   {
+    "word": "grew",
+    "start": 0.4243572695035461,
+    "end": 0.6618125886524823
+   },
+   {
+    "word": "fainter",
+    "start": 0.6736923758865248,
+    "end": 1.19612109929078
+   }
+  ],
+  "dur": 1.276833,
+  "file": "u_23.wav"
+ },
+ {
+  "text": "Fainter.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": false,
+  "words": [
+   {
+    "word": "Fainter",
+    "start": 0.0,
+    "end": 0.525465425531915
+   }
+  ],
+  "dur": 0.590042,
+  "file": "u_24.wav"
+ },
+ {
+  "text": "Fainter.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": false,
+  "words": [
+   {
+    "word": "Fainter",
+    "start": 0.0,
+    "end": 0.525465425531915
+   }
+  ],
+  "dur": 0.590042,
+  "file": "u_25.wav"
+ },
+ {
+  "text": "And Mateo finally understood.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "And",
+    "start": 0.0,
+    "end": 0.0791659574468085
+   },
+   {
+    "word": "Mateo",
+    "start": 0.09109042553191488,
+    "end": 0.5660010638297872
+   },
+   {
+    "word": "finally",
+    "start": 0.5778808510638297,
+    "end": 1.0409127659574466
+   },
+   {
+    "word": "understood",
+    "start": 1.0527925531914895,
+    "end": 1.7058063829787233
+   }
+  ],
+  "dur": 1.821854,
+  "file": "u_26.wav"
+ },
+ {
+  "text": "Fainter meant closer.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Fainter",
+    "start": 0.0,
+    "end": 0.2827785460992908
+   },
+   {
+    "word": "meant",
+    "start": 0.2947030141843972,
+    "end": 0.5321583333333334
+   },
+   {
+    "word": "closer",
+    "start": 0.544038120567376,
+    "end": 1.0901817375886527
+   }
+  ],
+  "dur": 1.158771,
+  "file": "u_27.wav"
+ },
+ {
+  "text": "He stopped breathing.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "He",
+    "start": 0.0,
+    "end": 0.09618794326241135
+   },
+   {
+    "word": "stopped",
+    "start": 0.10806666666666669,
+    "end": 0.511745390070922
+   },
+   {
+    "word": "breathing",
+    "start": 0.5236251773049645,
+    "end": 0.9985358156028368
+   }
+  ],
+  "dur": 1.134417,
+  "file": "u_28.wav"
+ },
+ {
+  "text": "He did not turn, and he did not answer.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "He",
+    "start": 0.0,
+    "end": 0.07304893617021277
+   },
+   {
+    "word": "did",
+    "start": 0.08497340425531916,
+    "end": 0.2155585106382979
+   },
+   {
+    "word": "not",
+    "start": 0.22743723404255323,
+    "end": 0.45301276595744683
+   },
+   {
+    "word": "turn",
+    "start": 0.4648936170212767,
+    "end": 0.8092191489361703
+   },
+   {
+    "word": "and",
+    "start": 0.9992021276595744,
+    "end": 1.1297872340425532
+   },
+   {
+    "word": "he",
+    "start": 1.1416659574468087,
+    "end": 1.248536170212766
+   },
+   {
+    "word": "did",
+    "start": 1.260372340425532,
+    "end": 1.4147159574468087
+   },
+   {
+    "word": "not",
+    "start": 1.426595744680851,
+    "end": 1.6521712765957448
+   },
+   {
+    "word": "answer",
+    "start": 1.664095744680851,
+    "end": 2.150886170212766
+   }
+  ],
+  "dur": 2.232938,
+  "file": "u_29.wav"
+ },
+ {
+  "text": "Something cold and white slid past his shoulder, then dissolved.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Something",
+    "start": 0.0,
+    "end": 0.3963867021276596
+   },
+   {
+    "word": "cold",
+    "start": 0.408311170212766,
+    "end": 0.7882313829787235
+   },
+   {
+    "word": "and",
+    "start": 0.8001101063829789,
+    "end": 0.9188601063829787
+   },
+   {
+    "word": "white",
+    "start": 0.9306952127659575,
+    "end": 1.1919090425531915
+   },
+   {
+    "word": "slid",
+    "start": 1.2037898936170213,
+    "end": 1.5124771276595745
+   },
+   {
+    "word": "past",
+    "start": 1.524356914893617,
+    "end": 1.8449239361702128
+   },
+   {
+    "word": "his",
+    "start": 1.8568037234042554,
+    "end": 1.9399154255319149
+   },
+   {
+    "word": "shoulder",
+    "start": 1.9517952127659572,
+    "end": 2.402992021276596
+   },
+   {
+    "word": "then",
+    "start": 2.6523271276595746,
+    "end": 2.8185505319148936
+   },
+   {
+    "word": "dissolved",
+    "start": 2.8303856382978725,
+    "end": 3.483399468085106
+   }
+  ],
+  "dur": 3.57575,
+  "file": "u_30.wav"
+ },
+ {
+  "text": "The cry faded into the river, and Mateo lived.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "The",
+    "start": 0.0,
+    "end": 0.05283687943262414
+   },
+   {
+    "word": "cry",
+    "start": 0.06476028368794329,
+    "end": 0.3734475177304965
+   },
+   {
+    "word": "faded",
+    "start": 0.3853273049645391,
+    "end": 0.7652475177304965
+   },
+   {
+    "word": "into",
+    "start": 0.7771273049645391,
+    "end": 0.9552294326241134
+   },
+   {
+    "word": "the",
+    "start": 0.9671092198581561,
+    "end": 1.0739794326241134
+   },
+   {
+    "word": "river",
+    "start": 1.0858156028368795,
+    "end": 1.4301411347517732
+   },
+   {
+    "word": "and",
+    "start": 1.6438826241134752,
+    "end": 1.726994326241135
+   },
+   {
+    "word": "Mateo",
+    "start": 1.7388741134751773,
+    "end": 2.166311347517731
+   },
+   {
+    "word": "lived",
+    "start": 2.1781464539007094,
+    "end": 2.6411783687943267
+   }
+  ],
+  "dur": 2.743875,
+  "file": "u_31.wav"
+ },
+ {
+  "text": "He reached his house, and everything was quiet.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "He",
+    "start": 0.0,
+    "end": 0.10729095744680853
+   },
+   {
+    "word": "reached",
+    "start": 0.11917074468085107,
+    "end": 0.415979255319149
+   },
+   {
+    "word": "his",
+    "start": 0.4278590425531914,
+    "end": 0.5584441489361702
+   },
+   {
+    "word": "house",
+    "start": 0.5703675531914894,
+    "end": 0.9978047872340425
+   },
+   {
+    "word": "and",
+    "start": 1.1996228723404254,
+    "end": 1.3777249999999999
+   },
+   {
+    "word": "everything",
+    "start": 1.3896047872340427,
+    "end": 1.8170420212765959
+   },
+   {
+    "word": "was",
+    "start": 1.8289228723404254,
+    "end": 1.9832664893617022
+   },
+   {
+    "word": "quiet",
+    "start": 1.9951462765957446,
+    "end": 2.5056952127659575
+   }
+  ],
+  "dur": 2.632813,
+  "file": "u_32.wav"
+ },
+ {
+  "text": "Safe.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Safe",
+    "start": 0.0,
+    "end": 0.5546099290780142
+   }
+  ],
+  "dur": 0.680875,
+  "file": "u_33.wav"
+ },
+ {
+  "text": "Then, from the ceiling, water began to drip.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Then",
+    "start": 0.0,
+    "end": 0.3354384751773049
+   },
+   {
+    "word": "from",
+    "start": 0.501706560283688,
+    "end": 0.6798086879432625
+   },
+   {
+    "word": "the",
+    "start": 0.6916437943262411,
+    "end": 0.7747554964539007
+   },
+   {
+    "word": "ceiling",
+    "start": 0.7866352836879433,
+    "end": 1.225952304964539
+   },
+   {
+    "word": "water",
+    "start": 1.4515289007092198,
+    "end": 1.7365023049645392
+   },
+   {
+    "word": "began",
+    "start": 1.7483820921985815,
+    "end": 2.0927076241134754
+   },
+   {
+    "word": "to",
+    "start": 2.104542730496454,
+    "end": 2.187654432624113
+   },
+   {
+    "word": "drip",
+    "start": 2.199534219858156,
+    "end": 2.591333156028369
+   }
+  ],
+  "dur": 2.700208,
+  "file": "u_34.wav"
+ },
+ {
+  "text": "Behind the curtain, she lifted her head.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Behind",
+    "start": 0.0,
+    "end": 0.3210320921985816
+   },
+   {
+    "word": "the",
+    "start": 0.332956560283688,
+    "end": 0.404188475177305
+   },
+   {
+    "word": "curtain",
+    "start": 0.4160682624113476,
+    "end": 0.8197469858156029
+   },
+   {
+    "word": "she",
+    "start": 1.0215640070921985,
+    "end": 1.1759076241134754
+   },
+   {
+    "word": "lifted",
+    "start": 1.1877874113475178,
+    "end": 1.520234219858156
+   },
+   {
+    "word": "her",
+    "start": 1.5321140070921986,
+    "end": 1.6745778368794328
+   },
+   {
+    "word": "head",
+    "start": 1.6864576241134752,
+    "end": 2.0426629432624117
+   }
+  ],
+  "dur": 2.138063,
+  "file": "u_35.wav"
+ },
+ {
+  "text": "¿Dónde están?",
+  "speaker": "llorona_whisper",
+  "mode": "whisper",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Dónde",
+    "start": 0,
+    "end": 0.3440406666666667
+   },
+   {
+    "word": "están",
+    "start": 0.3613746666666667,
+    "end": 1.0037496666666665
+   }
+  ],
+  "dur": 1.503083,
+  "file": "u_36.wav"
+ },
+ {
+  "text": "Would you turn around?",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": true,
+  "words": [
+   {
+    "word": "Would",
+    "start": 0.0,
+    "end": 0.08049609929078015
+   },
+   {
+    "word": "you",
+    "start": 0.09237588652482272,
+    "end": 0.19924609929078016
+   },
+   {
+    "word": "turn",
+    "start": 0.2111258865248227,
+    "end": 0.41298758865248236
+   },
+   {
+    "word": "around",
+    "start": 0.424822695035461,
+    "end": 0.9472514184397163
+   }
+  ],
+  "dur": 1.025667,
+  "file": "u_37.wav"
+ },
+ {
+  "text": "Comment.",
+  "speaker": "narrator",
+  "mode": "",
+  "line_first": false,
+  "words": [
+   {
+    "word": "Comment",
+    "start": 0.0,
+    "end": 0.5289443262411347
+   }
+  ],
+  "dur": 0.643375,
+  "file": "u_38.wav"
+ }
+]

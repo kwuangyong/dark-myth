@@ -1,0 +1,21 @@
+{
+ "hook_stinger": 0.0,
+ "snap_turn": 2.6,
+ "origin": 3.84,
+ "spanish_hooves": 21.8,
+ "legend": 24.82,
+ "today_heart_in": 44.56,
+ "far_cry": 65.46,
+ "engine_dies": 66.83,
+ "name_whisper": 70.13,
+ "fainter": [
+  75.75,
+  77.01,
+  78.22
+ ],
+ "heart_stops": 83.31,
+ "turn_crash_51": 84.77,
+ "music_cut": 100.15,
+ "reveal_stinger_63": 106.42,
+ "whisper": 107.29
+}
