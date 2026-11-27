@@ -214,14 +214,14 @@ tl.actors.lloB.vis = [[24.95, 29.92], [31.4, 32.8]]; tl.actors.abu.vis = [[50.4,
 tl.actors.nob.vis = [[24.95, 29.92]]; tl.actors.rid1.vis = [[22.6, 25.0]]; tl.actors.rid2.vis = [[22.6, 25.0]]; tl.actors.gua.vis = [[0, 0.01]];
 tl.actors.f1.vis = [[40.5, 42.5]]; tl.actors.f2.vis = [[40.5, 42.5]]; tl.actors.f3.vis = [[40.5, 42.5]];
 tl.actors.llo.vis = [[0, 3.83], [3.83, 22.6], [20.5, 22.0], [22.6, 24.0], [24.95, 28.1], [29.92, 31.4], [34.2, 40.5], [44.2, 45.95], [60.7, 62.4], [64.1, 66.3], [70.8, 72.3], [87.2, 96.0], [107.59, DUR]];
-tl.actors.llo.vis = [[0, 24.0], [29.92, 31.4], [34.2, 40.5], [44.2, 45.95], [60.7, 62.4], [64.1, 66.3], [70.8, 72.3], [87.2, 96.0], [107.59, DUR]];
+tl.actors.llo.vis = [[0, 19.1], [20.5, 24.0], [29.92, 31.4], [34.2, 40.5], [44.2, 45.95], [60.7, 62.4], [64.1, 66.3], [70.8, 72.3], [87.2, 96.0], [107.59, DUR]];
 const LP = (x0, x1, y, s, flip, o) => Object.assign({ x: [x0, x1], y: [y, y], scale: s, flip, alpha: [1, 1] }, o || {});
 const ghost = (o) => Object.assign({ aura: 0.6 }, o);
 
 // ================================================================ ACTORS: HOOK (river, night)
-A('llo', 'head-turn-start', 0, 1.3, LP(-120, -120, 1008, 0.8, 1));
-A('llo', 'idle-sway', 1.3, 2.6, LP(-120, -120, 1008, 0.8, 1, { cover: 1 }));
-A('llo', 'snap-turn', 2.6, 3.83, LP(-120, -120, 1008, 0.8, 1));
+A('llo', 'head-turn-start', 0, 1.3, LP(-120, -120, 985, 0.8, 1));
+A('llo', 'idle-sway', 1.3, 2.6, LP(-120, -120, 985, 0.8, 1, { cover: 1 }));
+A('llo', 'snap-turn', 2.6, 3.83, LP(-120, -120, 985, 0.8, 1));
 // ================================================================ TENOCHTITLAN 1509
 A('llo', 'walk-glide', ST[4], ST[5], LP(120, 330, 1076, 0.32, 1));
 A('llo', 'glide', ST[5], ST[6] - 0.2, LP(250, 560, GY, 0.85, 1));
@@ -272,7 +272,8 @@ A('llo', 'idle-sway', ST[43], ST[44], LP(-100, -60, 1010, 1.1, 1, { clipY: 905, 
 A('mat', 'hold-breath', ST[44], ST[48], LP(700, 700, 1300, 1.1, -1));
 A('mat', 'fear', ST[48], ST[49], LP(700, 700, 1300, 1.1, -1, { look: -0.3 }));
 A('mat', 'hold-breath', ST[49], ST[54], LP(700, 700, 1300, 1.1, -1));
-A('llo', 'lean-close', ST[51] - 0.05, ST[53], LP(410, 520, 1380, 1.55, 1, ghost({ alpha: [0, 1] })));
+A('llo', 'lean-close', ST[51] - 0.05, ST[51] + 1.0, LP(380, 400, 1380, 1.55, 1, ghost({ alpha: [0, 1] })));
+A('llo', 'lean-close', ST[51] + 1.0, ST[53], LP(400, 480, 1380, 1.55, 1, ghost({ alpha: [1, 1] })));
 A('llo', 'glide', ST[53], ST[54], LP(60, 1250, 1390, 1.35, 1, ghost({ alpha: [0.9, 0.9], trail: 34 })));
 A('llo', 'fade-back', ST[54], ST[55], LP(-120, -120, 1000, 0.8, 1, { alpha: [1, 0], aura: 0.2 }));
 A('mat', 'fear', ST[55], ST[56], LP(700, 700, 1300, 1.1, -1, { look: -0.2 }));
@@ -341,7 +342,7 @@ S(ST[45], 'wide', { scene: CAB, cx: 440, cy: 760, zoom: 1.2, push: 1.14, pan: [-
 S(ST[46], 'ecu', { scene: CAB, actor: 'mat', at: 'eye', zoom: 4.4, push: 1.2, hand: 1.0, rack: { bg: 3, fg: 0 } });                                                         // 46 sweat; the cry fades (nhip 3)
 S(ST[47], 'insert', { scene: CAB, cx: 150, cy: 640, zoom: 1.3, push: 1.5, pan: [-30, 0], hand: 1.0 });                                                                       // 47 POV: empty river, fog presses in
 S(ST[48], 'cu', { scene: CAB, actor: 'mat', fill: 0.62, dy: -60, push: 1.18, dutch: 3, dutchTo: 5, hand: 1.0 });                                                            // 48 he understands
-S(ST[49], 'ecu', { cx: 540, cy: 640, zoom: 1.2, push: 1.2, pan: [10, -30], hand: 1.0 });                                                                                    // 49 mirror: wet white rising behind the seat
+S(ST[49], 'insert', { cx: 540, cy: 640, zoom: 1.2, push: 1.2, pan: [10, -30], hand: 1.0 });                                                                                    // 49 mirror: wet white rising behind the seat
 S(ST[50], 'ecu', { scene: CAB, actor: 'mat', at: 'mouth', zoom: 4.6, push: 1.1, hand: 0.4 });                                                                                 // 50 lips shut: he stops breathing
 S(ST[51], 'low', { scene: CAB, actor: 'mat', zoom: 1.0, ground: 0.92, dx: -60, push: 1.1, dutch: 4, dutchTo: 6, slow: 0.3, hand: 1.0, crash: { at: CUES.turn_crash_51, dur: 0.14, k: 1.9 } });   // 51 slow-mo + crash
 S(ST[52], 'ecu', { actor: 'mat', at: 'eye', zoom: 4.8, push: 1.08, pan: [4, 4], slow: 0.35, hand: 0.6, crash: { at: ST[52] + 0.02, dur: 0.14, k: 1.25 } });                  // 52 eyes locked ahead: he does not turn

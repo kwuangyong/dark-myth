@@ -16,3 +16,7 @@ Ghi cho producer: #56 giữ **đêm** (bỏ "bình minh") để cú lửng còn 
 ## Cổng 2c · Rig + sets: ĐẠT có sửa
 Mateo, silhouette, 4 sets đạt (Tenochtitlan đuốc + trăng, đường sông + xe, adobe ấm/lạnh, plaza đẹp).
 Llorona: hơi giống Sadako. Sửa: (1) thêm khăn voan ren trắng mờ (velo/rebozo) phủ đầu, rủ qua vai; (2) tóc gợn sóng ướt, không thẳng đuột; (3) váy cổ cao ren, tay áo dài bó, ống tay mảnh hơn (bớt thô); (4) mặt lộ giữ hốc mắt tối, không máu. Ngựa kỵ binh chỉ xuất hiện ngược sáng nhanh, chấp nhận.
+
+## Cổng 3 · Bản dựng v1 (115.9 s): ĐẠT, gửi người dùng (kèm lỗi nhỏ)
+64 cảnh · 64% cận · −14.0 LUFS · 14.5 MB · 180-RULE OK. Hook bóng trắng trên sông + chữ slam, 1509 Tenochtitlan, plaza thuộc địa, Mateo, dấu chân ướt, slow-mo + crash, lộ mặt sau rèm + CTA đều đạt. Không trẻ con, không máu.
+Nhỏ (vòng sau nếu cần): (1) khung "Never answer her" (bà ngoại) quá tối/nhòe; (2) khung "His name" gần như trống; (3) flash chữ thập che mặt Llorona đầu #63; (4) cụm phụ đề "NOT TURN AND HE" ngắt xấu; (5) Llorona ở PHẢI cú lửng (ngược quy ước, chấp nhận).
