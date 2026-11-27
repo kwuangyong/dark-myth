@@ -11,110 +11,110 @@ Style: Cap,Bebas Neue,92,&H00EBF2F5&,&H00EBF2F5&,&H00000000,&H96000000,-1,0,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:00.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IF HER CRY
-Dialogue: 0,0:00:00.54,0:00:01.75,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOUNDS FAR AWAY
-Dialogue: 0,0:00:01.75,0:00:02.06,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE IS
-Dialogue: 0,0:00:02.06,0:00:03.72,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ALREADY {\c&H002F26E3&}BEHIND{\c&H00EBF2F5&} YOU
-Dialogue: 0,0:00:03.84,0:00:05.33,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN 1509 TEN
-Dialogue: 0,0:00:05.33,0:00:06.00,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YEARS BEFORE
-Dialogue: 0,0:00:06.00,0:00:07.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CORTÉS LANDED
-Dialogue: 0,0:00:07.12,0:00:08.11,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TENOCHTITLAN HEARD
-Dialogue: 0,0:00:08.11,0:00:08.80,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A WOMAN {\c&H002F26E3&}WEEPING{\c&H00EBF2F5&}
-Dialogue: 0,0:00:08.80,0:00:09.76,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN THE NIGHT
-Dialogue: 0,0:00:09.76,0:00:10.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}OH
-Dialogue: 0,0:00:10.38,0:00:11.86,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}MY CHILDREN
-Dialogue: 0,0:00:12.34,0:00:13.34,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE CRIED WHERE
-Dialogue: 0,0:00:13.34,0:00:14.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHALL I TAKE YOU
-Dialogue: 0,0:00:14.53,0:00:15.24,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE FLORENTINE
-Dialogue: 0,0:00:15.24,0:00:16.19,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CODEX RECORDS IT
-Dialogue: 0,0:00:16.19,0:00:16.89,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AS THE SIXTH
-Dialogue: 0,0:00:16.89,0:00:17.33,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}OMEN{\c&H00EBF2F5&} OF
-Dialogue: 0,0:00:17.33,0:00:18.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE EMPIRE'S FALL
-Dialogue: 0,0:00:18.78,0:00:19.72,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOME SCHOLARS LINK
-Dialogue: 0,0:00:19.72,0:00:20.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HER TO THE GODDESS
-Dialogue: 0,0:00:20.38,0:00:21.65,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CIHUACOATL
-Dialogue: 0,0:00:21.80,0:00:22.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN THE SPANISH
-Dialogue: 0,0:00:22.56,0:00:23.69,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CAME AND THE STORY
-Dialogue: 0,0:00:23.69,0:00:24.82,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}CHANGED{\c&H00EBF2F5&}
-Dialogue: 0,0:00:24.82,0:00:25.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LEGEND SAYS SHE
-Dialogue: 0,0:00:25.64,0:00:26.72,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LOVED A NOBLEMAN
-Dialogue: 0,0:00:26.72,0:00:28.10,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WHO {\c&H002F26E3&}ABANDONED{\c&H00EBF2F5&} HER
-Dialogue: 0,0:00:28.10,0:00:28.68,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GRIEF TOOK HER
-Dialogue: 0,0:00:28.68,0:00:29.62,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MIND AND SHE
-Dialogue: 0,0:00:29.62,0:00:30.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LOST HER CHILDREN
-Dialogue: 0,0:00:30.45,0:00:31.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BESIDE THE {\c&H002F26E3&}RIVER{\c&H00EBF2F5&}
-Dialogue: 0,0:00:31.70,0:00:32.39,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NOW SHE MUST
-Dialogue: 0,0:00:32.39,0:00:33.07,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WALK THE WATER
-Dialogue: 0,0:00:33.07,0:00:34.97,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}FOREVER{\c&H00EBF2F5&} SEARCHING
-Dialogue: 0,0:00:35.02,0:00:35.89,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NINETEENTH-CENTURY
-Dialogue: 0,0:00:35.89,0:00:36.71,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TELLERS CALLED HER
-Dialogue: 0,0:00:36.71,0:00:38.86,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LUISA OR ROSALÍA
-Dialogue: 0,0:00:38.97,0:00:40.17,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}EVERYWHERE THE CRY
-Dialogue: 0,0:00:40.17,0:00:41.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IS THE SAME
-Dialogue: 0,0:00:41.38,0:00:43.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}AY MIS HIJOS
-Dialogue: 0,0:00:44.56,0:00:45.59,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TODAY IN A RIVER
-Dialogue: 0,0:00:45.59,0:00:46.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}VILLAGE A DRIVER
-Dialogue: 0,0:00:46.66,0:00:47.33,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NAMED MATEO
-Dialogue: 0,0:00:47.33,0:00:48.13,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LAUGHED AT THE OLD
-Dialogue: 0,0:00:48.13,0:00:49.26,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}WARNINGS{\c&H00EBF2F5&}
-Dialogue: 0,0:00:49.26,0:00:49.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS GRANDMOTHER
-Dialogue: 0,0:00:49.96,0:00:51.34,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HAD MADE HIM SWEAR
-Dialogue: 0,0:00:51.34,0:00:52.42,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEVER ANSWER HER
-Dialogue: 0,0:00:52.42,0:00:53.50,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEVER FOLLOW HER
-Dialogue: 0,0:00:53.50,0:00:53.92,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND NEVER
-Dialogue: 0,0:00:53.92,0:00:55.09,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}TURN{\c&H00EBF2F5&} {\c&H002F26E3&}AROUND{\c&H00EBF2F5&}
-Dialogue: 0,0:00:55.09,0:00:55.47,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEY SAY
-Dialogue: 0,0:00:55.47,0:00:56.13,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE FAINTER SHE
-Dialogue: 0,0:00:56.13,0:00:57.39,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOUNDS THE {\c&H002F26E3&}CLOSER{\c&H00EBF2F5&}
-Dialogue: 0,0:00:57.39,0:00:58.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE STANDS
-Dialogue: 0,0:00:58.87,0:01:00.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MATEO ONLY SMILED
-Dialogue: 0,0:01:00.41,0:01:01.14,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND DROVE HOME
-Dialogue: 0,0:01:01.14,0:01:01.83,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ALONG THE DARK
-Dialogue: 0,0:01:01.83,0:01:03.10,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}RIVER ROAD
-Dialogue: 0,0:01:03.27,0:01:04.34,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN FAR ACROSS
-Dialogue: 0,0:01:04.34,0:01:05.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE WATER A WOMAN
-Dialogue: 0,0:01:05.41,0:01:06.83,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BEGAN TO {\c&H002F26E3&}WEEP{\c&H00EBF2F5&}
-Dialogue: 0,0:01:06.83,0:01:08.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS ENGINE DIED
-Dialogue: 0,0:01:08.38,0:01:08.83,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE CRY
-Dialogue: 0,0:01:08.83,0:01:10.18,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CALLED A NAME
-Dialogue: 0,0:01:10.18,0:01:11.39,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}HIS{\c&H00EBF2F5&} NAME
-Dialogue: 0,0:01:11.39,0:01:12.09,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WET FOOTPRINTS
-Dialogue: 0,0:01:12.09,0:01:12.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CREPT ACROSS
-Dialogue: 0,0:01:12.78,0:01:13.23,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE ROAD
-Dialogue: 0,0:01:13.23,0:01:14.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TOWARD HIS {\c&H002F26E3&}DOOR{\c&H00EBF2F5&}
-Dialogue: 0,0:01:14.68,0:01:15.10,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE CRY
-Dialogue: 0,0:01:15.10,0:01:16.47,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GREW FAINTER
-Dialogue: 0,0:01:16.57,0:01:17.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FAINTER
-Dialogue: 0,0:01:17.78,0:01:18.91,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FAINTER
-Dialogue: 0,0:01:18.99,0:01:19.57,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND MATEO
-Dialogue: 0,0:01:19.57,0:01:21.30,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FINALLY UNDERSTOOD
-Dialogue: 0,0:01:21.48,0:01:21.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FAINTER
-Dialogue: 0,0:01:21.78,0:01:23.17,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MEANT {\c&H002F26E3&}CLOSER{\c&H00EBF2F5&}
-Dialogue: 0,0:01:23.31,0:01:23.42,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE
-Dialogue: 0,0:01:23.42,0:01:24.91,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}STOPPED {\c&H002F26E3&}BREATHING{\c&H00EBF2F5&}
-Dialogue: 0,0:01:25.72,0:01:26.72,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE DID NOT TURN
-Dialogue: 0,0:01:26.72,0:01:26.98,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND HE
-Dialogue: 0,0:01:26.98,0:01:28.47,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DID NOT {\c&H002F26E3&}ANSWER{\c&H00EBF2F5&}
-Dialogue: 0,0:01:28.47,0:01:29.27,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOMETHING COLD
-Dialogue: 0,0:01:29.27,0:01:30.00,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND WHITE SLID
-Dialogue: 0,0:01:30.00,0:01:31.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}PAST HIS SHOULDER
-Dialogue: 0,0:01:31.12,0:01:32.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN {\c&H002F26E3&}DISSOLVED{\c&H00EBF2F5&}
-Dialogue: 0,0:01:32.82,0:01:33.59,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE CRY FADED
-Dialogue: 0,0:01:33.59,0:01:34.46,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}INTO THE RIVER
-Dialogue: 0,0:01:34.46,0:01:36.06,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND MATEO LIVED
-Dialogue: 0,0:01:36.23,0:01:36.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE REACHED
-Dialogue: 0,0:01:36.66,0:01:37.43,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS HOUSE
-Dialogue: 0,0:01:37.43,0:01:38.06,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND EVERYTHING
-Dialogue: 0,0:01:38.06,0:01:39.34,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS {\c&H002F26E3&}QUIET{\c&H00EBF2F5&}
-Dialogue: 0,0:01:39.43,0:01:40.59,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAFE
-Dialogue: 0,0:01:41.19,0:01:41.69,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN
-Dialogue: 0,0:01:41.69,0:01:42.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FROM THE CEILING
-Dialogue: 0,0:01:42.64,0:01:43.29,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WATER BEGAN
-Dialogue: 0,0:01:43.29,0:01:44.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO {\c&H002F26E3&}DRIP{\c&H00EBF2F5&}
-Dialogue: 0,0:01:44.41,0:01:45.43,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BEHIND THE CURTAIN
-Dialogue: 0,0:01:45.43,0:01:45.94,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE LIFTED
-Dialogue: 0,0:01:45.94,0:01:47.05,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HER HEAD
-Dialogue: 0,0:01:47.29,0:01:48.90,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}DÓNDE ESTÁN
-Dialogue: 0,0:01:49.32,0:01:49.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WOULD YOU
-Dialogue: 0,0:01:49.53,0:01:50.71,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TURN AROUND
-Dialogue: 0,0:01:50.71,0:01:51.74,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT
+Dialogue: 0,0:00:00.02,0:00:00.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IF HER CRY
+Dialogue: 0,0:00:00.64,0:00:01.46,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOUNDS FAR AWAY
+Dialogue: 0,0:00:01.46,0:00:01.87,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE IS
+Dialogue: 0,0:00:01.87,0:00:03.71,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ALREADY {\c&H002F26E3&}BEHIND{\c&H00EBF2F5&} YOU
+Dialogue: 0,0:00:03.85,0:00:04.36,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN 1509
+Dialogue: 0,0:00:04.36,0:00:05.63,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TEN YEARS BEFORE
+Dialogue: 0,0:00:05.63,0:00:06.62,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CORTÉS LANDED
+Dialogue: 0,0:00:06.62,0:00:08.19,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TENOCHTITLAN HEARD
+Dialogue: 0,0:00:08.19,0:00:09.46,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A WOMAN {\c&H002F26E3&}WEEPING{\c&H00EBF2F5&}
+Dialogue: 0,0:00:09.46,0:00:10.68,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN THE NIGHT
+Dialogue: 0,0:00:10.68,0:00:11.29,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}OH
+Dialogue: 0,0:00:11.29,0:00:12.77,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}MY CHILDREN
+Dialogue: 0,0:00:13.28,0:00:14.01,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE CRIED WHERE
+Dialogue: 0,0:00:14.01,0:00:15.36,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHALL I TAKE YOU
+Dialogue: 0,0:00:15.36,0:00:16.33,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE FLORENTINE
+Dialogue: 0,0:00:16.33,0:00:17.51,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CODEX RECORDS IT
+Dialogue: 0,0:00:17.51,0:00:18.09,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AS THE SIXTH
+Dialogue: 0,0:00:18.09,0:00:18.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}OMEN{\c&H00EBF2F5&} OF
+Dialogue: 0,0:00:18.67,0:00:20.05,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE EMPIRE'S FALL
+Dialogue: 0,0:00:20.05,0:00:21.14,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOME SCHOLARS LINK
+Dialogue: 0,0:00:21.14,0:00:22.24,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HER TO THE GODDESS
+Dialogue: 0,0:00:22.24,0:00:23.49,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CIHUACOATL
+Dialogue: 0,0:00:23.66,0:00:24.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN THE SPANISH
+Dialogue: 0,0:00:24.45,0:00:25.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CAME AND THE STORY
+Dialogue: 0,0:00:25.64,0:00:26.57,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}CHANGED{\c&H00EBF2F5&}
+Dialogue: 0,0:00:26.57,0:00:27.23,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LEGEND SAYS SHE
+Dialogue: 0,0:00:27.23,0:00:28.23,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LOVED A NOBLEMAN
+Dialogue: 0,0:00:28.23,0:00:29.94,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WHO {\c&H002F26E3&}ABANDONED{\c&H00EBF2F5&} HER
+Dialogue: 0,0:00:29.94,0:00:30.52,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GRIEF TOOK HER
+Dialogue: 0,0:00:30.52,0:00:31.11,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MIND AND SHE
+Dialogue: 0,0:00:31.11,0:00:31.89,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LOST HER CHILDREN
+Dialogue: 0,0:00:31.89,0:00:33.48,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BESIDE THE {\c&H002F26E3&}RIVER{\c&H00EBF2F5&}
+Dialogue: 0,0:00:33.48,0:00:34.11,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NOW SHE MUST
+Dialogue: 0,0:00:34.11,0:00:34.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WALK THE WATER
+Dialogue: 0,0:00:34.96,0:00:36.62,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}FOREVER{\c&H00EBF2F5&} SEARCHING
+Dialogue: 0,0:00:36.63,0:00:37.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NINETEENTH-CENTURY
+Dialogue: 0,0:00:37.70,0:00:38.58,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TELLERS CALLED HER
+Dialogue: 0,0:00:38.58,0:00:40.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LUISA OR ROSALÍA
+Dialogue: 0,0:00:40.53,0:00:41.68,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}EVERYWHERE THE CRY
+Dialogue: 0,0:00:41.68,0:00:42.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IS THE SAME:
+Dialogue: 0,0:00:42.78,0:00:45.06,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}AY MIS HIJOS
+Dialogue: 0,0:00:45.97,0:00:47.02,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TODAY IN A RIVER
+Dialogue: 0,0:00:47.02,0:00:48.30,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}VILLAGE A DRIVER
+Dialogue: 0,0:00:48.30,0:00:48.99,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NAMED MATEO
+Dialogue: 0,0:00:48.99,0:00:49.86,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LAUGHED AT THE OLD
+Dialogue: 0,0:00:49.86,0:00:50.80,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}WARNINGS{\c&H00EBF2F5&}
+Dialogue: 0,0:00:50.80,0:00:51.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS GRANDMOTHER
+Dialogue: 0,0:00:51.64,0:00:53.15,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HAD MADE HIM SWEAR
+Dialogue: 0,0:00:53.15,0:00:54.06,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEVER ANSWER HER
+Dialogue: 0,0:00:54.06,0:00:55.15,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEVER FOLLOW HER
+Dialogue: 0,0:00:55.15,0:00:55.69,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND NEVER
+Dialogue: 0,0:00:55.69,0:00:56.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}TURN{\c&H00EBF2F5&} {\c&H002F26E3&}AROUND{\c&H00EBF2F5&}
+Dialogue: 0,0:00:56.67,0:00:57.14,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEY SAY
+Dialogue: 0,0:00:57.14,0:00:58.06,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE FAINTER SHE
+Dialogue: 0,0:00:58.06,0:00:59.14,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOUNDS THE {\c&H002F26E3&}CLOSER{\c&H00EBF2F5&}
+Dialogue: 0,0:00:59.14,0:01:00.20,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE STANDS
+Dialogue: 0,0:01:00.29,0:01:01.43,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MATEO ONLY SMILED
+Dialogue: 0,0:01:01.43,0:01:02.58,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND DROVE HOME
+Dialogue: 0,0:01:02.58,0:01:03.35,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ALONG THE DARK
+Dialogue: 0,0:01:03.35,0:01:04.52,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}RIVER ROAD
+Dialogue: 0,0:01:04.72,0:01:05.49,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN FAR ACROSS
+Dialogue: 0,0:01:05.49,0:01:06.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE WATER A WOMAN
+Dialogue: 0,0:01:06.79,0:01:08.16,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BEGAN TO {\c&H002F26E3&}WEEP{\c&H00EBF2F5&}
+Dialogue: 0,0:01:08.19,0:01:09.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS ENGINE DIED
+Dialogue: 0,0:01:09.96,0:01:10.39,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE CRY
+Dialogue: 0,0:01:10.39,0:01:12.03,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CALLED A NAME
+Dialogue: 0,0:01:12.03,0:01:13.33,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}HIS{\c&H00EBF2F5&} NAME
+Dialogue: 0,0:01:13.33,0:01:14.05,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WET FOOTPRINTS
+Dialogue: 0,0:01:14.05,0:01:14.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CREPT ACROSS
+Dialogue: 0,0:01:14.78,0:01:15.27,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE ROAD
+Dialogue: 0,0:01:15.27,0:01:16.84,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TOWARD HIS {\c&H002F26E3&}DOOR{\c&H00EBF2F5&}
+Dialogue: 0,0:01:16.86,0:01:17.43,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE CRY
+Dialogue: 0,0:01:17.43,0:01:18.88,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GREW FAINTER
+Dialogue: 0,0:01:19.03,0:01:20.24,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FAINTER
+Dialogue: 0,0:01:20.39,0:01:21.60,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FAINTER
+Dialogue: 0,0:01:21.72,0:01:22.39,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND MATEO
+Dialogue: 0,0:01:22.39,0:01:24.31,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FINALLY UNDERSTOOD
+Dialogue: 0,0:01:24.51,0:01:25.05,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FAINTER
+Dialogue: 0,0:01:25.05,0:01:26.46,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MEANT {\c&H002F26E3&}CLOSER{\c&H00EBF2F5&}
+Dialogue: 0,0:01:26.65,0:01:26.88,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE
+Dialogue: 0,0:01:26.88,0:01:28.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}STOPPED {\c&H002F26E3&}BREATHING{\c&H00EBF2F5&}
+Dialogue: 0,0:01:29.19,0:01:30.00,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE DID NOT TURN
+Dialogue: 0,0:01:30.00,0:01:30.40,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND HE
+Dialogue: 0,0:01:30.40,0:01:31.80,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DID NOT {\c&H002F26E3&}ANSWER{\c&H00EBF2F5&}
+Dialogue: 0,0:01:31.87,0:01:32.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOMETHING COLD
+Dialogue: 0,0:01:32.70,0:01:33.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND WHITE SLID
+Dialogue: 0,0:01:33.54,0:01:34.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}PAST HIS SHOULDER
+Dialogue: 0,0:01:34.56,0:01:36.00,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN {\c&H002F26E3&}DISSOLVED{\c&H00EBF2F5&}
+Dialogue: 0,0:01:36.27,0:01:37.01,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE CRY FADED
+Dialogue: 0,0:01:37.01,0:01:38.10,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}INTO THE RIVER
+Dialogue: 0,0:01:38.10,0:01:39.62,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND MATEO LIVED
+Dialogue: 0,0:01:39.80,0:01:40.35,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE REACHED
+Dialogue: 0,0:01:40.35,0:01:40.91,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS HOUSE
+Dialogue: 0,0:01:40.91,0:01:41.82,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND EVERYTHING
+Dialogue: 0,0:01:41.82,0:01:42.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS {\c&H002F26E3&}QUIET{\c&H00EBF2F5&}
+Dialogue: 0,0:01:42.87,0:01:44.01,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAFE
+Dialogue: 0,0:01:44.58,0:01:44.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN
+Dialogue: 0,0:01:44.79,0:01:45.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FROM THE CEILING
+Dialogue: 0,0:01:45.66,0:01:46.52,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WATER BEGAN
+Dialogue: 0,0:01:46.52,0:01:47.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO {\c&H002F26E3&}DRIP{\c&H00EBF2F5&}
+Dialogue: 0,0:01:47.61,0:01:48.61,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BEHIND THE CURTAIN
+Dialogue: 0,0:01:48.61,0:01:49.21,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE LIFTED
+Dialogue: 0,0:01:49.21,0:01:50.21,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HER HEAD
+Dialogue: 0,0:01:50.47,0:01:52.07,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}DÓNDE ESTÁN
+Dialogue: 0,0:01:52.51,0:01:52.97,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WOULD YOU
+Dialogue: 0,0:01:52.97,0:01:54.19,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TURN AROUND
+Dialogue: 0,0:01:54.19,0:01:55.24,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT

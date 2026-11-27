@@ -1,239 +1,239 @@
 {
- "duration": 111.95504166666667,
+ "duration": 115.45477083333334,
  "sentences": [
   {
    "speaker": "narrator",
    "text": "If her cry sounds far away, she is already behind you.",
    "start": 0.0,
-   "end": 3.22
+   "end": 3.21
   },
   {
    "speaker": "narrator",
    "text": "In 1509, ten years before Cortés landed, Tenochtitlan heard a woman weeping in the night.",
-   "start": 3.84,
-   "end": 9.42
+   "start": 3.83,
+   "end": 10.34
   },
   {
    "speaker": "llorona_cry",
    "text": "Oh, my children,",
-   "start": 9.76,
-   "end": 11.84
+   "start": 10.68,
+   "end": 12.76
   },
   {
    "speaker": "narrator",
    "text": "she cried, where shall I take you?",
-   "start": 12.34,
-   "end": 14.21
+   "start": 13.26,
+   "end": 15.02
   },
   {
    "speaker": "narrator",
    "text": "The Florentine Codex records it as the sixth omen of the empire's fall.",
-   "start": 14.53,
-   "end": 18.46
+   "start": 15.34,
+   "end": 19.71
   },
   {
    "speaker": "narrator",
    "text": "Some scholars link her to the goddess Cihuacoatl.",
-   "start": 18.78,
-   "end": 21.13
+   "start": 20.03,
+   "end": 22.97
   },
   {
    "speaker": "narrator",
    "text": "Then the Spanish came, and the story changed.",
-   "start": 21.8,
-   "end": 24.4
+   "start": 23.64,
+   "end": 26.13
   },
   {
    "speaker": "narrator",
    "text": "Legend says she loved a nobleman, who abandoned her.",
-   "start": 24.82,
-   "end": 27.68
+   "start": 26.55,
+   "end": 29.5
   },
   {
    "speaker": "narrator",
    "text": "Grief took her mind, and she lost her children beside the river.",
-   "start": 28.1,
-   "end": 31.38
+   "start": 29.92,
+   "end": 33.14
   },
   {
    "speaker": "narrator",
    "text": "Now she must walk the water forever, searching.",
-   "start": 31.7,
-   "end": 34.5
+   "start": 33.46,
+   "end": 36.09
   },
   {
    "speaker": "narrator",
    "text": "Nineteenth-century tellers called her Luisa, or Rosalía.",
-   "start": 35.02,
-   "end": 38.35
+   "start": 36.61,
+   "end": 39.89
   },
   {
    "speaker": "narrator",
    "text": "Everywhere, the cry is the same:",
-   "start": 38.97,
-   "end": 41.04
+   "start": 40.51,
+   "end": 42.44
   },
   {
    "speaker": "llorona_cry",
    "text": "Ay, mis hijos.",
-   "start": 41.38,
-   "end": 43.66
+   "start": 42.78,
+   "end": 45.05
   },
   {
    "speaker": "narrator",
    "text": "Today, in a river village, a driver named Mateo laughed at the old warnings.",
-   "start": 44.56,
-   "end": 48.79
+   "start": 45.95,
+   "end": 50.31
   },
   {
    "speaker": "narrator",
    "text": "His grandmother had made him swear.",
-   "start": 49.26,
-   "end": 51.02
+   "start": 50.78,
+   "end": 52.81
   },
   {
    "speaker": "narrator",
    "text": "Never answer her, never follow her, and never turn around.",
-   "start": 51.34,
-   "end": 54.77
+   "start": 53.13,
+   "end": 56.33
   },
   {
    "speaker": "narrator",
    "text": "They say the fainter she sounds, the closer she stands.",
-   "start": 55.09,
-   "end": 58.3
+   "start": 56.65,
+   "end": 59.7
   },
   {
    "speaker": "narrator",
    "text": "Mateo only smiled, and drove home along the dark river road.",
-   "start": 58.87,
-   "end": 62.6
+   "start": 60.27,
+   "end": 64.03
   },
   {
    "speaker": "narrator",
    "text": "Then, far across the water, a woman began to weep.",
-   "start": 63.27,
-   "end": 66.36
+   "start": 64.7,
+   "end": 67.69
   },
   {
    "speaker": "narrator",
    "text": "His engine died.",
-   "start": 66.83,
-   "end": 67.91
+   "start": 68.16,
+   "end": 69.47
   },
   {
    "speaker": "narrator",
    "text": "The cry called a name.",
-   "start": 68.38,
-   "end": 69.74
+   "start": 69.94,
+   "end": 71.55
   },
   {
    "speaker": "narrator",
    "text": "His name.",
-   "start": 70.18,
-   "end": 70.92
+   "start": 71.99,
+   "end": 72.84
   },
   {
    "speaker": "narrator",
    "text": "Wet footprints crept across the road toward his door.",
-   "start": 71.39,
-   "end": 74.16
+   "start": 73.31,
+   "end": 76.32
   },
   {
    "speaker": "narrator",
    "text": "The cry grew fainter.",
-   "start": 74.68,
-   "end": 75.95
-  },
-  {
-   "speaker": "narrator",
-   "text": "Fainter.",
-   "start": 76.57,
-   "end": 77.16
-  },
-  {
-   "speaker": "narrator",
-   "text": "Fainter.",
-   "start": 77.78,
+   "start": 76.84,
    "end": 78.37
   },
   {
    "speaker": "narrator",
-   "text": "And Mateo finally understood.",
+   "text": "Fainter.",
    "start": 78.99,
-   "end": 80.82
+   "end": 79.73
+  },
+  {
+   "speaker": "narrator",
+   "text": "Fainter.",
+   "start": 80.35,
+   "end": 81.08
+  },
+  {
+   "speaker": "narrator",
+   "text": "And Mateo finally understood.",
+   "start": 81.7,
+   "end": 83.81
   },
   {
    "speaker": "narrator",
    "text": "Fainter meant closer.",
-   "start": 81.49,
-   "end": 82.64
+   "start": 84.48,
+   "end": 85.95
   },
   {
    "speaker": "narrator",
    "text": "He stopped breathing.",
-   "start": 83.31,
-   "end": 84.45
+   "start": 86.62,
+   "end": 87.9
   },
   {
    "speaker": "narrator",
    "text": "He did not turn, and he did not answer.",
-   "start": 85.72,
-   "end": 87.95
+   "start": 89.17,
+   "end": 91.33
   },
   {
    "speaker": "narrator",
    "text": "Something cold and white slid past his shoulder, then dissolved.",
-   "start": 88.47,
-   "end": 92.05
+   "start": 91.85,
+   "end": 95.48
   },
   {
    "speaker": "narrator",
    "text": "The cry faded into the river, and Mateo lived.",
-   "start": 92.82,
-   "end": 95.56
+   "start": 96.25,
+   "end": 99.12
   },
   {
    "speaker": "narrator",
    "text": "He reached his house, and everything was quiet.",
-   "start": 96.23,
-   "end": 98.86
+   "start": 99.79,
+   "end": 102.28
   },
   {
    "speaker": "narrator",
    "text": "Safe.",
-   "start": 99.43,
-   "end": 100.11
+   "start": 102.85,
+   "end": 103.48
   },
   {
    "speaker": "narrator",
    "text": "Then, from the ceiling, water began to drip.",
-   "start": 101.18,
-   "end": 103.88
+   "start": 104.55,
+   "end": 107.07
   },
   {
    "speaker": "narrator",
    "text": "Behind the curtain, she lifted her head.",
-   "start": 104.4,
-   "end": 106.54
+   "start": 107.59,
+   "end": 109.72
   },
   {
    "speaker": "llorona_whisper",
    "text": "¿Dónde están?",
-   "start": 107.29,
-   "end": 108.8
+   "start": 110.47,
+   "end": 111.97
   },
   {
    "speaker": "narrator",
    "text": "Would you turn around?",
-   "start": 109.32,
-   "end": 110.34
+   "start": 112.49,
+   "end": 113.8
   },
   {
    "speaker": "narrator",
    "text": "Comment.",
-   "start": 110.71,
-   "end": 111.36
+   "start": 114.17,
+   "end": 114.85
   }
  ]
 }

@@ -1,21 +1,21 @@
 {
  "hook_stinger": 0.0,
  "snap_turn": 2.6,
- "origin": 3.84,
- "spanish_hooves": 21.8,
- "legend": 24.82,
- "today_heart_in": 44.56,
- "far_cry": 65.46,
- "engine_dies": 66.83,
- "name_whisper": 70.13,
+ "origin": 3.83,
+ "spanish_hooves": 23.64,
+ "legend": 26.55,
+ "today_heart_in": 45.95,
+ "far_cry": 66.79,
+ "engine_dies": 68.16,
+ "name_whisper": 71.94,
  "fainter": [
-  75.75,
-  77.01,
-  78.22
+  78.17,
+  79.58,
+  80.93
  ],
- "heart_stops": 83.31,
- "turn_crash_51": 84.77,
- "music_cut": 100.15,
- "reveal_stinger_63": 106.42,
- "whisper": 107.29
+ "heart_stops": 86.62,
+ "turn_crash_51": 88.22,
+ "music_cut": 103.52,
+ "reveal_stinger_63": 109.6,
+ "whisper": 110.47
 }

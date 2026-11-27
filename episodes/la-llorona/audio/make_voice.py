@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""la-llorona voice units. Narrator: edge-tts en-US-ChristopherNeural pitch -10Hz rate +12% -> voice_fx deep.
+"""la-llorona voice units. Narrator in make_voice.py is the OLD edge-tts draft, superseded by make_narrator_kokoro.py (Kokoro-82M 60% am_onyx + 40% bm_george, deep fx).
 Llorona (multilayer es-MX-DaliaNeural: dry + -3st + -7st shadow + far echo/vibrato): "Oh, my children," / "Ay, mis hijos." / whisper "¿Dónde están?".
 Also renders cry SFX clips (clips/cry_*.wav) used by make_music.py. Needs proxy: SSL_CERT_FILE=/root/.ccr/ca-bundle.crt, EDGE_PROXY=$HTTPS_PROXY.
 Run: cd audio && export PYTHONPATH=../../../tools && python3 make_voice.py"""

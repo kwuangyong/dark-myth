@@ -1,1586 +1,1592 @@
 [
  {
   "word": "If",
-  "start": 0.0,
-  "end": 0.081,
+  "start": 0.02,
+  "end": 0.226,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 0.093,
-  "end": 0.223,
+  "start": 0.226,
+  "end": 0.432,
   "speaker": "narrator"
  },
  {
   "word": "cry",
-  "start": 0.235,
-  "end": 0.532,
+  "start": 0.432,
+  "end": 0.638,
   "speaker": "narrator"
  },
  {
   "word": "sounds",
-  "start": 0.544,
-  "end": 0.9,
+  "start": 0.638,
+  "end": 0.844,
   "speaker": "narrator"
  },
  {
   "word": "far",
-  "start": 0.912,
-  "end": 1.126,
+  "start": 0.844,
+  "end": 1.05,
   "speaker": "narrator"
  },
  {
   "word": "away",
-  "start": 1.137,
-  "end": 1.505,
+  "start": 1.05,
+  "end": 1.462,
   "speaker": "narrator"
  },
  {
   "word": "she",
-  "start": 1.755,
-  "end": 1.909,
+  "start": 1.462,
+  "end": 1.668,
   "speaker": "narrator"
  },
  {
   "word": "is",
-  "start": 1.921,
-  "end": 2.052,
+  "start": 1.668,
+  "end": 1.874,
   "speaker": "narrator"
  },
  {
   "word": "already",
-  "start": 2.063,
-  "end": 2.443,
+  "start": 1.874,
+  "end": 2.492,
   "speaker": "narrator"
  },
  {
   "word": "behind",
-  "start": 2.455,
-  "end": 2.847,
+  "start": 2.492,
+  "end": 2.904,
   "speaker": "narrator"
  },
  {
   "word": "you",
-  "start": 2.859,
-  "end": 3.12,
+  "start": 2.904,
+  "end": 3.11,
   "speaker": "narrator"
  },
  {
-  "word": "In 1509",
-  "start": 3.84,
-  "end": 4.896,
+  "word": "In",
+  "start": 3.848,
+  "end": 4.103,
+  "speaker": "narrator"
+ },
+ {
+  "word": "1509",
+  "start": 4.103,
+  "end": 4.357,
   "speaker": "narrator"
  },
  {
   "word": "ten",
-  "start": 5.122,
-  "end": 5.323,
+  "start": 4.357,
+  "end": 4.612,
   "speaker": "narrator"
  },
  {
   "word": "years",
-  "start": 5.335,
-  "end": 5.632,
+  "start": 4.612,
+  "end": 4.867,
   "speaker": "narrator"
  },
  {
   "word": "before",
-  "start": 5.644,
-  "end": 5.988,
+  "start": 4.867,
+  "end": 5.631,
   "speaker": "narrator"
  },
  {
   "word": "Cortés",
-  "start": 6.0,
-  "end": 6.475,
+  "start": 5.631,
+  "end": 6.106,
   "speaker": "narrator"
  },
  {
   "word": "landed",
-  "start": 6.487,
-  "end": 6.867,
+  "start": 6.106,
+  "end": 6.616,
   "speaker": "narrator"
  },
  {
   "word": "Tenochtitlan",
-  "start": 7.116,
-  "end": 7.9,
+  "start": 6.616,
+  "end": 7.635,
   "speaker": "narrator"
  },
  {
   "word": "heard",
-  "start": 7.912,
-  "end": 8.102,
+  "start": 7.635,
+  "end": 8.19,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 8.114,
-  "end": 8.173,
+  "start": 8.19,
+  "end": 8.444,
   "speaker": "narrator"
  },
  {
   "word": "woman",
-  "start": 8.185,
-  "end": 8.47,
+  "start": 8.444,
+  "end": 8.954,
   "speaker": "narrator"
  },
  {
   "word": "weeping",
-  "start": 8.482,
-  "end": 8.79,
+  "start": 8.954,
+  "end": 9.463,
   "speaker": "narrator"
  },
  {
   "word": "in",
-  "start": 8.802,
-  "end": 8.85,
+  "start": 9.463,
+  "end": 9.718,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 8.862,
-  "end": 8.921,
+  "start": 9.718,
+  "end": 9.973,
   "speaker": "narrator"
  },
  {
   "word": "night",
-  "start": 8.933,
-  "end": 9.301,
+  "start": 9.973,
+  "end": 10.228,
   "speaker": "narrator"
  },
  {
   "word": "Oh",
-  "start": 9.762,
-  "end": 10.008,
+  "start": 10.676,
+  "end": 10.922,
   "speaker": "llorona_cry"
  },
  {
   "word": "my",
-  "start": 10.377,
-  "end": 10.537,
+  "start": 11.291,
+  "end": 11.451,
   "speaker": "llorona_cry"
  },
  {
   "word": "children",
-  "start": 10.553,
-  "end": 11.258,
+  "start": 11.467,
+  "end": 12.172,
   "speaker": "llorona_cry"
  },
  {
   "word": "she",
-  "start": 12.342,
-  "end": 12.5,
+  "start": 13.275,
+  "end": 13.46,
   "speaker": "narrator"
  },
  {
   "word": "cried",
-  "start": 12.512,
-  "end": 12.952,
+  "start": 13.46,
+  "end": 13.644,
   "speaker": "narrator"
  },
  {
   "word": "where",
-  "start": 13.153,
-  "end": 13.332,
+  "start": 13.644,
+  "end": 14.013,
   "speaker": "narrator"
  },
  {
   "word": "shall",
-  "start": 13.343,
-  "end": 13.51,
+  "start": 14.013,
+  "end": 14.198,
   "speaker": "narrator"
  },
  {
   "word": "I",
-  "start": 13.522,
-  "end": 13.581,
+  "start": 14.198,
+  "end": 14.382,
   "speaker": "narrator"
  },
  {
   "word": "take",
-  "start": 13.593,
-  "end": 13.842,
+  "start": 14.382,
+  "end": 14.751,
   "speaker": "narrator"
  },
  {
   "word": "you",
-  "start": 13.854,
-  "end": 14.103,
+  "start": 14.751,
+  "end": 14.935,
   "speaker": "narrator"
  },
  {
   "word": "The",
-  "start": 14.532,
-  "end": 14.592,
+  "start": 15.363,
+  "end": 15.556,
   "speaker": "narrator"
  },
  {
   "word": "Florentine",
-  "start": 14.603,
-  "end": 15.233,
+  "start": 15.556,
+  "end": 16.33,
   "speaker": "narrator"
  },
  {
   "word": "Codex",
-  "start": 15.245,
-  "end": 15.672,
+  "start": 16.33,
+  "end": 16.716,
   "speaker": "narrator"
  },
  {
   "word": "records",
-  "start": 15.684,
-  "end": 16.052,
+  "start": 16.716,
+  "end": 17.103,
   "speaker": "narrator"
  },
  {
   "word": "it",
-  "start": 16.064,
-  "end": 16.183,
+  "start": 17.103,
+  "end": 17.506,
   "speaker": "narrator"
  },
  {
   "word": "as",
-  "start": 16.194,
-  "end": 16.372,
+  "start": 17.506,
+  "end": 17.7,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 16.384,
-  "end": 16.479,
+  "start": 17.7,
+  "end": 17.893,
   "speaker": "narrator"
  },
  {
   "word": "sixth",
-  "start": 16.491,
-  "end": 16.883,
+  "start": 17.893,
+  "end": 18.086,
   "speaker": "narrator"
  },
  {
   "word": "omen",
-  "start": 16.895,
-  "end": 17.204,
+  "start": 18.086,
+  "end": 18.473,
   "speaker": "narrator"
  },
  {
   "word": "of",
-  "start": 17.215,
-  "end": 17.322,
+  "start": 18.473,
+  "end": 18.666,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 17.334,
-  "end": 17.382,
+  "start": 18.666,
+  "end": 18.86,
   "speaker": "narrator"
  },
  {
   "word": "empire's",
-  "start": 17.394,
-  "end": 17.963,
+  "start": 18.86,
+  "end": 19.44,
   "speaker": "narrator"
  },
  {
   "word": "fall",
-  "start": 17.975,
-  "end": 18.379,
+  "start": 19.44,
+  "end": 19.633,
   "speaker": "narrator"
  },
  {
   "word": "Some",
-  "start": 18.781,
-  "end": 19.011,
+  "start": 20.053,
+  "end": 20.49,
   "speaker": "narrator"
  },
  {
   "word": "scholars",
-  "start": 19.023,
-  "end": 19.521,
+  "start": 20.49,
+  "end": 20.927,
   "speaker": "narrator"
  },
  {
   "word": "link",
-  "start": 19.533,
-  "end": 19.711,
+  "start": 20.927,
+  "end": 21.145,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 19.723,
-  "end": 19.818,
+  "start": 21.145,
+  "end": 21.364,
   "speaker": "narrator"
  },
  {
   "word": "to",
-  "start": 19.83,
-  "end": 19.913,
+  "start": 21.364,
+  "end": 21.582,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 19.925,
-  "end": 20.02,
+  "start": 21.582,
+  "end": 21.801,
   "speaker": "narrator"
  },
  {
   "word": "goddess",
-  "start": 20.032,
-  "end": 20.364,
+  "start": 21.801,
+  "end": 22.237,
   "speaker": "narrator"
  },
  {
   "word": "Cihuacoatl",
-  "start": 20.376,
-  "end": 21.053,
+  "start": 22.237,
+  "end": 22.893,
   "speaker": "narrator"
  },
  {
   "word": "Then",
-  "start": 21.796,
-  "end": 21.976,
+  "start": 23.66,
+  "end": 23.858,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 21.988,
-  "end": 22.083,
+  "start": 23.858,
+  "end": 24.056,
   "speaker": "narrator"
  },
  {
   "word": "Spanish",
-  "start": 22.095,
-  "end": 22.546,
+  "start": 24.056,
+  "end": 24.453,
   "speaker": "narrator"
  },
  {
   "word": "came",
-  "start": 22.558,
-  "end": 22.891,
+  "start": 24.453,
+  "end": 24.85,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 23.128,
-  "end": 23.211,
+  "start": 24.85,
+  "end": 25.048,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 23.223,
-  "end": 23.306,
+  "start": 25.048,
+  "end": 25.246,
   "speaker": "narrator"
  },
  {
   "word": "story",
-  "start": 23.318,
-  "end": 23.674,
+  "start": 25.246,
+  "end": 25.643,
   "speaker": "narrator"
  },
  {
   "word": "changed",
-  "start": 23.686,
-  "end": 24.28,
+  "start": 25.643,
+  "end": 26.04,
   "speaker": "narrator"
  },
  {
   "word": "Legend",
-  "start": 24.823,
-  "end": 25.198,
+  "start": 26.569,
+  "end": 26.901,
   "speaker": "narrator"
  },
  {
   "word": "says",
-  "start": 25.21,
-  "end": 25.459,
+  "start": 26.901,
+  "end": 27.066,
   "speaker": "narrator"
  },
  {
   "word": "she",
-  "start": 25.471,
-  "end": 25.625,
+  "start": 27.066,
+  "end": 27.232,
   "speaker": "narrator"
  },
  {
   "word": "loved",
-  "start": 25.637,
-  "end": 25.922,
+  "start": 27.232,
+  "end": 27.563,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 25.934,
-  "end": 25.958,
+  "start": 27.563,
+  "end": 27.729,
   "speaker": "narrator"
  },
  {
   "word": "nobleman",
-  "start": 25.97,
-  "end": 26.48,
+  "start": 27.729,
+  "end": 28.226,
   "speaker": "narrator"
  },
  {
   "word": "who",
-  "start": 26.718,
-  "end": 26.836,
+  "start": 28.226,
+  "end": 28.571,
   "speaker": "narrator"
  },
  {
   "word": "abandoned",
-  "start": 26.848,
-  "end": 27.311,
+  "start": 28.571,
+  "end": 29.234,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 27.323,
-  "end": 27.608,
+  "start": 29.234,
+  "end": 29.399,
   "speaker": "narrator"
  },
  {
   "word": "Grief",
-  "start": 28.101,
-  "end": 28.371,
+  "start": 29.94,
+  "end": 30.135,
   "speaker": "narrator"
  },
  {
   "word": "took",
-  "start": 28.383,
-  "end": 28.561,
+  "start": 30.135,
+  "end": 30.33,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 28.573,
-  "end": 28.668,
+  "start": 30.33,
+  "end": 30.525,
   "speaker": "narrator"
  },
  {
   "word": "mind",
-  "start": 28.68,
-  "end": 29.059,
+  "start": 30.525,
+  "end": 30.72,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 29.309,
-  "end": 29.439,
+  "start": 30.72,
+  "end": 30.915,
   "speaker": "narrator"
  },
  {
   "word": "she",
-  "start": 29.451,
-  "end": 29.606,
+  "start": 30.915,
+  "end": 31.11,
   "speaker": "narrator"
  },
  {
   "word": "lost",
-  "start": 29.617,
-  "end": 29.926,
+  "start": 31.11,
+  "end": 31.305,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 29.938,
-  "end": 30.021,
+  "start": 31.305,
+  "end": 31.5,
   "speaker": "narrator"
  },
  {
   "word": "children",
-  "start": 30.033,
-  "end": 30.437,
+  "start": 31.5,
+  "end": 31.89,
   "speaker": "narrator"
  },
  {
   "word": "beside",
-  "start": 30.449,
-  "end": 30.84,
+  "start": 31.89,
+  "end": 32.475,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 30.852,
-  "end": 30.912,
+  "start": 32.475,
+  "end": 32.67,
   "speaker": "narrator"
  },
  {
   "word": "river",
-  "start": 30.924,
-  "end": 31.315,
+  "start": 32.67,
+  "end": 33.06,
   "speaker": "narrator"
  },
  {
   "word": "Now",
-  "start": 31.696,
-  "end": 31.926,
+  "start": 33.476,
+  "end": 33.687,
   "speaker": "narrator"
  },
  {
   "word": "she",
-  "start": 31.938,
-  "end": 32.104,
+  "start": 33.687,
+  "end": 33.899,
   "speaker": "narrator"
  },
  {
   "word": "must",
-  "start": 32.116,
-  "end": 32.377,
+  "start": 33.899,
+  "end": 34.111,
   "speaker": "narrator"
  },
  {
   "word": "walk",
-  "start": 32.389,
-  "end": 32.626,
+  "start": 34.111,
+  "end": 34.322,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 32.638,
-  "end": 32.733,
+  "start": 34.322,
+  "end": 34.534,
   "speaker": "narrator"
  },
  {
   "word": "water",
-  "start": 32.745,
-  "end": 33.054,
+  "start": 34.534,
+  "end": 34.957,
   "speaker": "narrator"
  },
  {
   "word": "forever",
-  "start": 33.066,
-  "end": 33.553,
+  "start": 34.957,
+  "end": 35.592,
   "speaker": "narrator"
  },
  {
   "word": "searching",
-  "start": 33.802,
-  "end": 34.372,
+  "start": 35.592,
+  "end": 36.016,
   "speaker": "narrator"
  },
  {
   "word": "Nineteenth-century",
-  "start": 35.02,
-  "end": 35.876,
+  "start": 36.633,
+  "end": 37.696,
   "speaker": "narrator"
  },
  {
   "word": "tellers",
-  "start": 35.888,
-  "end": 36.303,
+  "start": 37.696,
+  "end": 38.05,
   "speaker": "narrator"
  },
  {
   "word": "called",
-  "start": 36.315,
-  "end": 36.565,
+  "start": 38.05,
+  "end": 38.404,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 36.577,
-  "end": 36.695,
+  "start": 38.404,
+  "end": 38.581,
   "speaker": "narrator"
  },
  {
   "word": "Luisa",
-  "start": 36.707,
-  "end": 37.218,
+  "start": 38.581,
+  "end": 39.105,
   "speaker": "narrator"
  },
  {
   "word": "or",
-  "start": 37.42,
-  "end": 37.586,
+  "start": 39.105,
+  "end": 39.282,
   "speaker": "narrator"
  },
  {
   "word": "Rosalía",
-  "start": 37.598,
-  "end": 38.263,
+  "start": 39.282,
+  "end": 39.813,
   "speaker": "narrator"
  },
  {
   "word": "Everywhere",
-  "start": 38.966,
-  "end": 39.479,
+  "start": 40.526,
+  "end": 41.349,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 39.657,
-  "end": 39.752,
+  "start": 41.349,
+  "end": 41.513,
   "speaker": "narrator"
  },
  {
   "word": "cry",
-  "start": 39.764,
-  "end": 40.156,
+  "start": 41.513,
+  "end": 41.678,
   "speaker": "narrator"
  },
  {
   "word": "is",
-  "start": 40.168,
-  "end": 40.322,
+  "start": 41.678,
+  "end": 41.842,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 40.334,
-  "end": 40.429,
+  "start": 41.842,
+  "end": 42.007,
   "speaker": "narrator"
  },
  {
-  "word": "same",
-  "start": 40.441,
-  "end": 40.904,
+  "word": "same:",
+  "start": 42.007,
+  "end": 42.336,
   "speaker": "narrator"
  },
  {
   "word": "Ay",
-  "start": 41.384,
-  "end": 41.741,
+  "start": 42.777,
+  "end": 43.134,
   "speaker": "llorona_cry"
  },
  {
   "word": "mis",
-  "start": 42.046,
-  "end": 42.366,
+  "start": 43.438,
+  "end": 43.759,
   "speaker": "llorona_cry"
  },
  {
   "word": "hijos",
-  "start": 42.382,
-  "end": 43.071,
+  "start": 43.775,
+  "end": 44.464,
   "speaker": "llorona_cry"
  },
  {
   "word": "Today",
-  "start": 44.561,
-  "end": 44.947,
+  "start": 45.974,
+  "end": 46.321,
   "speaker": "narrator"
  },
  {
   "word": "in",
-  "start": 45.125,
-  "end": 45.256,
+  "start": 46.321,
+  "end": 46.494,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 45.267,
-  "end": 45.315,
+  "start": 46.494,
+  "end": 46.668,
   "speaker": "narrator"
  },
  {
   "word": "river",
-  "start": 45.327,
-  "end": 45.576,
+  "start": 46.668,
+  "end": 47.015,
   "speaker": "narrator"
  },
  {
   "word": "village",
-  "start": 45.588,
-  "end": 46.015,
+  "start": 47.015,
+  "end": 47.775,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 46.205,
-  "end": 46.277,
+  "start": 47.775,
+  "end": 47.949,
   "speaker": "narrator"
  },
  {
   "word": "driver",
-  "start": 46.289,
-  "end": 46.645,
+  "start": 47.949,
+  "end": 48.296,
   "speaker": "narrator"
  },
  {
   "word": "named",
-  "start": 46.657,
-  "end": 46.894,
+  "start": 48.296,
+  "end": 48.643,
   "speaker": "narrator"
  },
  {
   "word": "Mateo",
-  "start": 46.906,
-  "end": 47.322,
+  "start": 48.643,
+  "end": 48.99,
   "speaker": "narrator"
  },
  {
   "word": "laughed",
-  "start": 47.333,
-  "end": 47.701,
+  "start": 48.99,
+  "end": 49.337,
   "speaker": "narrator"
  },
  {
   "word": "at",
-  "start": 47.713,
-  "end": 47.773,
+  "start": 49.337,
+  "end": 49.51,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 47.785,
-  "end": 47.88,
+  "start": 49.51,
+  "end": 49.683,
   "speaker": "narrator"
  },
  {
   "word": "old",
-  "start": 47.891,
-  "end": 48.117,
+  "start": 49.683,
+  "end": 49.857,
   "speaker": "narrator"
  },
  {
   "word": "warnings",
-  "start": 48.129,
-  "end": 48.699,
+  "start": 49.857,
+  "end": 50.204,
   "speaker": "narrator"
  },
  {
   "word": "His",
-  "start": 49.264,
-  "end": 49.394,
+  "start": 50.798,
+  "end": 51.008,
   "speaker": "narrator"
  },
  {
   "word": "grandmother",
-  "start": 49.406,
-  "end": 49.952,
+  "start": 51.008,
+  "end": 51.638,
   "speaker": "narrator"
  },
  {
   "word": "had",
-  "start": 49.964,
-  "end": 50.119,
+  "start": 51.638,
+  "end": 51.848,
   "speaker": "narrator"
  },
  {
   "word": "made",
-  "start": 50.13,
-  "end": 50.309,
+  "start": 51.848,
+  "end": 52.268,
   "speaker": "narrator"
  },
  {
   "word": "him",
-  "start": 50.32,
-  "end": 50.439,
+  "start": 52.268,
+  "end": 52.478,
   "speaker": "narrator"
  },
  {
   "word": "swear",
-  "start": 50.451,
-  "end": 50.962,
+  "start": 52.478,
+  "end": 52.688,
   "speaker": "narrator"
  },
  {
   "word": "Never",
-  "start": 51.339,
-  "end": 51.651,
+  "start": 53.149,
+  "end": 53.513,
   "speaker": "narrator"
  },
  {
   "word": "answer",
-  "start": 51.662,
-  "end": 51.983,
+  "start": 53.513,
+  "end": 53.877,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 51.995,
-  "end": 52.185,
+  "start": 53.877,
+  "end": 54.059,
   "speaker": "narrator"
  },
  {
   "word": "never",
-  "start": 52.422,
-  "end": 52.695,
+  "start": 54.059,
+  "end": 54.422,
   "speaker": "narrator"
  },
  {
   "word": "follow",
-  "start": 52.707,
-  "end": 53.04,
+  "start": 54.422,
+  "end": 54.786,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 53.052,
-  "end": 53.289,
+  "start": 54.786,
+  "end": 55.148,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 53.503,
-  "end": 53.633,
+  "start": 55.148,
+  "end": 55.33,
   "speaker": "narrator"
  },
  {
   "word": "never",
-  "start": 53.645,
-  "end": 53.906,
+  "start": 55.33,
+  "end": 55.694,
   "speaker": "narrator"
  },
  {
   "word": "turn",
-  "start": 53.918,
-  "end": 54.132,
+  "start": 55.694,
+  "end": 55.876,
   "speaker": "narrator"
  },
  {
   "word": "around",
-  "start": 54.144,
-  "end": 54.666,
+  "start": 55.876,
+  "end": 56.239,
   "speaker": "narrator"
  },
  {
   "word": "They",
-  "start": 55.088,
-  "end": 55.183,
+  "start": 56.672,
+  "end": 56.904,
   "speaker": "narrator"
  },
  {
   "word": "say",
-  "start": 55.195,
-  "end": 55.456,
+  "start": 56.904,
+  "end": 57.136,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 55.468,
-  "end": 55.575,
+  "start": 57.136,
+  "end": 57.367,
   "speaker": "narrator"
  },
  {
   "word": "fainter",
-  "start": 55.587,
-  "end": 55.967,
+  "start": 57.367,
+  "end": 57.831,
   "speaker": "narrator"
  },
  {
   "word": "she",
-  "start": 55.979,
-  "end": 56.121,
+  "start": 57.831,
+  "end": 58.062,
   "speaker": "narrator"
  },
  {
   "word": "sounds",
-  "start": 56.133,
-  "end": 56.656,
+  "start": 58.062,
+  "end": 58.294,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 56.822,
-  "end": 56.941,
+  "start": 58.294,
+  "end": 58.676,
   "speaker": "narrator"
  },
  {
   "word": "closer",
-  "start": 56.952,
-  "end": 57.38,
+  "start": 58.676,
+  "end": 59.139,
   "speaker": "narrator"
  },
  {
   "word": "she",
-  "start": 57.392,
-  "end": 57.558,
+  "start": 59.139,
+  "end": 59.371,
   "speaker": "narrator"
  },
  {
   "word": "stands",
-  "start": 57.57,
-  "end": 58.187,
+  "start": 59.371,
+  "end": 59.602,
   "speaker": "narrator"
  },
  {
   "word": "Mateo",
-  "start": 58.866,
-  "end": 59.386,
+  "start": 60.288,
+  "end": 60.669,
   "speaker": "narrator"
  },
  {
   "word": "only",
-  "start": 59.398,
-  "end": 59.671,
+  "start": 60.669,
+  "end": 61.05,
   "speaker": "narrator"
  },
  {
   "word": "smiled",
-  "start": 59.683,
-  "end": 60.182,
+  "start": 61.05,
+  "end": 61.431,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 60.407,
-  "end": 60.538,
+  "start": 61.431,
+  "end": 61.821,
   "speaker": "narrator"
  },
  {
   "word": "drove",
-  "start": 60.55,
-  "end": 60.847,
+  "start": 61.821,
+  "end": 62.203,
   "speaker": "narrator"
  },
  {
   "word": "home",
-  "start": 60.858,
-  "end": 61.132,
+  "start": 62.203,
+  "end": 62.584,
   "speaker": "narrator"
  },
  {
   "word": "along",
-  "start": 61.143,
-  "end": 61.428,
+  "start": 62.584,
+  "end": 62.965,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 61.44,
-  "end": 61.535,
+  "start": 62.965,
+  "end": 63.155,
   "speaker": "narrator"
  },
  {
   "word": "dark",
-  "start": 61.547,
-  "end": 61.82,
+  "start": 63.155,
+  "end": 63.346,
   "speaker": "narrator"
  },
  {
   "word": "river",
-  "start": 61.832,
-  "end": 62.117,
+  "start": 63.346,
+  "end": 63.727,
   "speaker": "narrator"
  },
  {
   "word": "road",
-  "start": 62.129,
-  "end": 62.497,
+  "start": 63.727,
+  "end": 63.918,
   "speaker": "narrator"
  },
  {
   "word": "Then",
-  "start": 63.273,
-  "end": 63.593,
+  "start": 64.718,
+  "end": 64.911,
   "speaker": "narrator"
  },
  {
   "word": "far",
-  "start": 63.699,
-  "end": 63.961,
+  "start": 64.911,
+  "end": 65.103,
   "speaker": "narrator"
  },
  {
   "word": "across",
-  "start": 63.973,
-  "end": 64.329,
+  "start": 65.103,
+  "end": 65.487,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 64.341,
-  "end": 64.436,
+  "start": 65.487,
+  "end": 65.679,
   "speaker": "narrator"
  },
  {
   "word": "water",
-  "start": 64.447,
-  "end": 64.816,
+  "start": 65.679,
+  "end": 66.063,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 65.029,
-  "end": 65.077,
+  "start": 66.063,
+  "end": 66.406,
   "speaker": "narrator"
  },
  {
   "word": "woman",
-  "start": 65.089,
-  "end": 65.397,
+  "start": 66.406,
+  "end": 66.79,
   "speaker": "narrator"
  },
  {
   "word": "began",
-  "start": 65.409,
-  "end": 65.753,
+  "start": 66.79,
+  "end": 67.174,
   "speaker": "narrator"
  },
  {
   "word": "to",
-  "start": 65.765,
-  "end": 65.86,
+  "start": 67.174,
+  "end": 67.366,
   "speaker": "narrator"
  },
  {
   "word": "weep",
-  "start": 65.872,
-  "end": 66.264,
+  "start": 67.366,
+  "end": 67.558,
   "speaker": "narrator"
  },
  {
   "word": "His",
-  "start": 66.826,
-  "end": 67.004,
+  "start": 68.189,
+  "end": 68.425,
   "speaker": "narrator"
  },
  {
   "word": "engine",
-  "start": 67.016,
-  "end": 67.349,
+  "start": 68.425,
+  "end": 69.133,
   "speaker": "narrator"
  },
  {
   "word": "died",
-  "start": 67.36,
-  "end": 67.812,
+  "start": 69.133,
+  "end": 69.369,
   "speaker": "narrator"
  },
  {
   "word": "The",
-  "start": 68.378,
-  "end": 68.437,
+  "start": 69.956,
+  "end": 70.171,
   "speaker": "narrator"
  },
  {
   "word": "cry",
-  "start": 68.449,
-  "end": 68.817,
+  "start": 70.171,
+  "end": 70.387,
   "speaker": "narrator"
  },
  {
   "word": "called",
-  "start": 68.829,
-  "end": 69.114,
+  "start": 70.387,
+  "end": 70.818,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 69.126,
-  "end": 69.15,
+  "start": 70.818,
+  "end": 71.034,
   "speaker": "narrator"
  },
  {
   "word": "name",
-  "start": 69.161,
-  "end": 69.613,
+  "start": 71.034,
+  "end": 71.466,
   "speaker": "narrator"
  },
  {
   "word": "His",
-  "start": 70.181,
-  "end": 70.336,
+  "start": 72.025,
+  "end": 72.268,
   "speaker": "narrator"
  },
  {
   "word": "name",
-  "start": 70.348,
-  "end": 70.787,
+  "start": 72.268,
+  "end": 72.755,
   "speaker": "narrator"
  },
  {
   "word": "Wet",
-  "start": 71.387,
-  "end": 71.531,
+  "start": 73.327,
+  "end": 73.569,
   "speaker": "narrator"
  },
  {
   "word": "footprints",
-  "start": 71.542,
-  "end": 72.077,
+  "start": 73.569,
+  "end": 74.054,
   "speaker": "narrator"
  },
  {
   "word": "crept",
-  "start": 72.089,
-  "end": 72.385,
+  "start": 74.054,
+  "end": 74.297,
   "speaker": "narrator"
  },
  {
   "word": "across",
-  "start": 72.397,
-  "end": 72.765,
+  "start": 74.297,
+  "end": 74.782,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 72.777,
-  "end": 72.884,
+  "start": 74.782,
+  "end": 75.024,
   "speaker": "narrator"
  },
  {
   "word": "road",
-  "start": 72.896,
-  "end": 73.217,
+  "start": 75.024,
+  "end": 75.267,
   "speaker": "narrator"
  },
  {
   "word": "toward",
-  "start": 73.228,
-  "end": 73.478,
+  "start": 75.267,
+  "end": 75.752,
   "speaker": "narrator"
  },
  {
   "word": "his",
-  "start": 73.49,
-  "end": 73.632,
+  "start": 75.752,
+  "end": 75.994,
   "speaker": "narrator"
  },
  {
   "word": "door",
-  "start": 73.644,
-  "end": 74.06,
+  "start": 75.994,
+  "end": 76.237,
   "speaker": "narrator"
  },
  {
   "word": "The",
-  "start": 74.676,
-  "end": 74.733,
+  "start": 76.859,
+  "end": 77.143,
   "speaker": "narrator"
  },
  {
   "word": "cry",
-  "start": 74.745,
-  "end": 75.089,
+  "start": 77.143,
+  "end": 77.427,
   "speaker": "narrator"
  },
  {
   "word": "grew",
-  "start": 75.101,
-  "end": 75.338,
+  "start": 77.427,
+  "end": 77.711,
   "speaker": "narrator"
  },
  {
   "word": "fainter",
-  "start": 75.35,
-  "end": 75.873,
+  "start": 77.711,
+  "end": 78.279,
   "speaker": "narrator"
  },
  {
   "word": "Fainter",
-  "start": 76.573,
-  "end": 77.099,
+  "start": 79.027,
+  "end": 79.637,
   "speaker": "narrator"
  },
  {
   "word": "Fainter",
-  "start": 77.783,
-  "end": 78.309,
+  "start": 80.386,
+  "end": 80.996,
   "speaker": "narrator"
  },
  {
   "word": "And",
-  "start": 78.993,
-  "end": 79.073,
+  "start": 81.724,
+  "end": 81.946,
   "speaker": "narrator"
  },
  {
   "word": "Mateo",
-  "start": 79.084,
-  "end": 79.559,
+  "start": 81.946,
+  "end": 82.388,
   "speaker": "narrator"
  },
  {
   "word": "finally",
-  "start": 79.571,
-  "end": 80.034,
+  "start": 82.388,
+  "end": 83.051,
   "speaker": "narrator"
  },
  {
   "word": "understood",
-  "start": 80.046,
-  "end": 80.699,
+  "start": 83.051,
+  "end": 83.714,
   "speaker": "narrator"
  },
  {
   "word": "Fainter",
-  "start": 81.485,
-  "end": 81.768,
+  "start": 84.506,
+  "end": 85.046,
   "speaker": "narrator"
  },
  {
   "word": "meant",
-  "start": 81.78,
-  "end": 82.017,
+  "start": 85.046,
+  "end": 85.316,
   "speaker": "narrator"
  },
  {
   "word": "closer",
-  "start": 82.029,
-  "end": 82.575,
+  "start": 85.316,
+  "end": 85.856,
   "speaker": "narrator"
  },
  {
   "word": "He",
-  "start": 83.314,
-  "end": 83.41,
+  "start": 86.652,
+  "end": 86.878,
   "speaker": "narrator"
  },
  {
   "word": "stopped",
-  "start": 83.422,
-  "end": 83.826,
+  "start": 86.878,
+  "end": 87.33,
   "speaker": "narrator"
  },
  {
   "word": "breathing",
-  "start": 83.838,
-  "end": 84.313,
+  "start": 87.33,
+  "end": 87.782,
   "speaker": "narrator"
  },
  {
   "word": "He",
-  "start": 85.718,
-  "end": 85.791,
+  "start": 89.194,
+  "end": 89.395,
   "speaker": "narrator"
  },
  {
   "word": "did",
-  "start": 85.803,
-  "end": 85.934,
+  "start": 89.395,
+  "end": 89.596,
   "speaker": "narrator"
  },
  {
   "word": "not",
-  "start": 85.946,
-  "end": 86.171,
+  "start": 89.596,
+  "end": 89.797,
   "speaker": "narrator"
  },
  {
   "word": "turn",
-  "start": 86.183,
-  "end": 86.528,
+  "start": 89.797,
+  "end": 89.998,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 86.718,
-  "end": 86.848,
+  "start": 89.998,
+  "end": 90.199,
   "speaker": "narrator"
  },
  {
   "word": "he",
-  "start": 86.86,
-  "end": 86.967,
+  "start": 90.199,
+  "end": 90.4,
   "speaker": "narrator"
  },
  {
   "word": "did",
-  "start": 86.979,
-  "end": 87.133,
+  "start": 90.4,
+  "end": 90.601,
   "speaker": "narrator"
  },
  {
   "word": "not",
-  "start": 87.145,
-  "end": 87.371,
+  "start": 90.601,
+  "end": 90.802,
   "speaker": "narrator"
  },
  {
   "word": "answer",
-  "start": 87.382,
-  "end": 87.869,
+  "start": 90.802,
+  "end": 91.204,
   "speaker": "narrator"
  },
  {
   "word": "Something",
-  "start": 88.471,
-  "end": 88.868,
+  "start": 91.866,
+  "end": 92.492,
   "speaker": "narrator"
  },
  {
   "word": "cold",
-  "start": 88.88,
-  "end": 89.26,
+  "start": 92.492,
+  "end": 92.701,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 89.271,
-  "end": 89.39,
+  "start": 92.701,
+  "end": 92.91,
   "speaker": "narrator"
  },
  {
   "word": "white",
-  "start": 89.402,
-  "end": 89.663,
+  "start": 92.91,
+  "end": 93.327,
   "speaker": "narrator"
  },
  {
   "word": "slid",
-  "start": 89.675,
-  "end": 89.984,
+  "start": 93.327,
+  "end": 93.536,
   "speaker": "narrator"
  },
  {
   "word": "past",
-  "start": 89.996,
-  "end": 90.316,
+  "start": 93.536,
+  "end": 93.745,
   "speaker": "narrator"
  },
  {
   "word": "his",
-  "start": 90.328,
-  "end": 90.411,
+  "start": 93.745,
+  "end": 93.954,
   "speaker": "narrator"
  },
  {
   "word": "shoulder",
-  "start": 90.423,
-  "end": 90.874,
+  "start": 93.954,
+  "end": 94.561,
   "speaker": "narrator"
  },
  {
   "word": "then",
-  "start": 91.124,
-  "end": 91.29,
+  "start": 94.561,
+  "end": 94.77,
   "speaker": "narrator"
  },
  {
   "word": "dissolved",
-  "start": 91.302,
-  "end": 91.955,
+  "start": 94.77,
+  "end": 95.396,
   "speaker": "narrator"
  },
  {
   "word": "The",
-  "start": 92.817,
-  "end": 92.87,
+  "start": 96.274,
+  "end": 96.459,
   "speaker": "narrator"
  },
  {
   "word": "cry",
-  "start": 92.882,
-  "end": 93.191,
+  "start": 96.459,
+  "end": 96.644,
   "speaker": "narrator"
  },
  {
   "word": "faded",
-  "start": 93.202,
-  "end": 93.582,
+  "start": 96.644,
+  "end": 97.014,
   "speaker": "narrator"
  },
  {
   "word": "into",
-  "start": 93.594,
-  "end": 93.772,
+  "start": 97.014,
+  "end": 97.384,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 93.784,
-  "end": 93.891,
+  "start": 97.384,
+  "end": 97.569,
   "speaker": "narrator"
  },
  {
   "word": "river",
-  "start": 93.903,
-  "end": 94.247,
+  "start": 97.569,
+  "end": 98.099,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 94.461,
-  "end": 94.544,
+  "start": 98.099,
+  "end": 98.284,
   "speaker": "narrator"
  },
  {
   "word": "Mateo",
-  "start": 94.556,
-  "end": 94.983,
+  "start": 98.284,
+  "end": 98.654,
   "speaker": "narrator"
  },
  {
   "word": "lived",
-  "start": 94.995,
-  "end": 95.458,
+  "start": 98.654,
+  "end": 99.024,
   "speaker": "narrator"
  },
  {
   "word": "He",
-  "start": 96.231,
-  "end": 96.338,
+  "start": 99.801,
+  "end": 99.985,
   "speaker": "narrator"
  },
  {
   "word": "reached",
-  "start": 96.35,
-  "end": 96.647,
+  "start": 99.985,
+  "end": 100.353,
   "speaker": "narrator"
  },
  {
   "word": "his",
-  "start": 96.659,
-  "end": 96.789,
+  "start": 100.353,
+  "end": 100.537,
   "speaker": "narrator"
  },
  {
   "word": "house",
-  "start": 96.801,
-  "end": 97.229,
+  "start": 100.537,
+  "end": 100.905,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 97.431,
-  "end": 97.609,
+  "start": 100.905,
+  "end": 101.088,
   "speaker": "narrator"
  },
  {
   "word": "everything",
-  "start": 97.621,
-  "end": 98.048,
+  "start": 101.088,
+  "end": 101.824,
   "speaker": "narrator"
  },
  {
   "word": "was",
-  "start": 98.06,
-  "end": 98.214,
+  "start": 101.824,
+  "end": 102.008,
   "speaker": "narrator"
  },
  {
   "word": "quiet",
-  "start": 98.226,
-  "end": 98.737,
+  "start": 102.008,
+  "end": 102.191,
   "speaker": "narrator"
  },
  {
   "word": "Safe",
-  "start": 99.434,
-  "end": 99.988,
+  "start": 102.871,
+  "end": 103.411,
   "speaker": "narrator"
  },
  {
   "word": "Then",
-  "start": 101.185,
-  "end": 101.52,
+  "start": 104.575,
+  "end": 104.791,
   "speaker": "narrator"
  },
  {
   "word": "from",
-  "start": 101.686,
-  "end": 101.864,
+  "start": 104.791,
+  "end": 105.007,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 101.876,
-  "end": 101.959,
+  "start": 105.007,
+  "end": 105.224,
   "speaker": "narrator"
  },
  {
   "word": "ceiling",
-  "start": 101.971,
-  "end": 102.411,
+  "start": 105.224,
+  "end": 105.657,
   "speaker": "narrator"
  },
  {
   "word": "water",
-  "start": 102.636,
-  "end": 102.921,
+  "start": 105.657,
+  "end": 106.089,
   "speaker": "narrator"
  },
  {
   "word": "began",
-  "start": 102.933,
-  "end": 103.277,
+  "start": 106.089,
+  "end": 106.522,
   "speaker": "narrator"
  },
  {
   "word": "to",
-  "start": 103.289,
-  "end": 103.372,
+  "start": 106.522,
+  "end": 106.738,
   "speaker": "narrator"
  },
  {
   "word": "drip",
-  "start": 103.384,
-  "end": 103.776,
+  "start": 106.738,
+  "end": 106.955,
   "speaker": "narrator"
  },
  {
   "word": "Behind",
-  "start": 104.405,
-  "end": 104.726,
+  "start": 107.614,
+  "end": 108.014,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 104.738,
-  "end": 104.809,
+  "start": 108.014,
+  "end": 108.214,
   "speaker": "narrator"
  },
  {
   "word": "curtain",
-  "start": 104.821,
-  "end": 105.225,
+  "start": 108.214,
+  "end": 108.614,
   "speaker": "narrator"
  },
  {
   "word": "she",
-  "start": 105.426,
-  "end": 105.581,
+  "start": 108.614,
+  "end": 108.814,
   "speaker": "narrator"
  },
  {
   "word": "lifted",
-  "start": 105.593,
-  "end": 105.925,
+  "start": 108.814,
+  "end": 109.214,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 105.937,
-  "end": 106.079,
+  "start": 109.214,
+  "end": 109.414,
   "speaker": "narrator"
  },
  {
   "word": "head",
-  "start": 106.091,
-  "end": 106.448,
+  "start": 109.414,
+  "end": 109.614,
   "speaker": "narrator"
  },
  {
   "word": "Dónde",
-  "start": 107.293,
-  "end": 107.637,
+  "start": 110.469,
+  "end": 110.813,
   "speaker": "llorona_whisper"
  },
  {
   "word": "están",
-  "start": 107.654,
-  "end": 108.297,
+  "start": 110.83,
+  "end": 111.472,
   "speaker": "llorona_whisper"
  },
  {
   "word": "Would",
-  "start": 109.316,
-  "end": 109.396,
+  "start": 112.512,
+  "end": 112.74,
   "speaker": "narrator"
  },
  {
   "word": "you",
-  "start": 109.408,
-  "end": 109.515,
+  "start": 112.74,
+  "end": 112.968,
   "speaker": "narrator"
  },
  {
   "word": "turn",
-  "start": 109.527,
-  "end": 109.729,
+  "start": 112.968,
+  "end": 113.196,
   "speaker": "narrator"
  },
  {
   "word": "around",
-  "start": 109.741,
-  "end": 110.263,
+  "start": 113.196,
+  "end": 113.652,
   "speaker": "narrator"
  },
  {
   "word": "Comment",
-  "start": 110.712,
-  "end": 111.241,
+  "start": 114.19,
+  "end": 114.74,
   "speaker": "narrator"
  }
 ]
