@@ -25,7 +25,7 @@ Giao `writer` viết `episodes/<slug>/script.md` + `hooks.md` theo `.claude/agen
 **Cổng 2** (Boss tự đọc toàn bộ, ghi `review.md`), chấm theo docs/01 mục 5. Dưới 8 → trả `writer` (tối đa 3 vòng). Dừng ở đây nếu `--until script`.
 
 ## 4. Âm thanh
-Giao `producer` làm `episodes/<slug>/audio/` theo docs/02 mục 5–7, sao chép từ `docs/reference/apep-vs-thor/audio-anim/`: lời dẫn edge-tts ChristopherNeural pitch −10Hz rate +12%, nghỉ 0.30–0.35 s, `voice_fx.sh deep`; giọng nhân vật đa tầng; drone + tim đập, stinger, tắt nhạc trước câu thì thầm; `words.json`, captions; `mix-test.mp3` −14 LUFS.
+Giao `producer` làm `episodes/<slug>/audio/` theo docs/02 mục 5–7, sao chép từ `docs/reference/apep-vs-thor/audio-anim/`: lời dẫn Kokoro blend 60% am_onyx + 40% bm_george (`tools/tts_kokoro.py --fx deep`, người dùng chốt 2026-11-26; mẫu `episodes/kuchisake-onna/audio/make_narrator_kokoro.py`), nghỉ 0.30–0.35 s; giọng nhân vật đa tầng; drone + tim đập, stinger, tắt nhạc trước câu thì thầm; `words.json`, captions; `mix-test.mp3` −14 LUFS.
 edge-tts cần host `speech.platform.bing.com`; nếu bị chặn, đọc `read_documentation` topic `environment.network` rồi đề xuất mở host đó, hoặc dùng Kokoro offline.
 Gửi `mix-test.mp3` cho người dùng nghe. Dừng ở đây nếu `--until audio`.
 
