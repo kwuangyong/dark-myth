@@ -186,6 +186,26 @@
         $('ellipse', { cx: 86, cy: -90, rx: 16, ry: 8, fill: d.glow, opacity: 0.6, 'data-pulse': 3 }, tg); $('polyline', { points: P([[10, -190], [30, -120], [10, -60], [34, 10]]), fill: 'none', stroke: '#000', 'stroke-width': 4, opacity: 0.35 }, tg); }
       dune(80, hz + 40, sand[2], 7.7, 40);
     },
+    snow(g, d, r) {             // Iceland (ep glamr): far/near mountain ridges with snow caps, falls with d.snow
+      const hz = d.horizon, rock = d.rock || '#0c1422', cap = d.cap || '#9fb4c8';
+      const ridge = (amp, y0, col, seed, step, capK) => { const pts = [[-1600, hz + 80]]; for (let x = -1600; x <= 2700; x += step) pts.push([x, y0 - amp * (0.35 + 0.65 * Math.abs(Math.sin(x * 0.0021 + seed) * Math.cos(x * 0.0009 + seed * 1.7))) - amp * 0.2 * Math.sin(x * 0.009 + seed * 3)]); pts.push([2700, hz + 80]); $('polygon', { points: P(pts), fill: col }, g); if (capK) $('polygon', { points: P(pts.map((q, i) => (i === 0 || i === pts.length - 1 ? q : [q[0], q[1] + 0]))), fill: 'none' }, g); };
+      ridge(520, hz - 40, mixHex(rock, cap, 0.22), 1.2, 70); ridge(300, hz - 10, mixHex(rock, cap, 0.1), 4.3, 60); ridge(150, hz + 20, rock, 7.1, 50);
+    },
+    hall(g, d, r) {             // long-house interior (ep glamr): plank wall, rafters, posts, doorway at left (moonlit)
+      const wall = d.rock || '#24160e', hz = d.horizon;
+      $('rect', { x: -1600, y: -400, width: 4300, height: hz + 460, fill: wall }, g);
+      for (let x = -1600; x < 2700; x += 64) $('rect', { x, y: -400, width: 4, height: hz + 460, fill: '#000', opacity: 0.35 }, g);
+      for (let i = 0; i < 4; i++) { const y = 140 + i * 190; $('polygon', { points: P([[-1600, y], [2700, y - 40], [2700, y - 4], [-1600, y + 44]]), fill: '#120a06', opacity: 0.85 }, g); }
+      for (const x of [-260, 760, 1500]) $('rect', { x: x - 46, y: -400, width: 92, height: hz + 460, fill: '#1a0f09' }, g);
+      $('rect', { x: 60, y: 420, width: 250, height: hz - 330, fill: d.door || '#51688a' }, g); $('polygon', { points: P([[60, 420], [310, 420], [310, 400], [60, 400]]), fill: '#0e0806' }, g);
+      $('polygon', { points: P([[60, hz + 90], [310, hz + 90], [600, hz + 330], [-120, hz + 330]]), fill: d.door || '#51688a', opacity: 0.22 }, g);
+    },
+    camp(g, d, r) {             // rocky hillside shelter (ep glamr finale)
+      const hz = d.horizon, rock = d.rock || '#0b0907';
+      const hill = (y0, amp, col, seed) => { const pts = [[-1600, hz + 100]]; for (let x = -1600; x <= 2700; x += 60) pts.push([x, y0 - amp * Math.abs(Math.sin(x * 0.003 + seed)) - 30 * Math.sin(x * 0.02 + seed)]); pts.push([2700, hz + 100]); $('polygon', { points: P(pts), fill: col }, g); };
+      hill(hz - 60, 380, '#14100c', 1.1); hill(hz, 220, rock, 3.4);
+      $('polygon', { points: P([[-300, hz + 80], [-200, 300], [100, 120], [260, 300], [180, hz + 80]]), fill: '#070605' }, g);
+    },
     none() {},
   };
   function buildDomains() {
@@ -210,7 +230,7 @@
       if (o.ecl) o.ecl.gDark = $('rect', { x: -1600, y: -1600, width: 4300, height: 1600 + d.horizon + 3000, fill: o.ecl.e.dark || '#07020f', opacity: 0 }, g);
       if (d.sigil) { o.sig = $('g', {}, g); const sg = $('g', {}, o.sig); o.sigIn = sg; $('ellipse', { cx: 0, cy: 0, rx: 420, ry: 420, fill: 'none', stroke: d.sigil, 'stroke-width': 6, opacity: 0.7 }, sg); $('ellipse', { cx: 0, cy: 0, rx: 340, ry: 340, fill: 'none', stroke: d.sigil, 'stroke-width': 3, 'stroke-dasharray': '30 18', opacity: 0.7 }, sg); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283, b = (i + 2) / 6 * 6.283; $('line', { x1: f2(Math.cos(a) * 340), y1: f2(Math.sin(a) * 340), x2: f2(Math.cos(b) * 340), y2: f2(Math.sin(b) * 340), stroke: d.sigil, 'stroke-width': 3, opacity: 0.6 }, sg); } for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; $('rect', { x: f2(Math.cos(a) * 380 - 6), y: f2(Math.sin(a) * 380 - 14), width: 12, height: 28, fill: d.sigil, opacity: 0.8, transform: `rotate(${f2(a * 57.3 + 90)} ${f2(Math.cos(a) * 380)} ${f2(Math.sin(a) * 380)})` }, sg); } }
       o.mist = Array.from({ length: 7 }, (_, i) => $('ellipse', { cx: 0, cy: d.horizon + 60 + i * 60, rx: 520 + r() * 300, ry: 46, fill: radial(d.mist || '#8e98c8', [[0, 0.22], [1, 0]]) }, g));
-      o.motes = Array.from({ length: 26 }, (_, i) => ({ e: $('circle', { r: 3 + (i % 3) * 2, fill: d.motes || d.glow }, g), x: -100 + r() * 1300, ph: r(), sp: 0.08 + r() * 0.12 }));
+      o.motes = Array.from({ length: d.moteN || 26 }, (_, i) => ({ e: $('circle', { r: 3 + (i % 3) * 2, fill: d.motes || d.glow }, g), x: -100 + r() * 1300, ph: r(), sp: (d.fall ? 0.14 : 0.08) + r() * 0.12 }));
       C.domainG[key] = o; C.SCN_VIS['domain-' + key] = ['domain', 'actors', 'fx'];
     }
   }
@@ -223,7 +243,7 @@
         E.rays.forEach((p, i) => { const a = i / E.rays.length * 6.283 + 0.2 * Math.sin(t * 0.6 + i), len = E.R * (E.e.rayK || 1) * (1.4 + 2.6 * hash(i * 3.1 + 1)) * (1 + 0.1 * Math.sin(t * 4 + i * 2)), w = E.R * 0.09 * (1 + hash(i)); const c = Math.cos(a), s2 = Math.sin(a); p.setAttribute('points', P([[E.x + c * E.R * 1.02 - s2 * w, E.y + s2 * E.R * 1.02 + c * w], [E.x + c * len, E.y + s2 * len], [E.x + c * E.R * 1.02 + s2 * w, E.y + s2 * E.R * 1.02 - c * w]])); }); }
       if (o.sig) { o.sig.setAttribute('transform', `translate(540 ${d.horizon + 230}) scale(1 0.22)`); o.sigIn.setAttribute('transform', `rotate(${f2(t * 14)})`); }
       o.mist.forEach((e, i) => e.setAttribute('cx', f2(((i * 517 + t * (12 + i * 3)) % 2600) - 700)));
-      o.motes.forEach((m) => { const q = (t * m.sp + m.ph) % 1; m.e.setAttribute('cx', f2(m.x + 20 * Math.sin(t + m.ph * 9))); m.e.setAttribute('cy', f2(d.horizon + 300 - q * 1300)); m.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * 0.8)); });
+      o.motes.forEach((m) => { const q = (t * m.sp + m.ph) % 1; if (d.fall) { m.e.setAttribute('cx', f2(m.x + 20 * Math.sin(t * 0.9 + m.ph * 9) - q * 420 + 200)); m.e.setAttribute('cy', f2(-200 + q * 1500)); } else { m.e.setAttribute('cx', f2(m.x + 20 * Math.sin(t + m.ph * 9))); m.e.setAttribute('cy', f2(d.horizon + 300 - q * 1300)); } m.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * 0.8)); });
       o.motif.querySelectorAll('[data-pulse]').forEach((e) => e.setAttribute('opacity', f2(0.45 + 0.45 * Math.sin(t * 3 + +e.getAttribute('data-pulse')))));
       o.motif.querySelectorAll('[data-shaft]').forEach((e) => e.setAttribute('opacity', f2(0.06 + 0.05 * Math.sin(t * 1.3 + +e.getAttribute('data-shaft')))));
       o.motif.querySelectorAll('[data-float]').forEach((e) => { const i = +e.getAttribute('data-float'); e.setAttribute('transform', `translate(${e.getAttribute('data-x')} ${f2(+e.getAttribute('data-y') + 18 * Math.sin(t * 1.4 + i))}) rotate(${f2(6 * Math.sin(t + i))})`); });

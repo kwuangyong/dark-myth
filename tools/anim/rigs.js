@@ -894,8 +894,9 @@
     mkEye(-14, -520); mkEye(30, -520);
     rig.browL = joint(Hc, -14, -530); poly(rig.browL.c, [[-40, -536], [12, -538], [12, -524], [-40, -524]], rgb(34, 50, 66)); rig.browR = joint(Hc, 30, -530); poly(rig.browR.c, [[6, -538], [56, -536], [56, -524], [6, -524]], rgb(34, 50, 66));
     // front hair + leather band (no winged helmet)
-    poly(Hc, [[-62, -552], [-44, -580], [0, -588], [44, -582], [64, -552], [66, -490], [58, -420], [46, -486], [40, -540], [12, -548], [-10, -550], [-32, -536], [-46, -470], [-56, -400], [-66, -480]], HAIR);
-    poly(Hc, [[-30, -548], [-16, -548], [-20, -500], [-26, -450], [-34, -500]], HAIRD); poly(Hc, [[6, -548], [18, -548], [22, -510], [14, -470], [8, -510]], HAIRD); poly(Hc, [[34, -546], [46, -544], [48, -500], [40, -440], [34, -500]], HAIR);
+    rig.hLeft = joint(Hc, 0, -575); rig.hRight = joint(Hc, 0, -575);
+    poly(rig.hLeft.c, [[-62, -552], [-44, -580], [0, -588], [-10, -550], [-32, -536], [-46, -470], [-56, -400], [-66, -480]], HAIR); poly(rig.hLeft.c, [[-30, -548], [-16, -548], [-20, -500], [-26, -450], [-34, -500]], HAIRD);
+    poly(rig.hRight.c, [[0, -588], [44, -582], [64, -552], [66, -490], [58, -420], [46, -486], [40, -540], [12, -548], [-10, -550]], HAIR); poly(rig.hRight.c, [[6, -548], [18, -548], [22, -510], [14, -470], [8, -510]], HAIRD); poly(rig.hRight.c, [[34, -546], [46, -544], [48, -500], [40, -440], [34, -500]], HAIR);
     
     poly(Hc, [[-8, -588], [10, -594], [22, -566], [4, -566]], HAIRL, { opacity: 0.7 });
     // lightning arcs around the body
@@ -903,7 +904,7 @@
     rig.mk = {}; const mk = (n, p, x, y) => { rig.mk[n] = $('circle', { cx: x, cy: y, r: 1, fill: 'none' }, p); };
     mk('head', Hc, 6, -512); mk('eye', Hc, 8, -520); mk('mouth', Hc, 8, -476); mk('hand', rig.aR.fo.c, hx, hy); mk('hammer', Hm, hcx, hcy); mk('body', B, 0, -300);
     rig.root = root;
-    rig.N = { bodyY: 0, bodyRot: 0, shakeX: 0, shakeY: 0, sx: 1.14, sy: 1.04, head: 10, aL: [-14, -8], aR: [18, 22], lF: [4, 2], lB: [-4, -2], hammer: 0, hAng: -18, hglow: 0, crackle: 0, eye: 1, eyeGlow: 0, belt: 0, wide: 0, pupil: 1, moon: 1, noblink: 0, mouth: 0, brow: 0, beard: 0, hair: 0, cloak: 1, trail: 0, lift: 0, venom: 0 };
+    rig.N = { bodyY: 0, bodyRot: 0, shakeX: 0, shakeY: 0, sx: 1.14, sy: 1.04, part: 0.25, head: 10, aL: [-14, -8], aR: [18, 22], lF: [4, 2], lB: [-4, -2], hammer: 0, hAng: -18, hglow: 0, crackle: 0, eye: 1, eyeGlow: 0, belt: 0, wide: 0, pupil: 1, moon: 1, noblink: 0, mouth: 0, brow: 0, beard: 0, hair: 0, cloak: 1, trail: 0, lift: 0, venom: 0 };
     const FRn = (t) => Math.floor(t * 30);
     const zig = (x0, y0, x1, y1, n, amp, sd) => { const pts = []; for (let i = 0; i <= n; i++) { const s = i / n, nx = -(y1 - y0), ny = (x1 - x0), L = Math.hypot(nx, ny) || 1, o = (i === 0 || i === n ? 0 : (hash(sd + i * 7.3) - 0.5) * 2 * amp); pts.push([x0 + (x1 - x0) * s + nx / L * o, y0 + (y1 - y0) * s + ny / L * o]); } return pts.map((q) => f2(q[0]) + ',' + f2(q[1])).join(' '); };
     rig.apply = (P, t) => {
@@ -912,7 +913,7 @@
       for (const [A, a] of [[rig.aL, P.aL], [rig.aR, P.aR]]) { A.up.set(-a[0]); A.fo.set(-(a[1] - a[0])); }
       rig.hmJ.set(P.hAng); rig.hm.setAttribute('display', P.hammer > 0.02 ? 'inline' : 'none'); rig.hm.setAttribute('opacity', f2(clamp(P.hammer)));
       const hg = clamp(P.hglow + P.crackle * 0.5); rig.hglow.setAttribute('opacity', f2(hg * (0.75 + 0.25 * Math.sin(t * 40)))); rig.hrune.setAttribute('opacity', f2(0.3 + 0.7 * clamp(P.hglow + P.crackle)));
-      hd.set(P.head + 0.6 * Math.sin(t * 1.3), 1.14, 1.14);
+      hd.set(P.head + 0.6 * Math.sin(t * 1.3), 1.14, 1.14); rig.hLeft.set(P.part * 24 + 1.5 * Math.sin(t * 1.1)); rig.hRight.set(-P.part * 24 - 1.5 * Math.sin(t * 1.3));
       beard.set(P.beard + 2.2 * Math.sin(t * 1.7), 1, 1 + 0.03 * P.mouth, 0, 0); rig.hairB.set(P.hair + 1.6 * Math.sin(t * 1.4 + 1));
       const mo = clamp(P.mouth, 0, 1.2); rig.mouth.setAttribute("ry", f2(4 + mo * 15)); rig.mouth.setAttribute('cy', f2(-476 + mo * 6)); rig.teeth.setAttribute('opacity', mo > 0.25 ? 1 : 0); rig.mou.set(0, 1, 1, 0, -mo * 1.5);
       const bl = P.eye * (1 - (P.noblink ? 0 : blink(t, 3.7))); rig.pupils.forEach((p) => { const k = P.pupil; p.setAttribute('rx', f2(p.__rx * k)); p.setAttribute('ry', f2(p.__ry * k)); }); rig.catchL.forEach((c) => c.setAttribute('opacity', f2(clamp(P.moon)))); rig.eyes.forEach((E, i) => { E.e.set(0, 1 + 0.25 * (P.wide || 0), Math.max(0.08, bl * (1 + 0.5 * (P.wide || 0)))); E.gl.setAttribute('r', f2(24 * P.eyeGlow)); E.gl.setAttribute('opacity', f2(clamp(0.1 + 0.35 * P.eyeGlow)));  });
@@ -1075,9 +1076,9 @@
   const walkV = (amp, sp0) => (c) => { const f = 2 * Math.PI * (c.p.speed || sp0) * c.lt; return VK(c, { bodyY: 3 * Math.abs(Math.sin(f)), bodyRot: 3, head: 2 * Math.sin(f * 0.5), lF: legPh(f, 2, amp, amp), lB: legPh(f + Math.PI, 2, amp, amp), aL: [-18 * Math.sin(f) - 6, -10 * Math.sin(f)], aR: [16 * Math.sin(f) + 4, 12 * Math.sin(f)], trail: 20, cloak: 1.2 }); };
   const GLAMR = {
     idle: (c) => VK(c, { aL: [-6, -4], aR: [6, 4], head: 14 + Math.sin(c.t * 0.9), bodyRot: 10, lF: [3, 1], lB: [-3, -1], hair: 3 * Math.sin(c.t * 1.2), eye: 1 }),
-    glare: (c) => VK(c, { aL: [-8, -10], aR: [8, 6], head: 12, bodyRot: 9, wide: 0.35, pupil: 0.6, noblink: 1, mouth: 0.05, brow: 0.3, hair: 4 * Math.sin(c.t * 1.3), lF: [3, 1], lB: [-3, -1] }),
+    glare: (c) => VK(c, { part: c.p.part === undefined ? 1 : c.p.part, aL: [-8, -10], aR: [8, 6], head: 12, bodyRot: 9, wide: 0.35, pupil: 0.6, noblink: 1, mouth: 0.05, brow: 0.3, hair: 4 * Math.sin(c.t * 1.3), lF: [3, 1], lB: [-3, -1] }),
     stare: (c) => GLAMR.glare(c),
-    'glare-up': (c) => { const e = env(c.lt, 0.5); return VK(c, { head: -26 * e, bodyRot: -4 * e, aL: [-6, -8], aR: [8, 6], wide: 0.7 * e, pupil: 0.5, noblink: 1, mouth: 0.25 * e, brow: 0.6 * e, hair: -6 * e, lF: [3, 1], lB: [-3, -1] }); },
+    'glare-up': (c) => { const e = env(c.lt, 0.5); return VK(c, { part: 1, head: -26 * e, bodyRot: -4 * e, aL: [-6, -8], aR: [8, 6], wide: 0.7 * e, pupil: 0.5, noblink: 1, mouth: 0.25 * e, brow: 0.6 * e, hair: -6 * e, lF: [3, 1], lB: [-3, -1] }); },
     'lie-still': (c) => ({ bodyRot: -88, bodyY: 150, head: 4, aL: [4, 6], aR: [10, 14], lF: [-2, 0], lB: [2, 0], sy: 1 + 0.004 * Math.sin(c.t * 1.2), cloak: 0, eye: 0.15, wide: 0, noblink: 0, pupil: 1 }),
     rise: (c) => KO(c.u, [[0, { bodyRot: -88, bodyY: 150, head: 4, aL: [4, 6], aR: [10, 14], eye: 0.2 }], [0.35, { bodyRot: -50, bodyY: 90, head: 10, aL: [60, 40], aR: [50, 30], eye: 1, wide: 0.5, pupil: 0.6 }], [0.7, { bodyRot: -8, bodyY: 14, head: -4, aL: [-6, -8], aR: [8, 6], wide: 0.4, noblink: 1, pupil: 0.6 }], [1, { bodyRot: 3, bodyY: 0, head: -2, aL: [-6, -8], aR: [8, 6], wide: 0.35, noblink: 1, pupil: 0.6 }]], 'inOut'),
     'ride-roof': (c) => { const k = Math.sin(c.t * 5.4); return VK(c, Object.assign({}, SIT, { bodyY: 96 + 6 * Math.max(0, k), lF: [66 + 14 * k, 6], lB: [58 - 14 * k, 2], bodyRot: -6, head: -10, aL: [40, 70], aR: [60, 90], wide: 0.4, noblink: 1, pupil: 0.55, mouth: 0.15, hair: 6 * Math.sin(c.t * 2.2), shakeY: 2 * Math.max(0, k) })); },
