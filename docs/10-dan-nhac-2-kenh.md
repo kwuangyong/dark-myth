@@ -46,15 +46,22 @@ episodes/_registry.md  1 bảng: slug · format · nền tảng · số vidIQ 7 
 Quy tắc: gộp `01-research.md`+`02-assets.md` → `research.md`; gộp `hooks.md` vào `script.md`; `preview/` và bản nháp không commit (thêm `.gitignore`), chỉ commit bản render cuối.
 Content Factory (VI) ở repo riêng: chỉ chép chuẩn hook/giọng sang, không chép engine.
 
-## 6. Lịch tuần đề xuất
-| Ngày | Việc |
-|---|---|
-| T2 | vidIQ quét + 3 `scout stories` song song → Cổng 0 (chọn 2 chuyện) |
-| T3–T4 | scout lore + writer song song cho 2 chuyện → Cổng 1–2 |
-| T5–T6 | producer dựng tuần tự: Dark Myth → Battle Spin → Cổng 3 |
-| T7 | Đăng; Boss dùng vidIQ `score_title`/thumbnail trước khi đăng |
-| +7 ngày | vidIQ analytics → ghi registry → điều chỉnh tỉ lệ vùng/format |
-Nhịp mục tiêu: 2–3 Dark Myth mỗi tuần; Battle Spin 1–2 tập/tuần khi có rig sẵn.
+## 6. Nhịp hằng ngày (dây chuyền lệch pha)
+Mỗi ngày **đăng 1 video** (xen kẽ Dark Myth / Battle Spin), đồng thời 3 tập khác ở 3 công đoạn khác nhau:
 
-## 7. Nghiên cứu playbook (đang chạy)
+| Khung | Ai | Việc | Ra |
+|---|---|---|---|
+| Sáng · 15 phút | Boss | Đọc số 24–48 h của video hôm qua (Studio; vidIQ khi có credit) → ghi `_registry.md`; chọn việc hôm nay | 1 dòng registry |
+| Sáng | `scout` (Haiku) | Lore tập **N+3** (≥ 3 nguồn) | `research.md` → Cổng 1 |
+| Sáng | `writer` (Sonnet) | Kịch bản tập **N+2** theo playbook: triple/quiz hook, re-hook 15–20 s, but/therefore, cú lửng | `script.md` → Cổng 2 |
+| Trưa–chiều | `producer` (Sonnet) | Dựng tập **N+1** (giọng, mix −14 LUFS, render) | `out/final.mp4` → Cổng 3 |
+| Tối | Boss | Đăng tập **N**: tiêu đề (2–3 phương án, chấm điểm), khung đầu làm thumbnail, mô tả + Related Video, ghim comment câu hỏi | video lên |
+
+- Kho đệm: luôn giữ **2 tập đã qua Cổng 3** chưa đăng → ngày nào máy/dựng hỏng vẫn có video.
+- Chủ nhật: không đăng; `scout stories` 3 vùng song song → Cổng 0 chọn 6 chuyện tuần sau; Boss tổng kết tuần (tập thắng/thua, vì sao) và cập nhật luật.
+- Dark Myth ~4/tuần, Battle Spin ~2/tuần (Battle Spin dùng lại rig đã có).
+- Luật thử nghiệm: mỗi tuần chỉ đổi **1 biến** (kiểu hook, độ dài, giờ đăng) để biết cái gì có tác dụng.
+- Content Factory (VI, repo riêng) chạy song song cùng nhịp, chỉ chia chuẩn hook/giọng.
+
+## 7. Nghiên cứu playbook (xong 2026-11-29)
 3 `scout` song song → `docs/research/playbook-1-marketing-tam-ly.md`, `playbook-2-thuat-toan-seo-thumbnail.md`, `playbook-3-hook-camera-chuyen-canh.md`. Boss duyệt rồi rút thành luật vào docs/01, docs/02.
