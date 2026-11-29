@@ -104,11 +104,11 @@ P({ type: 'shape', x: 700, y: 1135, scale: 1, z: 1.0, scene: 'domain-hall', vis:
 P({ type: 'shape', x: 540, y: 900, scale: 1.6, z: 1.0, scene: 'domain-hall', vis: [[23.2, 24.8]], shapes: [   // door leaves with a slit, grey eyes outside
   { k: 'poly', pts: [[-420, -700], [-60, -700], [-60, 700], [-420, 700]], fill: '#2a1a10' }, { k: 'poly', pts: [[60, -700], [420, -700], [420, 700], [60, 700]], fill: '#321e12' }, { k: 'poly', pts: [[-60, -700], [60, -700], [60, 700], [-60, 700]], fill: '#050810' },
   ...[-340, -240, -140].map((x) => ({ k: 'poly', pts: [[x, -700], [x + 6, -700], [x + 6, 700], [x, 700]], fill: '#000', op: 0.4 })), ...[160, 260, 360].map((x) => ({ k: 'poly', pts: [[x, -700], [x + 6, -700], [x + 6, 700], [x, 700]], fill: '#000', op: 0.4 })),
-  { k: 'glow', cx: 0, cy: -40, r: 120, color: '#7898b8', op: 0.35, track: 'eyeS' },
-  { k: 'ell', cx: -24, cy: -40, rx: 20, ry: 17, fill: '#c4ccd0', track: 'eyeS', syTrack: 'eyeS', pivot: [-24, -40] }, { k: 'ell', cx: 24, cy: -40, rx: 20, ry: 17, fill: '#c4ccd0', track: 'eyeS', syTrack: 'eyeS', pivot: [24, -40] },
+  { k: 'glow', cx: 0, cy: -40, r: 190, color: '#a8c4e0', op: 0.75, track: 'eyeS' },
+  { k: 'ell', cx: -24, cy: -40, rx: 20, ry: 17, fill: '#e6edf2', track: 'eyeS', syTrack: 'eyeS', pivot: [-24, -40] }, { k: 'ell', cx: 24, cy: -40, rx: 20, ry: 17, fill: '#e6edf2', track: 'eyeS', syTrack: 'eyeS', pivot: [24, -40] },
   { k: 'ell', cx: -24, cy: -40, rx: 6, ry: 6, fill: '#05080c', track: 'eyeS', syTrack: 'eyeS', pivot: [-24, -40] }, { k: 'ell', cx: 24, cy: -40, rx: 6, ry: 6, fill: '#05080c', track: 'eyeS', syTrack: 'eyeS', pivot: [24, -40] },
   { k: 'ell', cx: -30, cy: -47, rx: 4, ry: 4, fill: '#f4faff', track: 'eyeS' }, { k: 'ell', cx: 18, cy: -47, rx: 4, ry: 4, fill: '#f4faff', track: 'eyeS' }] });
-TR('eyeS', 0, 0.01, 0.9); TR('eyeS', 23.2, 23.5, 1); TR('eyeS', 24.0, 24.2, 0.2); TR('eyeS', 24.2, 24.5, 1);
+TR('eyeS', 0, 0.01, 0.9); TR('eyeS', 23.2, 23.5, 1); TR('eyeS', 23.8, 23.9, 0.35); TR('eyeS', 23.9, 24.1, 1);
 // final eyes behind Grettir (TOP-LEFT, they only catch the last ember light)
 P({ type: 'shape', x: 240, y: 420, scale: 1.6, z: 0.6, scene: 'domain-camp', vis: [[REVEAL - 0.05, 68.1]], shapes: [
   { k: 'ell', cx: -40, cy: 0, rx: 30, ry: 26, fill: '#bcc4c8', op: 0.92, track: 'eyeO', syTrack: 'eyeO', pivot: [-40, 0] }, { k: 'ell', cx: 40, cy: 0, rx: 30, ry: 26, fill: '#bcc4c8', op: 0.92, track: 'eyeO', syTrack: 'eyeO', pivot: [40, 0] },
@@ -119,9 +119,10 @@ TR('eyeO', 0, 0.01, 0.02); TR('eyeO', REVEAL, REVEAL + 1.0, 1, 'out');
 const refl = (actor, vis, pairs, sc) => P({ type: 'shape', x: 0, y: 0, scale: 1, z: 9, vis, attach: { actor, marker: 'eye' }, shapes: [-1, 1].flatMap((s) => [
   { k: 'ell', cx: s * pairs.dx - 3.4 * sc, cy: pairs.dy, rx: 2.6 * sc, ry: 2.0 * sc, fill: '#d4dadd', op: 0.95 }, { k: 'ell', cx: s * pairs.dx + 3.4 * sc, cy: pairs.dy, rx: 2.6 * sc, ry: 2.0 * sc, fill: '#d4dadd', op: 0.95 }]) });
 refl('grettir', [[3.1, 5.1], [50.6, 52.8], [64.8, 68.1]], { dx: 23, dy: 0 }, 1.1);
-// Grettir's face mirrored in Glamr's irises (#27)
+// Grettir's face mirrored (tiny, desaturated) in Glamr's grey irises (#27): silver moon dot + small pale face
 P({ type: 'shape', x: 0, y: 0, scale: 1, z: 9, vis: [[TURN, 45.9]], attach: { actor: 'glamr', marker: 'eye' }, shapes: [-1, 1].flatMap((s) => [
-  { k: 'ell', cx: s * 28, cy: 1, rx: 5, ry: 6, fill: '#e8b894' }, { k: 'poly', pts: [[s * 28 - 7, 3], [s * 28 - 6, -6], [s * 28, -9], [s * 28 + 6, -6], [s * 28 + 7, 3], [s * 28 + 4, 12], [s * 28, 14], [s * 28 - 4, 12]], fill: '#c0401c', op: 0.95 }]) });
+  { k: 'ell', cx: s * 28 + 1, cy: 3, rx: 2.8, ry: 3.4, fill: '#b9aea4', op: 0.8 }, { k: 'poly', pts: [[s * 28 - 3.5, 3], [s * 28 - 3, -2], [s * 28, -4], [s * 28 + 3, -2], [s * 28 + 3.5, 3], [s * 28 + 2, 8], [s * 28 - 2, 8]], fill: '#6a5a58', op: 0.7 },
+  { k: 'ell', cx: s * 28 - 5, cy: -5, rx: 2.6, ry: 2.6, fill: '#f4faff', op: 1 }]) });
 // ------------------------------------------------------------------ HOOK 0-5.1 (hall)
 tl.scenes.push({ t0: 0, s: 'domain-hall' });
 A('glamr', 'glare', 0, 1.7, { x: [470, 470], y: [GY, GY], scale: GS, flip: 1 });
@@ -162,7 +163,7 @@ A('glamr', 'idle', 21.6, 21.7, {});
 S(21.6, 'insert', { scene: 'domain-hall', cx: 700, cy: 1040, zoom: 1.8, push: 1.2, pan: [-30, 0] });
 FX('dust', 21.7, { x: 560, y: 940, n: 20, r: 110 }); FX('dust', 22.5, { x: 520, y: 960, n: 14, r: 90 }); SH(21.8, 1.2, 6);
 S(23.2, 'insert', { cx: 540, cy: 900, zoom: 2.2, push: 1.2, pan: [0, 10] });
-FX('glint', 23.6, { x: 540, y: 860, color: '#b8cce0', r: 70, dur: 0.5 }); SH(23.2, 0.5, 5);
+FX('glint', 23.5, { x: 540, y: 836, color: '#e4f0ff', r: 110, dur: 1.0 }); FX('glint', 24.1, { x: 540, y: 836, color: '#e4f0ff', r: 90, dur: 0.6 }); SH(23.2, 0.5, 5);
 // ------------------------------------------------------------------ ESCALATION 24.8-40
 S(24.8, 'wide', { scene: 'domain-night', cx: 620, cy: 1000, zoom: 1.1, push: 1.12, pan: [-40, 0], hand: 1 });
 FX('powder', 25.0, { x: 600, y: 1100, n: 14, color: '#e8f0f8', spread: 700 }); SH(24.8, 1.8, 6);

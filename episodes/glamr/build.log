@@ -1,0 +1,5 @@
+shots 38 duration 68.08
+180-RULE OK
+/home/user/dark-myth/episodes/glamr/../../tools/anim/captions_dyn.py:28: DeprecationWarning: 'count' is passed as positional argument
+  if y: ln = re.sub(r'\\pos\((\d+),(\d+)\)', lambda g: f'\\pos({g.group(1)},{int(y)})', ln, 1); n += 1
+26 captions moved (low/top) -> /home/user/dark-myth/episodes/glamr/build/captions-dyn.ass
