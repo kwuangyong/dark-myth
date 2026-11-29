@@ -7,60 +7,62 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Bebas Neue,96,&H00EBF2F5&,&H00EBF2F5&,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,5,4,5,40,40,0,1
+Style: Cap,Bebas Neue,92,&H00EBF2F5&,&H00EBF2F5&,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,5,4,5,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.25,0:00:00.68,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE KILLED
-Dialogue: 0,0:00:00.68,0:00:01.89,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE DEAD MAN
-Dialogue: 0,0:00:01.89,0:00:02.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE DEAD MAN'S {\c&H002F26E3&}EYES{\c&H00EBF2F5&}
-Dialogue: 0,0:00:02.96,0:00:04.35,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEVER LEFT HIM
-Dialogue: 0,0:00:04.80,0:00:05.98,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ICELAND A THOUSAND
-Dialogue: 0,0:00:05.98,0:00:06.84,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YEARS AGO
-Dialogue: 0,0:00:06.84,0:00:07.99,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A SHEPHERD NAMED GLÁMR
-Dialogue: 0,0:00:07.99,0:00:08.87,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DIED IN A BLIZZARD
-Dialogue: 0,0:00:08.87,0:00:10.13,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ON YULE NIGHT
-Dialogue: 0,0:00:11.20,0:00:12.61,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS HAIR WAS WOLF-GREY
-Dialogue: 0,0:00:12.61,0:00:13.22,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS SKIN AS
-Dialogue: 0,0:00:13.22,0:00:14.21,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BLUE AS HELL
-Dialogue: 0,0:00:14.21,0:00:14.48,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND HIS
-Dialogue: 0,0:00:14.48,0:00:16.05,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}EYES WERE {\c&H002F26E3&}GLARING{\c&H00EBF2F5&}
-Dialogue: 0,0:00:17.20,0:00:18.21,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE ROSE AGAIN
-Dialogue: 0,0:00:18.21,0:00:18.63,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND EVERY
-Dialogue: 0,0:00:18.63,0:00:19.27,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NIGHT HE RODE
-Dialogue: 0,0:00:19.27,0:00:20.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE FARMHOUSE ROOF
-Dialogue: 0,0:00:21.60,0:00:22.86,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE RULE WAS SIMPLE
-Dialogue: 0,0:00:22.86,0:00:24.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEVER MEET HIS {\c&H002F26E3&}EYES{\c&H00EBF2F5&}
-Dialogue: 0,0:00:24.80,0:00:26.27,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CATTLE DIED MAD
-Dialogue: 0,0:00:26.27,0:00:26.99,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE NEW SHEPHERD
-Dialogue: 0,0:00:26.99,0:00:27.73,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS FOUND WITH HIS
-Dialogue: 0,0:00:27.73,0:00:29.07,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NECK {\c&H002F26E3&}BROKEN{\c&H00EBF2F5&}
-Dialogue: 0,0:00:29.60,0:00:30.14,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN GRETTIR
-Dialogue: 0,0:00:30.14,0:00:30.95,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE STRONG
-Dialogue: 0,0:00:30.95,0:00:31.77,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE BRAVEST MAN
-Dialogue: 0,0:00:31.77,0:00:32.87,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN ICELAND CAME
-Dialogue: 0,0:00:32.87,0:00:34.26,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO WAIT FOR HIM
-Dialogue: 0,0:00:35.20,0:00:35.97,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GLÁMR BENT THROUGH
-Dialogue: 0,0:00:35.97,0:00:36.89,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE DOOR AND THEY
-Dialogue: 0,0:00:36.89,0:00:37.61,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WRESTLED UNTIL
-Dialogue: 0,0:00:37.61,0:00:39.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE WALLS {\c&H002F26E3&}SHATTERED{\c&H00EBF2F5&}
-Dialogue: 0,0:00:40.00,0:00:41.27,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OUTSIDE A CLOUD
-Dialogue: 0,0:00:41.27,0:00:42.80,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SLID FROM THE MOON
-Dialogue: 0,0:00:42.80,0:00:43.92,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GLÁMR GLARED UP
-Dialogue: 0,0:00:43.92,0:00:44.40,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND GRETTIR
-Dialogue: 0,0:00:44.40,0:00:45.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MET HIS {\c&H002F26E3&}EYES{\c&H00EBF2F5&}
-Dialogue: 0,0:00:45.66,0:00:46.23,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS STRENGTH
-Dialogue: 0,0:00:46.23,0:00:47.62,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DRAINED AWAY
-Dialogue: 0,0:00:48.40,0:00:49.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GLÁMR CURSED HIM
-Dialogue: 0,0:00:49.56,0:00:50.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THESE EYES WILL FOLLOW
-Dialogue: 0,0:00:50.64,0:00:52.22,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YOU TO YOUR {\c&H002F26E3&}GRAVE{\c&H00EBF2F5&}
-Dialogue: 0,0:00:52.80,0:00:53.98,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}STILL GRETTIR TOOK
-Dialogue: 0,0:00:53.98,0:00:55.15,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS HEAD AND BURNED
-Dialogue: 0,0:00:55.15,0:00:56.76,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE REST TO {\c&H002F26E3&}ASH{\c&H00EBF2F5&}
-Dialogue: 0,0:00:57.20,0:00:58.05,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YEARS LATER
-Dialogue: 0,0:00:58.05,0:00:58.84,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GRETTIR WAS SAFE
-Dialogue: 0,0:00:58.84,0:01:00.26,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BY HIS FIRE
-Dialogue: 0,0:01:00.40,0:01:02.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT THE FIRE DIED
-Dialogue: 0,0:01:02.48,0:01:04.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}I AM STILL WATCHING
-Dialogue: 0,0:01:04.53,0:01:05.89,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WOULD YOU SLEEP ALONE
-Dialogue: 0,0:01:05.89,0:01:06.98,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT
+Dialogue: 0,0:00:00.25,0:00:00.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE KILLED
+Dialogue: 0,0:00:00.67,0:00:02.21,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE DEAD MAN.
+Dialogue: 0,0:00:02.35,0:00:03.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE DEAD MAN'S {\c&H002F26E3&}EYES{\c&H00EBF2F5&}
+Dialogue: 0,0:00:03.45,0:00:05.18,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEVER LEFT HIM.
+Dialogue: 0,0:00:05.18,0:00:06.24,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ICELAND, A THOUSAND
+Dialogue: 0,0:00:06.24,0:00:07.44,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YEARS AGO:
+Dialogue: 0,0:00:07.44,0:00:08.62,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A SHEPHERD NAMED GLÁMR
+Dialogue: 0,0:00:08.62,0:00:09.72,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DIED IN A BLIZZARD
+Dialogue: 0,0:00:09.72,0:00:11.24,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ON YULE NIGHT.
+Dialogue: 0,0:00:11.35,0:00:11.65,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS HAIR
+Dialogue: 0,0:00:11.65,0:00:12.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS WOLF GREY,
+Dialogue: 0,0:00:12.79,0:00:13.43,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS SKIN AS
+Dialogue: 0,0:00:13.43,0:00:14.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BLUE AS HELL,
+Dialogue: 0,0:00:14.41,0:00:14.59,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND HIS
+Dialogue: 0,0:00:14.59,0:00:16.03,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}EYES WERE {\c&H002F26E3&}GLARING.{\c&H00EBF2F5&}
+Dialogue: 0,0:00:17.20,0:00:17.94,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE ROSE AGAIN,
+Dialogue: 0,0:00:17.94,0:00:18.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND EVERY
+Dialogue: 0,0:00:18.56,0:00:19.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NIGHT HE RODE
+Dialogue: 0,0:00:19.38,0:00:21.00,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE FARMHOUSE ROOF.
+Dialogue: 0,0:00:21.60,0:00:22.90,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE RULE WAS SIMPLE:
+Dialogue: 0,0:00:22.90,0:00:24.48,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEVER MEET HIS {\c&H002F26E3&}EYES.{\c&H00EBF2F5&}
+Dialogue: 0,0:00:24.80,0:00:26.58,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CATTLE DIED MAD.
+Dialogue: 0,0:00:26.71,0:00:27.23,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE NEW SHEPHERD
+Dialogue: 0,0:00:27.23,0:00:28.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS FOUND WITH HIS
+Dialogue: 0,0:00:28.45,0:00:29.73,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NECK {\c&H002F26E3&}BROKEN.{\c&H00EBF2F5&}
+Dialogue: 0,0:00:29.89,0:00:30.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN GRETTIR
+Dialogue: 0,0:00:30.41,0:00:31.31,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE STRONG,
+Dialogue: 0,0:00:31.31,0:00:31.81,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE BRAVEST
+Dialogue: 0,0:00:31.81,0:00:32.97,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MAN IN ICELAND,
+Dialogue: 0,0:00:32.97,0:00:33.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CAME TO WAIT
+Dialogue: 0,0:00:33.55,0:00:34.57,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FOR HIM.
+Dialogue: 0,0:00:35.20,0:00:36.04,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GLÁMR BENT THROUGH
+Dialogue: 0,0:00:36.04,0:00:36.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE DOOR, AND THEY
+Dialogue: 0,0:00:36.96,0:00:37.88,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WRESTLED UNTIL
+Dialogue: 0,0:00:37.88,0:00:39.44,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE WALLS {\c&H002F26E3&}SHATTERED.{\c&H00EBF2F5&}
+Dialogue: 0,0:00:40.00,0:00:41.04,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OUTSIDE, A CLOUD
+Dialogue: 0,0:00:41.04,0:00:42.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SLID FROM THE MOON.
+Dialogue: 0,0:00:42.88,0:00:43.72,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GLÁMR GLARED UP,
+Dialogue: 0,0:00:43.72,0:00:44.44,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND GRETTIR
+Dialogue: 0,0:00:44.44,0:00:45.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MET HIS {\c&H002F26E3&}EYES.{\c&H00EBF2F5&}
+Dialogue: 0,0:00:45.89,0:00:46.31,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS STRENGTH
+Dialogue: 0,0:00:46.31,0:00:47.87,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DRAINED AWAY.
+Dialogue: 0,0:00:48.40,0:00:49.60,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GLÁMR CURSED HIM:
+Dialogue: 0,0:00:49.60,0:00:50.76,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THESE EYES WILL FOLLOW
+Dialogue: 0,0:00:50.76,0:00:52.16,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YOU TO YOUR {\c&H002F26E3&}GRAVE.{\c&H00EBF2F5&}
+Dialogue: 0,0:00:52.80,0:00:53.72,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}STILL, GRETTIR TOOK
+Dialogue: 0,0:00:53.72,0:00:54.82,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS HEAD, AND BURNED
+Dialogue: 0,0:00:54.82,0:00:56.30,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE REST TO {\c&H002F26E3&}ASH.{\c&H00EBF2F5&}
+Dialogue: 0,0:00:57.20,0:00:57.98,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YEARS LATER,
+Dialogue: 0,0:00:57.98,0:00:58.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}GRETTIR WAS SAFE
+Dialogue: 0,0:00:58.78,0:01:00.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BY HIS FIRE.
+Dialogue: 0,0:01:00.40,0:01:02.08,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT THE FIRE DIED.
+Dialogue: 0,0:01:02.85,0:01:04.89,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}I AM STILL WATCHING
+Dialogue: 0,0:01:04.89,0:01:06.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WOULD YOU SLEEP ALONE?
+Dialogue: 0,0:01:06.79,0:01:07.69,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT.
