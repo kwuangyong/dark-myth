@@ -11,7 +11,7 @@ Khung: đêm trăng, mây trôi lộ trăng, Glámr ngã ngửa đè Grettir, đ
 Câu sốc: "He killed the dead man. The dead man's eyes never left him."
 
 ## Quy tắc / lời nguyền sẽ trả giá
-"Whenever you are alone in the dark, you will see my eyes." (saga: "these eyes of mine before your sight") — cài ở bước ngoặt, trả ở cú lửng.
+Diễn giải (story) từ saga: "these eyes" sẽ luôn trước mắt Grettir, khiến hắn sợ ở một mình trong bóng tối; kèm "an outlaw shalt thou be made". Saga gọi Glámr là troll; "draugr" là thuật ngữ học thuật. — cài ở bước ngoặt, trả ở cú lửng.
 
 ## 3 nhịp leo thang
 1. Tiếng cưỡi trên mái nhà, gót đập lên xà; gia súc chết điên.
@@ -30,4 +30,4 @@ Bình yên giả: Grettir nhiều năm sau, lửa trại ấm. → Nhạc tắt,
 3. Núi tuyết + gò mộ đá.
 
 ## Rig
-Cần mới: Glámr (người khổng lồ xám xanh, mắt to sáng, tóc đen), Grettir (chiến binh Viking tóc đỏ). Kiểm tra `rigs.js` có người/chiến binh dùng lại không. Aura: Glámr xám-xanh lạnh (#6f8fa6) + mắt trắng bạc; Grettir hổ phách ấm.
+Cần mới: Glámr (người to lớn, da xanh chết "as blue as hell", tóc xám như sói, mắt xám to trừng — không phát sáng; ánh trăng phản chiếu), Grettir (chiến binh Viking tóc đỏ). Kiểm tra `rigs.js` có người/chiến binh dùng lại không. Aura: Glámr xám-xanh lạnh (#6f8fa6) + mắt trắng bạc; Grettir hổ phách ấm.
