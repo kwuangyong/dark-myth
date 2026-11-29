@@ -826,6 +826,213 @@
     };
     return rig;
   }
+  function buildGlamr() {
+    const rig = newRig(); const root = $('g'); const lift = $('g', {}, root);
+    const TUN = rgb(58, 60, 66), TUND = rgb(36, 38, 44), TUNL = rgb(84, 88, 96), WOOL = rgb(52, 50, 54), WOOLD = rgb(34, 32, 38), LEA = rgb(60, 50, 44), LEAD = rgb(36, 30, 28), FURC = rgb(92, 96, 102), FURD = rgb(58, 62, 68);
+    const SKIN = rgb(111, 143, 166), SKIND = rgb(76, 104, 128), HAIR = rgb(150, 154, 160), HAIRD = rgb(92, 96, 104), HAIRL = rgb(206, 210, 216), STEEL = rgb(111, 143, 166), STEELD = rgb(76, 104, 128), STEELL = rgb(150, 178, 198), GOLD = rgb(92, 102, 112), CLK = rgb(30, 34, 44), CLKL = rgb(52, 50, 56);
+    rig.skin = [];
+    const skin = (el, base) => { rig.skin.push([el, base]); return el; };
+    const body = joint(lift, 0, -215); rig.body = body; const B = body.c;
+    rig.cloak = $('path', { fill: CLK }, B); G.reg(rig.cloak, CLK); rig.cloak2 = $('path', { fill: CLKL }, B); G.reg(rig.cloak2, CLKL);
+    const leg = (hx, wool, boot) => { const th = joint(B, hx, -215); limb(th.c, [hx, -215], [hx, -112], 58, 48, wool); const sh = joint(th.c, hx, -112); limb(sh.c, [hx, -112], [hx, -36], 46, 40, wool);
+      for (let k = 0; k < 3; k++) poly(sh.c, [[hx - 21, -102 + k * 17], [hx + 21, -102 + k * 17], [hx + 21, -96 + k * 17], [hx - 21, -96 + k * 17]], LEAD);
+      poly(sh.c, [[hx - 22, -72], [hx + 22, -72], [hx + 24, -32], [hx + 64, -12], [hx + 64, 2], [hx - 24, 2]], boot); ell(sh.c, hx, -72, 28, 12, FURC); ell(sh.c, hx, -66, 26, 8, FURD);
+      return { th, sh }; };
+    rig.lB = leg(-26, WOOLD, LEAD); rig.lF = leg(26, WOOL, LEA);
+    // ---- arms
+    const arm = (sx, sy, parent, front, withHammer) => {
+      const up = joint(parent, sx, sy); limb(up.c, [sx, sy], [sx, sy + 108], 52, 44, front ? TUN : TUND); poly(up.c, [[sx - 22, sy + 94], [sx + 22, sy + 94], [sx + 21, sy + 108], [sx - 21, sy + 108]], LEAD);
+      const fo = joint(up.c, sx, sy + 108); const n0 = rig.fills.length; limb(fo.c, [sx, sy + 108], [sx, sy + 200], 40, 34, front ? SKIN : SKIND); rig.fills.slice(n0).forEach(([el, cc]) => skin(el, cc));
+      poly(fo.c, [[sx - 22, sy + 132], [sx + 22, sy + 132], [sx + 24, sy + 204], [sx - 24, sy + 204]], front ? STEEL : STEELD); poly(fo.c, [[sx - 22, sy + 132], [sx - 8, sy + 132], [sx - 8, sy + 204], [sx - 24, sy + 204]], STEELL, { opacity: 0.5 });
+      for (const dy of [140, 170]) poly(fo.c, [[sx - 24, sy + dy], [sx + 24, sy + dy], [sx + 24, sy + dy + 5], [sx - 24, sy + dy + 5]], STEELD); ell(fo.c, sx, sy + 156, 5, 5, GOLD);
+      ell(fo.c, sx, sy + 214, 24, 27, front ? STEEL : STEELD); poly(fo.c, [[sx - 20, sy + 204], [sx + 20, sy + 204], [sx + 22, sy + 212], [sx - 22, sy + 212]], STEELD); for (const dx of [-12, 0, 12]) ell(fo.c, sx + dx, sy + 226, 6, 7, STEELL, { opacity: 0.8 });
+      return { up, fo, sx, sy };
+    };
+    rig.aL = arm(-72, -425, B, false);
+    // ---- torso
+    poly(B, [[-88, -440], [88, -440], [96, -400], [66, -250], [80, -160], [-80, -160], [-66, -250], [-96, -400]], TUN);
+    poly(B, [[-88, -440], [-20, -440], [-34, -250], [-66, -250], [-96, -400]], TUND, { opacity: 0.5 });
+    poly(B, [[-80, -184], [80, -184], [82, -160], [-82, -160]], LEAD); for (let x = -64; x <= 64; x += 32) ell(B, x, -172, 5, 5, GOLD);
+    poly(B, [[56, -440], [80, -420], [-34, -246], [-62, -262]], LEA); ell(B, 54, -418, 7, 7, GOLD);
+    poly(B, [[-30, -440], [30, -440], [0, -378]], SKIND);
+    // belt (Megingjord)
+    rig.beltG = $('ellipse', { cx: 0, cy: -272, rx: 130, ry: 56, fill: 'url(#gGold)', opacity: 0.2 }, B);
+    poly(B, [[-72, -296], [72, -296], [76, -248], [-76, -248]], LEA); poly(B, [[-72, -296], [72, -296], [72, -286], [-72, -286]], rgb(140, 98, 62));
+    poly(B, [[-28, -302], [28, -302], [30, -244], [-30, -244]], STEELD); poly(B, [[-22, -296], [22, -296], [22, -250], [-22, -250]], STEEL); ell(B, 0, -273, 10, 10, STEELL);
+    rig.runes = $('path', { d: 'M-64 -282 l8 -10 l8 10 M-62 -262 l6 0 l0 12 M-46 -280 l10 24 M-40 -280 l-10 24 M44 -282 l8 -10 l8 10 M46 -262 l6 0 l0 12 M62 -280 l-10 24 M56 -280 l10 24', stroke: GOLD, 'stroke-width': 4.5, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, B);
+    rig.runesW = $('path', { d: 'M-14 -290 l14 -8 l14 8 l-14 38 z', stroke: GOLD, 'stroke-width': 3.5, fill: 'none', 'stroke-linejoin': 'round' }, B);
+    rig.aR = arm(70, -425, B, true);
+    const hx = rig.aR.sx, hy = rig.aR.sy + 214, hmJ = joint(rig.aR.fo.c, hx, hy); rig.hmJ = hmJ; rig.hm = hmJ.g; const Hm = hmJ.c;
+    const hcx = hx, hcy = hy + 158; rig.hcx = hcx; rig.hcy = hcy;
+    rig.hglow = $('circle', { cx: hcx, cy: hcy, r: 1, opacity: 0 }, Hm); rig.hrune = $('path', { d: 'M0 0', opacity: 0 }, Hm); rig.crkH = [0, 1, 2].map(() => $('polyline', { fill: 'none', opacity: 0 }, Hm));
+    // ---- mantle (grey fur) + neck
+    skin(poly(B, [[-26, -472], [26, -472], [30, -440], [-30, -440]], SKIND), SKIND);
+    const mant = [[-104, -412], [-98, -440], [-82, -434], [-76, -458], [-58, -450], [-44, -470], [-26, -454], [0, -472], [26, -454], [44, -470], [58, -450], [76, -458], [82, -434], [98, -440], [104, -412], [116, -380], [92, -372], [98, -348], [72, -352], [62, -328], [32, -352], [0, -334], [-32, -352], [-62, -328], [-72, -352], [-98, -348], [-92, -372], [-116, -380]];
+    poly(B, mant, FURD); poly(B, mant.map((q) => [q[0] * 0.93, -400 + (q[1] + 400) * 0.9 - 4]), FURC);
+    for (let i = 0; i < 9; i++) poly(B, [[-80 + i * 20, -420], [-72 + i * 20, -392], [-66 + i * 20, -420]], FURD, { opacity: 0.55 });
+    // ---- head
+    const hd = joint(B, 0, -450); rig.head = hd; const Hc = hd.c;
+    const hairB = joint(Hc, 0, -545); rig.hairB = hairB;
+    poly(hairB.c, [[-62, -572], [54, -578], [74, -540], [82, -470], [94, -420], [72, -392], [44, -440], [-46, -440], [-78, -392], [-92, -428], [-82, -500]], HAIRD);
+    poly(hairB.c, [[-70, -470], [-60, -420], [-84, -400], [-88, -440]], HAIR); poly(hairB.c, [[78, -470], [70, -418], [92, -398], [92, -440]], HAIR);
+    skin(ell(Hc, -46, -510, 9, 14, SKIND), SKIND);
+    skin(ell(Hc, 6, -512, 50, 60, SKIN), SKIN); skin(ell(Hc, 22, -496, 22, 40, SKIN, { opacity: 0.0 }), SKIN);
+    skin(poly(Hc, [[-2, -520], [18, -520], [26, -496], [4, -494]], SKIND), SKIND);
+    rig.venomV = $('g', { opacity: 0 }, Hc); for (const d of ['M-30 -540 q8 14 -2 30 q-6 10 4 22', 'M40 -534 q-10 16 2 30 q8 12 -4 26', 'M-4 -560 q4 14 -4 24']) $('path', { d, stroke: '#7fd04a', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' }, rig.venomV);
+    const beard = joint(Hc, 6, -476); rig.beard = beard; beard.g.setAttribute('display', 'none');
+    poly(beard.c, [[-48, -504], [58, -504], [66, -464], [56, -424], [34, -384], [8, -352], [-16, -384], [-42, -424], [-58, -464]], HAIR);
+    poly(beard.c, [[-30, -470], [-18, -470], [-14, -380], [-28, -392]], HAIRL, { opacity: 0.8 }); poly(beard.c, [[20, -470], [32, -470], [30, -392], [18, -380]], HAIRL, { opacity: 0.8 }); poly(beard.c, [[-6, -440], [6, -440], [8, -358], [-4, -362]], HAIRD);
+    for (const bx of [-18, 26]) { poly(beard.c, [[bx - 7, -378], [bx + 7, -378], [bx + 4, -318], [bx - 3, -318]], HAIRD); ell(beard.c, bx, -366, 8, 5, GOLD); ell(beard.c, bx, -322, 6, 8, HAIR); }
+    rig.mouth = ell(Hc, 8, -476, 16, 4, rgb(54, 18, 18)); rig.teeth = poly(Hc, [[-6, -480], [22, -480], [22, -474], [-6, -474]], rgb(246, 240, 226));
+    rig.mou = joint(Hc, 8, -482);
+    poly(rig.mou.c, [[-44, -494], [8, -500], [60, -494], [72, -482], [40, -476], [8, -484], [-22, -476], [-56, -482]], HAIR); poly(rig.mou.c, [[-40, -490], [8, -495], [56, -490], [40, -484], [8, -490], [-24, -484]], HAIRL, { opacity: 0.55 });
+    // eyes
+    rig.eyes = []; rig.pupils = []; rig.catchL = []; const mkEye = (cx, cy) => { const gl = $('circle', { cx, cy, r: 1, fill: 'none', opacity: 0 }, Hc); const e = joint(Hc, cx, cy); ell(e.c, cx, cy, 15.5, 14, rgb(206, 212, 214)); const ir = ell(e.c, cx, cy, 11, 11, rgb(138, 148, 156)); G.reg(ir, rgb(138, 148, 156)); const pu = ell(e.c, cx, cy, 4.4, 4.8, rgb(12, 16, 22)); pu.__rx = 4.4; pu.__ry = 4.8; rig.pupils.push(pu); rig.catchL.push(ell(e.c, cx - 4.5, cy - 5, 3.4, 3.4, '#f4faff')); rig.eyes.push({ gl, e, ir }); };
+    mkEye(-14, -520); mkEye(30, -520);
+    rig.browL = joint(Hc, -18, -528); poly(rig.browL.c, [[-40, -542], [-2, -524], [-2, -513], [-40, -530]], HAIRD); rig.browR = joint(Hc, 34, -528); poly(rig.browR.c, [[48, -542], [10, -524], [10, -513], [48, -530]], HAIRD);
+    // front hair + leather band (no winged helmet)
+    poly(Hc, [[-60, -556], [-42, -594], [-22, -566], [0, -604], [18, -568], [42, -598], [54, -562], [64, -540], [46, -538], [26, -554], [6, -542], [-14, -554], [-34, -540], [-52, -536]], HAIR);
+    
+    poly(Hc, [[-8, -588], [10, -594], [22, -566], [4, -566]], HAIRL, { opacity: 0.7 });
+    // lightning arcs around the body
+    rig.crkB = [0, 1, 2, 3].map(() => $('polyline', { fill: 'none', stroke: '#e4f6ff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, B));
+    rig.mk = {}; const mk = (n, p, x, y) => { rig.mk[n] = $('circle', { cx: x, cy: y, r: 1, fill: 'none' }, p); };
+    mk('head', Hc, 6, -512); mk('eye', Hc, 8, -520); mk('mouth', Hc, 8, -476); mk('hand', rig.aR.fo.c, hx, hy); mk('hammer', Hm, hcx, hcy); mk('body', B, 0, -300);
+    rig.root = root;
+    rig.N = { bodyY: 0, bodyRot: 0, shakeX: 0, shakeY: 0, sx: 1, sy: 1, head: 0, aL: [-14, -8], aR: [18, 22], lF: [4, 2], lB: [-4, -2], hammer: 0, hAng: -18, hglow: 0, crackle: 0, eye: 1, eyeGlow: 0, belt: 0, wide: 0, pupil: 1, moon: 1, noblink: 0, mouth: 0, brow: 0, beard: 0, hair: 0, cloak: 1, trail: 0, lift: 0, venom: 0 };
+    const FRn = (t) => Math.floor(t * 30);
+    const zig = (x0, y0, x1, y1, n, amp, sd) => { const pts = []; for (let i = 0; i <= n; i++) { const s = i / n, nx = -(y1 - y0), ny = (x1 - x0), L = Math.hypot(nx, ny) || 1, o = (i === 0 || i === n ? 0 : (hash(sd + i * 7.3) - 0.5) * 2 * amp); pts.push([x0 + (x1 - x0) * s + nx / L * o, y0 + (y1 - y0) * s + ny / L * o]); } return pts.map((q) => f2(q[0]) + ',' + f2(q[1])).join(' '); };
+    rig.apply = (P, t) => {
+      body.set(P.bodyRot, P.sx, P.sy, P.shakeX, P.bodyY + P.shakeY);
+      for (const [L, a] of [[rig.lF, P.lF], [rig.lB, P.lB]]) { L.th.set(-a[0]); L.sh.set(-(a[1] - a[0])); }
+      for (const [A, a] of [[rig.aL, P.aL], [rig.aR, P.aR]]) { A.up.set(-a[0]); A.fo.set(-(a[1] - a[0])); }
+      rig.hmJ.set(P.hAng); rig.hm.setAttribute('display', P.hammer > 0.02 ? 'inline' : 'none'); rig.hm.setAttribute('opacity', f2(clamp(P.hammer)));
+      const hg = clamp(P.hglow + P.crackle * 0.5); rig.hglow.setAttribute('opacity', f2(hg * (0.75 + 0.25 * Math.sin(t * 40)))); rig.hrune.setAttribute('opacity', f2(0.3 + 0.7 * clamp(P.hglow + P.crackle)));
+      hd.set(P.head + 0.6 * Math.sin(t * 1.3), 1.14, 1.14);
+      beard.set(P.beard + 2.2 * Math.sin(t * 1.7), 1, 1 + 0.03 * P.mouth, 0, 0); rig.hairB.set(P.hair + 1.6 * Math.sin(t * 1.4 + 1));
+      const mo = clamp(P.mouth, 0, 1.2); rig.mouth.setAttribute('ry', f2(3 + mo * 15)); rig.mouth.setAttribute('cy', f2(-476 + mo * 6)); rig.teeth.setAttribute('opacity', mo > 0.25 ? 1 : 0); rig.mou.set(0, 1, 1, 0, -mo * 1.5);
+      const bl = P.eye * (1 - (P.noblink ? 0 : blink(t, 3.7))); rig.pupils.forEach((p) => { const k = P.pupil; p.setAttribute('rx', f2(p.__rx * k)); p.setAttribute('ry', f2(p.__ry * k)); }); rig.catchL.forEach((c) => c.setAttribute('opacity', f2(clamp(P.moon)))); rig.eyes.forEach((E, i) => { E.e.set(0, 1 + 0.25 * (P.wide || 0), Math.max(0.08, bl * (1 + 0.5 * (P.wide || 0)))); E.gl.setAttribute('r', f2(24 * P.eyeGlow)); E.gl.setAttribute('opacity', f2(clamp(0.1 + 0.35 * P.eyeGlow)));  });
+      rig.browL.set(P.brow * 5, 1, 1, 0, P.brow * 5); rig.browR.set(-P.brow * 5, 1, 1, 0, P.brow * 5);
+      const bg = clamp(P.belt, 0, 2.2); rig.beltG.setAttribute('opacity', f2(clamp(bg * 0.45) * (0.8 + 0.2 * Math.sin(t * 9)))); rig.runes.setAttribute('stroke', G.mixc(rgb(255, 196, 80), '#ffffff', clamp(bg - 1) * 0.8)); rig.runes.setAttribute('opacity', f2(0.35 + 0.65 * clamp(bg))); rig.runes.setAttribute('stroke-width', f2(4 + 1.5 * clamp(bg - 1, 0, 1))); rig.runesW.setAttribute('opacity', f2(0.3 + 0.7 * clamp(bg)));
+      // cloak
+      const tr = P.trail, fl = P.cloak * 7, f = (i) => fl * Math.sin(t * 3.1 + i * 1.7) - P.lift * (1 + i * 0.5) * 20;
+      const cp = [[-24, -440], [-96, -432], [-122 - 0.3 * tr, -300], [-148 - tr, -136 + f(0)], [-122 - 0.8 * tr, -104 + f(1)], [-88 - 0.6 * tr, -128 + f(2)], [-56 - 0.4 * tr, -98 + f(3)], [-20, -132 + f(4) * 0.4], [-8, -300]];
+      rig.cloak.setAttribute('d', 'M' + cp.map((q) => f2(q[0]) + ' ' + f2(q[1])).join('L') + 'Z');
+      rig.cloak2.setAttribute('d', 'M' + [cp[1], cp[2], cp[3], cp[4], [cp[4][0] + 22, cp[4][1] - 30], [cp[2][0] + 22, cp[2][1]]].map((q) => f2(q[0]) + ' ' + f2(q[1])).join('L') + 'Z');
+      // crackle
+      const fr = FRn(t), cr = clamp(P.crackle);
+      rig.crkH.forEach((e, i) => { const a = hash(fr * 3 + i) * 6.283, a2 = a + 0.9 + hash(fr + i * 5), r0 = 52, r1 = 118 + 40 * hash(fr * 2 + i); e.setAttribute('points', zig(rig.hcx + Math.cos(a) * r0, rig.hcy + Math.sin(a) * r0 * 0.7, rig.hcx + Math.cos(a2) * r1, rig.hcy + Math.sin(a2) * r1 * 0.8, 6, 16, fr * 11 + i)); e.setAttribute('opacity', f2(cr > 0.02 && hash(fr + i * 9) > 0.15 ? cr : 0)); });
+      rig.crkB.forEach((e, i) => { const sx0 = [-70, 70, -30, 40][i] + (hash(fr * 4 + i) - 0.5) * 60, sy0 = [-430, -430, -300, -200][i], ex = sx0 + (hash(fr * 5 + i + 3) - 0.5) * 220, ey = sy0 + (hash(fr * 7 + i + 1) - 0.5) * 200 - 40; e.setAttribute('points', zig(sx0, sy0, ex, ey, 5, 14, fr * 13 + i)); e.setAttribute('opacity', f2(cr > 0.3 && hash(fr + i * 17) > 0.35 ? clamp(cr) : 0)); });
+      // venom: sickly skin + green veins
+      const v = clamp(P.venom); rig.skin.forEach(([el, base]) => el.setAttribute('fill', v > 0 ? G.mixc(base, rgb(150, 178, 110), v * 0.65) : base)); rig.venomV.setAttribute('opacity', f2(v));
+    };
+    return rig;
+  }
+  function buildGrettir() {
+    const rig = newRig(); const root = $('g'); const lift = $('g', {}, root);
+    const TUN = rgb(138, 92, 52), TUND = rgb(92, 60, 34), TUNL = rgb(176, 128, 78), WOOL = rgb(74, 70, 66), WOOLD = rgb(50, 46, 44), LEA = rgb(96, 62, 38), LEAD = rgb(56, 36, 22), FURC = rgb(120, 96, 72), FURD = rgb(78, 60, 44);
+    const SKIN = rgb(232, 186, 156), SKIND = rgb(192, 142, 112), HAIR = rgb(188, 62, 30), HAIRD = rgb(122, 34, 16), HAIRL = rgb(240, 120, 54), STEEL = rgb(112, 78, 52), STEELD = rgb(74, 50, 34), STEELL = rgb(150, 110, 76), GOLD = rgb(214, 150, 60), CLK = rgb(66, 56, 40), CLKL = rgb(100, 80, 54);
+    rig.skin = [];
+    const skin = (el, base) => { rig.skin.push([el, base]); return el; };
+    const body = joint(lift, 0, -215); rig.body = body; const B = body.c;
+    rig.cloak = $('path', { fill: CLK }, B); G.reg(rig.cloak, CLK); rig.cloak2 = $('path', { fill: CLKL }, B); G.reg(rig.cloak2, CLKL);
+    const leg = (hx, wool, boot) => { const th = joint(B, hx, -215); limb(th.c, [hx, -215], [hx, -112], 58, 48, wool); const sh = joint(th.c, hx, -112); limb(sh.c, [hx, -112], [hx, -36], 46, 40, wool);
+      for (let k = 0; k < 3; k++) poly(sh.c, [[hx - 21, -102 + k * 17], [hx + 21, -102 + k * 17], [hx + 21, -96 + k * 17], [hx - 21, -96 + k * 17]], LEAD);
+      poly(sh.c, [[hx - 22, -72], [hx + 22, -72], [hx + 24, -32], [hx + 64, -12], [hx + 64, 2], [hx - 24, 2]], boot); ell(sh.c, hx, -72, 28, 12, FURC); ell(sh.c, hx, -66, 26, 8, FURD);
+      return { th, sh }; };
+    rig.lB = leg(-26, WOOLD, LEAD); rig.lF = leg(26, WOOL, LEA);
+    // ---- arms
+    const arm = (sx, sy, parent, front, withHammer) => {
+      const up = joint(parent, sx, sy); limb(up.c, [sx, sy], [sx, sy + 108], 52, 44, front ? TUN : TUND); poly(up.c, [[sx - 22, sy + 94], [sx + 22, sy + 94], [sx + 21, sy + 108], [sx - 21, sy + 108]], LEAD);
+      const fo = joint(up.c, sx, sy + 108); const n0 = rig.fills.length; limb(fo.c, [sx, sy + 108], [sx, sy + 200], 40, 34, front ? SKIN : SKIND); rig.fills.slice(n0).forEach(([el, cc]) => skin(el, cc));
+      poly(fo.c, [[sx - 22, sy + 132], [sx + 22, sy + 132], [sx + 24, sy + 204], [sx - 24, sy + 204]], front ? STEEL : STEELD); poly(fo.c, [[sx - 22, sy + 132], [sx - 8, sy + 132], [sx - 8, sy + 204], [sx - 24, sy + 204]], STEELL, { opacity: 0.5 });
+      for (const dy of [140, 170]) poly(fo.c, [[sx - 24, sy + dy], [sx + 24, sy + dy], [sx + 24, sy + dy + 5], [sx - 24, sy + dy + 5]], STEELD); ell(fo.c, sx, sy + 156, 5, 5, GOLD);
+      ell(fo.c, sx, sy + 214, 24, 27, front ? STEEL : STEELD); poly(fo.c, [[sx - 20, sy + 204], [sx + 20, sy + 204], [sx + 22, sy + 212], [sx - 22, sy + 212]], STEELD); for (const dx of [-12, 0, 12]) ell(fo.c, sx + dx, sy + 226, 6, 7, STEELL, { opacity: 0.8 });
+      return { up, fo, sx, sy };
+    };
+    rig.aL = arm(-72, -425, B, false);
+    // ---- torso
+    poly(B, [[-88, -440], [88, -440], [96, -400], [66, -250], [80, -160], [-80, -160], [-66, -250], [-96, -400]], TUN);
+    poly(B, [[-88, -440], [-20, -440], [-34, -250], [-66, -250], [-96, -400]], TUND, { opacity: 0.5 });
+    poly(B, [[-80, -184], [80, -184], [82, -160], [-82, -160]], LEAD); for (let x = -64; x <= 64; x += 32) ell(B, x, -172, 5, 5, GOLD);
+    poly(B, [[56, -440], [80, -420], [-34, -246], [-62, -262]], LEA); ell(B, 54, -418, 7, 7, GOLD);
+    poly(B, [[-30, -440], [30, -440], [0, -378]], SKIND);
+    // belt (Megingjord)
+    rig.beltG = $('ellipse', { cx: 0, cy: -272, rx: 130, ry: 56, fill: 'url(#gGold)', opacity: 0.2 }, B);
+    poly(B, [[-72, -296], [72, -296], [76, -248], [-76, -248]], LEA); poly(B, [[-72, -296], [72, -296], [72, -286], [-72, -286]], rgb(140, 98, 62));
+    poly(B, [[-28, -302], [28, -302], [30, -244], [-30, -244]], STEELD); poly(B, [[-22, -296], [22, -296], [22, -250], [-22, -250]], STEEL); ell(B, 0, -273, 10, 10, STEELL);
+    rig.runes = $('path', { d: 'M-64 -282 l8 -10 l8 10 M-62 -262 l6 0 l0 12 M-46 -280 l10 24 M-40 -280 l-10 24 M44 -282 l8 -10 l8 10 M46 -262 l6 0 l0 12 M62 -280 l-10 24 M56 -280 l10 24', stroke: GOLD, 'stroke-width': 4.5, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, B);
+    rig.runesW = $('path', { d: 'M-14 -290 l14 -8 l14 8 l-14 38 z', stroke: GOLD, 'stroke-width': 3.5, fill: 'none', 'stroke-linejoin': 'round' }, B);
+    rig.aR = arm(70, -425, B, true);
+    const hx = rig.aR.sx, hy = rig.aR.sy + 214, hmJ = joint(rig.aR.fo.c, hx, hy); rig.hmJ = hmJ; rig.hm = hmJ.g; const Hm = hmJ.c;
+    const hcx = hx, hcy = hy + 158; rig.hcx = hcx; rig.hcy = hcy;
+    rig.hglow = $('circle', { cx: hcx, cy: hcy, r: 1, opacity: 0 }, Hm); rig.hrune = $('path', { d: 'M0 0', opacity: 0 }, Hm); rig.crkH = [0, 1, 2].map(() => $('polyline', { fill: 'none', opacity: 0 }, Hm));
+    poly(Hm, [[hx - 6, hy - 34], [hx + 6, hy - 34], [hx + 6, hy + 26], [hx - 6, hy + 26]], LEAD); ell(Hm, hx, hy - 36, 9, 9, GOLD);
+    poly(Hm, [[hx - 30, hy + 26], [hx + 30, hy + 26], [hx + 30, hy + 38], [hx - 30, hy + 38]], STEELD);
+    poly(Hm, [[hx - 13, hy + 38], [hx + 13, hy + 38], [hx + 11, hy + 190], [hx, hy + 214], [hx - 11, hy + 190]], rgb(176, 188, 204)); poly(Hm, [[hx - 13, hy + 38], [hx - 2, hy + 38], [hx - 1, hy + 212], [hx - 11, hy + 190]], rgb(226, 236, 246));
+    // ---- mantle (grey fur) + neck
+    skin(poly(B, [[-26, -472], [26, -472], [30, -440], [-30, -440]], SKIND), SKIND);
+    const mant = [[-104, -412], [-98, -440], [-82, -434], [-76, -458], [-58, -450], [-44, -470], [-26, -454], [0, -472], [26, -454], [44, -470], [58, -450], [76, -458], [82, -434], [98, -440], [104, -412], [116, -380], [92, -372], [98, -348], [72, -352], [62, -328], [32, -352], [0, -334], [-32, -352], [-62, -328], [-72, -352], [-98, -348], [-92, -372], [-116, -380]];
+    poly(B, mant, FURD); poly(B, mant.map((q) => [q[0] * 0.93, -400 + (q[1] + 400) * 0.9 - 4]), FURC);
+    for (let i = 0; i < 9; i++) poly(B, [[-80 + i * 20, -420], [-72 + i * 20, -392], [-66 + i * 20, -420]], FURD, { opacity: 0.55 });
+    // ---- head
+    const hd = joint(B, 0, -450); rig.head = hd; const Hc = hd.c;
+    const hairB = joint(Hc, 0, -545); rig.hairB = hairB;
+    poly(hairB.c, [[-62, -572], [54, -578], [74, -540], [82, -470], [94, -420], [72, -392], [44, -440], [-46, -440], [-78, -392], [-92, -428], [-82, -500]], HAIRD);
+    poly(hairB.c, [[-70, -470], [-60, -420], [-84, -400], [-88, -440]], HAIR); poly(hairB.c, [[78, -470], [70, -418], [92, -398], [92, -440]], HAIR);
+    skin(ell(Hc, -46, -510, 9, 14, SKIND), SKIND);
+    skin(ell(Hc, 6, -512, 50, 60, SKIN), SKIN); skin(ell(Hc, 22, -496, 22, 40, SKIN, { opacity: 0.0 }), SKIN);
+    skin(poly(Hc, [[-2, -520], [18, -520], [26, -496], [4, -494]], SKIND), SKIND);
+    rig.venomV = $('g', { opacity: 0 }, Hc); for (const d of ['M-30 -540 q8 14 -2 30 q-6 10 4 22', 'M40 -534 q-10 16 2 30 q8 12 -4 26', 'M-4 -560 q4 14 -4 24']) $('path', { d, stroke: '#7fd04a', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' }, rig.venomV);
+    const beard = joint(Hc, 6, -476); rig.beard = beard;
+    poly(beard.c, [[-48, -504], [58, -504], [66, -464], [56, -424], [34, -384], [8, -352], [-16, -384], [-42, -424], [-58, -464]], HAIR);
+    poly(beard.c, [[-30, -470], [-18, -470], [-14, -380], [-28, -392]], HAIRL, { opacity: 0.8 }); poly(beard.c, [[20, -470], [32, -470], [30, -392], [18, -380]], HAIRL, { opacity: 0.8 }); poly(beard.c, [[-6, -440], [6, -440], [8, -358], [-4, -362]], HAIRD);
+    for (const bx of [-18, 26]) { poly(beard.c, [[bx - 7, -378], [bx + 7, -378], [bx + 4, -318], [bx - 3, -318]], HAIRD); ell(beard.c, bx, -366, 8, 5, GOLD); ell(beard.c, bx, -322, 6, 8, HAIR); }
+    rig.mouth = ell(Hc, 8, -476, 16, 4, rgb(54, 18, 18)); rig.teeth = poly(Hc, [[-6, -480], [22, -480], [22, -474], [-6, -474]], rgb(246, 240, 226));
+    rig.mou = joint(Hc, 8, -482);
+    poly(rig.mou.c, [[-44, -494], [8, -500], [60, -494], [72, -482], [40, -476], [8, -484], [-22, -476], [-56, -482]], HAIR); poly(rig.mou.c, [[-40, -490], [8, -495], [56, -490], [40, -484], [8, -490], [-24, -484]], HAIRL, { opacity: 0.55 });
+    // eyes
+    rig.eyes = []; rig.pupils = []; rig.catchL = []; const mkEye = (cx, cy) => { const gl = $('circle', { cx, cy, r: 1, fill: 'none', opacity: 0 }, Hc); const e = joint(Hc, cx, cy); ell(e.c, cx, cy, 11.5, 9.5, rgb(238, 230, 214)); const ir = ell(e.c, cx + 1, cy, 6.6, 7, rgb(150, 98, 44)); G.reg(ir, rgb(150, 98, 44)); const pu = ell(e.c, cx + 2, cy, 3.2, 3.8, rgb(16, 12, 10)); pu.__rx = 3.2; pu.__ry = 3.8; rig.pupils.push(pu); rig.catchL.push(ell(e.c, cx - 1, cy - 3, 2, 2, '#fff')); rig.eyes.push({ gl, e, ir }); };
+    mkEye(-14, -520); mkEye(30, -520);
+    rig.browL = joint(Hc, -18, -528); poly(rig.browL.c, [[-40, -542], [-2, -524], [-2, -513], [-40, -530]], HAIRD); rig.browR = joint(Hc, 34, -528); poly(rig.browR.c, [[48, -542], [10, -524], [10, -513], [48, -530]], HAIRD);
+    // front hair + leather band (no winged helmet)
+    poly(Hc, [[-60, -556], [-42, -594], [-22, -566], [0, -604], [18, -568], [42, -598], [54, -562], [64, -540], [46, -538], [26, -554], [6, -542], [-14, -554], [-34, -540], [-52, -536]], HAIR);
+    poly(Hc, [[-56, -548], [58, -552], [60, -540], [-56, -536]], LEA); ell(Hc, 4, -544, 6, 6, GOLD);
+    poly(Hc, [[-8, -588], [10, -594], [22, -566], [4, -566]], HAIRL, { opacity: 0.7 });
+    // lightning arcs around the body
+    rig.crkB = [0, 1, 2, 3].map(() => $('polyline', { fill: 'none', stroke: '#e4f6ff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, B));
+    rig.mk = {}; const mk = (n, p, x, y) => { rig.mk[n] = $('circle', { cx: x, cy: y, r: 1, fill: 'none' }, p); };
+    mk('head', Hc, 6, -512); mk('eye', Hc, 8, -520); mk('mouth', Hc, 8, -476); mk('hand', rig.aR.fo.c, hx, hy); mk('hammer', Hm, hcx, hcy); mk('body', B, 0, -300);
+    rig.root = root;
+    rig.N = { bodyY: 0, bodyRot: 0, shakeX: 0, shakeY: 0, sx: 1, sy: 1, head: 0, aL: [-14, -8], aR: [18, 22], lF: [4, 2], lB: [-4, -2], hammer: 0, hAng: -18, hglow: 0, crackle: 0, eye: 1, eyeGlow: 0, belt: 0.12, wide: 0, pupil: 1, moon: 1, noblink: 0, mouth: 0, brow: 0, beard: 0, hair: 0, cloak: 1, trail: 0, lift: 0, venom: 0 };
+    const FRn = (t) => Math.floor(t * 30);
+    const zig = (x0, y0, x1, y1, n, amp, sd) => { const pts = []; for (let i = 0; i <= n; i++) { const s = i / n, nx = -(y1 - y0), ny = (x1 - x0), L = Math.hypot(nx, ny) || 1, o = (i === 0 || i === n ? 0 : (hash(sd + i * 7.3) - 0.5) * 2 * amp); pts.push([x0 + (x1 - x0) * s + nx / L * o, y0 + (y1 - y0) * s + ny / L * o]); } return pts.map((q) => f2(q[0]) + ',' + f2(q[1])).join(' '); };
+    rig.apply = (P, t) => {
+      body.set(P.bodyRot, P.sx, P.sy, P.shakeX, P.bodyY + P.shakeY);
+      for (const [L, a] of [[rig.lF, P.lF], [rig.lB, P.lB]]) { L.th.set(-a[0]); L.sh.set(-(a[1] - a[0])); }
+      for (const [A, a] of [[rig.aL, P.aL], [rig.aR, P.aR]]) { A.up.set(-a[0]); A.fo.set(-(a[1] - a[0])); }
+      rig.hmJ.set(P.hAng); rig.hm.setAttribute('display', P.hammer > 0.02 ? 'inline' : 'none'); rig.hm.setAttribute('opacity', f2(clamp(P.hammer)));
+      const hg = clamp(P.hglow + P.crackle * 0.5); rig.hglow.setAttribute('opacity', f2(hg * (0.75 + 0.25 * Math.sin(t * 40)))); rig.hrune.setAttribute('opacity', f2(0.3 + 0.7 * clamp(P.hglow + P.crackle)));
+      hd.set(P.head + 0.6 * Math.sin(t * 1.3), 1.14, 1.14);
+      beard.set(P.beard + 2.2 * Math.sin(t * 1.7), 1, 1 + 0.03 * P.mouth, 0, 0); rig.hairB.set(P.hair + 1.6 * Math.sin(t * 1.4 + 1));
+      const mo = clamp(P.mouth, 0, 1.2); rig.mouth.setAttribute('ry', f2(3 + mo * 15)); rig.mouth.setAttribute('cy', f2(-476 + mo * 6)); rig.teeth.setAttribute('opacity', mo > 0.25 ? 1 : 0); rig.mou.set(0, 1, 1, 0, -mo * 1.5);
+      const bl = P.eye * (1 - (P.noblink ? 0 : blink(t, 3.7))); rig.pupils.forEach((p) => { const k = P.pupil; p.setAttribute('rx', f2(p.__rx * k)); p.setAttribute('ry', f2(p.__ry * k)); }); rig.catchL.forEach((c) => c.setAttribute('opacity', f2(clamp(P.moon)))); rig.eyes.forEach((E, i) => { E.e.set(0, 1 + 0.25 * (P.wide || 0), Math.max(0.08, bl * (1 + 0.5 * (P.wide || 0)))); E.gl.setAttribute('r', f2(24 * P.eyeGlow)); E.gl.setAttribute('opacity', f2(clamp(0.1 + 0.35 * P.eyeGlow)));  });
+      rig.browL.set(P.brow * 5, 1, 1, 0, P.brow * 5); rig.browR.set(-P.brow * 5, 1, 1, 0, P.brow * 5);
+      const bg = clamp(P.belt, 0, 2.2); rig.beltG.setAttribute('opacity', f2(clamp(bg * 0.45) * (0.8 + 0.2 * Math.sin(t * 9)))); rig.runes.setAttribute('stroke', G.mixc(rgb(255, 196, 80), '#ffffff', clamp(bg - 1) * 0.8)); rig.runes.setAttribute('opacity', f2(0.35 + 0.65 * clamp(bg))); rig.runes.setAttribute('stroke-width', f2(4 + 1.5 * clamp(bg - 1, 0, 1))); rig.runesW.setAttribute('opacity', f2(0.3 + 0.7 * clamp(bg)));
+      // cloak
+      const tr = P.trail, fl = P.cloak * 7, f = (i) => fl * Math.sin(t * 3.1 + i * 1.7) - P.lift * (1 + i * 0.5) * 20;
+      const cp = [[-24, -440], [-96, -432], [-122 - 0.3 * tr, -300], [-148 - tr, -136 + f(0)], [-122 - 0.8 * tr, -104 + f(1)], [-88 - 0.6 * tr, -128 + f(2)], [-56 - 0.4 * tr, -98 + f(3)], [-20, -132 + f(4) * 0.4], [-8, -300]];
+      rig.cloak.setAttribute('d', 'M' + cp.map((q) => f2(q[0]) + ' ' + f2(q[1])).join('L') + 'Z');
+      rig.cloak2.setAttribute('d', 'M' + [cp[1], cp[2], cp[3], cp[4], [cp[4][0] + 22, cp[4][1] - 30], [cp[2][0] + 22, cp[2][1]]].map((q) => f2(q[0]) + ' ' + f2(q[1])).join('L') + 'Z');
+      // crackle
+      const fr = FRn(t), cr = clamp(P.crackle);
+      rig.crkH.forEach((e, i) => { const a = hash(fr * 3 + i) * 6.283, a2 = a + 0.9 + hash(fr + i * 5), r0 = 52, r1 = 118 + 40 * hash(fr * 2 + i); e.setAttribute('points', zig(rig.hcx + Math.cos(a) * r0, rig.hcy + Math.sin(a) * r0 * 0.7, rig.hcx + Math.cos(a2) * r1, rig.hcy + Math.sin(a2) * r1 * 0.8, 6, 16, fr * 11 + i)); e.setAttribute('opacity', f2(cr > 0.02 && hash(fr + i * 9) > 0.15 ? cr : 0)); });
+      rig.crkB.forEach((e, i) => { const sx0 = [-70, 70, -30, 40][i] + (hash(fr * 4 + i) - 0.5) * 60, sy0 = [-430, -430, -300, -200][i], ex = sx0 + (hash(fr * 5 + i + 3) - 0.5) * 220, ey = sy0 + (hash(fr * 7 + i + 1) - 0.5) * 200 - 40; e.setAttribute('points', zig(sx0, sy0, ex, ey, 5, 14, fr * 13 + i)); e.setAttribute('opacity', f2(cr > 0.3 && hash(fr + i * 17) > 0.35 ? clamp(cr) : 0)); });
+      // venom: sickly skin + green veins
+      const v = clamp(P.venom); rig.skin.forEach(([el, base]) => el.setAttribute('fill', v > 0 ? G.mixc(base, rgb(150, 178, 110), v * 0.65) : base)); rig.venomV.setAttribute('opacity', f2(v));
+    };
+    return rig;
+  }
   const THOR = {
     idle: (c) => ({ bodyY: 2 * Math.sin(c.t * 2.1), sy: 1 + 0.008 * Math.sin(c.t * 2.1), head: 2 * Math.sin(c.t * 1.2), aL: [-12 + 3 * Math.sin(c.t * 1.5), -6], aR: [20 + 3 * Math.sin(c.t * 1.3), 26 + 4 * Math.sin(c.t * 1.7)], hAng: -18, belt: 0.35, cloak: 1, beard: 3 * Math.sin(c.t * 1.1), crackle: 0.08 * Math.max(0, Math.sin(c.t * 0.8)), lF: [6, 3], lB: [-6, -3] }),
     'land-hero': (c) => KO(c.u, [[0, { bodyY: -20, aL: [150, 160], aR: [165, 175], lF: [-10, -30], lB: [-24, -50], cloak: 3, lift: 1.4, trail: -30, hAng: -10, eyeGlow: 1.8, mouth: 0.6, head: -8, crackle: 0.5 }],
@@ -856,6 +1063,47 @@
     talk: (c) => { const a = c.amp || 0; return { bodyY: 1.5 * Math.sin(c.t * 2), head: 2 * Math.sin(c.t * 1.5) - 2 * a, mouth: 0.08 + 0.75 * a, brow: 0.5 * a, aL: [-12, -6], aR: [20 + 3 * Math.sin(c.t * 1.3), 26], hAng: -18, belt: 0.4, beard: 4 * a + 2 * Math.sin(c.t * 1.2), venom: c.p.venom || 0, eyeGlow: c.p.eyeGlow === undefined ? 1.1 : c.p.eyeGlow, bodyRot: c.p.venom ? 3 : 0, crackle: 0.1 }; },
   };
   THOR.fade = THOR.idle;
+
+  // =============================================================== GLAMR + GRETTIR (ep glamr): Thor-derived skeletons, own palettes. Glamr: huge, blue-pale, wolf-grey hair, big grey eyes that only catch moonlight (pose `moon` 0..1, `wide`, `pupil`, `noblink`).
+  // Grettir: red-haired Viking, leather bracers, short sword on the hand marker (pose `hammer` 1 shows the sword, `hAng` swings it). Same pose params as THOR (no glow / crackle).
+  const VK = (c, o) => Object.assign({ bodyY: 2 * Math.sin(c.t * 1.7), sy: 1 + 0.007 * Math.sin(c.t * 1.7), cloak: 0.8, beard: 2 * Math.sin(c.t * 1.1) }, o);
+  const SIT = { bodyY: 104, lF: [88, 0], lB: [84, 0] };
+  const walkV = (amp, sp0) => (c) => { const f = 2 * Math.PI * (c.p.speed || sp0) * c.lt; return VK(c, { bodyY: 3 * Math.abs(Math.sin(f)), bodyRot: 3, head: 2 * Math.sin(f * 0.5), lF: legPh(f, 2, amp, amp), lB: legPh(f + Math.PI, 2, amp, amp), aL: [-18 * Math.sin(f) - 6, -10 * Math.sin(f)], aR: [16 * Math.sin(f) + 4, 12 * Math.sin(f)], trail: 20, cloak: 1.2 }); };
+  const GLAMR = {
+    idle: (c) => VK(c, { aL: [-6, -4], aR: [6, 4], head: 3 + Math.sin(c.t * 0.9), bodyRot: 4, lF: [3, 1], lB: [-3, -1], hair: 3 * Math.sin(c.t * 1.2), eye: 1 }),
+    glare: (c) => VK(c, { aL: [-6, -8], aR: [8, 6], head: -2, bodyRot: 3, wide: 0.35, pupil: 0.6, noblink: 1, mouth: 0.05, brow: 0.3, hair: 4 * Math.sin(c.t * 1.3), lF: [3, 1], lB: [-3, -1] }),
+    stare: (c) => GLAMR.glare(c),
+    'glare-up': (c) => { const e = env(c.lt, 0.5); return VK(c, { head: -26 * e, bodyRot: -4 * e, aL: [-6, -8], aR: [8, 6], wide: 0.7 * e, pupil: 0.5, noblink: 1, mouth: 0.25 * e, brow: 0.6 * e, hair: -6 * e, lF: [3, 1], lB: [-3, -1] }); },
+    'lie-still': (c) => ({ bodyRot: -88, bodyY: 150, head: 4, aL: [4, 6], aR: [10, 14], lF: [-2, 0], lB: [2, 0], sy: 1 + 0.004 * Math.sin(c.t * 1.2), cloak: 0, eye: 0.15, wide: 0, noblink: 0, pupil: 1 }),
+    rise: (c) => KO(c.u, [[0, { bodyRot: -88, bodyY: 150, head: 4, aL: [4, 6], aR: [10, 14], eye: 0.2 }], [0.35, { bodyRot: -50, bodyY: 90, head: 10, aL: [60, 40], aR: [50, 30], eye: 1, wide: 0.5, pupil: 0.6 }], [0.7, { bodyRot: -8, bodyY: 14, head: -4, aL: [-6, -8], aR: [8, 6], wide: 0.4, noblink: 1, pupil: 0.6 }], [1, { bodyRot: 3, bodyY: 0, head: -2, aL: [-6, -8], aR: [8, 6], wide: 0.35, noblink: 1, pupil: 0.6 }]], 'inOut'),
+    'ride-roof': (c) => { const k = Math.sin(c.t * 5.4); return VK(c, Object.assign({}, SIT, { bodyY: 96 + 6 * Math.max(0, k), lF: [66 + 14 * k, 6], lB: [58 - 14 * k, 2], bodyRot: -6, head: -10, aL: [40, 70], aR: [60, 90], wide: 0.4, noblink: 1, pupil: 0.55, mouth: 0.15, hair: 6 * Math.sin(c.t * 2.2), shakeY: 2 * Math.max(0, k) })); },
+    'fall-on': (c) => KO(c.u, [[0, { bodyRot: 0, aL: [-6, -8], aR: [8, 6], wide: 0.4, noblink: 1, pupil: 0.6 }], [0.5, { bodyRot: 38, bodyY: 40, head: -20, aL: [90, 90], aR: [100, 100], mouth: 0.4, wide: 0.5 }], [1, { bodyRot: 58, bodyY: 70, head: -34, aL: [96, 96], aR: [104, 104], mouth: 0.3, wide: 0.6, pupil: 0.5, noblink: 1 }]], 'inOut'),
+    loom: (c) => VK(c, { bodyRot: 20 + 2 * Math.sin(c.t * 1.1), bodyY: 14, head: -14, aL: [62, 66], aR: [74, 78], wide: 0.55, pupil: 0.5, noblink: 1, mouth: 0.12, hair: 6 * Math.sin(c.t * 1.4), lF: [10, 4], lB: [-10, -4] }),
+    'stoop-enter': (c) => { const f = 2 * Math.PI * 0.5 * c.lt; return VK(c, { bodyRot: 26, bodyY: 44, head: 24, lF: legPh(f, 8, 20, 20), lB: legPh(f + Math.PI, 8, 20, 20), aL: [20, 22], aR: [30, 34], wide: 0.4, noblink: 1, pupil: 0.6, hair: 5 }); },
+    grab: (c) => { const e = env(c.lt, 0.25); return VK(c, { bodyRot: 16 * e, bodyY: 12 * e, head: -6 * e, aL: [96 * e - 6, 100 * e - 8], aR: [104 * e + 8, 108 * e + 6], mouth: 0.45 * e, brow: 0.8 * e, wide: 0.6, pupil: 0.5, noblink: 1, lF: [14 * e, 6], lB: [-12 * e, -6], shakeX: 1.2 * e * shiv(c.t) }); },
+    grapple: (c) => { const s = Math.sin(c.t * 3.2), s2 = Math.sin(c.t * 2.3 + 1); return VK(c, { bodyRot: 14 + 8 * s, bodyY: 10, head: -8 + 6 * s2, aL: [84 + 12 * s, 86], aR: [96 - 12 * s, 100], mouth: 0.4, brow: 0.8, wide: 0.5, noblink: 1, pupil: 0.55, lF: [18 + 6 * s2, 8], lB: [-14, -6], shakeX: 3 * s, shakeY: 1.6 * s2 }); },
+    struggle: (c) => { const s = Math.sin(c.t * 2.6); return VK(c, { bodyRot: 24 + 4 * s, bodyY: 20, head: -12, aL: [80, 84], aR: [90, 94], mouth: 0.3, wide: 0.5, noblink: 1, pupil: 0.55, lF: [14, 6], lB: [-12, -6], shakeX: 1.4 * s }); },
+    'speak-slow': (c) => { const a = c.amp || 0; return VK(c, { bodyRot: 14, bodyY: 10, head: -10 - 3 * (c.ampS || 0), mouth: 0.1 + 0.8 * a, aL: [30, 34], aR: [40, 46], wide: 0.45, noblink: 1, pupil: 0.55, brow: 0.5, lF: [8, 4], lB: [-8, -4] }); },
+    walk: walkV(22, 0.8),
+    fade: (c) => GLAMR.idle(c),
+  };
+  GLAMR.talk = GLAMR['speak-slow'];
+  const GRETTIR = {
+    idle: (c) => VK(c, { aL: [-10 + 2 * Math.sin(c.t * 1.4), -6], aR: [16, 20], head: 1.5 * Math.sin(c.t * 1.1), lF: [6, 3], lB: [-6, -3], hammer: c.p.sword === undefined ? 0 : c.p.sword, hAng: -18, eye: 1 }),
+    walk: walkV(24, 0.9),
+    stride: walkV(24, 0.9),
+    'idle-breath': (c) => VK(c, Object.assign({}, SIT, { bodyRot: 6 + 1.2 * Math.sin(c.t * 1.2), head: 4 + 1.5 * Math.sin(c.t * 0.9), aL: [34, 70], aR: [38, 78], hammer: 1, hAng: 62, belt: 0.12, brow: 0.2, sy: 1 + 0.012 * Math.sin(c.t * 1.2), bodyY: 104 + 1.6 * Math.sin(c.t * 1.2) })),
+    exhale: (c) => { const e = env(c.lt, 0.6); return VK(c, Object.assign({}, SIT, { bodyRot: 4 - 4 * e, head: -10 * e, aL: [30, 66], aR: [34, 70], eye: 1 - 0.8 * e, mouth: 0.35 * e, hammer: 0, brow: -0.3 * e, bodyY: 104 + 2 * Math.sin(c.t * 1.1) })); },
+    pinned: (c) => { const s = Math.sin(c.t * 2.1); return { bodyRot: -86, bodyY: 150, head: 10 + 3 * s, aL: [130 + 8 * s, 150], aR: [120 - 8 * s, 140], lF: [-4, 2], lB: [4, 4], mouth: 0.4, brow: 0.9, wide: 0.5, pupil: 0.7, cloak: 0 }; },
+    brace: (c) => { const e = env(c.lt, 0.2); return VK(c, { bodyRot: -6 * e, bodyY: 22 * e, head: 4 * e, aL: [96 * e - 10, 100 * e - 8], aR: [104 * e + 16, 108 * e + 20], lF: [20 * e + 6, 10 * e + 3], lB: [-22 * e - 6, -14 * e - 3], mouth: 0.5 * e, brow: e, wide: 0.3, shakeX: 1.5 * e * shiv(c.t) }); },
+    heave: (c) => { const s = Math.sin(c.t * 3.0); return VK(c, { bodyRot: 22 + 5 * s, bodyY: 26, head: 8, aL: [80 + 8 * s, 90], aR: [86 - 8 * s, 96], lF: [24, 10], lB: [-20, -10], mouth: 0.5, brow: 1, shakeX: 2.4 * s }); },
+    'eyes-widen': (c) => { const e = env(c.lt, 0.25); return VK(c, { head: -4 * e, bodyRot: -3 * e, wide: 1.2 * e, pupil: 1 - 0.5 * e, noblink: 1, brow: -0.6 * e, mouth: 0.2 * e, aL: [-8, -4], aR: [14, 18], shakeX: 0.9 * e * shiv(c.t), lF: [6, 3], lB: [-6, -3] }); },
+    slump: (c) => { const e = env(c.lt, 0.8); return VK(c, { bodyRot: 8 * e, bodyY: 20 * e, head: 22 * e, aL: [-4 - 20 * e, -8 - 24 * e], aR: [16 - 6 * e, 20 - 12 * e], wide: 0.7, pupil: 0.55, noblink: 1, brow: -0.8 * e, mouth: 0.15 * e, lF: [12 * e, 6], lB: [-10 * e, -6], belt: 0 }); },
+    'draw-sword': (c) => KO(c.u, [[0, { aR: [16, 20], hammer: 0, bodyRot: 0 }], [0.3, { aR: [40, 60], hammer: 1, hAng: 30, bodyRot: -4, brow: 1 }], [0.6, { aR: [170, 180], hammer: 1, hAng: -10, bodyRot: -10, brow: 1, mouth: 0.4, trail: -20 }], [1, { aR: [176, 186], hammer: 1, hAng: -6, bodyRot: -12, brow: 1, mouth: 0.4 }]], 'inOut'),
+    freeze: (c) => VK(c, Object.assign({}, SIT, { bodyRot: 4, head: 3, aL: [30, 66], aR: [34, 70], hammer: 0, wide: 0, bodyY: 104 })),
+    talk: (c) => { const a = c.amp || 0; return VK(c, { mouth: 0.1 + 0.7 * a, head: -2 * a, aL: [-10, -6], aR: [16, 20] }); },
+  };
+  GRETTIR.fade = GRETTIR.idle;
 
   // =============================================================== KUCHISAKE-ONNA (Japanese urban legend, ep kuchisake-onna) + MOTHER
   // Local origin = feet, +x = facing. Very tall thin woman, long trench coat (variant 0 deep red, 1 beige), long straight black hair, white surgical mask
@@ -1352,7 +1600,7 @@
   };
   [SAMURAI, DOCTOR, STUDENT].forEach((T) => { T.fade = T.idle; });
 
-  const ACTIONS = { grim: GRIM, vry: VRY, kid: KID, cerberus: CERB, bec: BEC, apep: APEP, thor: THOR, kuchisake: KUCHI, wife: WIFE, mother: WIFE, kenji: KENJI, barkeep: BARKEEP, samurai: SAMURAI, doctor: DOCTOR, student: STUDENT };
-  const RIGS = { grim: buildGrim, vry: buildVry, kid: buildKid, cerberus: buildCerberus, bec: buildBec, apep: buildApep, thor: buildThor, kuchisake: buildKuchisake, wife: buildWife, mother: buildWife, kenji: buildKenji, barkeep: buildBarkeep, samurai: (v) => buildSil('samurai', v), doctor: (v) => buildSil('doctor', v), student: (v) => buildSil('student', v) };
+  const ACTIONS = { grim: GRIM, vry: VRY, kid: KID, cerberus: CERB, bec: BEC, apep: APEP, thor: THOR, glamr: GLAMR, grettir: GRETTIR, kuchisake: KUCHI, wife: WIFE, mother: WIFE, kenji: KENJI, barkeep: BARKEEP, samurai: SAMURAI, doctor: DOCTOR, student: STUDENT };
+  const RIGS = { grim: buildGrim, vry: buildVry, kid: buildKid, cerberus: buildCerberus, bec: buildBec, apep: buildApep, thor: buildThor, glamr: buildGlamr, grettir: buildGrettir, kuchisake: buildKuchisake, wife: buildWife, mother: buildWife, kenji: buildKenji, barkeep: buildBarkeep, samurai: (v) => buildSil('samurai', v), doctor: (v) => buildSil('doctor', v), student: (v) => buildSil('student', v) };
   Object.assign(G, { ACTIONS, RIGS });
 })(window);
