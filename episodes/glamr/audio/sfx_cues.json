@@ -1,0 +1,322 @@
+{
+ "duration": 69.58,
+ "narration": 68.08,
+ "cues": [
+  {
+   "t": 0.0,
+   "dur": 6.0,
+   "cue": "blizzard_hiss_open"
+  },
+  {
+   "t": 0.0,
+   "dur": 0,
+   "cue": "NOTE",
+   "note": "music cut at 62.07, silence 0.8s incl. breath tail; music+sfx muted over whisper 62.85-64.6"
+  },
+  {
+   "t": 0.4,
+   "dur": 3.8,
+   "cue": "wind_howl"
+  },
+  {
+   "t": 5.2,
+   "dur": 30.0,
+   "cue": "blizzard_bed_story"
+  },
+  {
+   "t": 5.3,
+   "dur": 0.45,
+   "cue": "raven_caw"
+  },
+  {
+   "t": 6.2,
+   "dur": 0.45,
+   "cue": "raven_caw2"
+  },
+  {
+   "t": 12.5,
+   "dur": 3.5,
+   "cue": "wind_howl_low"
+  },
+  {
+   "t": 15.2,
+   "dur": 0.8,
+   "cue": "eye_snap_thud"
+  },
+  {
+   "t": 17.05,
+   "dur": 1.2,
+   "cue": "cairn_stone_crack"
+  },
+  {
+   "t": 17.5,
+   "dur": 0.7,
+   "cue": "earth_fall_0"
+  },
+  {
+   "t": 17.85,
+   "dur": 0.7,
+   "cue": "earth_fall_1"
+  },
+  {
+   "t": 18.2,
+   "dur": 0.7,
+   "cue": "earth_fall_2"
+  },
+  {
+   "t": 18.7,
+   "dur": 0.7,
+   "cue": "earth_fall_3"
+  },
+  {
+   "t": 19.1,
+   "dur": 0.7,
+   "cue": "earth_fall_4"
+  },
+  {
+   "t": 19.6,
+   "dur": 0.5,
+   "cue": "heel_on_roof_0"
+  },
+  {
+   "t": 20.0,
+   "dur": 2.0,
+   "cue": "roof_beam_creak"
+  },
+  {
+   "t": 20.1,
+   "dur": 0.5,
+   "cue": "heel_on_roof_1"
+  },
+  {
+   "t": 20.5,
+   "dur": 2.0,
+   "cue": "dust_fall"
+  },
+  {
+   "t": 20.6,
+   "dur": 0.5,
+   "cue": "heel_on_roof_2"
+  },
+  {
+   "t": 21.1,
+   "dur": 0.5,
+   "cue": "heel_on_roof_3"
+  },
+  {
+   "t": 24.95,
+   "dur": 1.0,
+   "cue": "cattle_bellow_panic"
+  },
+  {
+   "t": 25.55,
+   "dur": 1.0,
+   "cue": "cattle_bellow_panic"
+  },
+  {
+   "t": 26.2,
+   "dur": 0.5,
+   "cue": "neck_dull_thud"
+  },
+  {
+   "t": 28.0,
+   "dur": 0.35,
+   "cue": "staff_snap"
+  },
+  {
+   "t": 28.3,
+   "dur": 0.25,
+   "cue": "staff_roll"
+  },
+  {
+   "t": 31.0,
+   "dur": 0.28,
+   "cue": "footstep_snow"
+  },
+  {
+   "t": 31.0,
+   "dur": 5.0,
+   "cue": "coal_crackle_hut"
+  },
+  {
+   "t": 31.6,
+   "dur": 0.28,
+   "cue": "footstep_snow"
+  },
+  {
+   "t": 32.2,
+   "dur": 0.28,
+   "cue": "footstep_snow"
+  },
+  {
+   "t": 32.8,
+   "dur": 0.28,
+   "cue": "footstep_snow"
+  },
+  {
+   "t": 34.7,
+   "dur": 2.2,
+   "cue": "door_creak_open"
+  },
+  {
+   "t": 35.0,
+   "dur": 1.2,
+   "cue": "door_wind_gust"
+  },
+  {
+   "t": 36.4,
+   "dur": 0.5,
+   "cue": "grab_cloth_thud"
+  },
+  {
+   "t": 36.7,
+   "dur": 0.5,
+   "cue": "struggle_cloth_0"
+  },
+  {
+   "t": 37.0,
+   "dur": 0.8,
+   "cue": "wood_smash"
+  },
+  {
+   "t": 37.1,
+   "dur": 0.5,
+   "cue": "struggle_cloth_1"
+  },
+  {
+   "t": 37.6,
+   "dur": 0.8,
+   "cue": "chair_topple"
+  },
+  {
+   "t": 37.8,
+   "dur": 0.5,
+   "cue": "struggle_cloth_2"
+  },
+  {
+   "t": 38.0,
+   "dur": 1.0,
+   "cue": "embers_burst"
+  },
+  {
+   "t": 38.15,
+   "dur": 0.8,
+   "cue": "wood_smash2"
+  },
+  {
+   "t": 38.3,
+   "dur": 0.5,
+   "cue": "struggle_cloth_3"
+  },
+  {
+   "t": 38.7,
+   "dur": 0.8,
+   "cue": "wall_crack"
+  },
+  {
+   "t": 38.8,
+   "dur": 0.5,
+   "cue": "struggle_cloth_4"
+  },
+  {
+   "t": 39.2,
+   "dur": 0.8,
+   "cue": "pushed_out_whoosh"
+  },
+  {
+   "t": 40.0,
+   "dur": 1.6,
+   "cue": "outside_blizzard_gust"
+  },
+  {
+   "t": 41.3,
+   "dur": 1.0,
+   "cue": "wind_dies"
+  },
+  {
+   "t": 41.5,
+   "dur": 1.38,
+   "cue": "silence_gap_begin"
+  },
+  {
+   "t": 42.88,
+   "dur": 3.0,
+   "cue": "sub_drop_hold"
+  },
+  {
+   "t": 44.82,
+   "dur": 2.4,
+   "cue": "turn_crash_impact"
+  },
+  {
+   "t": 45.5,
+   "dur": 1.5,
+   "cue": "strength_drain"
+  },
+  {
+   "t": 45.7,
+   "dur": 3.0,
+   "cue": "cold_wind_returns"
+  },
+  {
+   "t": 48.2,
+   "dur": 1.0,
+   "cue": "curse_swell"
+  },
+  {
+   "t": 52.45,
+   "dur": 0.7,
+   "cue": "sword_unsheath"
+  },
+  {
+   "t": 52.78,
+   "dur": 0.45,
+   "cue": "sword_flash_shing"
+  },
+  {
+   "t": 53.18,
+   "dur": 0.9,
+   "cue": "sword_cut_thud"
+  },
+  {
+   "t": 55.0,
+   "dur": 3.2,
+   "cue": "pyre_ignite_roar"
+  },
+  {
+   "t": 55.0,
+   "dur": 4.0,
+   "cue": "pyre_crackle"
+  },
+  {
+   "t": 57.2,
+   "dur": 3.2,
+   "cue": "campfire_crackle_warm"
+  },
+  {
+   "t": 57.2,
+   "dur": 3.2,
+   "cue": "campfire_warm_hum"
+  },
+  {
+   "t": 60.4,
+   "dur": 2.0,
+   "cue": "fire_dying_crackle"
+  },
+  {
+   "t": 61.5,
+   "dur": 0.8,
+   "cue": "last_ember_settle"
+  },
+  {
+   "t": 62.07,
+   "dur": 0.78,
+   "cue": "silence_0.8s"
+  },
+  {
+   "t": 62.33,
+   "dur": 0.5,
+   "cue": "breath_behind_neck"
+  }
+ ]
+}
