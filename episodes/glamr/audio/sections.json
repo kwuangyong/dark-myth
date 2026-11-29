@@ -1,0 +1,145 @@
+{
+ "duration": 67.05789583333332,
+ "sentences": [
+  {
+   "speaker": "narrator",
+   "text": "He killed the dead man.",
+   "start": 0.25,
+   "end": 1.57,
+   "anchor": 0.25
+  },
+  {
+   "speaker": "narrator",
+   "text": "The dead man's eyes never left him.",
+   "start": 1.89,
+   "end": 3.85,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Iceland, a thousand years ago: a shepherd named Glámr died in a blizzard on Yule night.",
+   "start": 4.8,
+   "end": 9.6,
+   "anchor": 4.8
+  },
+  {
+   "speaker": "narrator",
+   "text": "His hair was wolf-grey, his skin as blue as hell, and his eyes were glaring.",
+   "start": 11.2,
+   "end": 15.5,
+   "anchor": 11.2
+  },
+  {
+   "speaker": "narrator",
+   "text": "He rose again, and every night he rode the farmhouse roof.",
+   "start": 17.2,
+   "end": 20.42,
+   "anchor": 17.2
+  },
+  {
+   "speaker": "narrator",
+   "text": "The rule was simple: never meet his eyes.",
+   "start": 21.6,
+   "end": 24.12,
+   "anchor": 21.6
+  },
+  {
+   "speaker": "narrator",
+   "text": "Cattle died mad.",
+   "start": 24.8,
+   "end": 25.95,
+   "anchor": 24.8
+  },
+  {
+   "speaker": "narrator",
+   "text": "The new shepherd was found with his neck broken.",
+   "start": 26.27,
+   "end": 28.54,
+   "anchor": null
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then Grettir the Strong, the bravest man in Iceland, came to wait for him.",
+   "start": 29.6,
+   "end": 33.72,
+   "anchor": 29.6
+  },
+  {
+   "speaker": "narrator",
+   "text": "Glámr bent through the door, and they wrestled until the walls shattered.",
+   "start": 35.2,
+   "end": 38.58,
+   "anchor": 35.2
+  },
+  {
+   "speaker": "narrator",
+   "text": "Outside, a cloud slid from the moon.",
+   "start": 40.0,
+   "end": 42.35,
+   "anchor": 40.0
+  },
+  {
+   "speaker": "narrator",
+   "text": "Glámr glared up, and Grettir met his eyes.",
+   "start": 42.8,
+   "end": 45.34,
+   "anchor": 42.8
+  },
+  {
+   "speaker": "narrator",
+   "text": "His strength drained away.",
+   "start": 45.66,
+   "end": 47.06,
+   "anchor": 45.2
+  },
+  {
+   "speaker": "narrator",
+   "text": "Glámr cursed him: these eyes will follow you to your grave.",
+   "start": 48.4,
+   "end": 51.71,
+   "anchor": 48.4
+  },
+  {
+   "speaker": "narrator",
+   "text": "Still, Grettir took his head, and burned the rest to ash.",
+   "start": 52.8,
+   "end": 56.23,
+   "anchor": 52.8
+  },
+  {
+   "speaker": "narrator",
+   "text": "Years later, Grettir was safe by his fire.",
+   "start": 57.2,
+   "end": 59.69,
+   "anchor": 57.2
+  },
+  {
+   "speaker": "narrator",
+   "text": "But the fire died.",
+   "start": 60.4,
+   "end": 61.58,
+   "anchor": 60.4
+  },
+  {
+   "speaker": "whisper",
+   "text": "I am still watching.",
+   "start": 62.48,
+   "end": 64.21,
+   "anchor": 62.3
+  },
+  {
+   "speaker": "narrator",
+   "text": "Would you sleep alone?",
+   "start": 64.53,
+   "end": 65.57,
+   "anchor": 64.4
+  },
+  {
+   "speaker": "narrator",
+   "text": "Comment.",
+   "start": 65.89,
+   "end": 66.56,
+   "anchor": null
+  }
+ ]
+}
