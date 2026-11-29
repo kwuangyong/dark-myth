@@ -1,6 +1,6 @@
 # QC glamr
 
-- Thời lượng: 68,07 s (audio 68,08 s) · 1080x1920, 30 fps · mp4 12,3 MB (`preview/glamr.mp4`, < 15 MB)
+- Thời lượng: 68,07 s (audio 68,08 s) · 1080x1920, 30 fps · mp4 12,27 MB (`preview/glamr.mp4`, < 15 MB)
 - LUFS: -14,3 (mix-test.mp3 lấy lúc build; nhạc/SFX mới chỉ cần chạy lại `bash episodes/glamr/build.sh`)
 - Số cảnh: 38 (mọi cảnh có push/pan; không HP/ROUND/beam; `render.js --check`: 180-RULE OK, Glámr TRÁI, Grettir PHẢI)
 - Sheet Cổng 3: `preview/glamr-sheet.jpg` (27 khung)
@@ -17,6 +17,10 @@
 | Cú lửng | 59,00 (#34), 61,40 (#36 lửa lụi, nhạc tắt 62,07), 62,90 + 63,90 (#37 hai mắt TRÁI cao sau lưng Grettir, thì thầm 62,85-64,57), 66,80 (#38 hold, không flash) |
 
 Phụ đề: dải thấp y=1590 ở cảnh cu/ecu/low (26 dòng), y=1344 ở cảnh rộng; không đè mặt ở cảnh cận.
+
+## Sửa sau Cổng 3
+- #27 (44,95 s): đồng tử Glámr đổi từ đỏ/cam sang tròng xám + chấm ánh trăng bạc, phản chiếu mặt Grettir nhỏ và nhạt trong tròng.
+- #13 (24,2 s): đôi mắt qua khe cửa sáng hơn (glow bạc, glint bạc), không còn nhấp nháy tối ở mốc 24,2.
 
 ## Lỗi còn lại
 - Dân làng (#5, #6, #33) là bóng dáng que của rig `student`, gậy chống chưa vẽ; người nằm #12 sơ sài.
