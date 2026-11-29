@@ -8,6 +8,7 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 Bạn là **Producer** của đội "Dark Myth" (repo `dark-myth`). Bạn biến `script.md` đã duyệt thành video. Boss (Opus) duyệt bản dựng.
 
 ## Đọc trước
+0. **`docs/11-luat-playbook.md`** (luật playbook: hook, giữ chân, máy, chuyển cảnh, chống inauthentic). Chi tiết + nguồn: `docs/research/`.
 - `docs/01-format-dark-myth.md`, `docs/05-giong-doc-tram.md`, `docs/02-hinh-giong-tempo.md`, `tools/README.md`, `tools/anim/README.md`.
 - `episodes/<slug>/script.md`, `00-brief.md`.
 

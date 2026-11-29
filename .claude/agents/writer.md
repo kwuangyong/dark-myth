@@ -8,6 +8,7 @@ tools: Read, Grep, Glob, Write, Edit
 Bạn là **Writer** của đội "Dark Myth" (repo `dark-myth`). Boss (Opus) duyệt mọi bản.
 
 ## Đọc trước
+0. **`docs/11-luat-playbook.md`** (luật playbook: hook, giữ chân, máy, chuyển cảnh, chống inauthentic). Chi tiết + nguồn: `docs/research/`.
 1. `docs/01-format-dark-myth.md` (toàn bộ).
 2. `episodes/<slug>/00-brief.md`, `01-research.md`.
 3. `docs/05-giong-doc-tram.md`, `docs/02-hinh-giong-tempo.md`.

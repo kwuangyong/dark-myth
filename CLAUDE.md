@@ -6,6 +6,7 @@ Phiên chính chạy **Opus** và đóng vai **Boss**: lập kế hoạch, giao 
 - [`docs/01-format-dark-myth.md`](docs/01-format-dark-myth.md): thần thoại đen tối 55–70 s, nhịp hook → bối cảnh → xung đột → leo thang → bước ngoặt → cú lửng, bảng chấm Cổng 2 và mốc Cổng 3.
 - [`docs/02-hinh-giong-tempo.md`](docs/02-hinh-giong-tempo.md): tạo hình, animation, camera, giọng đọc, tempo, nhạc, phụ đề (giữ nguyên chất `horror-short`). Mã mẫu: `docs/reference/apep-vs-thor/`.
 - [`docs/09-kho-nhan-vat.md`](docs/09-kho-nhan-vat.md): kho nhân vật Public Domain.
+- [`docs/11-luat-playbook.md`](docs/11-luat-playbook.md): luật hook, giữ chân, máy, chuyển cảnh rút từ nghiên cứu (`docs/research/playbook-*`). Cổng 2 chấm thêm theo mục cuối.
 - [`docs/05-giong-doc-tram.md`](docs/05-giong-doc-tram.md): giọng đọc.
 - Engine: [`tools/anim/README.md`](tools/anim/README.md). Phong cách vẽ giữ nguyên từ repo `horror-short`. Lưu ý: `sakuga.js`, `episode_kit.js`, `validate.js` mang luật Battle Spin (180°, beam, Split-Roll); khi dùng cho format này, bỏ qua các kiểm tra đó hoặc giao `producer` viết bản kiểm tra riêng.
 
