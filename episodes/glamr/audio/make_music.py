@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""glamr score: cold drone + snow wind + heartbeat, stingers at hook (0 s), turn (44.0 s), reveal (62.0 s); hard cut before the whisper. No war drums."""
+"""glamr score: cold drone + snow wind + heartbeat, stingers at hook (0 s), turn (44.0 s), reveal (whisper-0.45 s); hard cut before the whisper. No war drums."""
 import json, os, wave
 import numpy as np
 from scipy.signal import lfilter
@@ -41,9 +41,9 @@ def glass(f, d, g=1.0):   # cold shimmer: close-detuned sines
 def rumble(d, g=1.0):
     t = T(d); x = np.sin(2*np.pi*np.cumsum(32+4*np.sin(2*np.pi*0.7*t))/SR)+lp(noise(d), 110, 2)*12
     return x*np.minimum(t/0.5, 1)*np.minimum((d-t)/0.7, 1)*g
-t_cut = sent("But the fire")["end"]+0.12; t_wh = sent("I am still")["start"]; t_rev = 62.0
+t_cut = sent("But the fire")["end"]+0.12; t_wh = sent("I am still")["start"]; t_rev = round(t_wh-0.45, 2)
 # key times
-t_rise = 17.2; t_door = 35.2; t_grab = 36.4; t_out = 40.0; t_cloud = 41.4; t_hold = 42.8; t_turn = 44.0; t_drain = 45.2; t_curse = 48.4; t_sword = 52.8; t_pyre = 55.0; t_calm = 57.2; t_dim = 60.4
+t_rise = 17.2; t_door = 35.2; t_grab = 36.4; t_out = 40.0; t_cloud = 41.4; t_hold = 42.8; t_turn = [w for w in W if w["word"].lower().strip(".,?!") == "eyes" and 42 < w["start"] < 46][0]["start"]; t_drain = 45.2; t_curse = 48.4; t_sword = 52.8; t_pyre = 55.0; t_calm = 57.2; t_dim = 60.4
 # ---- bed: cold drone (D1 + minor second shimmer) ----
 fm = 36.7+0.8*np.sin(2*np.pi*0.04*ta)
 drone = np.sin(2*np.pi*np.cumsum(fm)/SR)*0.5+0.3*np.sin(2*np.pi*np.cumsum(fm*2*(1+0.003*np.sin(2*np.pi*0.09*ta)))/SR)+0.18*np.sin(2*np.pi*np.cumsum(fm*3.17)/SR)

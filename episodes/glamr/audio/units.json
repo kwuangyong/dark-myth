@@ -3,943 +3,947 @@
   "text": "He killed the dead man.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_00.wav",
-  "dur": 1.316083,
+  "anchor": 0.25,
   "words": [
    {
     "word": "He",
     "start": 0.0,
-    "end": 0.09431243740139536
+    "end": 0.14
    },
    {
     "word": "killed",
-    "start": 0.10667751774609964,
-    "end": 0.4156384183526276
+    "start": 0.14,
+    "end": 0.42
    },
    {
     "word": "the",
-    "start": 0.4280511163271745,
-    "end": 0.5269307857754093
+    "start": 0.42,
+    "end": 0.8
    },
    {
     "word": "dead",
-    "start": 0.5392504632637519,
-    "end": 0.7740618551114538
+    "start": 0.8,
+    "end": 1.02
    },
    {
-    "word": "man",
-    "start": 0.7864291502296391,
-    "end": 1.2066359080158466
+    "word": "man.",
+    "start": 1.02,
+    "end": 1.36
    }
   ],
-  "anchor": 0.25
+  "file": "k_00.wav",
+  "dur": 1.784021
  },
  {
   "text": "The dead man's eyes never left him.",
   "speaker": "narrator",
   "line_first": false,
-  "file": "u_01.wav",
-  "dur": 1.967896,
+  "anchor": null,
   "words": [
    {
     "word": "The",
     "start": 0.0,
-    "end": 0.07427189813911271
+    "end": 0.08
    },
    {
     "word": "dead",
-    "start": 0.0864838984903214,
-    "end": 0.3305795530432527
+    "start": 0.08,
+    "end": 0.28
    },
    {
     "word": "man's",
-    "start": 0.34279155339446143,
-    "end": 0.7211700007409466
+    "start": 0.28,
+    "end": 0.82
    },
    {
     "word": "eyes",
-    "start": 0.7333809075128277,
-    "end": 1.0629124470338056
+    "start": 0.82,
+    "end": 1.1
    },
    {
     "word": "never",
-    "start": 1.0751244473850143,
-    "end": 1.3436430090610354
+    "start": 1.1,
+    "end": 1.68
    },
    {
     "word": "left",
-    "start": 1.3558561029915717,
-    "end": 1.6243746646675927
+    "start": 1.68,
+    "end": 1.96
    },
    {
-    "word": "him",
-    "start": 1.6365407346870429,
-    "end": 1.8684243888887653
+    "word": "him.",
+    "start": 1.96,
+    "end": 2.24
    }
   ],
-  "anchor": null
+  "file": "k_01.wav",
+  "dur": 2.507729
  },
  {
   "text": "Iceland, a thousand years ago: a shepherd named Glámr died in a blizzard on Yule night.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_02.wav",
-  "dur": 4.80125,
+  "anchor": 4.8,
   "words": [
    {
-    "word": "Iceland",
+    "word": "Iceland,",
     "start": 0.0,
-    "end": 0.45333173175362507
+    "end": 0.34
    },
    {
     "word": "a",
-    "start": 0.6807341890810267,
-    "end": 0.728592078160192
+    "start": 0.34,
+    "end": 0.68
    },
    {
     "word": "thousand",
-    "start": 0.7406131219403235,
-    "end": 1.1715121496379577
+    "start": 0.68,
+    "end": 1.06
    },
    {
     "word": "years",
-    "start": 1.1834431079798224,
-    "end": 1.386939678350055
+    "start": 1.06,
+    "end": 1.38
    },
    {
-    "word": "ago",
-    "start": 1.3989156794110529,
-    "end": 1.746029887292221
+    "word": "ago:",
+    "start": 1.38,
+    "end": 1.76
    },
    {
     "word": "a",
-    "start": 2.045243308266478,
-    "end": 2.0691941306982113
+    "start": 2.26,
+    "end": 2.28
    },
    {
     "word": "shepherd",
-    "start": 2.0811702390037783,
-    "end": 2.5360212688234087
+    "start": 2.28,
+    "end": 2.52
    },
    {
     "word": "named",
-    "start": 2.5479522271652733,
-    "end": 2.8112816152299756
+    "start": 2.52,
+    "end": 2.92
    },
    {
     "word": "Glámr",
-    "start": 2.8232576162909737,
-    "end": 3.18234782523314
+    "start": 2.92,
+    "end": 3.44
    },
    {
     "word": "died",
-    "start": 3.1942787835750046,
-    "end": 3.5294180628408687
+    "start": 3.44,
+    "end": 3.68
    },
    {
     "word": "in",
-    "start": 3.5413940639018664,
-    "end": 3.6251788837183323
+    "start": 3.68,
+    "end": 4.06
    },
    {
     "word": "a",
-    "start": 3.6371548847793305,
-    "end": 3.6969877024738005
+    "start": 4.06,
+    "end": 4.12
    },
    {
     "word": "blizzard",
-    "start": 3.708963703534798,
-    "end": 4.056077911415967
+    "start": 4.12,
+    "end": 4.54
    },
    {
     "word": "on",
-    "start": 4.068053912476965,
-    "end": 4.199696621372596
+    "start": 4.54,
+    "end": 4.84
    },
    {
     "word": "Yule",
-    "start": 4.2116726224335945,
-    "end": 4.35529025994453
+    "start": 4.84,
+    "end": 5.16
    },
    {
-    "word": "night",
-    "start": 4.367266261005528,
-    "end": 4.726356469947694
+    "word": "night.",
+    "start": 5.16,
+    "end": 5.46
    }
   ],
-  "anchor": 4.8
+  "file": "k_02.wav",
+  "dur": 5.845604
  },
  {
   "text": "His hair was wolf-grey, his skin as blue as hell, and his eyes were glaring.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_03.wav",
-  "dur": 4.300438,
+  "anchor": 11.2,
   "words": [
    {
     "word": "His",
     "start": 0.0,
-    "end": 0.14023777513483776
+    "end": 0.12
    },
    {
     "word": "hair",
-    "start": 0.15229093748827907,
-    "end": 0.41632390540926417
+    "start": 0.12,
+    "end": 0.3
    },
    {
     "word": "was",
-    "start": 0.42828674162855523,
-    "end": 0.572288105686316
+    "start": 0.3,
+    "end": 0.48
    },
    {
-    "word": "wolf-grey",
-    "start": 0.5842971802838031,
-    "end": 1.1963728727521408
+    "word": "wolf",
+    "start": 0.48,
+    "end": 0.74
+   },
+   {
+    "word": "grey,",
+    "start": 0.74,
+    "end": 1.1
    },
    {
     "word": "his",
-    "start": 1.4124211572169778,
-    "end": 1.556422521274739
+    "start": 1.44,
+    "end": 1.54
    },
    {
     "word": "skin",
-    "start": 1.5684305205611049,
-    "end": 1.8684423232741134
+    "start": 1.54,
+    "end": 1.82
    },
    {
     "word": "as",
-    "start": 1.8804503225604798,
-    "end": 2.0124447626429953
+    "start": 1.82,
+    "end": 2.08
    },
    {
     "word": "blue",
-    "start": 2.0244516866182405,
-    "end": 2.288484654539226
+    "start": 2.08,
+    "end": 2.28
    },
    {
     "word": "as",
-    "start": 2.3004937291367127,
-    "end": 2.4324881692192286
+    "start": 2.28,
+    "end": 2.48
    },
    {
-    "word": "hell",
-    "start": 2.444495093194474,
-    "end": 2.7685218191690937
+    "word": "hell,",
+    "start": 2.48,
+    "end": 2.74
    },
    {
     "word": "and",
-    "start": 3.0085861022066633,
-    "end": 3.0925947835219096
+    "start": 3.06,
+    "end": 3.14
    },
    {
     "word": "his",
-    "start": 3.1045576197412013,
-    "end": 3.2725749823716943
+    "start": 3.14,
+    "end": 3.24
    },
    {
     "word": "eyes",
-    "start": 3.2845819063469395,
-    "end": 3.5966006330351936
+    "start": 3.24,
+    "end": 3.54
    },
    {
     "word": "were",
-    "start": 3.608609707632681,
-    "end": 3.7286413114959047
+    "start": 3.54,
+    "end": 3.84
    },
    {
-    "word": "glaring",
-    "start": 3.7406482354711503,
-    "end": 4.24470032336263
+    "word": "glaring.",
+    "start": 3.84,
+    "end": 4.08
    }
   ],
-  "anchor": 11.2
+  "file": "k_03.wav",
+  "dur": 4.596979
  },
  {
   "text": "He rose again, and every night he rode the farmhouse roof.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_04.wav",
-  "dur": 3.224313,
+  "anchor": 17.2,
   "words": [
    {
     "word": "He",
     "start": 0.0,
-    "end": 0.0909993982189716
+    "end": 0.08
    },
    {
     "word": "rose",
-    "start": 0.10305992380369608,
-    "end": 0.3682715942854112
+    "start": 0.08,
+    "end": 0.26
    },
    {
-    "word": "again",
-    "start": 0.38033428009323883,
-    "end": 0.7781296435290045
+    "word": "again,",
+    "start": 0.26,
+    "end": 0.74
    },
    {
     "word": "and",
-    "start": 1.0072040218301601,
-    "end": 1.1639098460652113
+    "start": 0.74,
+    "end": 1.1
    },
    {
     "word": "every",
-    "start": 1.1759714517614872,
-    "end": 1.4170609909622018
+    "start": 1.1,
+    "end": 1.36
    },
    {
     "word": "night",
-    "start": 1.429122596658478,
-    "end": 1.6702121358591926
+    "start": 1.36,
+    "end": 1.68
    },
    {
     "word": "he",
-    "start": 1.6822737415554685,
-    "end": 1.8028411934984088
+    "start": 1.68,
+    "end": 2.04
    },
    {
     "word": "rode",
-    "start": 1.8148574345095192,
-    "end": 2.055946973710234
+    "start": 2.04,
+    "end": 2.18
    },
    {
     "word": "the",
-    "start": 2.0680085794065097,
-    "end": 2.1403306886758973
+    "start": 2.18,
+    "end": 2.38
    },
    {
     "word": "farmhouse",
-    "start": 2.152392294372173,
-    "end": 2.7189550877392668
+    "start": 2.38,
+    "end": 2.88
    },
    {
-    "word": "roof",
-    "start": 2.7310166934355427,
-    "end": 3.164995793848585
+    "word": "roof.",
+    "start": 2.88,
+    "end": 3.2
    }
   ],
-  "anchor": 17.2
+  "file": "k_04.wav",
+  "dur": 3.606313
  },
  {
   "text": "The rule was simple: never meet his eyes.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_05.wav",
-  "dur": 2.521604,
+  "anchor": 21.6,
   "words": [
    {
     "word": "The",
     "start": 0.0,
-    "end": 0.06012148134797274
+    "end": 0.1
    },
    {
     "word": "rule",
-    "start": 0.0722914099748834,
-    "end": 0.3752096084678867
+    "start": 0.1,
+    "end": 0.36
    },
    {
     "word": "was",
-    "start": 0.3873328507774669,
-    "end": 0.5448535711787585
+    "start": 0.36,
+    "end": 0.58
    },
    {
-    "word": "simple",
-    "start": 0.5569778992166489,
-    "end": 0.9689661922767133
+    "word": "simple:",
+    "start": 0.58,
+    "end": 0.98
    },
    {
     "word": "never",
-    "start": 1.259806749049157,
-    "end": 1.5506462200932905
+    "start": 1.3,
+    "end": 1.52
    },
    {
     "word": "meet",
-    "start": 1.5627249475421603,
-    "end": 1.7444932382909224
+    "start": 1.52,
+    "end": 1.82
    },
    {
     "word": "his",
-    "start": 1.7566175663288126,
-    "end": 1.9141382867301044
+    "start": 1.82,
+    "end": 1.98
    },
    {
-    "word": "eyes",
-    "start": 1.9262626147679944,
-    "end": 2.4594453304330113
+    "word": "eyes.",
+    "start": 1.98,
+    "end": 2.28
    }
   ],
-  "anchor": 21.6
+  "file": "k_05.wav",
+  "dur": 2.774896
  },
  {
   "text": "Cattle died mad.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_06.wav",
-  "dur": 1.154563,
+  "anchor": 24.8,
   "words": [
    {
     "word": "Cattle",
     "start": 0.0,
-    "end": 0.29422241954867184
+    "end": 0.3
    },
    {
     "word": "died",
-    "start": 0.3066384423600032,
-    "end": 0.6665063065359119
+    "start": 0.3,
+    "end": 0.74
    },
    {
-    "word": "mad",
-    "start": 0.6789223293472435,
-    "end": 1.1008224980534467
+    "word": "mad.",
+    "start": 0.74,
+    "end": 1.18
    }
   ],
-  "anchor": 24.8
+  "file": "k_06.wav",
+  "dur": 1.592646
  },
  {
   "text": "The new shepherd was found with his neck broken.",
   "speaker": "narrator",
   "line_first": false,
-  "file": "u_07.wav",
-  "dur": 2.264979,
+  "anchor": null,
   "words": [
    {
     "word": "The",
     "start": 0.0,
-    "end": 0.04605309374625137
+    "end": 0.1
    },
    {
     "word": "new",
-    "start": 0.05823393326738375,
-    "end": 0.24018141981894514
+    "start": 0.1,
+    "end": 0.22
    },
    {
     "word": "shepherd",
-    "start": 0.25227314184893435,
-    "end": 0.7010753480380663
+    "start": 0.22,
+    "end": 0.52
    },
    {
     "word": "was",
-    "start": 0.713211628813627,
-    "end": 0.8708876406127393
+    "start": 0.52,
+    "end": 0.92
    },
    {
     "word": "found",
-    "start": 0.8830239213883,
-    "end": 1.1862407510096362
+    "start": 0.92,
+    "end": 1.26
    },
    {
     "word": "with",
-    "start": 1.1983759449865246,
-    "end": 1.2832820912738612
+    "start": 1.26,
+    "end": 1.6
    },
    {
     "word": "his",
-    "start": 1.295418372049422,
-    "end": 1.4409581030729735
+    "start": 1.6,
+    "end": 1.74
    },
    {
     "word": "neck",
-    "start": 1.4530943838485342,
-    "end": 1.695676541934983
+    "start": 1.74,
+    "end": 1.98
    },
    {
-    "word": "broken",
-    "start": 1.7078128227105438,
-    "end": 2.192977138883442
+    "word": "broken.",
+    "start": 1.98,
+    "end": 2.42
    }
   ],
-  "anchor": null
+  "file": "k_07.wav",
+  "dur": 2.861563
  },
  {
   "text": "Then Grettir the Strong, the bravest man in Iceland, came to wait for him.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_08.wav",
-  "dur": 4.117542,
+  "anchor": 29.6,
   "words": [
    {
     "word": "Then",
     "start": 0.0,
-    "end": 0.20294609011470804
+    "end": 0.16
    },
    {
     "word": "Grettir",
-    "start": 0.21497423517101566,
-    "end": 0.5275164343658362
+    "start": 0.16,
+    "end": 0.52
    },
    {
     "word": "the",
-    "start": 0.5395445794221437,
-    "end": 0.6357212696901445
+    "start": 0.52,
+    "end": 0.68
    },
    {
-    "word": "Strong",
-    "start": 0.6477494147464524,
-    "end": 1.1285908585949906
+    "word": "Strong,",
+    "start": 0.68,
+    "end": 1.04
    },
    {
     "word": "the",
-    "start": 1.345002683473939,
-    "end": 1.4411793737419398
+    "start": 1.42,
+    "end": 1.5
    },
    {
     "word": "bravest",
-    "start": 1.4531622799612847,
-    "end": 1.9099937496493367
+    "start": 1.5,
+    "end": 1.92
    },
    {
     "word": "man",
-    "start": 1.9220218947056442,
-    "end": 2.1624426166299133
+    "start": 1.92,
+    "end": 2.12
    },
    {
     "word": "in",
-    "start": 2.1744707616862207,
-    "end": 2.294703742066837
+    "start": 2.12,
+    "end": 2.3
    },
    {
-    "word": "Iceland",
-    "start": 2.306686648286181,
-    "end": 2.7995562371910276
+    "word": "Iceland,",
+    "start": 2.3,
+    "end": 2.58
    },
    {
     "word": "came",
-    "start": 3.0159669849548103,
-    "end": 3.2563877068790794
+    "start": 3.08,
+    "end": 3.26
    },
    {
     "word": "to",
-    "start": 3.268415851935387,
-    "end": 3.364592542203388
+    "start": 3.26,
+    "end": 3.46
    },
    {
     "word": "wait",
-    "start": 3.3765765255378986,
-    "end": 3.60496910240586
+    "start": 3.46,
+    "end": 3.66
    },
    {
     "word": "for",
-    "start": 3.6170424862991304,
-    "end": 3.7853417309528483
+    "start": 3.66,
+    "end": 3.9
    },
    {
-    "word": "him",
-    "start": 3.7973246371721934,
-    "end": 4.061800572093912
+    "word": "him.",
+    "start": 3.9,
+    "end": 4.08
    }
   ],
-  "anchor": 29.6
+  "file": "k_08.wav",
+  "dur": 4.336354
  },
  {
   "text": "Glámr bent through the door, and they wrestled until the walls shattered.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_09.wav",
-  "dur": 3.379646,
+  "anchor": 35.2,
   "words": [
    {
     "word": "Glámr",
     "start": 0.0,
-    "end": 0.33865822104056725
+    "end": 0.32
    },
    {
     "word": "bent",
-    "start": 0.3507283081142919,
-    "end": 0.5678677260736714
+    "start": 0.32,
+    "end": 0.54
    },
    {
     "word": "through",
-    "start": 0.5799842947651794,
-    "end": 0.7609556092497469
+    "start": 0.54,
+    "end": 0.84
    },
    {
     "word": "the",
-    "start": 0.7729813766413989,
-    "end": 0.881573245462125
+    "start": 0.84,
+    "end": 0.96
    },
    {
-    "word": "door",
-    "start": 0.893644413503705,
-    "end": 1.2555881234406954
+    "word": "door,",
+    "start": 0.96,
+    "end": 1.3
    },
    {
     "word": "and",
-    "start": 1.4847987094416548,
-    "end": 1.5571781551054962
+    "start": 1.3,
+    "end": 1.66
    },
    {
     "word": "they",
-    "start": 1.569249323147076,
-    "end": 1.6778411919678025
+    "start": 1.66,
+    "end": 1.76
    },
    {
     "word": "wrestled",
-    "start": 1.6898680403273099,
-    "end": 2.1241911959281414
+    "start": 1.76,
+    "end": 2.26
    },
    {
     "word": "until",
-    "start": 2.1362623639697214,
-    "end": 2.40168429215971
+    "start": 2.26,
+    "end": 2.68
    },
    {
     "word": "the",
-    "start": 2.41375546020129,
-    "end": 2.510276160980436
+    "start": 2.68,
+    "end": 2.82
    },
    {
     "word": "walls",
-    "start": 2.5223484099898714,
-    "end": 2.763629083064556
+    "start": 2.82,
+    "end": 3.1
    },
    {
-    "word": "shattered",
-    "start": 2.775700251106136,
-    "end": 3.318616356495549
+    "word": "shattered.",
+    "start": 3.1,
+    "end": 3.64
    }
   ],
-  "anchor": 35.2
+  "file": "k_09.wav",
+  "dur": 4.078188
  },
  {
   "text": "Outside, a cloud slid from the moon.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_10.wav",
-  "dur": 2.347333,
+  "anchor": 40.0,
   "words": [
    {
-    "word": "Outside",
+    "word": "Outside,",
     "start": 0.0,
-    "end": 0.5640944868574312
+    "end": 0.42
    },
    {
     "word": "a",
-    "start": 0.7837810141326292,
-    "end": 0.8570094920083864
+    "start": 0.42,
+    "end": 0.74
    },
    {
     "word": "cloud",
-    "start": 0.8692222584058082,
-    "end": 1.2597912742273647
+    "start": 0.74,
+    "end": 1.04
    },
    {
     "word": "slid",
-    "start": 1.272048880189781,
-    "end": 1.6138138572824974
+    "start": 1.04,
+    "end": 1.5
    },
    {
     "word": "from",
-    "start": 1.6260266236799192,
-    "end": 1.7724835794314335
+    "start": 1.5,
+    "end": 1.84
    },
    {
     "word": "the",
-    "start": 1.7846963458288554,
-    "end": 1.8457120573071906
+    "start": 1.84,
+    "end": 1.98
    },
    {
-    "word": "moon",
-    "start": 1.8579248237046126,
-    "end": 2.285131045070508
+    "word": "moon.",
+    "start": 1.98,
+    "end": 2.18
    }
   ],
-  "anchor": 40.0
+  "file": "k_10.wav",
+  "dur": 2.556958
  },
  {
   "text": "Glámr glared up, and Grettir met his eyes.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_11.wav",
-  "dur": 2.544292,
+  "anchor": 42.8,
   "words": [
    {
     "word": "Glámr",
     "start": 0.0,
-    "end": 0.338581774270662
+    "end": 0.34
    },
    {
     "word": "glared",
-    "start": 0.3506937231567168,
-    "end": 0.6775254500020249
+    "start": 0.34,
+    "end": 0.5
    },
    {
-    "word": "up",
-    "start": 0.6896373988880796,
-    "end": 0.9196212579144923
+    "word": "up,",
+    "start": 0.5,
+    "end": 0.84
    },
    {
     "word": "and",
-    "start": 1.1254278578185757,
-    "end": 1.2464985387898186
+    "start": 0.84,
+    "end": 1.18
    },
    {
     "word": "Grettir",
-    "start": 1.2586104876758735,
-    "end": 1.5854422145211815
+    "start": 1.18,
+    "end": 1.56
    },
    {
     "word": "met",
-    "start": 1.5975541634072363,
-    "end": 1.7791368655392101
+    "start": 1.56,
+    "end": 1.74
    },
    {
     "word": "his",
-    "start": 1.791204345015009,
-    "end": 1.9485642339946359
+    "start": 1.74,
+    "end": 1.94
    },
    {
-    "word": "eyes",
-    "start": 1.9606761828806905,
-    "end": 2.481202560744028
+    "word": "eyes.",
+    "start": 1.94,
+    "end": 2.18
    }
   ],
-  "anchor": 42.8
+  "file": "k_11.wav",
+  "dur": 2.692938
  },
  {
   "text": "His strength drained away.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_12.wav",
-  "dur": 1.397021,
+  "anchor": 45.2,
   "words": [
    {
     "word": "His",
     "start": 0.0,
-    "end": 0.14858574922087395
+    "end": 0.14
    },
    {
     "word": "strength",
-    "start": 0.16099803208222266,
-    "end": 0.5579832118116835
+    "start": 0.14,
+    "end": 0.42
    },
    {
     "word": "drained",
-    "start": 0.5703966062871163,
-    "end": 0.8805369357082422
+    "start": 0.42,
+    "end": 0.88
    },
    {
-    "word": "away",
-    "start": 0.8929503301836748,
-    "end": 1.3520002590621312
+    "word": "away.",
+    "start": 0.88,
+    "end": 1.38
    }
   ],
-  "anchor": 45.2
+  "file": "k_12.wav",
+  "dur": 1.806604
  },
  {
   "text": "Glámr cursed him: these eyes will follow you to your grave.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_13.wav",
-  "dur": 3.308583,
+  "anchor": 48.4,
   "words": [
    {
     "word": "Glámr",
     "start": 0.0,
-    "end": 0.35791200757924024
+    "end": 0.34
    },
    {
     "word": "cursed",
-    "start": 0.37000675916710085,
-    "end": 0.7205628500989975
+    "start": 0.34,
+    "end": 0.54
    },
    {
-    "word": "him",
-    "start": 0.7326576016868581,
-    "end": 0.9502212468208688
+    "word": "him:",
+    "start": 0.54,
+    "end": 0.92
    },
    {
     "word": "these",
-    "start": 1.1557356297165926,
-    "end": 1.4216761150425423
+    "start": 1.2,
+    "end": 1.36
    },
    {
     "word": "eyes",
-    "start": 1.4337719497101546,
-    "end": 1.7359512004501123
+    "start": 1.36,
+    "end": 1.68
    },
    {
     "word": "will",
-    "start": 1.7480448689582213,
-    "end": 1.868943646247998
+    "start": 1.68,
+    "end": 2.0
    },
    {
     "word": "follow",
-    "start": 1.880992908486285,
-    "end": 2.231548999418182
+    "start": 2.0,
+    "end": 2.36
    },
    {
     "word": "you",
-    "start": 2.243644834085794,
-    "end": 2.412876045297688
+    "start": 2.36,
+    "end": 2.62
    },
    {
     "word": "to",
-    "start": 2.424969713805797,
-    "end": 2.545868491095574
+    "start": 2.62,
+    "end": 2.76
    },
    {
     "word": "your",
-    "start": 2.557917753333861,
-    "end": 2.7150542129578943
+    "start": 2.76,
+    "end": 2.88
    },
    {
-    "word": "grave",
-    "start": 2.7271489645457545,
-    "end": 3.2227478465935757
+    "word": "grave.",
+    "start": 2.88,
+    "end": 3.16
    }
   ],
-  "anchor": 48.4
+  "file": "k_13.wav",
+  "dur": 3.668188
  },
  {
   "text": "Still, Grettir took his head, and burned the rest to ash.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_14.wav",
-  "dur": 3.434833,
+  "anchor": 52.8,
   "words": [
    {
-    "word": "Still",
+    "word": "Still,",
     "start": 0.0,
-    "end": 0.4466736873734284
+    "end": 0.26
    },
    {
     "word": "Grettir",
-    "start": 0.6515436250567896,
-    "end": 0.976887882932628
+    "start": 0.5,
+    "end": 0.76
    },
    {
     "word": "took",
-    "start": 0.9889447081980303,
-    "end": 1.1697009953505868
+    "start": 0.76,
+    "end": 0.92
    },
    {
     "word": "his",
-    "start": 1.181713553593881,
-    "end": 1.3142446990517604
+    "start": 0.92,
+    "end": 1.14
    },
    {
-    "word": "head",
-    "start": 1.3263457913392709,
-    "end": 1.6275774783677703
+    "word": "head,",
+    "start": 1.14,
+    "end": 1.4
    },
    {
     "word": "and",
-    "start": 1.8685714654582986,
-    "end": 2.0493277526108553
+    "start": 1.4,
+    "end": 1.8
    },
    {
     "word": "burned",
-    "start": 2.061385657559723,
-    "end": 2.3385490407629925
+    "start": 1.8,
+    "end": 2.02
    },
    {
     "word": "the",
-    "start": 2.3506058660283946,
-    "end": 2.4228993115483024
+    "start": 2.02,
+    "end": 2.28
    },
    {
     "word": "rest",
-    "start": 2.434956136813705,
-    "end": 2.7241763452823764
+    "start": 2.28,
+    "end": 2.46
    },
    {
     "word": "to",
-    "start": 2.7361878238422044,
-    "end": 2.8567074907402557
+    "start": 2.46,
+    "end": 2.7
    },
    {
-    "word": "ash",
-    "start": 2.868718969300084,
-    "end": 3.362763768746542
+    "word": "ash.",
+    "start": 2.7,
+    "end": 2.9
    }
   ],
-  "anchor": 52.8
+  "file": "k_14.wav",
+  "dur": 3.334354
  },
  {
   "text": "Years later, Grettir was safe by his fire.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_15.wav",
-  "dur": 2.490563,
+  "anchor": 57.2,
   "words": [
    {
     "word": "Years",
     "start": 0.0,
-    "end": 0.26782957411342634
+    "end": 0.24
    },
    {
-    "word": "later",
-    "start": 0.27999785063341537,
-    "end": 0.6205178123506699
+    "word": "later,",
+    "start": 0.24,
+    "end": 0.54
    },
    {
     "word": "Grettir",
-    "start": 0.8515723202625102,
-    "end": 1.1434660314465408
+    "start": 0.78,
+    "end": 1.1
    },
    {
     "word": "was",
-    "start": 1.1556332183026525,
-    "end": 1.3015566461213013
+    "start": 1.1,
+    "end": 1.28
    },
    {
     "word": "safe",
-    "start": 1.313726012305168,
-    "end": 1.6299094209824445
+    "start": 1.28,
+    "end": 1.58
    },
    {
     "word": "by",
-    "start": 1.6420776975024336,
-    "end": 1.775833938464971
+    "start": 1.58,
+    "end": 1.9
    },
    {
     "word": "his",
-    "start": 1.78800221498496,
-    "end": 1.9460939193235982
+    "start": 1.9,
+    "end": 2.04
    },
    {
-    "word": "fire",
-    "start": 1.9582621958435873,
-    "end": 2.45687386189948
+    "word": "fire.",
+    "start": 2.04,
+    "end": 2.32
    }
   ],
-  "anchor": 57.2
+  "file": "k_15.wav",
+  "dur": 2.728271
  },
  {
   "text": "But the fire died.",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_16.wav",
-  "dur": 1.1835,
+  "anchor": 60.4,
   "words": [
    {
     "word": "But",
     "start": 0.0,
-    "end": 0.07929069513792418
+    "end": 0.1
    },
    {
     "word": "the",
-    "start": 0.09192734669577296,
-    "end": 0.18000285770986307
+    "start": 0.1,
+    "end": 0.18
    },
    {
     "word": "fire",
-    "start": 0.19254481047826952,
-    "end": 0.5951555864258781
+    "start": 0.18,
+    "end": 0.5
    },
    {
-    "word": "died",
-    "start": 0.607791110617186,
-    "end": 1.123654874538599
+    "word": "died.",
+    "start": 0.5,
+    "end": 1.08
    }
   ],
-  "anchor": 60.4
+  "file": "k_16.wav",
+  "dur": 1.546063
  },
  {
   "text": "I am still watching.",
   "speaker": "whisper",
   "line_first": true,
-  "file": "u_17.wav",
-  "dur": 1.722917,
+  "anchor": 62.3,
   "words": [
    {
     "word": "I",
@@ -962,51 +966,52 @@
     "end": 1.6513553396116984
    }
   ],
-  "anchor": 62.3
+  "file": "k_17.wav",
+  "dur": 1.722917
  },
  {
   "text": "Would you sleep alone?",
   "speaker": "narrator",
   "line_first": true,
-  "file": "u_18.wav",
-  "dur": 1.048354,
+  "anchor": 64.4,
   "words": [
    {
     "word": "Would",
     "start": 0.0,
-    "end": 0.07811118152253935
+    "end": 0.16
    },
    {
     "word": "you",
-    "start": 0.09060194611896506,
-    "end": 0.1779880824219792
+    "start": 0.16,
+    "end": 0.28
    },
    {
     "word": "sleep",
-    "start": 0.19047772847586023,
-    "end": 0.47761654803520937
+    "start": 0.28,
+    "end": 0.6
    },
    {
-    "word": "alone",
-    "start": 0.4901073126316351,
-    "end": 0.9520184047970124
+    "word": "alone?",
+    "start": 0.6,
+    "end": 1.06
    }
   ],
-  "anchor": 64.4
+  "file": "k_18.wav",
+  "dur": 1.580354
  },
  {
   "text": "Comment.",
   "speaker": "narrator",
   "line_first": false,
-  "file": "u_19.wav",
-  "dur": 0.663125,
+  "anchor": null,
   "words": [
    {
-    "word": "Comment",
+    "word": "Comment.",
     "start": 0.0,
-    "end": 0.5863697676917375
+    "end": 0.4
    }
   ],
-  "anchor": null
+  "file": "k_19.wav",
+  "dur": 0.789188
  }
 ]
