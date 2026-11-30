@@ -305,8 +305,9 @@
     o.sun = E(L.bg, 800, 560, 100, 100, '#fffbe0'); o.sunG = E(L.bg, 800, 560, 760, 560, rad('#fff4c0', [[0, 0.6], [1, 0]])); o.moon = E(L.bg, 300, 440, 60, 60, '#d8e4f0', { opacity: 0 }); o.moonG = E(L.bg, 300, 440, 360, 360, rad('#8fb3d9', [[0, 0.4], [1, 0]]), { opacity: 0 });
     for (let i = 0; i < 7; i++) { const g = $('g', {}, L.bg); E(g, 0, 0, 160, 44, '#fff', { opacity: 0.85 }); E(g, 90, -20, 110, 40, '#fff', { opacity: 0.85 }); E(g, -90, -12, 100, 34, '#f0f6fa', { opacity: 0.85 }); o.cl.push({ g, x: X0 + i * 560 + r() * 200, y: 100 + r() * 600, sp: 8 + r() * 14 }); }
     const hz = $('g', { style: 'filter:blur(2px)' }, L.far); trees(hz, r, 990, 12, X0 + 50, 360, 300, 520, '#3a6a44', '#8ac080', '#4a8a50');
-    o.hgs = $('g', {}, L.far); for (let i = 0; i < 9; i++) { const x = 70 + i * 118 + (i % 2) * 20, y = 700 + (i % 3) * 20; o.hf.push(Object.assign(hangFig(o.hgs, x, y, 60 + (i % 3) * 14, 0.9, '#04060c'), { ph: i * 1.9 })); }
-    // the three Uppsala mounds: big domes with grassy flanks
+    o.hgs = $('g', {}, L.far); PG(o.hgs, [[-200, 300], [1300, 270], [1300, 286], [-200, 318]], '#03050a'); PG(o.hgs, [[100, 296], [160, 250], [170, 258], [120, 300]], '#03050a'); PG(o.hgs, [[700, 282], [760, 236], [770, 244], [720, 286]], '#03050a');
+    for (let i = 0; i < 9; i++) { const x = 90 + i * 112 + (i % 2) * 14, y = 296 - i * 3.2; E(o.hgs, x, y + 220, 110, 190, rad('#8fb3d9', [[0, 0.22], [1, 0]])); o.hf.push(Object.assign(hangFig(o.hgs, x, y, 90 + (i % 3) * 26, 2.1, '#020308'), { ph: i * 1.9 })); }
+// the three Uppsala mounds: big domes with grassy flanks
     for (const [x, w, h, c, c2] of [[300, 520, 380, '#4a8a3a', '#6ab050'], [900, 600, 460, '#3e7a34', '#5ea048'], [1480, 480, 320, '#4a8a3a', '#6ab050']]) { const g = $('g', {}, L.gr); E(g, x, 1010, w, h, c); E(g, x - w * 0.18, 1010 - h * 0.18, w * 0.7, h * 0.7, c2, { opacity: 0.4 }); R(g, x - w - 10, 1010, 2 * w + 20, 200, c); }
     o.gn = R(L.gr, X0, 1000, X1 - X0, 900, lin([[0, '#5a9a40'], [0.3, '#3a7a30'], [1, '#14381c']]));
     for (let i = 0; i < 200; i++) { const x = X0 + r() * 4500, y = 1010 + r() * 340, h = 20 + r() * 44; const b = PG(L.gr, [[x - 3, y], [x + 2, y - h], [x + 4, y]], i % 3 ? '#2a6a2c' : '#4a9a3a', { opacity: 0.7 }); o.bl.push({ e: b, x, y, ph: r() * 6.28 }); }
@@ -319,7 +320,7 @@
     o.hang.setAttribute('opacity', 0);
     o.upd = (t, tr) => { const nt = clamp(tr('night', 0)), bs = clamp(tr('branches', 0)), hg = clamp(tr('hangM', 0)), wl = clamp(tr('hangfar', 0));
       o.skyN.setAttribute('opacity', f2(nt)); o.sun.setAttribute('opacity', f2(1 - nt)); o.sunG.setAttribute('opacity', f2(1 - nt)); o.moon.setAttribute('opacity', f2(nt)); o.moonG.setAttribute('opacity', f2(nt)); o.vigN.setAttribute('opacity', f2(nt * 0.62)); o.mist.setAttribute('opacity', f2(nt));
-      o.br.setAttribute('opacity', f2(bs)); o.hang.setAttribute('opacity', f2(hg)); o.hgs.setAttribute('opacity', f2(wl));
+      o.br.setAttribute('opacity', f2(bs)); o.hang.setAttribute('opacity', 0); o.hgs.setAttribute('opacity', f2(wl));
       o.cl.forEach((c) => c.g.setAttribute('transform', `translate(${f2(c.x + t * c.sp * 4 * (1 - nt * 0.8))} ${f2(c.y)})`)); o.cl.forEach((c) => c.g.setAttribute('opacity', f2(1 - nt * 0.85)));
       const wd = (1 - 0.5 * nt) * 6; o.bl.forEach((b) => b.e.setAttribute('transform', `rotate(${f2(wd * Math.sin(t * 1.3 + b.ph + b.x * 0.002))} ${f2(b.x)} ${f2(b.y)})`));
       o.hf.forEach((h, i) => sway(h, t, 5, h.ph)); o.hn.forEach((h) => sway(h, t, 6 * (1 + 2 * clamp(tr('swayK', 0))), h.ph)); o.br.setAttribute('transform', `translate(${f2(3 * Math.sin(t * 0.7) * bs)} 0)`); };

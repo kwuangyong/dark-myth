@@ -105,7 +105,7 @@ A('son', 'walk', m(44.4), m(46.0), { x: [700, 1180], flip: -1, speed: 0.55 }); A
 A('sv1', 'carry', m(60.8), m(64.0), { x: [320, 930], y: [GY - 38, GY - 38], flip: -1, scale: 0.9, speed: 0.7 }); A('sv2', 'carry', m(60.8), m(64.0), { x: [-20, 590], y: [GY - 38, GY - 38], flip: -1, scale: 0.9, speed: 0.7 });
 A('rv3', 'idle', m(56.1), m(57.6), { x: [700, 700], y: [330, 330], flip: -1 }); VIS('rv3', [[m(56.1), m(57.6)]]);
 // ---- Aun C in bed (64.0-67.2)
-A('aunC', 'lie', m(64.0), m(67.2), { x: [330, 330], y: [GY - 36, GY - 36], rot: 0 }); VIS('aunC', [[m(64.0), m(67.2)]]);
+A('aunC', 'lie', m(64.0), m(67.2), { x: [330, 330], y: [GY + 62, GY + 62], rot: 0 }); VIS('aunC', [[m(64.0), m(67.2)]]);
 // ---- Aun D (67.2+): seated, carried to altar
 A('aunD', 'drink-horn', m(67.2), m(68.8), { x: [250, 250], y: [seatY(0.95), seatY(0.95)] }); A('aunD', 'milk-chin', m(68.8), m(70.4), {}); A('aunD', 'child-eyes', m(70.4), m(72.0), {});
 A('aunD', 'seated', m(72.0), m(73.8), { shake: 1 }); A('aunD', 'hungry-glint', m(73.8), m(75.6), {}); A('aunD', 'seated', m(75.6), m(78.4), { shake: 1, x: [250, 250] });
@@ -140,10 +140,10 @@ SHP({ x: 800, y: GY, scale: 1.0, z: 0.5, scene: YG, vis: [[m(22.8), m(26.0)]], s
   { k: 'poly', pts: [[-140, 0], [-140, -170], [-110, -190], [-110, -560], [-60, -640], [60, -640], [110, -560], [110, -190], [140, -170], [140, 0]], fill: '#1a2636' }, { k: 'poly', pts: [[-140, 0], [-140, -170], [-110, -190], [-110, -560], [-60, -640], [-40, -640], [-80, -540], [-80, 0]], fill: '#0a121e', op: 0.6 }, { k: 'glow', cx: 0, cy: -360, r: 300, color: ICE, op: 0.18 }] });
 // kings kneel mound
 // rope coiled on a branch (#5)
-const ropeShapes = []; ropeShapes.push({ k: 'glow', cx: 0, cy: 0, r: 380, color: ICE, op: 0.22 }, { k: 'poly', pts: [[-460, -50], [460, -62], [460, 44], [-460, 56]], fill: '#243c58' }, { k: 'poly', pts: [[-460, -50], [460, -62], [460, -40], [-460, -28]], fill: '#6a8cb0', op: 0.5 });
-for (let i = 0; i < 8; i++) ropeShapes.push({ k: 'poly', pts: [[-100 + i * 24, -74], [-80 + i * 24, -74], [-62 + i * 24, 76], [-84 + i * 24, 76]], fill: i % 2 ? '#b8a478' : '#8a7a58' });
-ropeShapes.push({ k: 'poly', pts: [[40, 70], [64, 70], [70, 420], [48, 420]], fill: '#a89468' }, { k: 'poly', pts: [[40, 70], [48, 70], [54, 420], [48, 420]], fill: '#5a4a30', op: 0.6 });
-for (let i = 0; i < 12; i++) ropeShapes.push({ k: 'ell', cx: -380 + i * 70, cy: -40 + (i % 3) * 20, rx: 5, ry: 5, fill: '#e8f4ff', op: 0.8 });
+const ropeShapes = [{ k: 'glow', cx: 0, cy: 0, r: 400, color: ICE, op: 0.25 }, { k: 'poly', pts: [[-480, -70], [480, -86], [480, 66], [-480, 82]], fill: '#2e4a68' }, { k: 'poly', pts: [[-480, -70], [480, -86], [480, -56], [-480, -40]], fill: '#7ea0c4', op: 0.5 }, { k: 'poly', pts: [[-480, 50], [480, 34], [480, 66], [-480, 82]], fill: '#10202e', op: 0.6 }];
+for (let i = 0; i < 9; i++) { const x = -110 + i * 17; ropeShapes.push({ k: 'poly', pts: [[x, -96], [x + 15, -96], [x + 53, 92], [x + 38, 92]], fill: '#4a3a24' }, { k: 'poly', pts: [[x + 2, -96], [x + 11, -96], [x + 47, 92], [x + 40, 92]], fill: i % 2 ? '#d2be8e' : '#b09c70' }); }
+ropeShapes.push({ k: 'poly', pts: [[60, 92], [82, 92], [96, 260], [88, 440], [70, 440], [76, 260]], fill: '#b09c70' }, { k: 'poly', pts: [[60, 92], [68, 92], [82, 260], [70, 440], [70, 440]], fill: '#4a3a24', op: 0.7 });
+for (let i = 0; i < 14; i++) ropeShapes.push({ k: 'ell', cx: -400 + i * 62, cy: -64 + (i % 3) * 18, rx: 5, ry: 5, fill: '#e8f4ff', op: 0.8 });
 SHP({ x: 540, y: 900, scale: 1.6, z: 1, scene: YG, vis: [[m(5.6), m(7.0)]], shapes: ropeShapes });
 // moon + spear + hanged silhouette (#7)
 SHP({ x: 540, y: 1000, scale: 1.0, z: 1, scene: YG, vis: [[m(8.4), m(10.0)]], shapes: [
@@ -160,17 +160,19 @@ SHP({ x: 540, y: 1000, scale: 1.0, z: 1, scene: BF, vis: [[m(19.6), m(21.2)]], s
   { k: 'glow', cx: 0, cy: -400, r: 480, color: '#dce8ec', op: 0.3 }, { k: 'poly', pts: [[-12, 120], [12, 120], [8, -620], [-8, -620]], fill: '#2a1c12' }, { k: 'poly', pts: [[-34, -600], [34, -600], [0, -760]], fill: '#aab4bc' }, { k: 'poly', pts: [[0, -760], [34, -600], [8, -600]], fill: '#e8f0f4', op: 0.7 },
   { k: 'ell', cx: 0, cy: -480, rx: 70, ry: 42, fill: '#0a0a12' }, { k: 'poly', pts: [[-60, -490], [-190, -440], [-60, -450]], fill: '#0a0a12' }, { k: 'ell', cx: 62, cy: -520, rx: 30, ry: 28, fill: '#0a0a12' }, { k: 'poly', pts: [[82, -528], [140, -512], [82, -498]], fill: '#3a3a42' }, { k: 'ell', cx: 70, cy: -526, rx: 6, ry: 6, fill: ICE },
   { k: 'poly', pts: [[-40, -500], [40, -500], [20, -450], [-30, -450]], fill: '#2a2a34', op: 0.5 }] });
-// ten fingers (#27)
-const fng = (cx, sg) => [0, 1, 2, 3, 4].map((i) => { const a = (-70 + i * 35) * sg; return { k: 'poly', pts: [[cx - 14, 0], [cx + 14, 0], [cx + 10 + Math.sin(a / 57) * 150, -230 - 40 * Math.cos(a / 57)], [cx - 10 + Math.sin(a / 57) * 150, -230 - 40 * Math.cos(a / 57)]], fill: '#06101c', txTrack: 'spread', txK: 0 }; });
-SHP({ x: 540, y: 1100, scale: 1.5, z: 5, scene: HALL, vis: [[m(39.6), m(41.2)]], shapes: [
-  { k: 'glow', cx: 0, cy: -260, r: 520, color: ICE, op: 0.3 }, { k: 'poly', pts: [[-290, 40], [-60, 40], [-70, -120], [-280, -120]], fill: '#06101c' }, { k: 'poly', pts: [[60, 40], [290, 40], [280, -120], [70, -120]], fill: '#06101c' },
-  ...[0, 1, 2, 3, 4].map((i) => ({ k: 'poly', pts: [[-280 + i * 44, -110], [-250 + i * 44, -110], [-262 + i * 44 - (2 - i) * 16, -330 - (i === 2 ? 40 : i === 0 || i === 4 ? -40 : 0)], [-282 + i * 44 - (2 - i) * 16, -330 - (i === 2 ? 40 : 0)]], fill: '#06101c' })),
-  ...[0, 1, 2, 3, 4].map((i) => ({ k: 'poly', pts: [[80 + i * 44, -110], [110 + i * 44, -110], [102 + i * 44 + (i - 2) * 16, -330 - (i === 2 ? 40 : i === 0 || i === 4 ? -40 : 0)], [82 + i * 44 + (i - 2) * 16, -330 - (i === 2 ? 40 : 0)]], fill: '#06101c' })),
-  { k: 'ell', cx: 0, cy: 130, rx: 360, ry: 40, fill: '#000', op: 0.4 }, { k: 'glow', cx: -200, cy: -200, r: 120, color: '#e8f4ff', op: 0.5 }] });
+// ten fingers (#27): two open hands (palm + 5 rounded fingers each), cast shadow over Aun
+const hand = (cx, sg) => { const out = [{ k: 'ell', cx, cy: 0, rx: 96, ry: 88, fill: '#06101c' }, { k: 'poly', pts: [[cx - 70, 60], [cx + 70, 60], [cx + 56, 200], [cx - 56, 200]], fill: '#06101c' }];
+  [-44, -22, 0, 22, 44].forEach((deg, i) => { const a = deg * Math.PI / 180, L = [150, 200, 220, 200, 150][i] * 1.1, bx = cx + (i - 2) * 38, by = -60, tx = bx + Math.sin(a) * L, ty = by - Math.cos(a) * L, nx = Math.cos(a) * 23, ny = Math.sin(a) * 23;
+    out.push({ k: 'poly', pts: [[bx - nx, by - ny], [bx + nx, by + ny], [tx + nx * 0.8, ty + ny * 0.8], [tx - nx * 0.8, ty - ny * 0.8]], fill: '#06101c' }, { k: 'ell', cx: tx, cy: ty, rx: 20, ry: 20, fill: '#06101c' }, { k: 'poly', pts: [[bx - nx, by - ny], [tx - nx * 0.8, ty - ny * 0.8], [tx - nx * 0.8 + 5, ty - ny * 0.8], [bx - nx + 5, by - ny]], fill: '#8fb3d9', op: 0.6 }); });
+  return out; };
+SHP({ x: 540, y: 1180, scale: 1.0, z: 5, scene: HALL, vis: [[m(39.6), m(41.2)]], shapes: [{ k: 'glow', cx: 0, cy: -300, r: 560, color: ICE, op: 0.28 }, ...hand(-240, -1), ...hand(240, 1), { k: 'ell', cx: 0, cy: 190, rx: 420, ry: 50, fill: '#000', op: 0.45 }] });
 // wine cup that trembles (#37)
-const cupSh = [{ k: 'glow', cx: 0, cy: -80, r: 260, color: '#ffc070', op: 0.35, txTrack: 'cupX', txK: 1 }, { k: 'poly', pts: [[-16, 0], [16, 0], [10, -60], [48, -120], [-48, -120], [-10, -60]], fill: '#d8b060', txTrack: 'cupX', txK: 1 }, { k: 'ell', cx: 0, cy: -120, rx: 48, ry: 12, fill: '#5a1220', txTrack: 'cupX', txK: 1 }, { k: 'ell', cx: 0, cy: -120, rx: 36, ry: 8, fill: '#9a2a38', op: 0.7, txTrack: 'cupX', txK: 1 },
-  { k: 'ell', cx: 0, cy: -120, rx: 20, ry: 5, fill: 'none', stroke: '#ffd0d0', sw: 1.6, op: 0.8, sxTrack: 'cupR', syTrack: 'cupR', pivot: [0, -120], txTrack: 'cupX', txK: 1 }, { k: 'glint', cx: 30, cy: -120 }].filter((q) => q.k !== 'glint');
-SHP({ x: 600, y: 1000, scale: 2.0, z: 1, scene: HALL, vis: [[m(54.7), m(56.1)]], shapes: cupSh });
+const bowl = []; for (let i = 0; i <= 10; i++) { const a = Math.PI * i / 10; bowl.push([-46 * Math.cos(a), -60 - 60 * Math.sin(a) * 0 + 0]); } 
+const bowlPts = [[-48, -124], [-46, -96], [-34, -72], [-14, -58], [14, -58], [34, -72], [46, -96], [48, -124]];
+const cupSh = [{ k: 'glow', cx: 0, cy: -90, r: 260, color: '#ffc070', op: 0.35, txTrack: 'cupX', txK: 1 }, { k: 'ell', cx: 0, cy: -4, rx: 40, ry: 9, fill: '#b8903c', txTrack: 'cupX', txK: 1 }, { k: 'poly', pts: [[-7, -4], [7, -4], [5, -58], [-5, -58]], fill: '#c8a050', txTrack: 'cupX', txK: 1 }, { k: 'poly', pts: bowlPts, fill: '#d8b060', txTrack: 'cupX', txK: 1 }, { k: 'poly', pts: [[-48, -124], [-46, -96], [-34, -72], [-14, -58], [-6, -58], [-20, -80], [-30, -124]], fill: '#8a6a2c', op: 0.5, txTrack: 'cupX', txK: 1 },
+  { k: 'ell', cx: 0, cy: -124, rx: 48, ry: 12, fill: '#5a1220', txTrack: 'cupX', txK: 1 }, { k: 'ell', cx: 0, cy: -124, rx: 36, ry: 8, fill: '#9a2a38', op: 0.7, txTrack: 'cupX', txK: 1 },
+  { k: 'ell', cx: 0, cy: -124, rx: 20, ry: 5, fill: 'none', stroke: '#ffd0d0', sw: 1.6, op: 0.8, sxTrack: 'cupR', syTrack: 'cupR', pivot: [0, -124], txTrack: 'cupX', txK: 1 }];
+SHP({ x: 600, y: 1010, scale: 2.2, z: 1, scene: HALL, vis: [[m(54.7), m(56.1)]], shapes: cupSh });
 { const a = m(54.7); for (let i = 0; i < 40; i++) TR('cupX', a + i * 0.035, a + i * 0.035 + 0.035, Math.sin(i * 0.9) * 2.4 * 1.0); for (let i = 0; i < 6; i++) TR('cupR', a + i * 0.25, a + i * 0.25 + 0.25, 0.8 + (i % 2) * 0.6); }
 // bed + blanket (#43-44). Aun C lies on the bed (actor), blanket over legs
 SHP({ x: 330, y: GY, scale: 1.0, z: 0.4, scene: HALL, vis: [[m(64.0), m(67.2)]], shapes: [
@@ -227,7 +229,7 @@ S(m(42.8), 'follow', { actor: 'aunA', dx: 360, dy: -200, zoom: 0.95, push: 1.1, 
 S(m(44.4), 'follow', { actor: 'aunB', dx: 300, dy: -200, zoom: 0.95, push: 1.14, ...whip(1, 0.2) });                                                    // #30
 S(m(46.0), 'insert', { cx: 590, cy: 960, zoom: 2.3, push: 1.14, pan: [-18, 10] });                                                                       // #31
 S(m(47.6), 'follow', { actor: 'aunB', dx: 140, dy: -200, zoom: 1.0, push: 1.14, pan: [-30, 4] });                                                        // #32
-S(m(49.2), 'cu', { actor: 'aunB', fill: 0.9, push: 1.1 });                                                                                              // #33
+S(m(49.2), 'cu', { actor: 'aunB', fill: 0.9, dx: 70, push: 1.1 });                                                                                              // #33
 S(m(50.8), 'ecu', { actor: 'aunB', at: 'mouth', zoom: 4.0, push: 1.2, pan: [6, -4] });                                                                 // #34
 S(m(52.0), 'ecu', { actor: 'aunB', at: 'hand', zoom: 3.2, push: 1.16, pan: [10, 6] });                                                                  // #35
 S(m(53.2), 'cu', { actor: 'aunB', fill: 0.88, dutch: -2, push: 1.14 });                                                                                 // #36
