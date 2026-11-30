@@ -4,4 +4,4 @@
 |---|---|---|---|---|---|---|
 | 1 | kuchisake-onna | Nhật | | | | thí điểm · đang sản xuất 2026-11-26 |
 | 2 | apep | Ai Cập | | | | thí điểm |
-| 3 | erysichthon | Hy Lạp | | | | thí điểm |
+| 3 | erysichthon | Hy Lạp | | | | thí điểm · đang sản xuất 2026-11-30 |
