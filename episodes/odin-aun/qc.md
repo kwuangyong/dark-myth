@@ -1,0 +1,10 @@
+# QC odin-aun (BẢN NHÁP, chưa chốt)
+- Nháp: preview/odin-aun-draft.mp4 540x960, 30 fps, 100.5 s, blur 1, ghép audio/mix-test.mp3 (-14.0 LUFS, loudnorm 2 lượt), phụ đề captions-dyn.ass. Hook/CTA: phụ đề trùng UI đã bị lược trong build.sh (nháp này CHƯA lược).
+- Âm thanh: giọng 60% am_onyx + 40% bm_george (deep), Odin 3 lớp trầm vang; 9 tiếng gõ tại cues.json "knocks" (30.3, 41.5, 43.1, 44.8, 47.2, 49.2, 52.9, 59.4, 63.6 s), đủ trước Egil (68.6 s); nhạc tắt 0.3 s ở "Swedes", tắt phụt lúc "crows" (nhạc yên bình) và 0.42 s trước thì thầm (91.8 s). Chưa nghe thực, chỉ đo LUFS/RMS.
+- Timeline: 68 cảnh, cận mặt 39/68 = 57%, mọi shot có push + pan, `render.js --check` 180-RULE OK. Rig mới (myth_rigs.js): aun v0-3, odin (mũ, 1 mắt, 2 quạ), egil, folk (dân/tu sĩ). Set mới (myth_sets.js): uppsala-hall, yggdrasil, sacred-grove, battlefield, scriptorium, altar-yard, mounds. Sheet: preview/rigs-sheet.png, sets-sheet.png.
+
+## Việc còn lại
+1. Dựng bản đầy đủ 1080x1920 blur 3 + lược phụ đề trùng UI + sheet: `bash episodes/odin-aun/build.sh --blur 3` (render ~12-15 phút; ra preview/odin-aun.mp4, <40 MB kiểm tra bằng `ls -l`).
+2. Làm sheet Cổng 3 (~26 khung, nhãn giây) từ preview/odin-aun.mp4 tại: 0.5 · 2 · 3.2 (hook) · 4.7 · 26.5 (bối cảnh) · 33 · 38.5 (quy tắc) · 30.5 · 41.6 · 44.9 · 47.4 · 49.3 · 53 · 59.5 · 63.7 (leo thang, mỗi tiếng gõ) · 77.0 · 77.3 · 77.9 · 78.8 (bước ngoặt slow-mo + crash) · 81.8 · 85.5 · 89.2 · 91.8 · 92.5 · 93.8 · 95.5 · 99.5 (cú lửng, lộ diện). Xem từng khung và sửa lỗi.
+3. Sửa lỗi đã thấy ở sheet nháp: dây thừng #5 nhìn như tấm ván (prop `ropeShapes` trong make_timeline.js); #27 mười ngón giống vuốt; cốc #37 như cái phễu; sữa từ sừng là một vạch trắng; Aun C nằm hơi lơ lửng trên giường; cận mặt Aun B #33 lệch phải; các glint mắt ở cận mặt còn lớn; 9 bóng treo (#65) nhỏ, thấy ~5; xác nhận phụ đề không đè mặt ở bản đầy đủ.
+4. Ghi vào qc.md: thời lượng, LUFS, số cảnh, lỗi còn lại sau bước 1-3; Boss duyệt turnaround rig (preview/rigs-sheet.png) trước khi chốt.
