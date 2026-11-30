@@ -1,0 +1,245 @@
+{
+ "duration": 100.08916666666663,
+ "sentences": [
+  {
+   "id": "hook",
+   "speaker": "narrator",
+   "text": "He gave Odin nine sons, and Odin gave him... this.",
+   "start": 0.15,
+   "end": 3.665,
+   "anchor": 0.0
+  },
+  {
+   "id": "legend",
+   "speaker": "narrator",
+   "text": "Legend says Odin hung nine nights on a windy tree.",
+   "start": 4.045,
+   "end": 7.315,
+   "anchor": 4.0
+  },
+  {
+   "id": "pierce",
+   "speaker": "narrator",
+   "text": "Pierced by a spear, he gave himself to Odin: myself, to myself.",
+   "start": 7.745,
+   "end": 11.769,
+   "anchor": 8.4
+  },
+  {
+   "id": "monk",
+   "speaker": "narrator",
+   "text": "A German monk wrote that Uppsala held a feast every nine years.",
+   "start": 12.149,
+   "end": 16.14,
+   "anchor": 13.2
+  },
+  {
+   "id": "sagas",
+   "speaker": "narrator",
+   "text": "In the sagas, even a warrior's death was a gift to him.",
+   "start": 16.52,
+   "end": 19.784,
+   "anchor": 16.4
+  },
+  {
+   "id": "blood",
+   "speaker": "narrator",
+   "text": "So Odin asked for blood, and one king paid with his sons.",
+   "start": 20.214,
+   "end": 23.723,
+   "anchor": 21.2
+  },
+  {
+   "id": "name",
+   "speaker": "narrator",
+   "text": "His name was Aun, king of Uppsala, and he was sixty.",
+   "start": 24.153,
+   "end": 27.434,
+   "anchor": 27.6
+  },
+  {
+   "id": "afraid",
+   "speaker": "narrator",
+   "text": "Afraid of death, he gave Odin his first son.",
+   "start": 27.814,
+   "end": 30.518,
+   "anchor": 29.1
+  },
+  {
+   "id": "sixty",
+   "speaker": "narrator",
+   "text": "Odin answered with sixty more years.",
+   "start": 30.948,
+   "end": 33.315,
+   "anchor": 33.6
+  },
+  {
+   "id": "law",
+   "speaker": "narrator",
+   "text": "But Odin set a law: every tenth year, another son.",
+   "start": 33.695,
+   "end": 36.817,
+   "anchor": 36.8
+  },
+  {
+   "id": "own",
+   "speaker": "narrator",
+   "text": "Not strangers, only his own blood.",
+   "start": 37.297,
+   "end": 39.707,
+   "anchor": 39.6
+  },
+  {
+   "id": "ten1",
+   "speaker": "narrator",
+   "text": "Ten years, a son.",
+   "start": 40.287,
+   "end": 41.731,
+   "anchor": 44.4
+  },
+  {
+   "id": "ten2",
+   "speaker": "narrator",
+   "text": "Ten years, a son.",
+   "start": 41.941,
+   "end": 43.384,
+   "anchor": 46.0
+  },
+  {
+   "id": "ten3",
+   "speaker": "narrator",
+   "text": "Ten years, a son.",
+   "start": 43.594,
+   "end": 45.037,
+   "anchor": 47.6
+  },
+  {
+   "id": "wept",
+   "speaker": "narrator",
+   "text": "He wept at every rite, but he paid every time.",
+   "start": 45.417,
+   "end": 48.287,
+   "anchor": 49.2
+  },
+  {
+   "id": "sixth",
+   "speaker": "narrator",
+   "text": "By the sixth, his hands shook, but the law never bent.",
+   "start": 48.717,
+   "end": 51.719,
+   "anchor": 52.0
+  },
+  {
+   "id": "seventh",
+   "speaker": "narrator",
+   "text": "After the seventh, Aun could no longer walk.",
+   "start": 52.199,
+   "end": 54.92,
+   "anchor": 57.6
+  },
+  {
+   "id": "carried",
+   "speaker": "narrator",
+   "text": "Servants carried him in a chair past the empty seats.",
+   "start": 55.3,
+   "end": 58.35,
+   "anchor": 60.8
+  },
+  {
+   "id": "eighth",
+   "speaker": "narrator",
+   "text": "After the eighth, he never left his bed.",
+   "start": 58.78,
+   "end": 61.063,
+   "anchor": 64.0
+  },
+  {
+   "id": "ninth",
+   "speaker": "narrator",
+   "text": "After the ninth, he drank milk from a horn, like a baby.",
+   "start": 61.493,
+   "end": 64.795,
+   "anchor": 67.2
+  },
+  {
+   "id": "more",
+   "speaker": "narrator",
+   "text": "Nine sons were gone, but he still wanted more.",
+   "start": 65.325,
+   "end": 68.184,
+   "anchor": 72.0
+  },
+  {
+   "id": "egil",
+   "speaker": "narrator",
+   "text": "Only Egil, his tenth son, was left.",
+   "start": 68.564,
+   "end": 71.158,
+   "anchor": 75.6
+  },
+  {
+   "id": "altar",
+   "speaker": "narrator",
+   "text": "So Aun ordered his last son to the altar.",
+   "start": 71.538,
+   "end": 74.078,
+   "anchor": 78.4
+  },
+  {
+   "id": "swedes",
+   "speaker": "narrator",
+   "text": "But the Swedes stood in the doorway and said no.",
+   "start": 74.658,
+   "end": 77.512,
+   "anchor": 83.2
+  },
+  {
+   "id": "died",
+   "speaker": "narrator",
+   "text": "Aun died of old age, and Egil lived.",
+   "start": 78.192,
+   "end": 80.724,
+   "anchor": 87.2
+  },
+  {
+   "id": "today",
+   "speaker": "narrator",
+   "text": "Today, the mounds of Uppsala sleep under quiet grass.",
+   "start": 81.354,
+   "end": 84.604,
+   "anchor": 90.4
+  },
+  {
+   "id": "crows",
+   "speaker": "narrator",
+   "text": "But the crows fall silent, and the branches begin to sway.",
+   "start": 85.134,
+   "end": 88.685,
+   "anchor": 94.0
+  },
+  {
+   "id": "shadows",
+   "speaker": "narrator",
+   "text": "Nine shadows hang from the trees.",
+   "start": 89.115,
+   "end": 91.314,
+   "anchor": 98.4
+  },
+  {
+   "id": "odin",
+   "speaker": "odin",
+   "text": "One more son.",
+   "start": 92.194,
+   "end": 94.249,
+   "anchor": 100.8
+  },
+  {
+   "id": "cta",
+   "speaker": "narrator",
+   "text": "Ten years for a son. Would you? Comment.",
+   "start": 94.929,
+   "end": 97.489,
+   "anchor": 104.2
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+[
+ {
+  "id": "hook",
+  "speaker": "narrator",
+  "text": "He gave Odin nine sons, and Odin gave him... this.",
+  "anchor": 0.0,
+  "gap": 0,
+  "file": "clips/hook.wav",
+  "dur": 3.5153541666666666
+ },
+ {
+  "id": "legend",
+  "speaker": "narrator",
+  "text": "Legend says Odin hung nine nights on a windy tree.",
+  "anchor": 4.0,
+  "gap": 0.05,
+  "file": "clips/legend.wav",
+  "dur": 3.269625
+ },
+ {
+  "id": "pierce",
+  "speaker": "narrator",
+  "text": "Pierced by a spear, he gave himself to Odin: myself, to myself.",
+  "anchor": 8.4,
+  "gap": 0.1,
+  "file": "clips/pierce.wav",
+  "dur": 4.023770833333334
+ },
+ {
+  "id": "monk",
+  "speaker": "narrator",
+  "text": "A German monk wrote that Uppsala held a feast every nine years.",
+  "anchor": 13.2,
+  "gap": 0.05,
+  "file": "clips/monk.wav",
+  "dur": 3.9909166666666667
+ },
+ {
+  "id": "sagas",
+  "speaker": "narrator",
+  "text": "In the sagas, even a warrior's death was a gift to him.",
+  "anchor": 16.4,
+  "gap": 0.05,
+  "file": "clips/sagas.wav",
+  "dur": 3.2647291666666667
+ },
+ {
+  "id": "blood",
+  "speaker": "narrator",
+  "text": "So Odin asked for blood, and one king paid with his sons.",
+  "anchor": 21.2,
+  "gap": 0.1,
+  "file": "clips/blood.wav",
+  "dur": 3.5088541666666666
+ },
+ {
+  "id": "name",
+  "speaker": "narrator",
+  "text": "His name was Aun, king of Uppsala, and he was sixty.",
+  "anchor": 27.6,
+  "gap": 0.1,
+  "file": "clips/name.wav",
+  "dur": 3.2804375
+ },
+ {
+  "id": "afraid",
+  "speaker": "narrator",
+  "text": "Afraid of death, he gave Odin his first son.",
+  "anchor": 29.1,
+  "gap": 0.05,
+  "file": "clips/afraid.wav",
+  "dur": 2.7043125
+ },
+ {
+  "id": "sixty",
+  "speaker": "narrator",
+  "text": "Odin answered with sixty more years.",
+  "anchor": 33.6,
+  "gap": 0.1,
+  "file": "clips/sixty.wav",
+  "dur": 2.3666875
+ },
+ {
+  "id": "law",
+  "speaker": "narrator",
+  "text": "But Odin set a law: every tenth year, another son.",
+  "anchor": 36.8,
+  "gap": 0.05,
+  "file": "clips/law.wav",
+  "dur": 3.122625
+ },
+ {
+  "id": "own",
+  "speaker": "narrator",
+  "text": "Not strangers, only his own blood.",
+  "anchor": 39.6,
+  "gap": 0.15,
+  "file": "clips/own.wav",
+  "dur": 2.4099166666666667
+ },
+ {
+  "id": "ten1",
+  "speaker": "narrator",
+  "text": "Ten years, a son.",
+  "anchor": 44.4,
+  "gap": 0.25,
+  "file": "clips/ten1.wav",
+  "dur": 1.4433333333333334
+ },
+ {
+  "id": "ten2",
+  "speaker": "narrator",
+  "text": "Ten years, a son.",
+  "anchor": 46.0,
+  "gap": -0.12,
+  "file": "clips/ten2.wav",
+  "dur": 1.4433333333333334
+ },
+ {
+  "id": "ten3",
+  "speaker": "narrator",
+  "text": "Ten years, a son.",
+  "anchor": 47.6,
+  "gap": -0.12,
+  "file": "clips/ten3.wav",
+  "dur": 1.4433333333333334
+ },
+ {
+  "id": "wept",
+  "speaker": "narrator",
+  "text": "He wept at every rite, but he paid every time.",
+  "anchor": 49.2,
+  "gap": 0.05,
+  "file": "clips/wept.wav",
+  "dur": 2.8694166666666665
+ },
+ {
+  "id": "sixth",
+  "speaker": "narrator",
+  "text": "By the sixth, his hands shook, but the law never bent.",
+  "anchor": 52.0,
+  "gap": 0.1,
+  "file": "clips/sixth.wav",
+  "dur": 3.0028333333333332
+ },
+ {
+  "id": "seventh",
+  "speaker": "narrator",
+  "text": "After the seventh, Aun could no longer walk.",
+  "anchor": 57.6,
+  "gap": 0.15,
+  "file": "clips/seventh.wav",
+  "dur": 2.7203333333333335
+ },
+ {
+  "id": "carried",
+  "speaker": "narrator",
+  "text": "Servants carried him in a chair past the empty seats.",
+  "anchor": 60.8,
+  "gap": 0.05,
+  "file": "clips/carried.wav",
+  "dur": 3.0497916666666667
+ },
+ {
+  "id": "eighth",
+  "speaker": "narrator",
+  "text": "After the eighth, he never left his bed.",
+  "anchor": 64.0,
+  "gap": 0.1,
+  "file": "clips/eighth.wav",
+  "dur": 2.2836041666666667
+ },
+ {
+  "id": "ninth",
+  "speaker": "narrator",
+  "text": "After the ninth, he drank milk from a horn, like a baby.",
+  "anchor": 67.2,
+  "gap": 0.1,
+  "file": "clips/ninth.wav",
+  "dur": 3.3020625
+ },
+ {
+  "id": "more",
+  "speaker": "narrator",
+  "text": "Nine sons were gone, but he still wanted more.",
+  "anchor": 72.0,
+  "gap": 0.2,
+  "file": "clips/more.wav",
+  "dur": 2.8588958333333334
+ },
+ {
+  "id": "egil",
+  "speaker": "narrator",
+  "text": "Only Egil, his tenth son, was left.",
+  "anchor": 75.6,
+  "gap": 0.05,
+  "file": "clips/egil.wav",
+  "dur": 2.593375
+ },
+ {
+  "id": "altar",
+  "speaker": "narrator",
+  "text": "So Aun ordered his last son to the altar.",
+  "anchor": 78.4,
+  "gap": 0.05,
+  "file": "clips/altar.wav",
+  "dur": 2.5402708333333335
+ },
+ {
+  "id": "swedes",
+  "speaker": "narrator",
+  "text": "But the Swedes stood in the doorway and said no.",
+  "anchor": 83.2,
+  "gap": 0.25,
+  "file": "clips/swedes.wav",
+  "dur": 2.8538125
+ },
+ {
+  "id": "died",
+  "speaker": "narrator",
+  "text": "Aun died of old age, and Egil lived.",
+  "anchor": 87.2,
+  "gap": 0.35,
+  "file": "clips/died.wav",
+  "dur": 2.5326041666666668
+ },
+ {
+  "id": "today",
+  "speaker": "narrator",
+  "text": "Today, the mounds of Uppsala sleep under quiet grass.",
+  "anchor": 90.4,
+  "gap": 0.3,
+  "file": "clips/today.wav",
+  "dur": 3.2496666666666667
+ },
+ {
+  "id": "crows",
+  "speaker": "narrator",
+  "text": "But the crows fall silent, and the branches begin to sway.",
+  "anchor": 94.0,
+  "gap": 0.2,
+  "file": "clips/crows.wav",
+  "dur": 3.551041666666667
+ },
+ {
+  "id": "shadows",
+  "speaker": "narrator",
+  "text": "Nine shadows hang from the trees.",
+  "anchor": 98.4,
+  "gap": 0.1,
+  "file": "clips/shadows.wav",
+  "dur": 2.1991666666666667
+ },
+ {
+  "id": "odin",
+  "speaker": "odin",
+  "text": "One more son.",
+  "anchor": 100.8,
+  "gap": 0.55,
+  "file": "clips/odin.wav",
+  "dur": 2.0547916666666666
+ },
+ {
+  "id": "cta",
+  "speaker": "narrator",
+  "text": "Ten years for a son. Would you? Comment.",
+  "anchor": 104.2,
+  "gap": 0.35,
+  "file": "clips/cta.wav",
+  "dur": 2.5602708333333335
+ }
+]

@@ -1,0 +1,102 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Bebas Neue,92,&H00EBF2F5&,&H00EBF2F5&,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,5,4,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:00.63,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE GAVE
+Dialogue: 0,0:00:00.63,0:00:01.95,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ODIN NINE SONS
+Dialogue: 0,0:00:01.95,0:00:03.23,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND ODIN GAVE HIM
+Dialogue: 0,0:00:03.23,0:00:03.99,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}THIS{\c&H00EBF2F5&}
+Dialogue: 0,0:00:04.07,0:00:05.20,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LEGEND SAYS ODIN
+Dialogue: 0,0:00:05.20,0:00:06.10,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HUNG NINE NIGHTS
+Dialogue: 0,0:00:06.10,0:00:07.75,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ON A WINDY {\c&H002F26E3&}TREE{\c&H00EBF2F5&}
+Dialogue: 0,0:00:07.75,0:00:08.87,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}PIERCED BY A SPEAR
+Dialogue: 0,0:00:08.87,0:00:09.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE GAVE
+Dialogue: 0,0:00:09.12,0:00:10.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIMSELF TO ODIN
+Dialogue: 0,0:00:10.54,0:00:12.16,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MYSELF TO {\c&H002F26E3&}MYSELF{\c&H00EBF2F5&}
+Dialogue: 0,0:00:12.17,0:00:12.99,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A GERMAN MONK
+Dialogue: 0,0:00:12.99,0:00:14.22,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WROTE THAT UPPSALA
+Dialogue: 0,0:00:14.22,0:00:14.83,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HELD A FEAST
+Dialogue: 0,0:00:14.83,0:00:16.52,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}EVERY {\c&H002F26E3&}NINE{\c&H00EBF2F5&} YEARS
+Dialogue: 0,0:00:16.52,0:00:17.60,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN THE SAGAS
+Dialogue: 0,0:00:17.60,0:00:18.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}EVEN A WARRIOR'S DEATH
+Dialogue: 0,0:00:18.66,0:00:19.28,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS A {\c&H002F26E3&}GIFT{\c&H00EBF2F5&}
+Dialogue: 0,0:00:19.28,0:00:20.21,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO HIM
+Dialogue: 0,0:00:20.21,0:00:20.77,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO ODIN
+Dialogue: 0,0:00:20.77,0:00:22.07,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ASKED FOR BLOOD
+Dialogue: 0,0:00:22.07,0:00:22.63,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND ONE KING
+Dialogue: 0,0:00:22.63,0:00:24.11,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}PAID WITH HIS {\c&H002F26E3&}SONS{\c&H00EBF2F5&}
+Dialogue: 0,0:00:24.15,0:00:25.39,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS NAME WAS AUN
+Dialogue: 0,0:00:25.39,0:00:26.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}KING OF {\c&H002F26E3&}UPPSALA{\c&H00EBF2F5&}
+Dialogue: 0,0:00:26.55,0:00:27.81,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND HE WAS SIXTY
+Dialogue: 0,0:00:27.81,0:00:28.93,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AFRAID OF DEATH
+Dialogue: 0,0:00:28.93,0:00:29.51,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE GAVE ODIN
+Dialogue: 0,0:00:29.51,0:00:30.95,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS FIRST {\c&H002F26E3&}SON{\c&H00EBF2F5&}
+Dialogue: 0,0:00:30.95,0:00:31.77,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ODIN ANSWERED
+Dialogue: 0,0:00:31.77,0:00:33.69,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WITH {\c&H002F26E3&}SIXTY{\c&H00EBF2F5&} MORE YEARS
+Dialogue: 0,0:00:33.70,0:00:34.16,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT ODIN
+Dialogue: 0,0:00:34.16,0:00:35.13,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SET A LAW
+Dialogue: 0,0:00:35.13,0:00:36.26,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}EVERY TENTH YEAR
+Dialogue: 0,0:00:36.26,0:00:37.30,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ANOTHER {\c&H002F26E3&}SON{\c&H00EBF2F5&}
+Dialogue: 0,0:00:37.30,0:00:38.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NOT STRANGERS
+Dialogue: 0,0:00:38.56,0:00:40.16,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ONLY HIS OWN {\c&H002F26E3&}BLOOD{\c&H00EBF2F5&}
+Dialogue: 0,0:00:40.29,0:00:41.94,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TEN YEARS A {\c&H002F26E3&}SON{\c&H00EBF2F5&}
+Dialogue: 0,0:00:41.94,0:00:43.59,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TEN YEARS A SON
+Dialogue: 0,0:00:43.59,0:00:45.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TEN YEARS A SON
+Dialogue: 0,0:00:45.42,0:00:46.46,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE WEPT AT EVERY
+Dialogue: 0,0:00:46.46,0:00:47.22,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}RITE BUT HE
+Dialogue: 0,0:00:47.22,0:00:48.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}PAID EVERY {\c&H002F26E3&}TIME{\c&H00EBF2F5&}
+Dialogue: 0,0:00:48.72,0:00:49.62,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BY THE SIXTH
+Dialogue: 0,0:00:49.62,0:00:50.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS HANDS SHOOK
+Dialogue: 0,0:00:50.54,0:00:50.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT THE LAW
+Dialogue: 0,0:00:50.96,0:00:52.18,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEVER {\c&H002F26E3&}BENT{\c&H00EBF2F5&}
+Dialogue: 0,0:00:52.20,0:00:53.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AFTER THE SEVENTH
+Dialogue: 0,0:00:53.38,0:00:53.88,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AUN COULD
+Dialogue: 0,0:00:53.88,0:00:55.32,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NO LONGER {\c&H002F26E3&}WALK{\c&H00EBF2F5&}
+Dialogue: 0,0:00:55.32,0:00:56.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SERVANTS CARRIED HIM
+Dialogue: 0,0:00:56.45,0:00:57.36,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN A CHAIR PAST
+Dialogue: 0,0:00:57.36,0:00:58.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE EMPTY {\c&H002F26E3&}SEATS{\c&H00EBF2F5&}
+Dialogue: 0,0:00:58.78,0:00:59.90,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AFTER THE EIGHTH
+Dialogue: 0,0:00:59.90,0:01:00.18,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE NEVER
+Dialogue: 0,0:01:00.18,0:01:01.48,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LEFT HIS {\c&H002F26E3&}BED{\c&H00EBF2F5&}
+Dialogue: 0,0:01:01.49,0:01:02.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AFTER THE NINTH
+Dialogue: 0,0:01:02.41,0:01:03.13,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE DRANK MILK
+Dialogue: 0,0:01:03.13,0:01:04.11,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FROM A HORN
+Dialogue: 0,0:01:04.11,0:01:05.21,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LIKE A {\c&H002F26E3&}BABY{\c&H00EBF2F5&}
+Dialogue: 0,0:01:05.33,0:01:06.89,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NINE SONS WERE GONE
+Dialogue: 0,0:01:06.89,0:01:07.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT HE
+Dialogue: 0,0:01:07.12,0:01:08.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}STILL WANTED {\c&H002F26E3&}MORE{\c&H00EBF2F5&}
+Dialogue: 0,0:01:08.56,0:01:09.60,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ONLY {\c&H002F26E3&}EGIL{\c&H00EBF2F5&}
+Dialogue: 0,0:01:09.60,0:01:10.52,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS TENTH SON
+Dialogue: 0,0:01:10.52,0:01:11.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS LEFT
+Dialogue: 0,0:01:11.54,0:01:12.32,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO AUN ORDERED
+Dialogue: 0,0:01:12.32,0:01:13.30,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS LAST SON
+Dialogue: 0,0:01:13.30,0:01:14.48,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO THE {\c&H002F26E3&}ALTAR{\c&H00EBF2F5&}
+Dialogue: 0,0:01:14.68,0:01:15.60,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT THE SWEDES
+Dialogue: 0,0:01:15.60,0:01:16.74,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}STOOD IN THE DOORWAY
+Dialogue: 0,0:01:16.74,0:01:18.03,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND SAID {\c&H002F26E3&}NO{\c&H00EBF2F5&}
+Dialogue: 0,0:01:18.19,0:01:18.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AUN DIED
+Dialogue: 0,0:01:18.79,0:01:19.81,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OF OLD AGE
+Dialogue: 0,0:01:19.81,0:01:21.17,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND EGIL {\c&H002F26E3&}LIVED{\c&H00EBF2F5&}
+Dialogue: 0,0:01:21.37,0:01:22.34,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TODAY THE MOUNDS
+Dialogue: 0,0:01:22.34,0:01:23.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OF UPPSALA SLEEP
+Dialogue: 0,0:01:23.56,0:01:25.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}UNDER QUIET {\c&H002F26E3&}GRASS{\c&H00EBF2F5&}
+Dialogue: 0,0:01:25.13,0:01:25.83,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT THE CROWS
+Dialogue: 0,0:01:25.83,0:01:27.07,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FALL SILENT
+Dialogue: 0,0:01:27.07,0:01:27.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND THE BRANCHES
+Dialogue: 0,0:01:27.53,0:01:29.07,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BEGIN TO {\c&H002F26E3&}SWAY{\c&H00EBF2F5&}
+Dialogue: 0,0:01:29.11,0:01:30.42,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NINE SHADOWS HANG
+Dialogue: 0,0:01:30.42,0:01:31.69,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FROM THE {\c&H002F26E3&}TREES{\c&H00EBF2F5&}
+Dialogue: 0,0:01:32.19,0:01:34.13,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}ONE MORE SON
+Dialogue: 0,0:01:34.95,0:01:35.50,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TEN YEARS
+Dialogue: 0,0:01:35.50,0:01:36.32,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FOR A SON
+Dialogue: 0,0:01:36.32,0:01:36.86,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WOULD YOU
+Dialogue: 0,0:01:36.86,0:01:37.91,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT

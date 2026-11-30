@@ -13,6 +13,12 @@
     dryad: () => ({ sk: rgb(196, 214, 190), skd: rgb(140, 170, 140), iris: rgb(150, 200, 170), hair: rgb(12, 14, 16), hairl: rgb(40, 52, 50), lash: rgb(14, 20, 20), lip: rgb(120, 150, 130), th: 0.9, tw: 50, robe: rgb(14, 18, 20), robed: rgb(8, 10, 12), trim: rgb(70, 90, 80), rw: 78, hem: 8, legc: rgb(14, 18, 20), age: 0 }),
     oread: () => ({ sk: rgb(222, 188, 160), skd: rgb(186, 150, 124), iris: rgb(70, 110, 120), hair: rgb(58, 40, 38), hairl: rgb(120, 96, 88), lash: rgb(30, 20, 20), lip: rgb(170, 100, 96), th: 0.92, tw: 46, robe: rgb(150, 178, 190), robed: rgb(104, 130, 146), trim: rgb(226, 232, 238), rw: 54, hem: 190, legc: rgb(222, 188, 160), bare: true, age: 0 }),
     daughter: () => ({ sk: rgb(238, 200, 172), skd: rgb(200, 160, 136), iris: rgb(74, 56, 44), hair: rgb(84, 52, 34), hairl: rgb(140, 98, 66), lash: rgb(40, 26, 20), lip: rgb(184, 104, 104), th: 0.88, tw: 44, robe: rgb(214, 208, 190), robed: rgb(168, 160, 142), trim: rgb(176, 120, 96), rw: 52, hem: 40, legc: rgb(214, 208, 190), age: 0 }),
+    // ---- Norse (ep odin-aun): aun v0..3 = 4 stages of the old king (60 / bent+white / thin in bed / skin+bones), odin (wide-brim hat, grey-blue cloak, one ice-blue eye, 2 ravens), egil (teen), folk (silhouette people / monk)
+    aun: (v) => ({ sk: rgb(...[[214, 168, 136], [206, 170, 146], [196, 174, 156], [188, 176, 160]][v]), skd: rgb(...[[214, 168, 136], [206, 170, 146], [196, 174, 156], [188, 176, 160]][v].map((c) => c * 0.8)), iris: rgb(...[[84, 70, 60], [110, 110, 110], [150, 150, 150], [170, 176, 180]][v]), hair: rgb(...[[96, 88, 84], [196, 194, 190], [220, 218, 214], [224, 222, 218]][v]), hairl: rgb(160, 156, 150), lash: rgb(44, 36, 34), lip: rgb(...[[150, 84, 78], [150, 100, 96], [150, 116, 112], [150, 124, 120]][v]),
+      th: [1, 0.9, 0.62, 0.46][v], tw: [64, 56, 40, 32][v], robe: [rgb(92, 40, 36), rgb(78, 42, 40), rgb(206, 198, 178), rgb(206, 200, 184)][v], robed: [rgb(60, 24, 24), rgb(52, 26, 26), rgb(160, 152, 134), rgb(160, 154, 138)][v], trim: [rgb(190, 184, 172), rgb(150, 146, 138), rgb(170, 162, 146), rgb(170, 164, 150)][v], rw: [72, 70, 56, 46][v], hem: v < 2 ? 70 : 60, legc: rgb(54, 42, 38), age: 1, thin: v >= 2, v }),
+    odin: () => ({ sk: rgb(196, 168, 146), skd: rgb(150, 124, 108), iris: rgb(143, 179, 217), hair: rgb(158, 160, 164), hairl: rgb(200, 202, 206), lash: rgb(30, 28, 32), lip: rgb(120, 84, 80), th: 1.04, tw: 62, robe: rgb(70, 88, 106), robed: rgb(44, 58, 74), trim: rgb(120, 140, 156), rw: 82, hem: 8, legc: rgb(34, 40, 52), age: 1 }),
+    egil: () => ({ sk: rgb(232, 196, 166), skd: rgb(196, 156, 130), iris: rgb(86, 110, 126), hair: rgb(122, 86, 52), hairl: rgb(170, 126, 80), lash: rgb(50, 36, 28), lip: rgb(184, 104, 100), th: 0.8, tw: 44, robe: rgb(86, 100, 86), robed: rgb(56, 68, 58), trim: rgb(150, 126, 84), rw: 58, hem: 96, legc: rgb(70, 56, 46), age: 0 }),
+    folk: (v) => ({ sk: rgb(176, 148, 126), skd: rgb(130, 106, 90), iris: rgb(60, 50, 44), hair: rgb(44, 36, 32), hairl: rgb(90, 76, 64), lash: rgb(24, 20, 20), lip: rgb(130, 84, 80), th: 0.96, tw: 56, robe: v === 1 ? rgb(70, 54, 42) : rgb(50, 52, 60), robed: v === 1 ? rgb(46, 34, 26) : rgb(32, 34, 40), trim: rgb(90, 84, 76), rw: v === 1 ? 74 : 62, hem: v === 1 ? 20 : 110, legc: rgb(34, 30, 30), age: v === 1 ? 1 : 0, v }),
     famine: () => ({ sk: rgb(143, 163, 168), skd: rgb(100, 120, 126), iris: rgb(210, 232, 228), hair: rgb(42, 52, 56), hairl: rgb(104, 124, 128), lash: rgb(20, 28, 30), lip: rgb(96, 112, 116), th: 0.5, tw: 30, robe: rgb(86, 98, 100), robed: rgb(56, 66, 70), trim: rgb(143, 163, 168), rw: 44, hem: 130, legc: rgb(143, 163, 168), bare: true, age: 1, thin: true }),
   };
   // ------------------------------------------------------------------ the humanoid builder
@@ -22,9 +28,9 @@
     const leg = (hx) => { const t = joint(B, hx, -290); limb(t.c, [hx, -290], [hx, -150], 44 * th, 34 * th, C.legc); const sh = joint(t.c, hx, -150); limb(sh.c, [hx, -150], [hx, -22], 34 * th, 24 * th, C.legc); if (C.thin) { ell(t.c, hx, -150, 15, 15, C.sk); } poly(sh.c, [[hx - 12, -30], [hx + 14, -30], [hx + 44, -12], [hx + 44, 0], [hx - 16, 0]], bare ? C.sk : rgb(40, 30, 28)); return { th: t, sh }; };
     rig.lB = leg(-22); rig.lF = leg(22);
     const sleeveC = (far) => (bare ? (far ? C.skd : C.sk) : (far ? C.robed : C.robe));
-    const arm = (sx, far) => { const up = joint(B, sx, -474); limb(up.c, [sx, -474], [sx, -362], 38 * th, 31 * th, sleeveC(far)); const fo = joint(up.c, sx, -362); limb(fo.c, [sx, -362], [sx, -258], 31 * th, 24 * th, (bare || kind === 'eryx' || kind === 'demeter') ? (far ? C.skd : C.sk) : sleeveC(far));
+    const arm = (sx, far) => { const up = joint(B, sx, -474); limb(up.c, [sx, -474], [sx, -362], 38 * th, 31 * th, sleeveC(far)); const fo = joint(up.c, sx, -362); limb(fo.c, [sx, -362], [sx, -258], 31 * th, 24 * th, (bare || kind === 'eryx' || kind === 'demeter' || kind === 'aun' || kind === 'odin' || kind === 'egil') ? (far ? C.skd : C.sk) : sleeveC(far));
       if (C.thin) { ell(up.c, sx, -362, 15, 15, far ? C.skd : C.sk); ell(up.c, sx, -474, 15, 15, far ? C.skd : C.sk); }
-      if (kind === 'eryx' || kind === 'demeter' || kind === 'daughter') poly(fo.c, [[sx - 20 * th, -372], [sx + 20 * th, -372], [sx + 17 * th, -330], [sx - 17 * th, -330]], sleeveC(far)); ell(fo.c, sx, -246, 14 * (C.thin ? 0.9 : 1), 17, far ? C.skd : C.sk); if (C.thin) for (const dx of [-8, 0, 8]) poly(fo.c, [[sx + dx - 2.4, -240], [sx + dx + 2.4, -240], [sx + dx * 1.3, -206]], far ? C.skd : C.sk); return { up, fo, sx }; };
+      if (kind === 'eryx' || kind === 'demeter' || kind === 'daughter' || kind === 'aun' || kind === 'odin' || kind === 'egil') poly(fo.c, [[sx - 20 * th, -372], [sx + 20 * th, -372], [sx + 17 * th, -330], [sx - 17 * th, -330]], sleeveC(far)); ell(fo.c, sx, -246, 14 * (C.thin ? 0.9 : 1), 17, far ? C.skd : C.sk); if (C.thin) for (const dx of [-8, 0, 8]) poly(fo.c, [[sx + dx - 2.4, -240], [sx + dx + 2.4, -240], [sx + dx * 1.3, -206]], far ? C.skd : C.sk); return { up, fo, sx }; };
     rig.aL = arm(-58, true);
     // skirt / robe / torso
     const rwH = C.rw, hem = C.hem, tw = C.tw, longd = hem < 100 || kind === 'famine' || kind === 'oread';
@@ -43,6 +49,11 @@
     poly(rig.backC, [[-C.tw, -498], [C.tw, -498], [C.tw * 0.84, -330], [-C.tw * 0.84, -330]], C.robe); rig.backC.setAttribute('display', 'none');
     if (kind === 'famine') { poly(rig.backC, [[-34, -504], [34, -504], [28, -330], [-28, -330]], C.sk); for (let i = 0; i < 6; i++) ell(rig.backC, 0, -490 + i * 22, 5, 4, C.skd); }   // spine knuckles
     rig.aR = arm(58, false);
+    if (kind === 'aun') { ell(rig.aR.fo.c, 52, -238, 5.2, 7, rgb(230, 190, 70)); ell(rig.aR.fo.c, 52, -238, 2.6, 3.6, rgb(24, 20, 18));      // signet ring
+      rig.horn = $('g', {}, rig.aR.fo.c); poly(rig.horn, [[48, -300], [66, -300], [70, -250], [74, -170], [38, -170], [46, -240]], rgb(214, 200, 170)); poly(rig.horn, [[48, -300], [58, -300], [58, -170], [38, -170], [46, -240]], rgb(170, 154, 120), { opacity: 0.5 });
+      poly(rig.horn, [[44, -310], [56, -330], [62, -300]], rgb(60, 50, 40)); poly(rig.horn, [[38, -176], [74, -176], [74, -164], [38, -164]], rgb(190, 150, 60)); ell(rig.horn, 56, -168, 18, 5, rgb(250, 250, 244)); rig.horn.setAttribute('display', 'none'); }
+    if (kind === 'odin') { rig.rav = [-1, 1].map((s) => { const j = joint(B, s * 60, -512), g = j.c; ell(g, s * 60, -522, 28, 17, rgb(14, 14, 20)); poly(g, [[s * 60 - 26 * s, -520], [s * 60 - 62 * s, -498], [s * 60 - 18 * s, -508]], rgb(10, 10, 14)); poly(g, [[s * 60 - 14, -526], [s * 60 + 14, -526], [s * 60, -516]], rgb(40, 44, 58), { opacity: 0.55 });
+        const hj = joint(g, s * 60 + s * 20, -532); ell(hj.c, s * 60 + s * 26, -542, 11, 10, rgb(14, 14, 20)); poly(hj.c, [[s * 60 + s * 34, -546], [s * 60 + s * 52, -540], [s * 60 + s * 34, -537]], rgb(46, 46, 52)); ell(hj.c, s * 60 + s * 29, -545, 2.4, 2.4, rgb(143, 179, 217)); return { j, hj, s }; }); }
     // weapons held by the near hand
     if (kind === 'eryx') { rig.axeJ = joint(rig.aR.fo.c, 58, -246); const A = rig.axeJ.c; poly(A, [[54, -240], [62, -240], [62, -520], [54, -520]], rgb(70, 46, 30)); poly(A, [[62, -516], [128, -540], [130, -470], [62, -480]], rgb(150, 160, 172)); poly(A, [[110, -538], [132, -532], [134, -472], [112, -474]], rgb(218, 226, 236)); rig.axeJ.g.setAttribute('display', 'none'); }
     // neck + head
@@ -56,6 +67,8 @@
     else if (kind === 'famine') { poly(HJ, [[-52, hy - 20], [-10, hy - 70], [52, hy - 30], [78, hy + 40], [60, hy + 160], [30, hy + 100], [10, hy + 190], [-20, hy + 110], [-50, hy + 180], [-70, hy + 60], [-66, hy - 6]], C.hair); for (const [x, y, l] of [[-60, 40, 60], [-30, 80, 90], [20, 90, 100], [60, 60, 80]]) poly(HJ, [[x - 7, hy + y], [x + 7, hy + y], [x + 2, hy + y + l]], C.hair); }
     else if (kind === 'dryad') poly(HJ, [[-48, hy - 30], [48, hy - 30], [58, hy + 140], [-58, hy + 140]], C.hair);
     else if (kind === 'eryx') { }
+    else if (kind === 'aun' || kind === 'odin') { const bl = kind === 'odin' ? 190 : [120, 96, 40, 8][v], bc = kind === 'odin' ? rgb(150, 152, 158) : [rgb(110, 102, 98), rgb(204, 202, 198), rgb(226, 224, 220), rgb(226, 224, 220)][v]; poly(HJ, [[-44, hy + 20], [44, hy + 20], [50, hy + 70], [26, hy + 60 + bl * 0.6], [0, hy + 60 + bl], [-26, hy + 60 + bl * 0.6], [-50, hy + 70]], bc); poly(HJ, [[-44, hy + 20], [-10, hy + 40], [-26, hy + 60 + bl * 0.6], [-50, hy + 70]], rgb(0, 0, 0), { opacity: 0.12 }); if (kind === 'odin') poly(HJ, [[-52, hy - 20], [52, hy - 20], [60, hy + 110], [-60, hy + 110]], rgb(150, 152, 158)); }
+    else if (kind === 'folk' && v === 1) poly(HJ, [[-56, hy - 30], [56, hy - 30], [66, hy + 120], [-66, hy + 120]], C.robe);
     // ears
     ell(H, -46, hy + 4, 7, 12, C.skd); ell(H, 46, hy + 4, 7, 12, C.skd);
     rig.hairBack = ell(H, 0, hy - 4, 50, 54, C.hair);
@@ -65,12 +78,25 @@
       if (kind === 'eryx' && v === 0) { for (const s of [-1, 1]) ell(Ft, s * 30, hy + 34, 16, 14, rgb(240, 150, 128), { opacity: 0.2 }); }
       if (kind === 'famine') { for (const s of [-1, 1]) { poly(Ft, [[s * 38, hy + 4], [s * 26, hy + 26], [s * 8, hy + 56], [s * 4, hy + 30], [s * 24, hy + 10]], C.skd, { opacity: 0.85 }); rig.voidE.push(ell(Ft, s * 18, hy + 3, 17, 15, rgb(4, 8, 10), { opacity: 0 })); rig.glowE.push(ell(Ft, s * 18, hy + 3, 3.4, 3.4, rgb(210, 240, 230), { opacity: 0 })); } }
       if (kind === 'demeter' || kind === 'dryad') for (const s of [-1, 1]) rig.glowE.push(ell(Ft, s * 18, hy + 2, 7, 5, kind === 'demeter' ? rgb(255, 214, 90) : rgb(170, 240, 200), { opacity: 0 }));
+      if (kind === 'odin') { ell(Ft, -18, hy + 2, 14, 11, rgb(6, 6, 10)); poly(Ft, [[-30, hy - 14], [-6, hy + 18], [-3, hy + 15], [-27, hy - 17]], rgb(110, 84, 78), { opacity: 0.8 }); rig.glowE.push(ell(Ft, 18, hy + 2, 14, 10, rgb(170, 214, 255), { opacity: 0 })); }
+      if (kind === 'aun') { rig.milk = $('g', { opacity: 0 }, Ft); poly(rig.milk, [[-9, hy + 44], [-5, hy + 44], [-6, hy + 78], [-8, hy + 92], [-12, hy + 76]], rgb(248, 248, 244)); ell(rig.milk, -8, hy + 94, 4.4, 6, rgb(248, 248, 244)); for (const s of [-1, 1]) rig.glowE.push(ell(Ft, s * 18, hy + 6, 9, 3.4, rgb(240, 248, 255), { opacity: 0 })); }   // milk from the horn; tear sheen
+      if (kind === 'egil') for (const s of [-1, 1]) rig.glowE.push(ell(Ft, s * 18, hy + 7, 9, 3.4, rgb(250, 250, 255), { opacity: 0 }));
       if (kind === 'daughter') for (const s of [-1, 1]) rig.glowE.push(ell(Ft, s * 18, hy + 7, 9, 3.6, rgb(250, 250, 255), { opacity: 0 }));   // tear-wet sheen
     };
     rig.face = mkFace(H, hy, { skin: C.sk, skind: C.skd, iris: C.iris, lash: C.lash, brow: C.hair, lip: C.lip, age: C.age ? 1 : 0, extra });
     // hair / headwear over the face
     if (kind === 'eryx') { poly(H, [[-50, hy - 4], [-46, hy - 40], [-20, hy - 64], [10, hy - 66], [40, hy - 52], [50, hy - 18], [48, hy + 2], [40, hy - 20], [24, hy - 36], [0, hy - 40], [-22, hy - 34], [-40, hy - 18], [-42, hy + 4]], v === 2 ? rgb(120, 114, 108) : C.hair); if (v < 2) poly(H, [[-16, hy - 64], [18, hy - 62], [8, hy - 44], [-10, hy - 44]], C.hairl, { opacity: 0.5 });
       rig.crown = $('g', {}, H); poly(rig.crown, [[-40, hy - 44], [40, hy - 44], [44, hy - 62], [30, hy - 52], [20, hy - 70], [8, hy - 54], [0, hy - 74], [-8, hy - 54], [-20, hy - 70], [-30, hy - 52], [-44, hy - 62]], C.trim); poly(rig.crown, [[-40, hy - 44], [40, hy - 44], [40, hy - 36], [-40, hy - 36]], rgb(236, 196, 90)); if (v === 2) rig.crown.setAttribute('display', 'none'); }
+    if (kind === 'aun') { const hc = C.hair, vv = v; poly(H, vv === 3 ? [[-34, hy - 28], [-20, hy - 36], [-6, hy - 30], [-26, hy - 22]] : [[-50, hy + 6], [-48, hy - 38], [-20, hy - 60], [14, hy - 60], [44, hy - 44], [50, hy + 4], [42, hy - 22], [24, hy - 34], [-8, hy - 38], [-30, hy - 28], [-42, hy - 8]], hc);
+      if (vv === 3) poly(H, [[18, hy - 32], [30, hy - 36], [40, hy - 22], [28, hy - 24]], hc, { opacity: 0.8 });
+      if (vv < 2) { poly(H, [[-22, hy + 30], [-8, hy + 28], [0, hy + 32], [8, hy + 28], [22, hy + 30], [26, hy + 36], [0, hy + 34], [-26, hy + 36]], hc, { opacity: 0.95 }); poly(H, [[-46, hy + 6], [-34, hy + 10], [-36, hy + 36], [-44, hy + 40]], hc, { opacity: 0.9 }); poly(H, [[46, hy + 6], [34, hy + 10], [36, hy + 36], [44, hy + 40]], hc, { opacity: 0.9 }); }
+      if (vv === 0) { rig.crown = $('g', {}, H); poly(rig.crown, [[-44, hy - 32], [44, hy - 32], [44, hy - 22], [-44, hy - 22]], rgb(214, 172, 70)); for (const x of [-30, -10, 10, 30]) poly(rig.crown, [[x - 6, hy - 32], [x, hy - 48], [x + 6, hy - 32]], rgb(214, 172, 70)); } }
+    if (kind === 'odin') { rig.hat = $('g', {}, H); const HT = rig.hat; poly(HT, [[-44, hy - 24], [-38, hy - 70], [-14, hy - 100], [24, hy - 98], [46, hy - 66], [48, hy - 24]], rgb(36, 44, 58)); poly(HT, [[-44, hy - 24], [-38, hy - 70], [-14, hy - 100], [-6, hy - 70], [-20, hy - 24]], rgb(20, 26, 36), { opacity: 0.6 }); poly(HT, [[-46, hy - 28], [48, hy - 28], [48, hy - 36], [-46, hy - 36]], rgb(18, 22, 30));
+      poly(HT, [[-120, hy - 18], [-60, hy - 34], [60, hy - 34], [124, hy - 18], [60, hy - 6], [-60, hy - 6]], rgb(28, 34, 46)); poly(HT, [[-120, hy - 18], [-60, hy - 34], [-60, hy - 20], [-110, hy - 14]], rgb(14, 18, 26), { opacity: 0.6 });
+      poly(H, [[-48, hy - 6], [48, hy - 6], [50, hy + 12], [-50, hy + 12]], rgb(8, 10, 16), { opacity: 0.42 });
+      poly(H, [[-24, hy + 28], [-8, hy + 26], [0, hy + 30], [8, hy + 26], [24, hy + 28], [28, hy + 36], [0, hy + 34], [-28, hy + 36]], rgb(168, 170, 176), { opacity: 0.95 }); poly(H, [[-46, hy + 4], [-34, hy + 8], [-36, hy + 40], [-46, hy + 44]], rgb(160, 162, 168)); poly(H, [[46, hy + 4], [34, hy + 8], [36, hy + 40], [46, hy + 44]], rgb(160, 162, 168)); }
+    if (kind === 'egil') { poly(H, [[-50, hy + 10], [-48, hy - 40], [-20, hy - 62], [14, hy - 62], [46, hy - 44], [52, hy + 6], [44, hy - 16], [24, hy - 34], [-6, hy - 38], [-30, hy - 26], [-42, hy - 6]], C.hair); poly(H, [[-16, hy - 62], [18, hy - 60], [6, hy - 40], [-10, hy - 40]], C.hairl, { opacity: 0.5 }); }
+    if (kind === 'folk') { if (v === 1) { poly(H, [[-56, hy + 20], [-54, hy - 44], [-24, hy - 72], [22, hy - 72], [54, hy - 44], [56, hy + 20], [44, hy - 6], [30, hy - 40], [0, hy - 48], [-30, hy - 40], [-44, hy - 6]], C.robe); poly(H, [[-44, hy - 4], [44, hy - 4], [44, hy + 10], [-44, hy + 10]], rgb(10, 8, 8), { opacity: 0.35 }); } else poly(H, [[-48, hy + 4], [-46, hy - 40], [-18, hy - 62], [18, hy - 62], [46, hy - 40], [48, hy + 4], [40, hy - 18], [0, hy - 36], [-40, hy - 18]], C.hair); }
     if (kind === 'demeter') { poly(H, [[-50, hy], [-48, hy - 40], [-22, hy - 62], [14, hy - 62], [44, hy - 46], [50, hy - 6], [42, hy - 24], [22, hy - 38], [-10, hy - 40], [-32, hy - 26], [-42, hy + 2]], C.hair); for (let i = 0; i < 7; i++) { const a = -1.3 + i * 0.43; poly(H, [[Math.sin(a) * 46 - 3, hy - 44 - Math.cos(a) * 14], [Math.sin(a) * 46 + 3, hy - 44 - Math.cos(a) * 14], [Math.sin(a) * 60 + 4, hy - 80 - Math.cos(a) * 22], [Math.sin(a) * 60 - 2, hy - 82 - Math.cos(a) * 22]], C.trim); } }
     if (kind === 'dryad') { poly(H, [[-54, hy + 6], [-52, hy - 44], [-20, hy - 70], [24, hy - 70], [54, hy - 42], [54, hy + 150], [40, hy + 150], [38, hy - 6], [30, hy - 36], [0, hy - 44], [-30, hy - 36], [-38, hy - 6], [-40, hy + 150], [-54, hy + 150]], C.hair); poly(H, [[-30, hy - 36], [0, hy - 44], [30, hy - 36], [24, hy - 20], [0, hy - 28], [-24, hy - 20]], C.hair); }
     if (kind === 'oread') { poly(H, [[-50, hy - 4], [-46, hy - 40], [-18, hy - 62], [16, hy - 62], [44, hy - 44], [50, hy - 6], [40, hy - 22], [20, hy - 38], [-10, hy - 40], [-34, hy - 26], [-42, hy + 2]], C.hair); }
@@ -80,12 +106,14 @@
     rig.rim = $('g', {}, H);
     MK(rig, H, [['head', H, 0, hy], ['eye', H, 0, hy + 2], ['mouth', H, 0, hy + 40], ['hand', rig.aR.fo.c, 58, -246], ['body', B, 0, -400]]);
     rig.root = root; rig.dynHead = false;
-    rig.N = { bodyY: 0, bodyRot: 0, shakeX: 0, shakeY: 0, sx: 1, sy: 1, head: 0, headX: 0, turn: 0, aL: [-4, -3], aR: [4, 5], lF: [0, 0], lB: [0, 0], back: 0, fear: 0, brow: 0, mouth: 0, smile: 0, squint: 0, eye: 1, look: 0, lookY: 0, axe: 0, crown: 1, hair: 0, cloth: 0, voidE: 0, glow: 0, axeRot: 0 };
+    rig.N = { bodyY: 0, bodyRot: 0, shakeX: 0, shakeY: 0, sx: 1, sy: 1, head: 0, headX: 0, turn: 0, aL: [-4, -3], aR: [4, 5], lF: [0, 0], lB: [0, 0], back: 0, fear: 0, brow: 0, mouth: 0, smile: 0, squint: 0, eye: 1, look: 0, lookY: 0, axe: 0, crown: 1, hair: 0, cloth: 0, voidE: 0, glow: 0, axeRot: 0, horn: 0, milk: 0, rav: 0, ravT: 0, hunch: 0 };
     rig.apply = (P, t) => {
-      body.set(P.bodyRot, P.sx, P.sy, P.shakeX, P.bodyY + P.shakeY);
+      body.set(P.bodyRot + (C.v === 1 && kind === 'aun' ? 8 : kind === 'aun' && C.v === 3 ? 10 : 0) + P.hunch, P.sx, P.sy, P.shakeX, P.bodyY + P.shakeY);
       for (const [L, a] of [[rig.lF, P.lF], [rig.lB, P.lB]]) { L.th.set(-a[0]); L.sh.set(-(a[1] - a[0])); }
       for (const [A, a] of [[rig.aL, P.aL], [rig.aR, P.aR]]) { A.up.set(-a[0]); A.fo.set(-(a[1] - a[0])); }
-      hd.set(P.head + 0.45 * Math.sin(t * 1.2), 1, 1, P.headX, 0);
+      hd.set(P.head + 0.45 * Math.sin(t * 1.2) + (kind === 'aun' && C.v === 1 ? 7 : kind === 'aun' && C.v === 3 ? 6 : 0), 1, 1, P.headX, 0);
+      if (rig.horn) rig.horn.setAttribute('display', P.horn > 0.02 ? 'inline' : 'none'); if (rig.milk) rig.milk.setAttribute('opacity', f2(clamp(P.milk)));
+      if (rig.rav) rig.rav.forEach((r, i) => { r.j.set(0, 1, 1, 0, 0); r.hj.set(P.ravT * (i ? 1 : -1) * 22 + 8 * Math.sin(t * 0.9 + i * 2) * (0.3 + P.rav), 1, 1, 0, 0); r.j.g.setAttribute('display', P.rav > -0.5 ? 'inline' : 'none'); });
       rig.skirt.set(P.cloth + 1.2 * Math.sin(t * 1.4) + 0.3 * P.bodyRot, 1, 1, 0, 0);
       rig.hairJ.set(P.hair + 1.5 * Math.sin(t * 1.7 + 1), 1, 1, 0, 0);
       const bk = P.back > 0.5; rig.front.setAttribute('display', bk ? 'none' : 'inline'); rig.backC.setAttribute('display', bk ? 'inline' : 'none');
@@ -163,6 +191,59 @@
     'lean-out-trunk': (c) => { const e = env(c.lt, 0.6); return sw(c, { bodyRot: 14 * e, head: -10 * e + 3 * Math.sin(c.t * 1.3), headX: 6 * e, voidE: 1 * e, glow: 0.9 * e, brow: 0.2, smile: 0.1 * e, aR: [30 * e + 10, 50 * e + 26], aL: [14 * e, 30], hair: 4 * Math.sin(c.t * 0.9), mouth: 0.06 }); },
     stare: (c) => { const e = env(c.lt, 0.4); return sw(c, { head: -3 * e, voidE: 1 * e, glow: 1 * e, bodyRot: 4, aL: [14, 24], aR: [10, 26], smile: 0.05, hair: 2 * Math.sin(c.t * 0.8) }); },
     'enter-mouth': (c) => sw(c, { bodyRot: 6, head: 4, aL: [14, 24], aR: [10, 26], hair: 0 }),
+  }));
+  // ---- Norse cast (ep odin-aun)
+  const SIT = { lF: [88, 4], lB: [88, 4] };   // seated: set actor y = floor + 140*scale
+  const AUN = fix(COMMON({
+    breathe: (c) => sw(c, { sy: 1 + 0.012 * Math.sin(c.t * 1.3), bodyY: 1.6 * Math.sin(c.t * 1.3), head: 1.5 * Math.sin(c.t * 0.7), aL: [-4, -3], aR: [4, 5], shakeX: (c.p.shake || 0) * 0.8 * shiv(c.t, 1.4) }),
+    'breathe-labored': (c) => sw(c, { sy: 1 + 0.02 * Math.sin(c.t * 1.8), bodyY: 2.4 * Math.sin(c.t * 1.8), head: 3 + 1.5 * Math.sin(c.t * 0.9), eye: 0.7, brow: -0.4, smile: -0.4, mouth: 0.1 + 0.07 * Math.sin(c.t * 1.8), aL: [-6, -4], aR: [6, 10], shakeX: 0.5 * shiv(c.t, 1.3) }),
+    swallow: (c) => { const e = env(c.lt, 0.3), s = Math.sin(Math.min(1, c.u * 1.6) * Math.PI); return sw(c, { head: -2 + 5 * s, bodyY: 1.6 * s, fear: 0.35 * e + 0.2 * s, brow: -0.5 * e, smile: -0.5 * e, mouth: 0.02, shakeX: 0.35 * shiv(c.t, 1.5) * e, aL: [-4, -3], aR: [4, 5] }); },
+    'eyes-shut': (c) => { const e = env(c.lt, 0.4); return sw(c, { eye: 1 - 0.96 * e, head: 5 * e, fear: 0.5 * e, brow: -1 * e, smile: -0.8 * e, glow: 1 * e, mouth: 0.05, shakeX: 0.5 * shiv(c.t, 1.6) * e, aL: [-4, -3], aR: [4, 5] }); },
+    'eyes-shift': (c) => { const e = env(c.lt, 0.3), k = Math.sin(c.t * 2.4); return sw(c, { fear: 0.55 * e * (0.5 + 0.5 * Math.sin(c.t * 1.1)), look: 0.8 * Math.sign(k) * Math.min(1, Math.abs(k) * 5) * e, brow: -0.5 * e, squint: 0.12 * e, smile: -0.4 * e, shakeX: 0.35 * shiv(c.t, 1.8) * e, aL: [-4, -3], aR: [4, 5], head: 2 * e }); },
+    'lips-count': (c) => { const s = Math.max(0, Math.sin(c.t * 4.2)); return sw(c, { head: 6, fear: 0.5, brow: -0.7, smile: -0.5, mouth: 0.08 + 0.25 * s, shakeX: 0.5 * shiv(c.t, 1.7), aL: [-4, -3], aR: [4, 5], glow: 0.6 }); },
+    tremble: (c) => { const e = env(c.lt, 0.25); return sw(c, { shakeX: 1.1 * shiv(c.t, 2.0) * e, shakeY: 0.7 * shiv(c.t + 2, 1.7) * e, head: 4 * e, fear: 0.4 * e, aL: [14 * e - 4, 40 * e - 3], aR: [20 * e + 4, 70 * e + 5], brow: -0.6 * e, smile: -0.5 * e }); },
+    weep: (c) => { const e = env(c.lt, 0.4); return sw(c, { head: 7 * e, bodyRot: 1.5 * e, glow: 1 * e, fear: 0.6 * e, brow: -1.1 * e, smile: -0.9 * e, mouth: 0.1 * e + 0.05 * Math.max(0, Math.sin(c.t * 3)) * e, shakeY: 1.0 * Math.max(0, Math.sin(c.t * 2.6)) * e, aL: [-4, -3], aR: [4, 5] }); },
+    'knees-give': (c) => { const e = env(c.lt, 0.7), k = Math.min(1, c.lt / 0.9); return sw(c, { lF: [50 * k, -70 * k], lB: [30 * k, -80 * k], bodyY: 140 * k * k, bodyRot: 10 * e, head: 10 * e, fear: 0.9, brow: -1.2, eye: 1.1, smile: -0.9, mouth: 0.3 * e, aL: [90 * e - 4, 150 * e - 3], aR: [70 * e + 4, 130 * e + 5], shakeX: 1.0 * shiv(c.t, 2.0) * e }); },
+    seated: (c) => sw(c, Object.assign({ aL: [-12 + Math.sin(c.t * 1.2), 10], aR: [14 + Math.sin(c.t * 1.1), 40], bodyRot: c.p.lean || 0 }, SIT, { shakeX: (c.p.shake || 0) * 0.8 * shiv(c.t, 1.5) })),
+    'carry-chair': (c) => sw(c, Object.assign({ aL: [-12, 10], aR: [14, 40], bodyRot: -4 + 2 * Math.sin(c.t * 3.2), bodyY: 3 * Math.sin(c.t * 3.2), head: 6 + 2 * Math.sin(c.t * 1.6), fear: 0.2, brow: -0.4, smile: -0.4 }, SIT)),
+    'seated-slump': (c) => { const e = env(c.lt, 0.7); return sw(c, Object.assign({ bodyRot: 10 * e, head: (c.p.dead ? 24 : 14) * e, aL: [8, 20], aR: [10, 28], eye: 1 - 0.9 * e * (c.p.dead ? 1 : 0), brow: -0.4, smile: -0.4 }, SIT)); },
+    'seated-stare': (c) => { const e = env(c.lt, 0.4); return sw(c, Object.assign({ head: 4 * e, brow: -0.5 * e, fear: 0.4 * e, aL: [-12, 10], aR: [14, 40], bodyRot: 3 * e }, SIT)); },
+    'drink-horn': (c) => { const e = env(c.lt, 0.5), g = Math.max(0, Math.sin(c.t * 2.1)); return sw(c, Object.assign({ horn: 1, head: -14 * e - 2 * g, headX: -2 * e, bodyRot: -3 * e, aR: [30 * e + 4, 214 * e + 5], aL: [-4, -3], eye: 0.3 + 0.7 * (1 - e), brow: -0.2, smile: -0.2, mouth: 0.15 * e + 0.1 * g, milk: e * (0.5 + 0.5 * g), shakeX: 0.5 * shiv(c.t, 1.5) * e }, SIT)); },
+    'milk-chin': (c) => { const e = env(c.lt, 0.3); return sw(c, Object.assign({ horn: 1, head: -6 * e, aR: [10 * e + 4, 214 * e + 5], milk: 1, mouth: 0.08, eye: 0.9, brow: -0.3, smile: -0.2 }, SIT)); },
+    'child-eyes': (c) => { const e = env(c.lt, 0.3); return sw(c, Object.assign({ eye: 1.15, head: -5 * e, brow: -0.9 * e, fear: 0.2, smile: -0.2, glow: 1, mouth: 0.1, look: 0.2 * Math.sin(c.t * 0.9) }, SIT)); },
+    'point-command': (c) => { const e = env(c.lt, 0.3); return sw(c, Object.assign({ aR: [150 * e + 4, 164 * e + 5], aL: [20, 40], head: -4 * e, bodyRot: -4 * e, brow: 0.2, smile: -0.2, mouth: 0.1 + 0.5 * (c.amp || 0), shakeX: 0.5 * shiv(c.t, 1.6) * e }, SIT)); },
+    'hungry-glint': (c) => { const e = env(c.lt, 0.3); return sw(c, Object.assign({ eye: 1.1, head: -3 * e, look: 0.9 * e, brow: -0.8 * e, squint: 0.1, smile: 0.15 * e, mouth: 0.04, aL: [-12, 10], aR: [14, 40] }, SIT)); },
+    'grip-chair': (c) => { const e = env(c.lt, 0.3); return sw(c, Object.assign({ aR: [60 * e + 14, 70 * e + 40], aL: [50 * e - 12, 60 * e + 10], shakeX: 1.0 * shiv(c.t, 2.1) * e, head: 5 * e, fear: 0.5 * e, brow: -0.5 * e }, SIT)); },
+    'shake-nod': (c) => { const k = c.lt, a = k < 0.7 ? Math.sin(k / 0.7 * Math.PI * 2) * 1 : 0, b = k >= 0.9 ? Math.sin(Math.min(1, (k - 0.9) / 1.0) * Math.PI) : 0; return sw(c, { turn: 0.3 * a, head: 5 * b, fear: 0.3, brow: -0.5, bodyRot: 2 * b, smile: -0.3, aL: [-4, -3], aR: [4, 5] }); },
+    lie: (c) => sw(c, { bodyRot: -86, head: 8, eye: c.p.eyeOpen === undefined ? 0.8 : c.p.eyeOpen, brow: -0.5, smile: -0.5, mouth: 0.08 + 0.06 * Math.sin(c.t * 1.8), aL: [-4, -3], aR: [4, 5], bodyY: 2.4 * Math.sin(c.t * 1.8), glow: 0.5 }),
+    'rise-young': (c) => sw(c, { head: -3, bodyRot: -2, brow: 0.2, aL: [-4, -3], aR: [30 * env(c.lt, 0.4) + 4, 60 * env(c.lt, 0.4) + 5], shakeX: 0.3 * shiv(c.t, 1.4) }),
+  }));
+  const ODIN = fix(COMMON({
+    'tap-fingers': (c) => { const s = Math.max(0, Math.sin(c.t * 5.4)); return sw(c, Object.assign({ aR: [30 + 4 * s, 80 + 8 * s], aL: [20, 60], head: 3, brow: 0.1, rav: 0, ravT: 0 }, SIT)); },
+    'throne-sit': (c) => sw(c, Object.assign({ aR: [40, 80], aL: [30, 70], head: 2, rav: 0.2, ravT: 0.3 * Math.sin(c.t * 0.6) }, SIT)),
+    'raise-hands': (c) => { const e = env(c.lt, 0.5); return sw(c, { aR: [100 * e + 4, 125 * e + 5], aL: [90 * e - 4, 120 * e - 3], head: -3 * e, bodyRot: -2 * e, rav: 0.3 * e, ravT: 0.4 * e }); },
+    'whisper-lips': (c) => { const s = Math.max(0, Math.sin(c.t * 3.1)); return sw(c, { mouth: 0.03 + 0.1 * s, head: 3 + 1.2 * Math.sin(c.t * 0.9), brow: 0.2, glow: 0.7, aR: [4, 5], aL: [-4, -3], rav: 0.1 }); },
+    nod: (c) => { const e = env(c.lt, 0.4), s = Math.sin(Math.min(1, c.u) * Math.PI); return sw(c, { head: 10 * s, bodyRot: 2 * s, glow: 0.8 * e, ravT: 0.6 * e, rav: 0.5 * e, aR: [4, 5], aL: [-4, -3] }); },
+    'step-out': (c) => { const e = env(c.lt, 0.5), f = 2 * Math.PI * 0.55 * c.lt; return sw(c, { bodyY: 3 * Math.abs(Math.sin(f)), bodyRot: -2 * e, head: -3 * e, lF: legPh(f, 0, 14, 16), lB: legPh(f + Math.PI, 0, 14, 16), glow: 1 * e, aR: [6, 8], aL: [-6, -4], ravT: 0.5 * e, rav: 0.3 }); },
+    'stand-still': (c) => sw(c, { head: -1, glow: c.p.glow === undefined ? 0.9 : c.p.glow, rav: 0.1, ravT: 0.25 * Math.sin(c.t * 0.5), aR: [4, 5], aL: [-4, -3], brow: 0.1 }),
+    'glare': (c) => { const e = env(c.lt, 0.4); return sw(c, { head: -4 * e, glow: 1, brow: 0.3 * e, squint: 0.1 * e, ravT: 0.7 * e, rav: 0.4, aR: [4, 5], aL: [-4, -3] }); },
+  }));
+  const EGIL = fix(COMMON({
+    tremble: (c) => { const e = env(c.lt, 0.3); return sw(c, { shakeX: 1.2 * shiv(c.t, 2.0) * e, shakeY: 0.7 * shiv(c.t + 2, 1.7) * e, head: 6 * e, fear: 0.8 * e, brow: -1 * e, smile: -0.8 * e, aR: [60 * e + 4, 140 * e + 5], aL: [50 * e - 4, 130 * e - 3], bodyRot: 3 * e, glow: 1 * e }); },
+    'clutch-cloak': (c) => { const e = env(c.lt, 0.3); return sw(c, { aR: [30 * e + 4, 120 * e + 5], aL: [30 * e - 4, 126 * e - 3], head: 8 * e, fear: 0.8 * e, brow: -1.1 * e, smile: -0.8 * e, glow: 1 * e, shakeX: 0.8 * shiv(c.t, 1.9) * e }); },
+    'look-hands': (c) => { const e = env(c.lt, 0.5); return sw(c, { head: 24 * e, bodyRot: 4 * e, aR: [50 * e + 4, 110 * e + 5], aL: [46 * e - 4, 106 * e - 3], lookY: 0.9 * e, fear: 0.3, brow: -0.4 * e, smile: 0.1 * e, mouth: 0.1 * e + 0.15 * env(c.lt, 0.2), glow: 0.9 * e }); },
+    exhale: (c) => { const e = env(c.lt, 0.4); return sw(c, { sy: 1 - 0.02 * e, bodyY: 3 * e, head: 5 * e, brow: -0.2, mouth: 0.2 * e, aL: [-4, -3], aR: [4, 5] }); },
+    'dragged': (c) => { const e = env(c.lt, 0.2); return sw(c, { bodyRot: 8 * e, head: 4 * e, fear: 0.9, brow: -1.2, smile: -0.9, glow: 1, aR: [50 * e + 4, 70 * e], aL: [14 * e, 40 * e], lF: [-6 * e, 0], lB: [10 * e, 0] }); },
+  }));
+  const FOLK = fix(COMMON({
+    write: (c) => { const s = Math.sin(c.t * 5.5); return sw(c, { head: 14, bodyRot: 6, aR: [40 + 6 * s, 90 + 10 * s], aL: [20, 60], lookY: 0.9, brow: -0.2 }); },
+    'pen-pause': (c) => { const e = env(c.lt, 0.3); return sw(c, { head: 10 * e + 4, bodyRot: 4, aR: [40, 92], aL: [20, 60], squint: 0.3 * e, brow: -0.6 * e, smile: -0.4 * e, lookY: 0.4 * e, look: -0.4 * e }); },
+    'look-up-calm': (c) => { const e = env(c.lt, 0.4); return sw(c, { head: -10 * e, lookY: -0.8 * e, eye: 0.85, brow: 0.2 * e, smile: 0.05, aL: [-4, -3], aR: [4, 5] }); },
+    'step-up': (c) => { const e = env(c.lt, 0.35), f = 2 * Math.PI * 0.7 * c.lt; return sw(c, { bodyY: 4 * Math.abs(Math.sin(f)), bodyRot: 3 * e, lF: legPh(f, 0, 18, 20), lB: legPh(f + Math.PI, 0, 18, 20), aR: [100 * e + 4, 110 * e + 5], aL: [80 * e - 4, 100 * e - 3] }); },
+    block: (c) => { const e = env(c.lt, 0.3); return sw(c, { aR: [96 * e + 4, 104 * e + 5], aL: [86 * e - 4, 100 * e - 3], bodyRot: 4 * e, head: -2 * e, brow: 0.3 * e }); },
+    carry: (c) => { const f = 2 * Math.PI * (c.p.speed || 0.8) * c.lt; return sw(c, { bodyY: 3 * Math.abs(Math.sin(f)), bodyRot: 2, lF: legPh(f, 0, 14, 16), lB: legPh(f + Math.PI, 0, 14, 16), aR: [40, 70], aL: [36, 66], head: 4 }); },
+    lift: (c) => { const e = env(c.lt, 0.5); return sw(c, { bodyRot: 6 * e, aR: [50 * e + 4, 120 * e + 5], aL: [40 * e - 4, 110 * e - 3], head: 4 * e }); },
+    fall: (c) => { const e = env(c.lt, 0.4); return sw(c, { bodyRot: 70 * e, bodyY: 140 * e, head: 12 * e, lF: [20 * e, -40 * e], lB: [10 * e, -30 * e] }); },
   }));
   // ------------------------------------------------------------------ OAK (v0 sacred oak with bleeding wound; v1 sprout on the stump)
   function buildOak(v = 0) {
@@ -249,8 +330,8 @@
   }
   const BEAST = { idle: (c) => ({ walk: 0, headU: 0, flap: 0, bob: 0 }), walk: (c) => ({ walk: c.p.speed || 1, headU: 0.2, bob: 0 }), rear: (c) => { const e = env(c.lt, 0.3); return { walk: 0, headU: 1.2 * e, bob: 20 * e, bodyRot: -22 * e }; }, fly: (c) => ({ flap: 1, bob: 0, walk: 0 }), fade: null }; BEAST.fade = BEAST.idle;
   // ------------------------------------------------------------------ register
-  for (const [k, T] of [['eryx', ERYX], ['demeter', DEMETER], ['dryad', DRYAD], ['oread', OREAD], ['daughter', DAUGHTER], ['famine', FAMINE]]) { G.ACTIONS[k] = T; G.RIGS[k] = (v) => buildMyth(k, v || 0); }
+  for (const [k, T] of [['eryx', ERYX], ['demeter', DEMETER], ['dryad', DRYAD], ['oread', OREAD], ['daughter', DAUGHTER], ['famine', FAMINE], ['aun', AUN], ['odin', ODIN], ['egil', EGIL], ['folk', FOLK]]) { G.ACTIONS[k] = T; G.RIGS[k] = (v) => buildMyth(k, v || 0); }
   G.ACTIONS.oak = OAK; G.RIGS.oak = buildOak; G.ACTIONS.chariot = CHARIOT; G.RIGS.chariot = buildChariot; G.ACTIONS.beast = BEAST; G.RIGS.beast = buildBeast;
-  const hs = { eryx: 160, demeter: 160, dryad: 160, oread: 150, daughter: 150, famine: 165, oak: 400, chariot: 420, beast: 300 }, ho = { eryx: [0, -552], demeter: [0, -552], dryad: [0, -552], oread: [0, -552], daughter: [0, -552], famine: [0, -552], oak: [0, -820], chariot: [200, -200], beast: [150, -300] };
+  const hs = { eryx: 160, demeter: 160, dryad: 160, oread: 150, daughter: 150, famine: 165, aun: 160, odin: 170, egil: 150, folk: 160, oak: 400, chariot: 420, beast: 300 }, ho = { eryx: [0, -552], demeter: [0, -552], dryad: [0, -552], oread: [0, -552], daughter: [0, -552], famine: [0, -552], aun: [0, -552], odin: [0, -552], egil: [0, -552], folk: [0, -552], oak: [0, -820], chariot: [200, -200], beast: [150, -300] };
   G.MYTH_HEADSZ = hs; G.MYTH_HEADOFF = ho;
 })(window);
