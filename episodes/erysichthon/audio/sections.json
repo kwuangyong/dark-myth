@@ -1,0 +1,125 @@
+{
+ "duration": 62.600687499999985,
+ "sentences": [
+  {
+   "id": "hook",
+   "speaker": "narrator",
+   "text": "He ate everything he owned. Then he ate himself.",
+   "start": 0.15,
+   "end": 2.946,
+   "anchor": 0.0
+  },
+  {
+   "id": "legend",
+   "speaker": "narrator",
+   "text": "Legend says King Erysichthon cut down Demeter's sacred oak.",
+   "start": 3.276,
+   "end": 7.315,
+   "anchor": 3.6
+  },
+  {
+   "id": "bled",
+   "speaker": "narrator",
+   "text": "The oak bled, and its dying nymph cursed him:",
+   "start": 8.095,
+   "end": 10.693,
+   "anchor": 6.6
+  },
+  {
+   "id": "curse",
+   "speaker": "nymph",
+   "text": "Whoever cuts me will feed the one who never stops eating.",
+   "start": 11.523,
+   "end": 15.532,
+   "anchor": 11.8
+  },
+  {
+   "id": "harvest",
+   "speaker": "narrator",
+   "text": "But Harvest may never meet Famine, so a nymph rode to frozen, barren Scythia.",
+   "start": 16.012,
+   "end": 20.763,
+   "anchor": 14.2
+  },
+  {
+   "id": "bone",
+   "speaker": "narrator",
+   "text": "There, Famine, all bone, tearing grass with her teeth, breathed into him while he slept.",
+   "start": 21.193,
+   "end": 25.955,
+   "anchor": 19.6
+  },
+  {
+   "id": "simple",
+   "speaker": "narrator",
+   "text": "The curse was simple: the more he had taken, the more it would devour.",
+   "start": 26.485,
+   "end": 30.173,
+   "anchor": 25.6
+  },
+  {
+   "id": "table",
+   "speaker": "narrator",
+   "text": "He feasted all night, yet begged for food at a full table.",
+   "start": 30.553,
+   "end": 34.087,
+   "anchor": 32.0
+  },
+  {
+   "id": "crown",
+   "speaker": "narrator",
+   "text": "So he sold his horses, his house, his crown.",
+   "start": 34.517,
+   "end": 37.444,
+   "anchor": 35.8
+  },
+  {
+   "id": "daught",
+   "speaker": "narrator",
+   "text": "Then he sold his daughter. She changed shape and fled home, so he sold her again.",
+   "start": 37.874,
+   "end": 42.511,
+   "anchor": 39.4
+  },
+  {
+   "id": "arm",
+   "speaker": "narrator",
+   "text": "At last the hall was empty, and he looked down at his own trembling arm.",
+   "start": 43.091,
+   "end": 47.192,
+   "anchor": 46.0
+  },
+  {
+   "id": "left",
+   "speaker": "narrator",
+   "text": "Ovid says he fed on the only thing left.",
+   "start": 49.422,
+   "end": 52.213,
+   "anchor": 52.6
+  },
+  {
+   "id": "shoots",
+   "speaker": "narrator",
+   "text": "Years later, green shoots rose from the stump.",
+   "start": 52.543,
+   "end": 55.272,
+   "anchor": 55.6
+  },
+  {
+   "id": "still",
+   "speaker": "famine",
+   "text": "Still hungry?",
+   "start": 57.502,
+   "end": 59.077,
+   "anchor": 60.0
+  },
+  {
+   "id": "cta",
+   "speaker": "narrator",
+   "text": "What would you sell? Comment.",
+   "start": 59.657,
+   "end": 61.301,
+   "anchor": 61.4
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+[
+ {
+  "id": "hook",
+  "speaker": "narrator",
+  "text": "He ate everything he owned. Then he ate himself.",
+  "anchor": 0.0,
+  "gap": 0,
+  "file": "clips/hook.wav",
+  "dur": 2.7958125
+ },
+ {
+  "id": "legend",
+  "speaker": "narrator",
+  "text": "Legend says King Erysichthon cut down Demeter's sacred oak.",
+  "anchor": 3.6,
+  "gap": 0,
+  "file": "clips/legend.wav",
+  "dur": 4.039479166666666
+ },
+ {
+  "id": "bled",
+  "speaker": "narrator",
+  "text": "The oak bled, and its dying nymph cursed him:",
+  "anchor": 6.6,
+  "gap": 0.45,
+  "file": "clips/bled.wav",
+  "dur": 2.597625
+ },
+ {
+  "id": "curse",
+  "speaker": "nymph",
+  "text": "Whoever cuts me will feed the one who never stops eating.",
+  "anchor": 11.8,
+  "gap": 0.5,
+  "file": "clips/curse.wav",
+  "dur": 4.0089375
+ },
+ {
+  "id": "harvest",
+  "speaker": "narrator",
+  "text": "But Harvest may never meet Famine, so a nymph rode to frozen, barren Scythia.",
+  "anchor": 14.2,
+  "gap": 0.15,
+  "file": "clips/harvest.wav",
+  "dur": 4.751541666666666
+ },
+ {
+  "id": "bone",
+  "speaker": "narrator",
+  "text": "There, Famine, all bone, tearing grass with her teeth, breathed into him while he slept.",
+  "anchor": 19.6,
+  "gap": 0.1,
+  "file": "clips/bone.wav",
+  "dur": 4.761479166666667
+ },
+ {
+  "id": "simple",
+  "speaker": "narrator",
+  "text": "The curse was simple: the more he had taken, the more it would devour.",
+  "anchor": 25.6,
+  "gap": 0.2,
+  "file": "clips/simple.wav",
+  "dur": 3.688375
+ },
+ {
+  "id": "table",
+  "speaker": "narrator",
+  "text": "He feasted all night, yet begged for food at a full table.",
+  "anchor": 32.0,
+  "gap": 0.05,
+  "file": "clips/table.wav",
+  "dur": 3.5334166666666667
+ },
+ {
+  "id": "crown",
+  "speaker": "narrator",
+  "text": "So he sold his horses, his house, his crown.",
+  "anchor": 35.8,
+  "gap": 0.1,
+  "file": "clips/crown.wav",
+  "dur": 2.9275625
+ },
+ {
+  "id": "daught",
+  "speaker": "narrator",
+  "text": "Then he sold his daughter. She changed shape and fled home, so he sold her again.",
+  "anchor": 39.4,
+  "gap": 0.1,
+  "file": "clips/daught.wav",
+  "dur": 4.6370625
+ },
+ {
+  "id": "arm",
+  "speaker": "narrator",
+  "text": "At last the hall was empty, and he looked down at his own trembling arm.",
+  "anchor": 46.0,
+  "gap": 0.25,
+  "file": "clips/arm.wav",
+  "dur": 4.100479166666666
+ },
+ {
+  "id": "left",
+  "speaker": "narrator",
+  "text": "Ovid says he fed on the only thing left.",
+  "anchor": 52.6,
+  "gap": 1.9,
+  "file": "clips/left.wav",
+  "dur": 2.7916458333333334
+ },
+ {
+  "id": "shoots",
+  "speaker": "narrator",
+  "text": "Years later, green shoots rose from the stump.",
+  "anchor": 55.6,
+  "gap": 0.0,
+  "file": "clips/shoots.wav",
+  "dur": 2.7281666666666666
+ },
+ {
+  "id": "still",
+  "speaker": "famine",
+  "text": "Still hungry?",
+  "anchor": 60.0,
+  "gap": 1.9,
+  "file": "clips/still.wav",
+  "dur": 1.5750625
+ },
+ {
+  "id": "cta",
+  "speaker": "narrator",
+  "text": "What would you sell? Comment.",
+  "anchor": 61.4,
+  "gap": 0.25,
+  "file": "clips/cta.wav",
+  "dur": 1.6440416666666666
+ }
+]

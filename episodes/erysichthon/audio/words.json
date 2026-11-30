@@ -1,0 +1,944 @@
+[
+ {
+  "word": "He",
+  "start": 0.17,
+  "end": 0.338,
+  "speaker": "narrator"
+ },
+ {
+  "word": "ate",
+  "start": 0.338,
+  "end": 0.675,
+  "speaker": "narrator"
+ },
+ {
+  "word": "everything",
+  "start": 0.675,
+  "end": 1.349,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 1.349,
+  "end": 1.518,
+  "speaker": "narrator"
+ },
+ {
+  "word": "owned",
+  "start": 1.518,
+  "end": 1.855,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Then",
+  "start": 1.855,
+  "end": 2.023,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 2.023,
+  "end": 2.192,
+  "speaker": "narrator"
+ },
+ {
+  "word": "ate",
+  "start": 2.192,
+  "end": 2.529,
+  "speaker": "narrator"
+ },
+ {
+  "word": "himself",
+  "start": 2.529,
+  "end": 2.866,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Legend",
+  "start": 3.296,
+  "end": 3.788,
+  "speaker": "narrator"
+ },
+ {
+  "word": "says",
+  "start": 3.788,
+  "end": 4.034,
+  "speaker": "narrator"
+ },
+ {
+  "word": "King",
+  "start": 4.034,
+  "end": 4.281,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Erysichthon",
+  "start": 4.281,
+  "end": 5.266,
+  "speaker": "narrator"
+ },
+ {
+  "word": "cut",
+  "start": 5.266,
+  "end": 5.512,
+  "speaker": "narrator"
+ },
+ {
+  "word": "down",
+  "start": 5.512,
+  "end": 5.758,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Demeter's",
+  "start": 5.758,
+  "end": 6.497,
+  "speaker": "narrator"
+ },
+ {
+  "word": "sacred",
+  "start": 6.497,
+  "end": 6.989,
+  "speaker": "narrator"
+ },
+ {
+  "word": "oak",
+  "start": 6.989,
+  "end": 7.235,
+  "speaker": "narrator"
+ },
+ {
+  "word": "The",
+  "start": 8.095,
+  "end": 8.335,
+  "speaker": "narrator"
+ },
+ {
+  "word": "oak",
+  "start": 8.335,
+  "end": 8.615,
+  "speaker": "narrator"
+ },
+ {
+  "word": "bled",
+  "start": 8.615,
+  "end": 8.975,
+  "speaker": "narrator"
+ },
+ {
+  "word": "and",
+  "start": 9.235,
+  "end": 9.235,
+  "speaker": "narrator"
+ },
+ {
+  "word": "its",
+  "start": 9.235,
+  "end": 9.355,
+  "speaker": "narrator"
+ },
+ {
+  "word": "dying",
+  "start": 9.355,
+  "end": 9.675,
+  "speaker": "narrator"
+ },
+ {
+  "word": "nymph",
+  "start": 9.675,
+  "end": 10.035,
+  "speaker": "narrator"
+ },
+ {
+  "word": "cursed",
+  "start": 10.035,
+  "end": 10.335,
+  "speaker": "narrator"
+ },
+ {
+  "word": "him",
+  "start": 10.335,
+  "end": 10.555,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Whoever",
+  "start": 11.523,
+  "end": 11.943,
+  "speaker": "nymph"
+ },
+ {
+  "word": "cuts",
+  "start": 11.943,
+  "end": 12.383,
+  "speaker": "nymph"
+ },
+ {
+  "word": "me",
+  "start": 12.383,
+  "end": 12.763,
+  "speaker": "nymph"
+ },
+ {
+  "word": "will",
+  "start": 12.763,
+  "end": 12.983,
+  "speaker": "nymph"
+ },
+ {
+  "word": "feed",
+  "start": 12.983,
+  "end": 13.263,
+  "speaker": "nymph"
+ },
+ {
+  "word": "the",
+  "start": 13.263,
+  "end": 13.523,
+  "speaker": "nymph"
+ },
+ {
+  "word": "one",
+  "start": 13.523,
+  "end": 13.803,
+  "speaker": "nymph"
+ },
+ {
+  "word": "who",
+  "start": 13.803,
+  "end": 14.323,
+  "speaker": "nymph"
+ },
+ {
+  "word": "never",
+  "start": 14.323,
+  "end": 14.423,
+  "speaker": "nymph"
+ },
+ {
+  "word": "stops",
+  "start": 14.423,
+  "end": 14.783,
+  "speaker": "nymph"
+ },
+ {
+  "word": "eating",
+  "start": 14.783,
+  "end": 15.203,
+  "speaker": "nymph"
+ },
+ {
+  "word": "But",
+  "start": 16.012,
+  "end": 16.272,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Harvest",
+  "start": 16.272,
+  "end": 16.552,
+  "speaker": "narrator"
+ },
+ {
+  "word": "may",
+  "start": 16.552,
+  "end": 16.812,
+  "speaker": "narrator"
+ },
+ {
+  "word": "never",
+  "start": 16.812,
+  "end": 17.092,
+  "speaker": "narrator"
+ },
+ {
+  "word": "meet",
+  "start": 17.092,
+  "end": 17.412,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Famine",
+  "start": 17.412,
+  "end": 17.872,
+  "speaker": "narrator"
+ },
+ {
+  "word": "so",
+  "start": 18.172,
+  "end": 18.292,
+  "speaker": "narrator"
+ },
+ {
+  "word": "a",
+  "start": 18.292,
+  "end": 18.372,
+  "speaker": "narrator"
+ },
+ {
+  "word": "nymph",
+  "start": 18.372,
+  "end": 18.632,
+  "speaker": "narrator"
+ },
+ {
+  "word": "rode",
+  "start": 18.632,
+  "end": 18.892,
+  "speaker": "narrator"
+ },
+ {
+  "word": "to",
+  "start": 18.892,
+  "end": 19.192,
+  "speaker": "narrator"
+ },
+ {
+  "word": "frozen",
+  "start": 19.192,
+  "end": 19.632,
+  "speaker": "narrator"
+ },
+ {
+  "word": "barren",
+  "start": 19.872,
+  "end": 20.192,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Scythia",
+  "start": 20.192,
+  "end": 20.732,
+  "speaker": "narrator"
+ },
+ {
+  "word": "There",
+  "start": 21.213,
+  "end": 21.619,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Famine",
+  "start": 21.619,
+  "end": 22.227,
+  "speaker": "narrator"
+ },
+ {
+  "word": "all",
+  "start": 22.227,
+  "end": 22.429,
+  "speaker": "narrator"
+ },
+ {
+  "word": "bone",
+  "start": 22.429,
+  "end": 22.835,
+  "speaker": "narrator"
+ },
+ {
+  "word": "tearing",
+  "start": 22.835,
+  "end": 23.24,
+  "speaker": "narrator"
+ },
+ {
+  "word": "grass",
+  "start": 23.24,
+  "end": 23.443,
+  "speaker": "narrator"
+ },
+ {
+  "word": "with",
+  "start": 23.443,
+  "end": 23.645,
+  "speaker": "narrator"
+ },
+ {
+  "word": "her",
+  "start": 23.645,
+  "end": 23.848,
+  "speaker": "narrator"
+ },
+ {
+  "word": "teeth",
+  "start": 23.848,
+  "end": 24.051,
+  "speaker": "narrator"
+ },
+ {
+  "word": "breathed",
+  "start": 24.051,
+  "end": 24.456,
+  "speaker": "narrator"
+ },
+ {
+  "word": "into",
+  "start": 24.456,
+  "end": 24.862,
+  "speaker": "narrator"
+ },
+ {
+  "word": "him",
+  "start": 24.862,
+  "end": 25.064,
+  "speaker": "narrator"
+ },
+ {
+  "word": "while",
+  "start": 25.064,
+  "end": 25.47,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 25.47,
+  "end": 25.672,
+  "speaker": "narrator"
+ },
+ {
+  "word": "slept",
+  "start": 25.672,
+  "end": 25.875,
+  "speaker": "narrator"
+ },
+ {
+  "word": "The",
+  "start": 26.485,
+  "end": 26.765,
+  "speaker": "narrator"
+ },
+ {
+  "word": "curse",
+  "start": 26.765,
+  "end": 26.945,
+  "speaker": "narrator"
+ },
+ {
+  "word": "was",
+  "start": 26.945,
+  "end": 27.265,
+  "speaker": "narrator"
+ },
+ {
+  "word": "simple",
+  "start": 27.265,
+  "end": 27.565,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 27.945,
+  "end": 28.045,
+  "speaker": "narrator"
+ },
+ {
+  "word": "more",
+  "start": 28.045,
+  "end": 28.225,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 28.225,
+  "end": 28.325,
+  "speaker": "narrator"
+ },
+ {
+  "word": "had",
+  "start": 28.325,
+  "end": 28.525,
+  "speaker": "narrator"
+ },
+ {
+  "word": "taken",
+  "start": 28.525,
+  "end": 28.825,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 29.185,
+  "end": 29.225,
+  "speaker": "narrator"
+ },
+ {
+  "word": "more",
+  "start": 29.225,
+  "end": 29.365,
+  "speaker": "narrator"
+ },
+ {
+  "word": "it",
+  "start": 29.365,
+  "end": 29.445,
+  "speaker": "narrator"
+ },
+ {
+  "word": "would",
+  "start": 29.445,
+  "end": 29.645,
+  "speaker": "narrator"
+ },
+ {
+  "word": "devour",
+  "start": 29.645,
+  "end": 30.005,
+  "speaker": "narrator"
+ },
+ {
+  "word": "He",
+  "start": 30.553,
+  "end": 30.833,
+  "speaker": "narrator"
+ },
+ {
+  "word": "feasted",
+  "start": 30.833,
+  "end": 31.133,
+  "speaker": "narrator"
+ },
+ {
+  "word": "all",
+  "start": 31.133,
+  "end": 31.453,
+  "speaker": "narrator"
+ },
+ {
+  "word": "night",
+  "start": 31.453,
+  "end": 31.933,
+  "speaker": "narrator"
+ },
+ {
+  "word": "yet",
+  "start": 32.133,
+  "end": 32.213,
+  "speaker": "narrator"
+ },
+ {
+  "word": "begged",
+  "start": 32.213,
+  "end": 32.453,
+  "speaker": "narrator"
+ },
+ {
+  "word": "for",
+  "start": 32.453,
+  "end": 32.813,
+  "speaker": "narrator"
+ },
+ {
+  "word": "food",
+  "start": 32.813,
+  "end": 33.133,
+  "speaker": "narrator"
+ },
+ {
+  "word": "at",
+  "start": 33.133,
+  "end": 33.333,
+  "speaker": "narrator"
+ },
+ {
+  "word": "a",
+  "start": 33.333,
+  "end": 33.413,
+  "speaker": "narrator"
+ },
+ {
+  "word": "full",
+  "start": 33.413,
+  "end": 33.593,
+  "speaker": "narrator"
+ },
+ {
+  "word": "table",
+  "start": 33.593,
+  "end": 33.873,
+  "speaker": "narrator"
+ },
+ {
+  "word": "So",
+  "start": 34.517,
+  "end": 34.697,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 34.697,
+  "end": 34.857,
+  "speaker": "narrator"
+ },
+ {
+  "word": "sold",
+  "start": 34.857,
+  "end": 35.077,
+  "speaker": "narrator"
+ },
+ {
+  "word": "his",
+  "start": 35.077,
+  "end": 35.357,
+  "speaker": "narrator"
+ },
+ {
+  "word": "horses",
+  "start": 35.357,
+  "end": 35.657,
+  "speaker": "narrator"
+ },
+ {
+  "word": "his",
+  "start": 35.917,
+  "end": 36.117,
+  "speaker": "narrator"
+ },
+ {
+  "word": "house",
+  "start": 36.117,
+  "end": 36.597,
+  "speaker": "narrator"
+ },
+ {
+  "word": "his",
+  "start": 36.677,
+  "end": 36.917,
+  "speaker": "narrator"
+ },
+ {
+  "word": "crown",
+  "start": 36.917,
+  "end": 37.217,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Then",
+  "start": 37.874,
+  "end": 38.054,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 38.054,
+  "end": 38.294,
+  "speaker": "narrator"
+ },
+ {
+  "word": "sold",
+  "start": 38.294,
+  "end": 38.454,
+  "speaker": "narrator"
+ },
+ {
+  "word": "his",
+  "start": 38.454,
+  "end": 38.714,
+  "speaker": "narrator"
+ },
+ {
+  "word": "daughter",
+  "start": 38.714,
+  "end": 39.034,
+  "speaker": "narrator"
+ },
+ {
+  "word": "She",
+  "start": 39.414,
+  "end": 39.614,
+  "speaker": "narrator"
+ },
+ {
+  "word": "changed",
+  "start": 39.614,
+  "end": 40.074,
+  "speaker": "narrator"
+ },
+ {
+  "word": "shape",
+  "start": 40.074,
+  "end": 40.374,
+  "speaker": "narrator"
+ },
+ {
+  "word": "and",
+  "start": 40.374,
+  "end": 40.634,
+  "speaker": "narrator"
+ },
+ {
+  "word": "fled",
+  "start": 40.634,
+  "end": 40.814,
+  "speaker": "narrator"
+ },
+ {
+  "word": "home",
+  "start": 40.814,
+  "end": 41.294,
+  "speaker": "narrator"
+ },
+ {
+  "word": "so",
+  "start": 41.414,
+  "end": 41.494,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 41.494,
+  "end": 41.714,
+  "speaker": "narrator"
+ },
+ {
+  "word": "sold",
+  "start": 41.714,
+  "end": 41.894,
+  "speaker": "narrator"
+ },
+ {
+  "word": "her",
+  "start": 41.894,
+  "end": 42.154,
+  "speaker": "narrator"
+ },
+ {
+  "word": "again",
+  "start": 42.154,
+  "end": 42.374,
+  "speaker": "narrator"
+ },
+ {
+  "word": "At",
+  "start": 43.091,
+  "end": 43.331,
+  "speaker": "narrator"
+ },
+ {
+  "word": "last",
+  "start": 43.331,
+  "end": 43.571,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 43.571,
+  "end": 43.771,
+  "speaker": "narrator"
+ },
+ {
+  "word": "hall",
+  "start": 43.771,
+  "end": 43.911,
+  "speaker": "narrator"
+ },
+ {
+  "word": "was",
+  "start": 43.911,
+  "end": 44.231,
+  "speaker": "narrator"
+ },
+ {
+  "word": "empty",
+  "start": 44.231,
+  "end": 44.531,
+  "speaker": "narrator"
+ },
+ {
+  "word": "and",
+  "start": 44.991,
+  "end": 45.011,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 45.011,
+  "end": 45.151,
+  "speaker": "narrator"
+ },
+ {
+  "word": "looked",
+  "start": 45.151,
+  "end": 45.351,
+  "speaker": "narrator"
+ },
+ {
+  "word": "down",
+  "start": 45.351,
+  "end": 45.711,
+  "speaker": "narrator"
+ },
+ {
+  "word": "at",
+  "start": 45.711,
+  "end": 45.851,
+  "speaker": "narrator"
+ },
+ {
+  "word": "his",
+  "start": 45.851,
+  "end": 46.071,
+  "speaker": "narrator"
+ },
+ {
+  "word": "own",
+  "start": 46.071,
+  "end": 46.371,
+  "speaker": "narrator"
+ },
+ {
+  "word": "trembling",
+  "start": 46.371,
+  "end": 46.671,
+  "speaker": "narrator"
+ },
+ {
+  "word": "arm",
+  "start": 46.671,
+  "end": 47.111,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Ovid",
+  "start": 49.442,
+  "end": 49.931,
+  "speaker": "narrator"
+ },
+ {
+  "word": "says",
+  "start": 49.931,
+  "end": 50.176,
+  "speaker": "narrator"
+ },
+ {
+  "word": "he",
+  "start": 50.176,
+  "end": 50.421,
+  "speaker": "narrator"
+ },
+ {
+  "word": "fed",
+  "start": 50.421,
+  "end": 50.665,
+  "speaker": "narrator"
+ },
+ {
+  "word": "on",
+  "start": 50.665,
+  "end": 50.91,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 50.91,
+  "end": 51.155,
+  "speaker": "narrator"
+ },
+ {
+  "word": "only",
+  "start": 51.155,
+  "end": 51.644,
+  "speaker": "narrator"
+ },
+ {
+  "word": "thing",
+  "start": 51.644,
+  "end": 51.889,
+  "speaker": "narrator"
+ },
+ {
+  "word": "left",
+  "start": 51.889,
+  "end": 52.133,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Years",
+  "start": 52.543,
+  "end": 52.943,
+  "speaker": "narrator"
+ },
+ {
+  "word": "later",
+  "start": 52.943,
+  "end": 53.263,
+  "speaker": "narrator"
+ },
+ {
+  "word": "green",
+  "start": 53.623,
+  "end": 53.683,
+  "speaker": "narrator"
+ },
+ {
+  "word": "shoots",
+  "start": 53.683,
+  "end": 54.063,
+  "speaker": "narrator"
+ },
+ {
+  "word": "rose",
+  "start": 54.063,
+  "end": 54.443,
+  "speaker": "narrator"
+ },
+ {
+  "word": "from",
+  "start": 54.443,
+  "end": 54.663,
+  "speaker": "narrator"
+ },
+ {
+  "word": "the",
+  "start": 54.663,
+  "end": 54.903,
+  "speaker": "narrator"
+ },
+ {
+  "word": "stump",
+  "start": 54.903,
+  "end": 55.063,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Still",
+  "start": 57.502,
+  "end": 58.122,
+  "speaker": "famine"
+ },
+ {
+  "word": "hungry",
+  "start": 58.122,
+  "end": 58.562,
+  "speaker": "famine"
+ },
+ {
+  "word": "What",
+  "start": 59.657,
+  "end": 59.917,
+  "speaker": "narrator"
+ },
+ {
+  "word": "would",
+  "start": 59.917,
+  "end": 60.037,
+  "speaker": "narrator"
+ },
+ {
+  "word": "you",
+  "start": 60.037,
+  "end": 60.297,
+  "speaker": "narrator"
+ },
+ {
+  "word": "sell",
+  "start": 60.297,
+  "end": 60.677,
+  "speaker": "narrator"
+ },
+ {
+  "word": "Comment",
+  "start": 60.877,
+  "end": 61.017,
+  "speaker": "narrator"
+ }
+]
