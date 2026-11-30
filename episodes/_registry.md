@@ -4,4 +4,5 @@
 |---|---|---|---|---|---|---|
 | 1 | kuchisake-onna | Nhật | | | | thí điểm · đang sản xuất 2026-11-26 |
 | 2 | apep | Ai Cập | | | | thí điểm |
-| 3 | erysichthon | Hy Lạp | | | | thí điểm · đang sản xuất 2026-11-30 |
+| 3 | erysichthon | Hy Lạp | | | | thí điểm · dựng xong v1 2026-11-30 |
+| 4 | vanlandi-mara | Bắc Âu | | | | bản đầy đủ · đang sản xuất 2026-11-30 |
