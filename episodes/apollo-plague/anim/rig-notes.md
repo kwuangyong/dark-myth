@@ -27,3 +27,10 @@ Markers for ecu/glint/tear: head eye mouth jaw tear hand handL body; apollo: str
 - Mule/dog are low-detail silhouettes; mouse tail ok but legs minimal. `sil` (silhouette) changes fills only, strokes/glow stay.
 - Plague tint of Apollo is a global desaturate + explicit map; some folds go slightly green. Not run: full-episode render, validate-myth.js (legacy validate.js passes on old demo: 0 FAIL).
 - Camp-red tents/hulls are muddy at wide; needs a manual look when the SHOT LIST is built.
+
+## Task-2 fixes
+- Apollo: closed thin smile (`thin:1` in apB, new `P.thin` in mkFace), cold eyes, white pupils; also on low shot.
+- apollo-hill: no crosses; broken columns, rocks, small pyre. (Gravestones came from missing `scene:'apollo-hill'`.)
+- Chryses bow: `legComp` keeps legs upright; lean reduced; staff shortened.
+- King back: curls + gold circlet. camp-red: darker tents, brighter fires and sky, lighter smoke.
+- chryse-shore: dark hill + tiny seated god (`god` track).
