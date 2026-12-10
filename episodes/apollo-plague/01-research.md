@@ -2,7 +2,7 @@
 
 **Người làm**: scout · **Ngày**: 2026-12-10 · **Slug**: `apollo-plague`
 
-> **Lưu ý trạng thái xác minh**: trong phiên này, toàn bộ domain học thuật (perseus, theoi, gutenberg, wikisource, sacred-texts, harvard, uh.edu, classics.mit.edu, livius, libretexts...) không resolve được (lỗi DNS, sandbox chặn). Vì vậy **không mở được trang nào** để đọc Greek/English gốc. Mọi trích dẫn dưới đây lấy từ **đoạn trích kết quả tìm kiếm** (snippet) và phải được kiểm lại bằng cách mở link. Dòng nào chưa có số dòng đáng tin được ghi "chưa kiểm dòng". Cổng 1 chưa đạt cho tới khi Boss cho phép domain hoặc người kiểm tay.
+> **Trạng thái xác minh (cập nhật 2026-12-10)**: brief báo các host đã mở, nhưng lần thử này vẫn **không mở được trang nào**. `www.theoi.com`, `www.perseus.tufts.edu`, `www.gutenberg.org`, `en.wikisource.org` đều trả lỗi `getaddrinfo ENOTFOUND` (DNS không resolve; sandbox chưa cho phép domain). Chưa đọc được Greek/English gốc, nên **chưa có dòng nào được kiểm trên trang thật**. Mọi trích dẫn dưới đây vẫn lấy từ snippet và phải kiểm lại. Dòng nào chưa có số dòng đáng tin được ghi "chưa kiểm dòng". **Cổng 1 chưa đạt**: cần bật domain trong cài đặt mạng của phiên (hoặc người kiểm tay), rồi chạy lại việc 1–5 của Boss.
 
 ## 1. Iliad 1.8–100 và 1.430–475: chuyện gốc
 
@@ -73,18 +73,63 @@
 
 **Bản dịch (Public Domain)**:
 1. Butler, *The Iliad* (Harvard CHS): https://cyber.harvard.edu/heroes/content/iliad.html · chỉ snippet.
-2. Butler, Book I (Wikisource): https://en.wikisource.org/wiki/The_Iliad_(Butler)/Book_I · chỉ có URL, không mở được.
-3. Lang, Leaf & Myers, *The Iliad* (Gutenberg #3059; Book I do Leaf dịch): https://gutenberg.org/cache/epub/3059/pg3059-images.html · snippet; URL Gutenberg dạng www-test: https://www-test.gutenberg.org/files/3059/3059-0.txt
+2. Butler, Book I (Wikisource): https://en.wikisource.org/wiki/The_Iliad_(Butler)/Book_I · **không mở được** (ENOTFOUND, 2026-12-10).
+3. Lang, Leaf & Myers, *The Iliad* (Gutenberg #3059; Book I do Leaf dịch): https://gutenberg.org/cache/epub/3059/pg3059-images.html · snippet; URL Gutenberg dạng www-test: https://www-test.gutenberg.org/files/3059/3059-0.txt · **www.gutenberg.org không mở được** (ENOTFOUND, 2026-12-10); www-test chưa thử.
 4. Due et al. / Buckley (uh.edu): https://uh.edu/~cldue/texts/iliad.html · snippet.
 5. Kline (poetryintranslation): https://www.poetryintranslation.com/PITBR/Greek/Iliad1.php · chỉ URL.
 6. Pope, Book I (MIT Classics): https://classics.mit.edu/Homer/iliad.1.i.html · chỉ URL.
-7. Murray (Loeb), theoi: https://www.theoi.com/Text/HomerIliad1.html · chỉ URL.
+7. Murray (Loeb), theoi: https://www.theoi.com/Text/HomerIliad1.html · **không mở được** (ENOTFOUND, 2026-12-10).
 
 **Cổ, học thuật**:
 8. Strabo 13.1.48 (Loeb, Jones): https://textbase.scriptorium.ro/strabo/the_geography_of_strabo/asia_2/chapter_i/48 · snippet. Bản gốc: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/13A3*.html
-9. LSJ, Smintheus (Perseus Atlas): https://atlas.perseus.tufts.edu/dictionaries/entry/urn:cite2:scaife-viewer:dictionary-entries.atlas_v1:lsj-95516 · snippet.
+9. LSJ, Smintheus (Perseus Atlas): https://atlas.perseus.tufts.edu/dictionaries/entry/urn:cite2:scaife-viewer:dictionary-entries.atlas_v1:lsj-95516 · snippet. (www.perseus.tufts.edu cũng **không mở được**, ENOTFOUND.)
 10. D scholia Iliad 1.39 (topostext, secondary): https://topostext.org/work/866 · snippet.
 11. Theoi, Apollo cult (Smintheus, Alexikakos): https://www.theoi.com/Cult/ApollonCult5.html · snippet; https://theoi.com/Cult/ApollonCult3.html · snippet.
 12. Huji course reader Iliad 1 (footnote Smintheus): https://moodle4.cs.huji.ac.il/hu23/mod/resource/view.php?id=101499 · snippet.
 
-**Việc còn lại trước Cổng 1**: mở các link trên (cần allow domain) và chốt số dòng cho 1.37–42, 1.46–53, 1.430–475, 1.26–32, 1.34 (bờ biển), 1.53 (chín ngày). Greek 1.37–52 chưa xác minh từ bất kỳ trang nào trong phiên này.
+**Việc còn lại trước Cổng 1**: bật các domain (www.perseus.tufts.edu, www.theoi.com, www.gutenberg.org, en.wikisource.org) trong cài đặt mạng của phiên, rồi mở trang thật và chốt số dòng cho 1.37–42, 1.46–53, 1.430–475, 1.26–32, 1.34 (bờ biển), 1.53 (chín ngày). Greek 1.37–52 chưa xác minh từ bất kỳ trang nào trong phiên này. Ngoài ra chưa chốt: Strabo 13.1.48 (bản Perseus/LacusCurtius), mục 1 (1.11–12, 1.22–32, 1.33–42), mục 3 (1.430–457: dòng "Apollo heard" nằm ở 1.43 hay 1.457).
+
+
+---
+# ✅ CỔNG 1: KẾT QUẢ KIỂM TAY CỦA BOSS (2026-12-10, đọc trang thật qua curl)
+Scout không mở được domain (DNS của công cụ riêng); Boss tự tải và đọc. **Phần này thắng mọi phần "chưa kiểm dòng" ở trên.**
+
+## Nguồn đã mở thật (đủ ≥ 3)
+1. Homer, *Iliad* 1, bản dịch A. T. Murray (1924), Perseus: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=1:card=33 (và card=430, 460)
+2. Homer, *Iliad* 1, Greek (Allen, OUP 1920), Perseus: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0133:book=1:card=1 (dòng 11–32 đã đối chiếu)
+3. Strabo 13.1.48 (H. L. Jones), Perseus: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0198:book=13:chapter=1:section=48
+4. Butler 1898 (Gutenberg #2199, văn xuôi, không số dòng): https://www.gutenberg.org/cache/epub/2199/pg2199.txt (đối chiếu nghĩa)
+
+## Dòng đã kiểm (Murray, số dòng Greek)
+- **1.11–15**: Atreides làm nhục thầy tế Chryses; ông đến tàu Achaea xin chuộc con, mang vô số quà, **"στέμματ᾽ ἔχων ἐν χερσὶν ἑκηβόλου Ἀπόλλωνος χρυσέῳ ἀνὰ σκήπτρῳ"** (dải/vòng của Apollo trên gậy vàng; KHÔNG nói laurel).
+- **1.22–25**: mọi người Achaea đồng ý trả; riêng Agamemnon không thuận, "đuổi đi tàn nhẫn" (κακῶς ἀφίει), không có chi tiết "cười".
+- **1.26–32**: Agamemnon: "đừng để ta thấy ngươi ở tàu… *gậy và dải của thần sẽ chẳng giúp gì*… ta sẽ không thả; bà sẽ già ở nhà ta ở Argos, quay khung cửi và ngủ trên giường ta… cút, đừng chọc ta để còn về an toàn." → câu **"the staff and the god's fillet will not save you"** (1.28) là mồi cho quy tắc.
+- **1.33–35**: ông già sợ, vâng lời, **im lặng đi dọc bờ biển ồn ào** ("the shore of the loud-resounding sea"), đi tách ra rồi cầu Apollo.
+- **1.37–42**: "Hear me, god of the silver bow… **Sminthian god** (1.39)… if ever I roofed a temple… or burned fat thigh-pieces… fulfill this prayer: **let the Danaans pay for my tears by your arrows**" (1.42).
+- **1.43**: "So he spoke in prayer, and Phoebus Apollo heard him" (lần 1).
+- **1.44–45**: Apollo xuống đỉnh Olympus, giận dữ, cung và ống tên trên vai.
+- **1.46–47**: tên **rung trên vai** thần; "**his coming was like the night**" (νυκτὶ ἐοικώς).
+- **1.48–49**: ngồi xa tàu, bắn một mũi: "**terrible was the twang of the silver bow**".
+- **1.50**: bắn **la trước và chó nhanh** ("The mules he assailed first and the swift dogs").
+- **1.51–52**: rồi bắn người; "**constantly the pyres of the dead burned thick**".
+- **1.53**: "**For nine days** the missiles of the god ranged among the host" (ngày thứ mười Achilles họp hội đồng: BỎ khỏi bản này).
+- **1.428–430**: Odysseus đưa lễ hecatomb tới Chryse.
+- **1.439–445**: Chryseis trao lại vào tay cha ("she was placed in the arms of her dear father").
+- **1.450–456**: Chryses cầu lần hai: "As before you heard me… and mightily smote the host of the Achaeans, even so now fulfill my desire: ward off the loathly pestilence."
+- **1.457**: "So he spoke in prayer, and Phoebus Apollo heard him" (lần 2: **cùng một câu lặp lại đúng như lần đầu**, đối xứng dùng cho bước ngoặt).
+- **1.472–474**: cả ngày người Achaea **hát paean** để xoa dịu thần; "**his heart was glad as he heard**". → chất liệu cú lửng thật từ Homer (thần vui khi nghe bài hát).
+
+## Smintheus (Strabo 13.1.48, đã đọc)
+Ở Chrysa có đền **Apollo Sminthian**; "**the mouse lies beneath the foot of his image**" (tượng của Scopas xứ Paros), "tên gọi bảo tồn bởi biểu tượng": chuột. Truyền thuyết chuột phá giáp Teucri quanh Hamaxitus, chuột quanh đền được coi là thiêng. → Dùng được: "tượng Apollo ở đền Chryse có con chuột dưới chân" (Strabo). **Homer không nói chuột** ⇒ trong kịch bản, chuột chỉ ở lời dẫn gắn "người xưa giải rằng…".
+
+## (story) còn lại, phải ghi trong kịch bản
+Nụ cười cố định, đồng tử trắng, bóng sai hướng, tóc/bộ giáp chi tiết của Apollo (Iliad 1 không tả mặt); giọt nước mắt rơi cụ thể; "thần tính từng giọt"; Agamemnon cười; laurel (chỉ có "dải"); giàn thiêu thấy cụ thể từng cảnh; chuột như cảnh dịch hạch thật; cách Apollo xuất hiện lần cuối trên đồi. Có thể ghi dưới "(story)" trên màn hình nhỏ hoặc trong script.
+
+## Điều chỉnh brief của Boss sau Cổng 1
+1. Quy tắc cài giữ nguyên nhưng gắn **đúng văn bản**: Agamemnon nói *"the staff and the god's fillet will not save you"* (1.28): người xem thấy đạo cụ của Apollo bị coi thường. Lời cầu 1.42 là "hợp đồng".
+2. Bước ngoặt đổi cho đúng Homer: **lời cầu lần hai (1.450–457)** lặp gần nguyên văn lời cầu đầu, **"Apollo heard him" xuất hiện hai lần (1.43 và 1.457)**: cùng một câu cầu, một lần gửi dịch, một lần dừng dịch. 
+3. **Cú lửng đổi theo Homer (1.472–474)**: sau khi dịch dừng, người Hy Lạp hát suốt ngày để làm thần nguôi; "his heart was glad as he heard". Ý: thần **thích** được hát cho nghe, thần vẫn đang nghe. Thì thầm dự kiến: "*He enjoyed the song.*" hoặc "*He is still listening.*" (≤ 5 từ).
+4. Bỏ Calchas/Achilles/hội đồng (đã bỏ). Giữ Odysseus chỉ như "người đưa lễ" nếu cần (1 cảnh).
+
+## Kết luận Cổng 1
+**ĐẠT**: ≥ 3 nguồn mở thật (Murray, Allen Greek, Strabo/Jones, Butler), mọi chi tiết cốt lõi có số dòng đã kiểm; chi tiết sáng tác đã liệt kê (story); không dính chủ đề tránh.
