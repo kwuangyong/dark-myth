@@ -79,7 +79,7 @@ Chú thích: (story) = sáng tác, không có trong Homer/Strabo. "(Strabo)" = c
 - [SHOT 39] rộng whip-pan: bóng khổng lồ từ đồi PHẢI trùm qua toàn trại và dãy giàn thiêu. [SFX] tim đập dồn, sub rung.
 
 ### BƯỚC NGOẶT (71.9–88.4 s)
-> 17. But at last, the king sent the girl home.
+> 17. Only one thing could stop it: the girl. So at last, the king sent her home.
 - [SHOT 40] cu hàm vua nghiến, gục đầu (story: chịu thua). push chậm.
 - [SHOT 41] rộng: thuyền rời bờ, Odysseus nhỏ ở mũi (tối đa 1 cảnh, không lời), bóng cô gái cạnh ông; không cận mặt cô (1.428–445). [FX] sương, sóng.
 > 18. And Chryses *prayed* again, in almost the same words.
