@@ -11,6 +11,10 @@
   function linear(cols, x2 = 0, y2 = 1) { const id = gid('sgL'); const g = $('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, C.defs); cols.forEach((c, i) => $('stop', { offset: i / Math.max(1, cols.length - 1), 'stop-color': c }, g)); return `url(#${id})`; }
   const P = (pts) => pts.map((q) => f2(q[0]) + ',' + f2(q[1])).join(' ');
   const FR = (t) => Math.floor(t * 30);
+  const myPts = (el, pts) => el.setAttribute('points', P(pts));
+  function myRib(c, wf) { const L = [], R = [], n = c.length; for (let i = 0; i < n; i++) { const a = c[Math.max(0, i - 1)], b = c[Math.min(n - 1, i + 1)]; let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l; const w = wf(i / (n - 1)) / 2; L.push([c[i][0] - ty * w, c[i][1] + tx * w]); R.push([c[i][0] + ty * w, c[i][1] - tx * w]); } return L.concat(R.reverse()); }
+  const poly = (p, pts, fill, ex) => $('polygon', Object.assign({ points: P(pts), fill }, ex || {}), p), ell = (p, cx, cy, rx, ry, fill, ex) => $('ellipse', Object.assign({ cx, cy, rx, ry, fill }, ex || {}), p);
+  const rgb = G.rgb;
   const sm01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
   // ---------------------------------------------------------------- beams (shared by beam + beam-clash)
@@ -144,6 +148,81 @@
       const R = (f.r || 90) * Math.sin(Math.PI * clamp(u)) , X = mk.x, Y = mk.y, star = (r, w, rot) => { const pts = []; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + rot, q = i % 2 ? w : r; pts.push([X + Math.cos(a) * q, Y + Math.sin(a) * q]); } return P(pts); };
       it.g.setAttribute('cx', f2(X)); it.g.setAttribute('cy', f2(Y)); it.g.setAttribute('r', f2(R * 0.9)); it.s1.setAttribute('points', star(R * 1.6, R * 0.08, 0)); it.s2.setAttribute('points', star(R * 0.8, R * 0.06, 0.785 + lt * 2));
     },
+  };
+
+  // ================================================================ ep apollo-plague fx (all deterministic in t)
+  const ring = (cx, cy, rx, ry, n, wob, ph, flat, fy) => { const pts = []; for (let i = 0; i < n; i++) { const a = i / n * 6.283, r = 1 + wob * Math.sin(a * 6 + ph) + 0.5 * wob * Math.sin(a * 11 - ph * 1.7); pts.push([cx + Math.cos(a) * rx * r, lerp(cy + Math.sin(a) * ry * r, fy, flat)]); } return P(pts); };
+  // bowclang {t0,dur=2.4,x,y,r=620,rings=7,color,amp=1,track?,flatAt?,flatDur=0.7}  concentric shock rings that wobble with the sound amplitude (tl track `track` 0..1, else a decaying ring-down); at flatAt they flatten into one horizontal line (shot 45)
+  FX.bowclang = {
+    build(it) { const f = it.f, g = it.grp, col = f.color || '#dbe8ff', N = f.rings || 7; if (f.dur === undefined) f.dur = 2.4; it.glow = $('ellipse', { fill: radial(col, [[0, 0.55], [1, 0]]) }, g); it.rings = Array.from({ length: N }, (_, i) => $('polygon', { fill: 'none', stroke: i % 2 ? '#ffffff' : col, 'stroke-width': 6, 'stroke-linejoin': 'round' }, g)); it.line = $('rect', { fill: '#fff', height: 4 }, g); it.lineG = $('ellipse', { fill: radial(col, [[0, 0.7], [1, 0]]) }, g); },
+    update(it, t) {
+      const f = it.f, lt = t - f.t0, R = f.r || 620, N = it.rings.length, X = f.x, Y = f.y, per = 0.9, amp = (f.amp === undefined ? 1 : f.amp) * (f.track ? clamp(C.trk(f.track, t, 0)) : Math.exp(-lt * 1.6) * (0.65 + 0.35 * Math.sin(lt * 31))), fl = f.flatAt === undefined ? 0 : EASE.inOut(clamp((lt - f.flatAt) / (f.flatDur || 0.7))), fade = clamp((f.dur - lt) / 0.4);
+      it.glow.setAttribute('cx', X); it.glow.setAttribute('cy', Y); it.glow.setAttribute('rx', f2(R * 0.5)); it.glow.setAttribute('ry', f2(R * 0.5 * (1 - fl * 0.92))); it.glow.setAttribute('opacity', f2(clamp(amp * 1.2) * fade * (1 - fl * 0.5)));
+      it.rings.forEach((e, i) => { const q = ((lt / per) + i / N) % 1, r = R * (0.08 + 0.92 * EASE.outCubic(q)), wob = 0.045 * clamp(amp) * (1 + q); e.setAttribute('points', ring(X, Y, r, r, 72, wob, t * 38 + i * 1.3, fl, Y)); e.setAttribute('stroke-width', f2((7 - 5 * q) * (0.4 + 0.6 * clamp(amp * 1.5 + 0.2)))); e.setAttribute('opacity', f2((1 - q) * (0.35 + 0.65 * clamp(amp * 1.6)) * fade * (1 - fl * 0.55))); });
+      const lw = R * 2.3 * (0.35 + 0.65 * fl), ly = 2 + 3 * fl; it.line.setAttribute('x', f2(X - lw / 2)); it.line.setAttribute('y', f2(Y - ly / 2)); it.line.setAttribute('width', f2(lw)); it.line.setAttribute('height', f2(ly)); it.line.setAttribute('opacity', f2(fl * fade * (lt > (f.flatAt || 0) + 1.0 ? clamp(1 - (lt - (f.flatAt || 0) - 1.0) / 0.6) : 1))); it.lineG.setAttribute('cx', X); it.lineG.setAttribute('cy', Y); it.lineG.setAttribute('rx', f2(lw / 2)); it.lineG.setAttribute('ry', 14); it.lineG.setAttribute('opacity', f2(fl * 0.8 * fade * (lt > (f.flatAt || 0) + 1.0 ? clamp(1 - (lt - (f.flatAt || 0) - 1.0) / 0.6) : 1)));
+    },
+  };
+  // plaguefog {t0,dur,x,y -> x2,y2 (hill -> camp), n=16, color, h, retreatAt?, x3,y3 (sea), retDur=2.2, adv=3}  toxic green fog crawling down the hill; retreatAt = it flows back to the sea and thins out
+  FX.plaguefog = {
+    build(it) { const f = it.f, g = it.grp, col = f.color || '#6fe0a4', N = f.n || 16; if (f.dur === undefined) f.dur = 6; it.b = Array.from({ length: N }, (_, i) => ({ e: $('ellipse', { fill: radial(col, [[0, 0.62], [0.55, 0.26], [1, 0]]) }, g), s: hash(i * 3.7 + 1), oy: (hash(i * 5.3 + 2) - 0.5), r: 0.7 + hash(i * 2.1) * 0.8, ph: hash(i * 7.7) * 6.28 })); it.low = $('ellipse', { fill: radial(col, [[0, 0.3], [1, 0]]) }, g); },
+    update(it, t) {
+      const f = it.f, lt = t - f.t0, adv = f.adv || 3, pa = EASE.inOut(clamp(lt / adv)), hasR = f.retreatAt !== undefined, pr = hasR ? EASE.inOut(clamp((lt - f.retreatAt) / (f.retDur || 2.2))) : 0, h = f.h || 200;
+      it.b.forEach((b, i) => { const s = clamp(pa * 1.25 - b.s * 0.25), x1 = lerp(f.x, f.x2, s), y1 = lerp(f.y, f.y2, s), x = lerp(x1, f.x3 === undefined ? f.x2 : f.x3, pr * (0.6 + 0.4 * b.s)), y = lerp(y1, f.y3 === undefined ? f.y2 : f.y3, pr), sz = (160 + 260 * s) * b.r * (1 - 0.35 * pr);
+        const op = clamp(pa * 3) * (1 - pr * (0.6 + 0.4 * b.s)) * clamp((f.dur - lt) / 0.8), wob = 22 * Math.sin(t * 0.9 + b.ph);
+        b.e.setAttribute('cx', f2(x + wob + 40 * Math.sin(t * 0.5 + i))); b.e.setAttribute('cy', f2(y - h * 0.22 * (1 - Math.abs(b.oy)) + b.oy * h * 0.5 + 10 * Math.sin(t * 0.7 + b.ph))); b.e.setAttribute('rx', f2(sz)); b.e.setAttribute('ry', f2(sz * 0.38)); b.e.setAttribute('opacity', f2(op * (0.75 + 0.25 * Math.sin(t * 1.3 + b.ph)))); });
+      const lx = lerp(lerp(f.x, f.x2, pa), f.x3 === undefined ? f.x2 : f.x3, pr * 0.8); it.low.setAttribute('cx', f2(lx)); it.low.setAttribute('cy', f2(f.y2 + 30)); it.low.setAttribute('rx', f2(700 * pa * (1 - 0.5 * pr))); it.low.setAttribute('ry', 70); it.low.setAttribute('opacity', f2(pa * (1 - pr) * clamp((f.dur - lt) / 0.8)));
+    },
+  };
+  // mice {t0,dur,x,x2,y,n=18,seed,dir=1,stakes=true,glints=3}  a stream of mouse silhouettes along the ground (ground-level pov), optional tent stakes
+  FX.mice = {
+    build(it) { const f = it.f, g = it.grp; if (f.dur === undefined) f.dur = 3; const N = f.n || 18; it.st = []; if (f.stakes !== false) for (let i = 0; i < 6; i++) { const x = lerp(f.x, f.x2, i / 5) + 40 * (hash(i * 3.1) - 0.5), h = 150 + 90 * hash(i * 1.7), w = 14 + 6 * hash(i); poly(g, [[x - w, f.y + 8], [x - w * 0.6, f.y - h], [x + w * 0.4, f.y - h - 10], [x + w, f.y + 8]], rgb(40, 30, 28)); poly(g, [[x - w, f.y + 8], [x - w * 0.6, f.y - h], [x - w * 0.2, f.y - h], [x - w * 0.4, f.y + 8]], rgb(88, 66, 54), { opacity: 0.5 }); }
+      it.m = Array.from({ length: N }, (_, i) => { const m = { s: hash(i * 3.3 + (f.seed || 1)), z: 0.55 + 0.5 * hash(i * 2.9 + 5), ph: hash(i * 9.1), row: hash(i * 4.7 + 3), g: $('g', {}, g) }; const q = m.g; ell(q, 0, -14, 26, 13, rgb(18, 14, 22)); poly(q, [[14, -22], [46, -10], [40, -2], [10, -4]], rgb(18, 14, 22)); ell(q, 12, -26, 8, 9, rgb(18, 14, 22)); m.tail = poly(q, [[0, 0], [1, 0], [1, 1]], rgb(18, 14, 22)); m.l1 = ell(q, -8, -3, 7, 4, rgb(18, 14, 22)); m.l2 = ell(q, 12, -3, 7, 4, rgb(18, 14, 22)); m.eye = ell(q, 30, -14, 2.6, 2.6, '#ffe9a0', { opacity: i < (f.glints === undefined ? 3 : f.glints) ? 0.95 : 0 }); return m; }); },
+    update(it, t) { const f = it.f, lt = t - f.t0, d = f.dir === undefined ? 1 : f.dir, span = Math.abs(f.x2 - f.x) + 400, sp = (f.speed || 520);
+      it.m.forEach((m, i) => { const q = ((lt * sp / span + m.s) % 1), x = d > 0 ? f.x - 200 + q * span : f.x2 + 200 - q * span, y = f.y + 24 * m.row - 4 + 3 * Math.abs(Math.sin(t * 22 + m.ph * 9)), s = m.z * (f.scale || 1), ph = t * 26 + m.ph * 6;
+        m.g.setAttribute('transform', `translate(${f2(x)} ${f2(y)}) scale(${f2(s * d)} ${f2(s)})`); m.l1.setAttribute('cx', f2(-8 + 6 * Math.sin(ph))); m.l2.setAttribute('cx', f2(12 - 6 * Math.sin(ph))); const tp = []; for (let k = 0; k <= 7; k++) { const u = k / 7; tp.push([-24 - u * 46, -10 + 8 * Math.sin(ph * 0.6 + u * 5) * u - u * 6]); } myPts(m.tail, myRib(tp, (u) => 4.5 * (1 - u * 0.8))); m.g.setAttribute('opacity', f2(clamp(lt / 0.3) * clamp((f.dur - lt) / 0.3))); }); },
+  };
+  // pyre {t0,dur,xs:[x..],y,scale=1,sun:{x,y,r},smoke=0..1 ramp (smokeFrom, smokeTo)}  rows of funeral pyres: logs, flames, embers, smoke column; optional sun disc dimmed by the smoke
+  FX.pyre = {
+    build(it) { const f = it.f, g = it.grp; if (f.dur === undefined) f.dur = 4; it.sun = null;
+      if (f.sun) { it.sun = { g: $('g', {}, g) }; it.sun.glow = $('circle', { fill: radial('#ff5a2a', [[0, 0.8], [0.4, 0.3], [1, 0]]) }, it.sun.g); it.sun.d = $('circle', { fill: '#ff4a22' }, it.sun.g); it.sun.d2 = $('circle', { fill: '#ffae5a', opacity: 0.6 }, it.sun.g); }
+      it.sm = Array.from({ length: 26 }, (_, i) => $('ellipse', { fill: 'url(#gSmokeD)' }, g));
+      it.p = (f.xs || [540]).map((x, k) => { const q = $('g', {}, g), o = { x, k }; o.glow = $('ellipse', { fill: radial('#ff7a2a', [[0, 0.8], [0.5, 0.25], [1, 0]]) }, q); for (let i = 0; i < 5; i++) poly(q, [[x - 70 + i * 4, f.y - i * 14], [x + 70 - i * 4, f.y - i * 14 - 4], [x + 66 - i * 4, f.y - i * 14 - 18], [x - 66 + i * 4, f.y - i * 14 - 14]], i % 2 ? rgb(46, 30, 24) : rgb(30, 20, 18)); o.f1 = $('polygon', { fill: '#ff6a1e' }, q); o.f2 = $('polygon', { fill: '#ffc24a' }, q); o.f3 = $('polygon', { fill: '#fff0b0' }, q); o.em = Array.from({ length: 9 }, (_, i) => ({ e: $('circle', { r: 2.5 + (i % 3), fill: '#ffb04a' }, q), ph: hash(i * 3.3 + k), dx: hash(i * 5.1 + k) - 0.5 })); return o; }); },
+    update(it, t) { const f = it.f, lt = t - f.t0, sc = f.scale || 1, ramp = lerp(f.smokeFrom === undefined ? 0 : f.smokeFrom, f.smokeTo === undefined ? 1 : f.smokeTo, EASE.inOut(clamp(lt / f.dur))), up = clamp(lt / 0.5);
+      it.p.forEach((o) => { const x = o.x, y = f.y - 60 * sc, fl = 1 + 0.2 * Math.sin(t * 17 + o.k * 2) + 0.12 * Math.sin(t * 29 + o.k), fw = 62 * sc, fh = 190 * sc * fl * up; const fp = (w, h, sw) => P([[x - w, y + 40 * sc], [x - w * 0.7, y - h * 0.45], [x - w * 0.2 + sw, y - h * 0.8], [x + sw * 1.5, y - h], [x + w * 0.3 + sw, y - h * 0.7], [x + w * 0.8, y - h * 0.4], [x + w, y + 40 * sc]]);
+        o.f1.setAttribute('points', fp(fw, fh, 10 * Math.sin(t * 9 + o.k))); o.f2.setAttribute('points', fp(fw * 0.66, fh * 0.72, 7 * Math.sin(t * 11 + o.k))); o.f3.setAttribute('points', fp(fw * 0.32, fh * 0.42, 4 * Math.sin(t * 13 + o.k)));
+        o.glow.setAttribute('cx', x); o.glow.setAttribute('cy', f.y - 100 * sc); o.glow.setAttribute('rx', f2(300 * sc)); o.glow.setAttribute('ry', f2(260 * sc)); o.glow.setAttribute('opacity', f2(up * (0.85 + 0.15 * Math.sin(t * 15 + o.k))));
+        o.em.forEach((m, i) => { const q = (t * 0.5 + m.ph) % 1; m.e.setAttribute('cx', f2(x + m.dx * 120 * sc + 22 * Math.sin(q * 9 + i))); m.e.setAttribute('cy', f2(y - 60 * sc - q * 420 * sc)); m.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * up)); }); });
+      const xs = f.xs || [540], mid = xs.reduce((a, b) => a + b, 0) / xs.length;
+      it.sm.forEach((e, i) => { const q = (t * 0.14 + hash(i * 2.3)) % 1, k = i % xs.length, sx = xs[k] + (hash(i * 4.1) - 0.5) * 120 + q * (f.wind === undefined ? 160 : f.wind) + 30 * Math.sin(t * 0.6 + i), sy = f.y - 160 * sc - q * (f.smokeH || 1100) * sc; e.setAttribute('cx', f2(sx)); e.setAttribute('cy', f2(sy)); e.setAttribute('rx', f2((120 + q * 320) * sc)); e.setAttribute('ry', f2((90 + q * 220) * sc)); e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * (0.25 + 0.75 * ramp) * up)); });
+      if (it.sun) { const s = f.sun, S = it.sun; S.glow.setAttribute('cx', s.x); S.glow.setAttribute('cy', s.y); S.glow.setAttribute('r', f2(s.r * 3.2)); S.d.setAttribute('cx', s.x); S.d.setAttribute('cy', s.y); S.d.setAttribute('r', s.r); S.d2.setAttribute('cx', s.x - s.r * 0.15); S.d2.setAttribute('cy', s.y - s.r * 0.1); S.d2.setAttribute('r', f2(s.r * 0.78)); const k = 1 - ramp * 0.95; S.g.setAttribute('opacity', f2(k)); } },
+  };
+  // tear {t0,dur,x,y (eye), gy (sand y), fall=0.55, size=1, spots:[{dt,x?,gold?}], actor?, refl:true}  a tear falls, lands, leaves a dark round stain on the sand (+ optional 2nd stain glowing gold then fading); reflection highlight in the pupil of `actor`
+  FX.tear = {
+    build(it) { const f = it.f, g = it.grp; if (f.dur === undefined) f.dur = 4; it.sp = (f.spots || [{ dt: 0 }]).map((s) => ({ s, st: $('ellipse', { fill: rgb(46, 32, 24) }, g), st2: $('ellipse', { fill: rgb(90, 64, 44), opacity: 0 }, g), gl: $('ellipse', { fill: radial('#ffd86a', [[0, 0.95], [0.5, 0.35], [1, 0]]) }, g), rg: $('ellipse', { fill: 'none', stroke: '#e8f4ff', 'stroke-width': 3 }, g) })); it.drop = $('polygon', { fill: '#cfe8ff' }, g); it.dropH = $('ellipse', { fill: '#ffffff', opacity: 0.9 }, g); it.refl = $('g', {}, g); $('ellipse', { rx: 13, ry: 17, fill: '#dff0ff', opacity: 0.85 }, it.refl); $('ellipse', { cx: -3, cy: -5, rx: 4, ry: 6, fill: '#fff' }, it.refl); },
+    update(it, t) { const f = it.f, lt = t - f.t0, sz = f.size || 1, fall = f.fall || 0.55, q = clamp(lt / fall), yy = lerp(f.y, f.gy, q * q), land = lt >= fall;
+      it.drop.setAttribute('display', !land ? 'inline' : 'none'); it.dropH.setAttribute('display', !land ? 'inline' : 'none'); if (!land) { const w = 9 * sz, h = 15 * sz * (1 + q); it.drop.setAttribute('points', P([[f.x, yy - h], [f.x + w, yy + h * 0.15], [f.x + w * 0.5, yy + h * 0.7], [f.x, yy + h * 0.85], [f.x - w * 0.5, yy + h * 0.7], [f.x - w, yy + h * 0.15]])); it.dropH.setAttribute('cx', f2(f.x - w * 0.25)); it.dropH.setAttribute('cy', f2(yy + h * 0.05)); it.dropH.setAttribute('rx', f2(2.6 * sz)); it.dropH.setAttribute('ry', f2(5 * sz)); }
+      it.sp.forEach((o, i) => { const s = o.s, lt2 = lt - fall - (s.dt || 0), x = s.x === undefined ? f.x : s.x, on = lt2 > 0, g = clamp(lt2 / 0.25), rr = (22 + 8 * EASE.outCubic(clamp(lt2 / 0.5))) * sz * (s.r || 1);
+        o.st.setAttribute('cx', x); o.st.setAttribute('cy', f.gy + 6); o.st.setAttribute('rx', f2(rr)); o.st.setAttribute('ry', f2(rr * 0.4)); o.st.setAttribute('opacity', on ? f2(EASE.outCubic(g) * 0.92) : 0); o.st2.setAttribute('cx', x - rr * 0.2); o.st2.setAttribute('cy', f.gy + 4); o.st2.setAttribute('rx', f2(rr * 0.5)); o.st2.setAttribute('ry', f2(rr * 0.17)); o.st2.setAttribute('opacity', on ? 0.45 : 0);
+        const gk = s.gold ? clamp((lt2 - 0.1) / 0.5) * clamp(1 - (lt2 - 1.4) / 1.2) : 0; o.gl.setAttribute('cx', x); o.gl.setAttribute('cy', f.gy + 4); o.gl.setAttribute('rx', f2(rr * 3.4)); o.gl.setAttribute('ry', f2(rr * 1.5)); o.gl.setAttribute('opacity', f2(Math.max(0, gk) * (0.8 + 0.2 * Math.sin(t * 6))));
+        const rq = clamp(lt2 / 0.6); o.rg.setAttribute('cx', x); o.rg.setAttribute('cy', f.gy + 6); o.rg.setAttribute('rx', f2(rr * (0.8 + 2.4 * rq))); o.rg.setAttribute('ry', f2(rr * (0.8 + 2.4 * rq) * 0.32)); o.rg.setAttribute('opacity', on && rq < 1 ? f2((1 - rq) * 0.8) : 0); });
+      const mk = f.actor ? C.markerWorld(f.actor, f.at || 'eye') : null; it.refl.setAttribute('display', f.refl && mk ? 'inline' : 'none'); if (f.refl && mk) { const k = (f.reflScale || 1) * clamp(lt / 0.3); it.refl.setAttribute('transform', `translate(${f2(mk.x + (f.rdx || 0))} ${f2(mk.y + (f.rdy || 0))}) scale(${f2(k)})`); } },
+  };
+  // fade_olympus {t0,dur,x,y (summit), r=560, color, sick='#9fe8b0', rays=12}  the light on Olympus dying: glow + rays shrink and cool to sickly green; summit goes dark
+  FX.fade_olympus = {
+    build(it) { const f = it.f, g = it.grp; if (f.dur === undefined) f.dur = 4; it.g1 = $('ellipse', { fill: radial(f.color || '#fff0b0', [[0, 0.95], [0.4, 0.4], [1, 0]]) }, g); it.g2 = $('ellipse', { fill: radial(f.sick || '#9fe8b0', [[0, 0.8], [0.5, 0.25], [1, 0]]) }, g); it.core = $('circle', { fill: '#fff' }, g); it.rays = Array.from({ length: f.rays || 12 }, (_, i) => $('polygon', { fill: i % 2 ? (f.color || '#fff0b0') : '#fff' }, g)); },
+    update(it, t) { const f = it.f, lt = t - f.t0, u = clamp(lt / f.dur), R = f.r || 560, k = 1 - EASE.inOut(u), sick = EASE.inOut(clamp((u - 0.25) / 0.6)), fl = 1 + 0.04 * Math.sin(t * 9) + 0.03 * Math.sin(t * 23);
+      it.g1.setAttribute('cx', f.x); it.g1.setAttribute('cy', f.y); it.g1.setAttribute('rx', f2(R * (0.3 + 0.7 * k) * fl)); it.g1.setAttribute('ry', f2(R * 0.8 * (0.3 + 0.7 * k) * fl)); it.g1.setAttribute('opacity', f2(k * (1 - sick * 0.7)));
+      it.g2.setAttribute('cx', f.x); it.g2.setAttribute('cy', f.y); it.g2.setAttribute('rx', f2(R * 0.9 * (0.25 + 0.75 * k))); it.g2.setAttribute('ry', f2(R * 0.7 * (0.25 + 0.75 * k))); it.g2.setAttribute('opacity', f2(sick * (0.3 + 0.7 * k) * 0.9));
+      it.core.setAttribute('cx', f.x); it.core.setAttribute('cy', f.y); it.core.setAttribute('r', f2(30 * k + 3)); it.core.setAttribute('opacity', f2(k));
+      it.rays.forEach((e, i) => { const n = it.rays.length, a = i / n * 6.283 + t * 0.12, len = R * (0.4 + 0.9 * hash(i * 3.1)) * k * fl, w = 0.07 * (1 + hash(i)); e.setAttribute('points', P([[f.x + Math.cos(a - w) * 30, f.y + Math.sin(a - w) * 30], [f.x + Math.cos(a) * len, f.y + Math.sin(a) * len], [f.x + Math.cos(a + w) * 30, f.y + Math.sin(a + w) * 30]])); e.setAttribute('opacity', f2(0.4 * k * (1 - sick * 0.6))); }); },
+  };
+  // revshadow {t0,dur,x,y (feet of Apollo, ground), dir=-1 (screen direction the shadow points = TOWARD the sun), sunX, len=1500, w=150}  the badger-cue: a long shadow that falls the wrong way, toward the sun, over the singing soldiers
+  FX.revshadow = {
+    build(it) { const f = it.f, g = it.grp; if (f.dur === undefined) f.dur = 3; it.beam = $('polygon', { fill: radial('#fff2c0', [[0, 0.5], [1, 0]]) , opacity: 0 }, g); it.sh = $('polygon', { fill: f.color || '#07040e' }, g); it.sh2 = $('polygon', { fill: '#000', opacity: 0.35 }, g); it.hd = $('ellipse', { fill: f.color || '#07040e' }, g); },
+    update(it, t) { const f = it.f, lt = t - f.t0, d = f.dir === undefined ? -1 : f.dir, g = EASE.outCubic(clamp(lt / (f.grow || 1.4))), L = (f.len || 1500) * g, w = f.w || 150, o = (f.opacity === undefined ? 0.82 : f.opacity) * clamp((f.dur - lt) / 0.5);
+      const wob = 6 * Math.sin(t * 1.3), p = [[f.x, f.y - w * 0.08], [f.x + d * L * 0.5, f.y - w * 0.2 + wob], [f.x + d * L, f.y + w * 0.1], [f.x + d * L, f.y + w * 0.55], [f.x + d * L * 0.5, f.y + w * 0.95 + wob], [f.x, f.y + w * 0.5]]; myPts(it.sh, p); myPts(it.sh2, p.map((q, i) => [q[0], lerp(q[1], f.y + w * 0.4, 0.4)])); it.sh.setAttribute('opacity', f2(o)); it.sh2.setAttribute('opacity', f2(o * 0.4));
+      it.hd.setAttribute('cx', f2(f.x + d * L)); it.hd.setAttribute('cy', f2(f.y + w * 0.28)); it.hd.setAttribute('rx', f2(w * 0.45 * g)); it.hd.setAttribute('ry', f2(w * 0.3 * g)); it.hd.setAttribute('opacity', f2(o * 0.9));
+      if (f.sunX !== undefined) { const sx = f.sunX, sy = f.sunY === undefined ? f.y - 600 : f.sunY; myPts(it.beam, [[sx, sy - 40], [f.x, f.y - 360], [f.x, f.y - 300], [sx, sy + 40]]); it.beam.setAttribute('opacity', f2(0.28 * g * clamp((f.dur - lt) / 0.5))); } },
   };
 
   // ---------------------------------------------------------------- domains (scene 'domain-<key>')
@@ -293,20 +372,31 @@
 
   // ---------------------------------------------------------------- actor aura + rim light
   // actor { aura:{colors:[outer..inner], r=230, h=190 (center height above feet), motes:true}, rim:'#ffe39a', rimPx=7 }  cue param aura:[a,b] scales it.
+  function mkAuraSet(d, cols, motes) {
+    const g = $('g', {}, d.wrap); d.wrap.insertBefore(g, d.rig.root);
+    return { g, L: cols.map((c) => $('ellipse', { fill: radial(c, [[0, 0.65], [0.55, 0.28], [1, 0]]) }, g)), flame: cols.slice(0, 2).map((c, i) => $('polygon', { fill: c, opacity: 0.22 - i * 0.06 }, g)),
+      M: motes === false ? [] : Array.from({ length: 14 }, (_, i) => ({ e: $('circle', { r: 3 + (i % 3) * 2, fill: cols[i % cols.length] }, g), x: hash(i * 3.3 + 1) - 0.5, ph: hash(i * 7.9) })) };
+  }
   function setupActor(d) {
     if (d.rim) d.rig.root.style.filter = `drop-shadow(0 0 ${d.rimPx || 7}px ${d.rim}) drop-shadow(0 0 2px ${d.rim})`;
-    if (!d.aura) return; const a = d.aura, cols = a.colors || ['#7ad8ff', '#ffe39a', '#ffffff'];
-    d.auraG = $('g', {}, d.wrap); d.wrap.insertBefore(d.auraG, d.rig.root);
-    d.auraL = cols.map((c) => $('ellipse', { fill: radial(c, [[0, 0.65], [0.55, 0.28], [1, 0]]) }, d.auraG));
-    d.auraFlame = cols.slice(0, 2).map((c, i) => $('polygon', { fill: c, opacity: 0.22 - i * 0.06 }, d.auraG));
-    d.auraM = a.motes === false ? [] : Array.from({ length: 14 }, (_, i) => ({ e: $('circle', { r: 3 + (i % 3) * 2, fill: cols[i % cols.length] }, d.auraG), x: hash(i * 3.3 + 1) - 0.5, ph: hash(i * 7.9) }));
+    if (!d.aura) return; const a = d.aura;
+    d.auraSets = [mkAuraSet(d, a.colors || ['#7ad8ff', '#ffe39a', '#ffffff'], a.motes)];
+    if (a.colors2) d.auraSets.push(mkAuraSet(d, a.colors2, a.motes));   // second palette (e.g. apollo day gold -> plague white/green), crossfaded by the cue track `plague` 0..1
+    d.auraG = d.auraSets[0].g;
+  }
+  function drawAura(S, d, ta, k, X, cy, R, op) {
+    S.g.setAttribute('opacity', f2(Math.min(1, k) * op));
+    S.L.forEach((e, i) => { const p = 1 + 0.06 * Math.sin(ta * (3 + i) + i), rr = R * (1.35 - i * 0.28) * p * (0.7 + 0.3 * Math.min(k, 1.6)); e.setAttribute('cx', f2(X)); e.setAttribute('cy', f2(cy)); e.setAttribute('rx', f2(rr)); e.setAttribute('ry', f2(rr * 1.3)); });
+    S.flame.forEach((e, i) => { const pts = []; const n = 18, rr = R * (1.05 - i * 0.2) * (0.8 + 0.2 * Math.min(k, 1.6)); for (let j = 0; j <= n; j++) { const th = Math.PI * j / n, fl = 1 + 0.25 * Math.sin(ta * 9 + j * 1.7 + i) + 0.15 * hash(FR(ta) * 3 + j); pts.push([X - Math.cos(th) * rr * 0.85, cy + R * 0.9 - Math.sin(th) * rr * 1.5 * fl]); } e.setAttribute('points', P(pts)); });
+    S.M.forEach((m) => { const q = (ta * 0.7 + m.ph) % 1; m.e.setAttribute('cx', f2(X + m.x * R * 1.6 + 10 * Math.sin(q * 10))); m.e.setAttribute('cy', f2(cy + R * 0.9 - q * R * 2.6)); m.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * Math.min(1, k))); });
   }
   function updateActor(d, ta) {
-    if (!d.auraG || !d.pos) return; const a = d.aura, k = clamp(C.track(d.cues, 'aura', ta, a.on === undefined ? 1 : a.on), 0, 2), R = (a.r || 230) * d.pos.sc, cy = d.pos.y - (a.h || 190) * d.pos.sc, X = d.pos.x;
-    d.auraG.setAttribute('opacity', f2(Math.min(1, k)));
-    d.auraL.forEach((e, i) => { const p = 1 + 0.06 * Math.sin(ta * (3 + i) + i), rr = R * (1.35 - i * 0.28) * p * (0.7 + 0.3 * Math.min(k, 1.6)); e.setAttribute('cx', f2(X)); e.setAttribute('cy', f2(cy)); e.setAttribute('rx', f2(rr)); e.setAttribute('ry', f2(rr * 1.3)); });
-    d.auraFlame.forEach((e, i) => { const pts = []; const n = 18, rr = R * (1.05 - i * 0.2) * (0.8 + 0.2 * Math.min(k, 1.6)); for (let j = 0; j <= n; j++) { const th = Math.PI * j / n, fl = 1 + 0.25 * Math.sin(ta * 9 + j * 1.7 + i) + 0.15 * hash(FR(ta) * 3 + j); pts.push([X - Math.cos(th) * rr * 0.85, cy + R * 0.9 - Math.sin(th) * rr * 1.5 * fl]); } e.setAttribute('points', P(pts)); });
-    d.auraM.forEach((m) => { const q = (ta * 0.7 + m.ph) % 1; m.e.setAttribute('cx', f2(X + m.x * R * 1.6 + 10 * Math.sin(q * 10))); m.e.setAttribute('cy', f2(cy + R * 0.9 - q * R * 2.6)); m.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * Math.min(1, k))); });
+    // rig-level timeline tracks (plague tint, glowing pupils) for rigs that expose rig.trk  (cue params: plague, eyeGlow, pupil: number or [from,to])
+    const pl = d.rig && d.rig.trk ? C.track(d.cues, 'plague', ta, d.plague || 0) : C.track(d.cues, 'plague', ta, d.plague || 0);
+    if (d.rig && d.rig.trk) d.rig.trk({ plague: pl, eyeGlow: C.track(d.cues, 'eyeGlow', ta, d.eyeGlow || 0), pupil: C.track(d.cues, 'pupil', ta, 1) }, ta);
+    if (d.rim && d.rim2) { const m = Math.round(clamp(pl) * 50) / 50; if (d.__rm !== m) { d.__rm = m; const c = G.mixc(d.rim, d.rim2, m); d.rig.root.style.filter = `drop-shadow(0 0 ${d.rimPx || 7}px ${c}) drop-shadow(0 0 2px ${c})`; } }
+    if (!d.auraSets || !d.pos) return; const a = d.aura, k = clamp(C.track(d.cues, 'aura', ta, a.on === undefined ? 1 : a.on), 0, 2), R = (a.r || 230) * d.pos.sc, cy = d.pos.y - (a.h || 190) * d.pos.sc, X = d.pos.x;
+    if (d.auraSets.length > 1) { const w = clamp(pl); drawAura(d.auraSets[0], d, ta, k, X, cy, R, 1 - w); drawAura(d.auraSets[1], d, ta, k, X, cy, R, w); } else drawAura(d.auraSets[0], d, ta, k, X, cy, R, 1);
   }
 
   // ---------------------------------------------------------------- screen overlays: embers + cinema letterbox

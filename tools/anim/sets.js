@@ -298,7 +298,126 @@
       return o;
     };
   }
-  const BUILD = { 'station-rain': buildStation, underpass: buildUnderpass, izakaya: buildIzakaya, 'apartment-kitchen': buildKitchen, 'edo-night': buildEdo, clinic: buildClinic, 'classroom-1979': buildClassroom, 'gifu-street': buildExterior('gifu-street'), schoolyard: buildExterior('schoolyard'), 'school-gate': buildExterior('school-gate') };
+  // ----------------------------------------------------------------------------------------------- ep apollo-plague sets
+  // 'chryse-shore'  (sea, dusk -> dawn: track `dawn` 0..1; sun low right at dusk, low LEFT at dawn; black ships on the horizon, foam, gulls, big empty sky)
+  // 'camp-red'      (Achaean camp at night: beached black hulls, hide tents, 3 camp fires; tracks `flick`, `plague` 0..1 = sickly green wash)
+  // 'temple-chryse' (Apollo Smintheus' temple: fluted columns, niche, torches; tracks `flick`, `dim`)
+  // 'apollo-hill'   (dark hill, crest at the right where the god sits; moon, ridge layers, camp lights below; track `sick` 0..1 = sky/haze turns toxic green)
+  const lerpC = (a, b, k) => mixc(a, b, clamp(k));
+  function buildShore(cfg) {
+    const L = mkLayers('chryse-shore'), o = { key: 'chryse-shore' }, r = mulberry(77), HZ = 880, H0 = -1600, HH = 2560, stp = (y) => (y - H0) / HH;
+    R(L.bg, X0, H0, X1 - X0, HH, lin([[0, '#0b0818'], [stp(300), '#241434'], [stp(640), '#6a3048'], [stp(810), '#d8744e'], [stp(HZ), '#f4b070'], [1, '#f4b070']]));
+    o.skyD = R(L.bg, X0, H0, X1 - X0, HH, lin([[0, '#1e2c52'], [stp(300), '#4a5a88'], [stp(640), '#b08a98'], [stp(810), '#f2c492'], [stp(HZ), '#ffe6b4'], [1, '#ffe6b4']]), { opacity: 0 });
+    o.stars = Array.from({ length: 46 }, (_, i) => E(L.bg, X0 + r() * (X1 - X0), -400 + r() * 900, 1.6 + 1.6 * r(), 1.6 + 1.6 * r(), '#fff6e0'));
+    o.sunG = $('g', {}, L.bg); o.sunGl = E(o.sunG, 0, 0, 520, 360, rad('#ff9a50', [[0, 0.8], [0.4, 0.3], [1, 0]])); o.sunD = E(o.sunG, 0, 0, 74, 74, '#ff9a50'); o.sunD2 = E(o.sunG, -10, -8, 50, 50, '#ffd090', { opacity: 0.6 });
+    o.cl = [[120, 560, 520, 18], [760, 480, 640, 22], [1180, 640, 420, 14], [-260, 700, 600, 16], [520, 740, 380, 12], [1500, 560, 520, 18]].map(([x, y, w, h]) => ({ e: E(L.bg, x, y, w, h, '#6a3a52', { opacity: 0.8 }), e2: E(L.bg, x + w * 0.1, y + h * 0.9, w * 0.8, h * 0.5, '#2a1a30', { opacity: 0.5 }) }));
+    // far: headland (left), sea, black ships on the horizon, sun path, gulls
+    PG(L.far, [[-700, HZ + 6], [-640, 790], [-540, 720], [-420, 690], [-300, 730], [-200, 790], [-60, 840], [60, HZ + 6]], '#0e0a18'); PG(L.far, [[-700, HZ + 6], [-640, 790], [-540, 720], [-500, 740], [-560, 820], [-640, HZ + 6]], '#2a2038', { opacity: 0.7 });
+    o.sea = R(L.far, X0, HZ, X1 - X0, 150, lin([[0, '#c88a6a'], [0.12, '#4a3a58'], [0.6, '#1a1a34'], [1, '#0a0a1a']]));
+    o.seaD = R(L.far, X0, HZ, X1 - X0, 150, lin([[0, '#ffe0a8'], [0.12, '#8a8aa8'], [0.6, '#3c4a68'], [1, '#26324e']]), { opacity: 0 });
+    o.path = PG(L.far, [[-90, HZ], [90, HZ], [260, HZ + 150], [-260, HZ + 150]], lin([[0, '#ffc080', 0.9], [1, '#ffc080', 0]])); o.path2 = $('g', {}, L.far);
+    for (const [x, s] of [[300, 1], [470, 0.7], [640, 0.9], [830, 0.55]]) { const g = $('g', { transform: `translate(${x} ${HZ + 2}) scale(${s})` }, L.far); PG(g, [[-70, -14], [60, -14], [96, -34], [70, 6], [-60, 6], [-86, -10]], '#0a0812'); R(g, -4, -86, 4, 74, '#0a0812'); PG(g, [[-60, -80], [50, -80], [44, -62], [-54, -62]], '#150f1e'); PG(g, [[-74, -22], [-86, -50], [-66, -32]], '#0a0812'); }
+    o.birds = Array.from({ length: 7 }, (_, i) => ({ g: $('polyline', { fill: 'none', stroke: '#140c1c', 'stroke-width': 3, 'stroke-linecap': 'round' }, L.far), y: 430 + 120 * r(), sp: 14 + 10 * r(), ph: r() * 6.28, x0: X0 + r() * 4500, s: 0.8 + r() }));
+    // gr: beach (dusk dark, dawn warm), wet sand, foam waves, driftwood, pebbles
+    R(L.gr, X0, 1000, X1 - X0, 1000, lin([[0, '#4c3a46'], [0.2, '#32242e'], [1, '#120c14']])); o.sandD = R(L.gr, X0, 1000, X1 - X0, 1000, lin([[0, '#d6b690'], [0.2, '#a88a6c'], [1, '#4a3a30']]), { opacity: 0 });
+    o.wet = R(L.gr, X0, 986, X1 - X0, 70, lin([[0, '#8a6a7a', 0.0], [0.25, '#8a6a7a', 0.6], [1, '#2a1c26', 0.0]]));
+    o.foam = [0, 1, 2].map((i) => PG(L.gr, [[0, 0], [1, 0], [1, 1]], '#f4eaf0', { opacity: 0.5 - i * 0.12 }));
+    for (let i = 0; i < 90; i++) E(L.gr, X0 + r() * (X1 - X0), 1060 + r() * 700, 3 + 7 * r(), 2 + 3 * r(), r() > 0.5 ? '#2a1e26' : '#6a5460', { opacity: 0.5 });
+    PG(L.gr, [[-380, 1120], [-120, 1104], [-60, 1112], [-380, 1134]], '#1a1018'); PG(L.gr, [[-300, 1110], [-250, 1070], [-244, 1076], [-290, 1112]], '#1a1018');
+    o.mist = Array.from({ length: 6 }, (_, i) => ({ e: E(L.near, 0, HZ + 120 + i * 90, 700 + 200 * r(), 46, rad('#c8b8d8', [[0, 0.3], [1, 0]])), sp: 6 + 5 * r(), x0: r() * 3000 }));
+    PG(L.near, [[X0, 1900], [X0, 1600], [-1100, 1560], [-800, 1700], [-500, 1900]], '#0a0610'); PG(L.near, [[X1, 1900], [X1, 1620], [1900, 1580], [1500, 1760], [1200, 1900]], '#0a0610');
+    o.upd = (t, tr) => {
+      const k = clamp(tr('dawn', 0)), lc = (a, b) => lerpC(a, b, k); o.skyD.setAttribute('opacity', f2(k)); o.seaD.setAttribute('opacity', f2(k)); o.sandD.setAttribute('opacity', f2(k));
+      o.stars.forEach((e, i) => e.setAttribute('opacity', f2((1 - k) * (0.35 + 0.35 * Math.sin(t * 1.5 + i)) * (e.cy.baseVal.value < 400 ? 1 : 0.4))));
+      const sx = lerp(900, 150, k), sy = HZ - 6 - 30 * k, sr = lerp(1, 0.9, k); o.sunG.setAttribute('transform', `translate(${f2(sx)} ${f2(sy)})`); o.sunD.setAttribute('fill', lc('#ff8a46', '#ffe8a0')); o.sunD2.setAttribute('fill', lc('#ffc47a', '#fffbe0')); o.sunGl.setAttribute('opacity', f2(0.9 + 0.1 * Math.sin(t * 0.8)));
+      o.path.setAttribute('points', [[sx - 70, HZ], [sx + 70, HZ], [sx + 240 + 200 * Math.sin(t * 0.6), HZ + 150], [sx - 240, HZ + 150]].map((q) => f2(q[0]) + ',' + f2(q[1])).join(' ')); o.path.setAttribute('opacity', f2(0.75 + 0.25 * Math.sin(t * 1.9)));
+      o.cl.forEach((c, i) => { c.e.setAttribute('fill', lc('#6a3a52', '#f0b4a4')); c.e2.setAttribute('fill', lc('#2a1a30', '#a07088')); const dx = 8 * Math.sin(t * 0.07 + i); c.e.setAttribute('transform', `translate(${f2(dx)} 0)`); c.e2.setAttribute('transform', `translate(${f2(dx)} 0)`); });
+      o.birds.forEach((b) => { const x = X0 + ((b.x0 + t * b.sp * 4) % 4500), y = b.y + 14 * Math.sin(t * 0.8 + b.ph), w = 16 * b.s, fl = Math.sin(t * 6 + b.ph) * 9 * b.s; b.g.setAttribute('points', `${f2(x - w)},${f2(y - fl)} ${f2(x)},${f2(y)} ${f2(x + w)},${f2(y - fl)}`); b.g.setAttribute('opacity', f2(0.85 - 0.3 * k)); });
+      o.foam.forEach((e, i) => { const pts = [], base = 1000 + i * 22 + 9 * Math.sin(t * 0.5 + i * 2), sw = 14 * Math.sin(t * 0.7 + i); for (let x = X0; x <= X1; x += 80) pts.push([x, base + 7 * Math.sin(x * 0.012 + t * 0.9 + i * 2) + sw + 4 * Math.sin(x * 0.04 + t * 1.6)]); const back = pts.slice().reverse().map((q) => [q[0], q[1] - 8 - 6 * i]); e.setAttribute('points', pts.concat(back).map((q) => f2(q[0]) + ',' + f2(q[1])).join(' ')); });
+      o.wet.setAttribute('opacity', f2(0.9)); o.mist.forEach((m) => { m.e.setAttribute('cx', f2(X0 + ((m.x0 + t * m.sp) % 4500))); m.e.setAttribute('opacity', f2(0.9)); });
+    };
+    return o;
+  }
+  function buildCamp(cfg) {
+    const L = mkLayers('camp-red'), o = { key: 'camp-red' }, r = mulberry(91), HZ = 880, H0 = -1600, HH = 2560, stp = (y) => (y - H0) / HH;
+    R(L.bg, X0, H0, X1 - X0, HH, lin([[0, '#06040a'], [stp(400), '#160a14'], [stp(740), '#3c1214'], [stp(HZ), '#7a2a1a'], [1, '#7a2a1a']]));
+    o.stars = Array.from({ length: 30 }, (_, i) => E(L.bg, X0 + r() * (X1 - X0), -300 + r() * 700, 1.4 + 1.4 * r(), 1.4 + 1.4 * r(), '#e8d8d0'));
+    o.smk = Array.from({ length: 7 }, (_, i) => E(L.bg, X0 + r() * (X1 - X0), 300 + r() * 420, 380 + 260 * r(), 70 + 50 * r(), '#120a10', { opacity: 0.6 }));
+    // far: hill (apollo's) at the right, beached hulls, sea glint
+    PG(L.far, [[560, HZ + 40], [700, 700], [820, 600], [940, 566], [1080, 590], [1260, 640], [1500, 720], [1700, HZ + 40]], '#0a0610'); PG(L.far, [[700, 700], [820, 600], [940, 566], [900, 640], [800, 700], [760, 780]], '#201428', { opacity: 0.6 });
+    o.hillGl = E(L.far, 960, 560, 260, 150, rad('#bff0d8', [[0, 0.5], [0.5, 0.15], [1, 0]]));
+    R(L.far, X0, HZ - 10, 1500, 140, lin([[0, '#2a1020'], [1, '#0a0610']]));
+    for (const [x, s] of [[-420, 2.2], [-60, 2.6], [340, 2.0]]) { const g = $('g', { transform: `translate(${x} ${HZ + 70}) scale(${s})` }, L.far); PG(g, [[-130, -30], [120, -30], [190, -78], [130, 14], [-120, 14], [-170, -20]], '#0c0710'); PG(g, [[-130, -30], [120, -30], [190, -78], [186, -70], [118, -24], [-130, -24]], '#8a2c1c', { opacity: 0.55 }); R(g, -6, -190, 7, 170, '#0c0710'); PG(g, [[-130, -190], [110, -190], [104, -170], [-124, -170]], '#150c14'); PG(g, [[-140, -34], [-170, -100], [-128, -60]], '#0c0710'); for (let i = 0; i < 9; i++) E(g, -100 + i * 24, -30, 11, 11, i % 2 ? '#6a2018' : '#8a6a34'); }
+    // gr: ground, tents, fires
+    R(L.gr, X0, 990, X1 - X0, 1000, lin([[0, '#3a1a1a'], [0.15, '#241014'], [1, '#0c060a']]));
+    o.tents = [[520, 1.0], [900, 1.25], [1320, 0.95], [-120, 1.1]].map(([x, s], i) => { const g = $('g', { transform: `translate(${x} 1010) scale(${s})` }, L.gr); PG(g, [[-190, 0], [-20, -250], [20, -250], [190, 0]], '#201014'); PG(g, [[-190, 0], [-20, -250], [-6, -250], [-60, 0]], '#341820', { opacity: 0.8 }); PG(g, [[20, -250], [190, 0], [120, 0], [10, -200]], '#0c0608', { opacity: 0.7 }); PG(g, [[-60, 0], [-6, -250], [20, -250], [60, 0]], '#0a0508', { opacity: 0.9 }); R(g, -4, -290, 8, 60, '#3a2418'); PG(g, [[-190, 0], [-250, 10], [-190, 4]], '#201014'); for (const sx of [-230, 230]) { R(g, sx - 3, -40, 6, 50, '#3a2418'); $('line', { x1: sx, y1: -34, x2: sx > 0 ? 150 : -150, y2: -150, stroke: '#2a1a14', 'stroke-width': 3 }, g); } return g; });
+    o.fires = [[300, 1.0], [760, 1.3], [1150, 1.0]].map(([x, s], i) => { const gl = E(L.gr, x, 1040, 380 * s, 240 * s, rad('#ff6a28', [[0, 0.8], [0.4, 0.3], [1, 0]])), g = $('g', { transform: `translate(${x} 1060) scale(${s})` }, L.gr); for (let k = 0; k < 5; k++) { const a = -0.6 + k * 0.3; PG(g, [[Math.sin(a) * 50 - 8, 6], [Math.sin(a) * 50 + 8, 6], [Math.sin(a) * 10 + 6, -22], [Math.sin(a) * 10 - 6, -22]], '#1a0c08'); } const f1 = $('polygon', { fill: '#ff6a1e' }, g), f2e = $('polygon', { fill: '#ffc24a' }, g), f3 = $('polygon', { fill: '#fff0b0' }, g); return { gl, f1, f2e, f3, s, x, ph: i * 2.1 }; });
+    for (let i = 0; i < 14; i++) E(L.gr, X0 + r() * (X1 - X0), 1080 + r() * 700, 3 + 8 * r(), 2 + 3 * r(), '#1a0c10', { opacity: 0.6 });
+    o.glow = E(L.gr, 540, 1060, 1500, 260, rad('#ff5a20', [[0, 0.25], [1, 0]]));
+    o.em = Array.from({ length: 30 }, (_, i) => ({ e: $('circle', { r: 2 + (i % 3), fill: '#ffb04a' }, L.near), x: X0 + r() * (X1 - X0), ph: r(), sp: 0.1 + 0.15 * r() }));
+    for (const x of [-300, 640, 1380]) { R(L.near, x, 960, 8, 150, '#150a0c'); PG(L.near, [[x - 4, 960], [x + 4, 960], [x, 920]], '#8a7a70'); }
+    o.wash = R(L.near, X0, H0, X1 - X0, 4400, '#7af0b0', { opacity: 0, 'pointer-events': 'none' });
+    o.fog = [0, 1, 2, 3].map((i) => ({ e: E(L.near, 0, 1010 + i * 80, 800, 60, rad('#7af0b0', [[0, 0.45], [1, 0]])), sp: 14 + 6 * i, x0: i * 900 }));
+    o.upd = (t, tr) => {
+      const fl = tr('flick', 1), pl = clamp(tr('plague', 0)); o.wash.setAttribute('opacity', f2(pl * 0.16)); o.hillGl.setAttribute('opacity', f2(0.25 + 0.75 * pl)); o.stars.forEach((e, i) => e.setAttribute('opacity', f2(0.3 + 0.3 * Math.sin(t * 1.4 + i))));
+      o.fires.forEach((F) => { const q = 1 + 0.2 * Math.sin(t * 13 + F.ph) + 0.12 * Math.sin(t * 23 + F.ph), w = 40 * fl, h = 120 * q * fl, fp = (w, h, sw) => [[-w, 8], [-w * 0.7, -h * 0.4], [-w * 0.2 + sw, -h * 0.8], [sw * 1.4, -h], [w * 0.3 + sw, -h * 0.65], [w * 0.8, -h * 0.35], [w, 8]].map((p) => f2(p[0]) + ',' + f2(p[1])).join(' '); F.f1.setAttribute('points', fp(w, h, 7 * Math.sin(t * 8 + F.ph))); F.f2e.setAttribute('points', fp(w * 0.65, h * 0.72, 5 * Math.sin(t * 10 + F.ph))); F.f3.setAttribute('points', fp(w * 0.3, h * 0.4, 3 * Math.sin(t * 12 + F.ph))); F.gl.setAttribute('opacity', f2(fl * (0.8 + 0.2 * Math.sin(t * 17 + F.ph) * Math.sin(t * 9)))); });
+      o.glow.setAttribute('opacity', f2(fl * (0.85 + 0.15 * Math.sin(t * 11)))); o.em.forEach((m) => { const q = (t * m.sp + m.ph) % 1; m.e.setAttribute('cx', f2(m.x + 30 * Math.sin(t + m.ph * 9))); m.e.setAttribute('cy', f2(1060 - q * 900)); m.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * 0.8 * fl)); });
+      o.fog.forEach((m) => { m.e.setAttribute('cx', f2(X0 + ((m.x0 + t * m.sp) % 4500))); m.e.setAttribute('opacity', f2(0.25 + 0.75 * pl)); });
+    };
+    return o;
+  }
+  function buildTemple(cfg) {
+    const L = mkLayers('temple-chryse'), o = { key: 'temple-chryse' }, r = mulberry(53);
+    R(L.bg, X0, -1600, X1 - X0, 3600, lin([[0, '#07060c'], [0.5, '#14101a'], [1, '#1c1620']]));
+    R(L.far, X0, 160, X1 - X0, 880, lin([[0, '#1e1a26'], [1, '#2a2230']]));
+    for (let y = 200; y < 1000; y += 70) { R(L.far, X0, y, X1 - X0, 3, '#0a080e', { opacity: 0.7 }); for (let x = X0 + ((y / 70) % 2) * 120; x < X1; x += 240) R(L.far, x, y, 3, 70, '#0a080e', { opacity: 0.6 }); }
+    R(L.far, X0, 150, X1 - X0, 56, '#2e2634'); for (let x = X0; x < X1; x += 130) { R(L.far, x + 14, 160, 62, 40, '#16121c'); for (const k of [0, 1, 2]) R(L.far, x + 20 + k * 20, 160, 8, 40, '#2e2634'); R(L.far, x + 82, 160, 34, 40, '#201a26'); }
+    R(L.far, X0, 206, X1 - X0, 10, '#0a080e', { opacity: 0.7 });
+    // niche (alcove) behind the statue
+    PG(L.far, [[300, 1000], [300, 520], [330, 400], [440, 330], [540, 310], [640, 330], [750, 400], [780, 520], [780, 1000]], '#0a0810'); o.nicheG = E(L.far, 540, 700, 330, 470, rad('#ffb060', [[0, 0.4], [0.6, 0.14], [1, 0]])); PG(L.far, [[300, 1000], [300, 520], [330, 400], [440, 330], [540, 310], [640, 330], [750, 400], [780, 520], [780, 1000], [800, 1000], [800, 510], [766, 384], [650, 306], [540, 286], [430, 306], [314, 384], [280, 510], [280, 1000]], '#3a3040');
+    const col = (g, x, w, h, c0, sh) => { R(g, x - w / 2, 1000 - h, w, h, c0); for (let k = -3; k <= 3; k++) R(g, x + k * w / 7 - 3, 1000 - h + 16, 6, h - 30, '#000', { opacity: 0.22 }); R(g, x - w / 2, 1000 - h, w * 0.18, h, '#fff', { opacity: 0.05 }); R(g, x + w * 0.2, 1000 - h, w * 0.3, h, '#000', { opacity: sh }); R(g, x - w / 2 - 16, 1000 - h - 30, w + 32, 34, c0); R(g, x - w / 2 - 28, 1000 - h - 52, w + 56, 24, c0); R(g, x - w / 2 - 10, 984, w + 20, 22, c0); };
+    for (const x of [60, 1020]) col(L.far, x, 130, 800, '#463c4e', 0.4);
+    // torches on brackets
+    o.torch = [170, 910].map((x, i) => { const g = $('g', {}, L.far); R(g, x - 4, 560, 8, 150, '#1a1218'); PG(g, [[x - 28, 548], [x + 28, 548], [x + 16, 596], [x - 16, 596]], '#4a3420'); const gl = E(g, x, 480, 330, 300, rad('#ff9a40', [[0, 0.7], [0.4, 0.25], [1, 0]])), a = $('polygon', { fill: '#ff6a1e' }, g), b = $('polygon', { fill: '#ffc24a' }, g), c = $('polygon', { fill: '#fff0b0' }, g); return { gl, a, b, c, x, i }; });
+    // gr: floor with tiles + steps to the niche + warm reflection
+    R(L.gr, X0, 1000, X1 - X0, 900, lin([[0, '#2a2230'], [0.3, '#1a141e'], [1, '#0a080e']])); for (let i = 0; i < 12; i++) { const y = 1000 + i * i * 6 + i * 20; R(L.gr, X0, y, X1 - X0, 3, '#000', { opacity: 0.5 }); } for (let x = X0; x < X1; x += 190) PG(L.gr, [[x, 1000], [x + 4, 1000], [540 + (x - 540) * 2.6 + 6, 1900], [540 + (x - 540) * 2.6, 1900]], '#000', { opacity: 0.4 });
+    R(L.gr, 260, 990, 560, 26, '#4a4050'); R(L.gr, 290, 1016, 500, 22, '#3a3040'); R(L.gr, 260, 990, 560, 4, '#fff', { opacity: 0.08 });
+    o.pool = E(L.gr, 540, 1090, 520, 60, rad('#ffb060', [[0, 0.45], [1, 0]]));
+    for (const x of [-60, 1140]) { const g = $('g', {}, L.gr); PG(g, [[x - 28, 1050], [x + 28, 1050], [x + 18, 1010], [x - 18, 1010]], '#2a2028'); R(g, x - 5, 1050, 10, 40, '#1a1218'); PG(g, [[x - 34, 1090], [x + 34, 1090], [x + 5, 1090 - 4], [x - 5, 1086]], '#1a1218'); }
+    o.bw = [[430, 1130], [660, 1150]].map(([x, y]) => { E(L.gr, x, y, 46, 12, '#3a2e24'); E(L.gr, x, y - 4, 40, 8, '#6a4a2a'); return E(L.gr, x, y - 6, 26, 5, '#ff9a40', { opacity: 0.6 }); });
+    col(L.fg, -340, 170, 1500, '#16101c', 0.5); col(L.fg, 1420, 170, 1500, '#16101c', 0.5);
+    o.dust = Array.from({ length: 24 }, (_, i) => ({ e: $('circle', { r: 2 + (i % 3), fill: '#ffd8a0' }, L.near), x: -200 + r() * 1500, ph: r(), sp: 0.04 + 0.08 * r() }));
+    o.upd = (t, tr) => {
+      const fl = tr('flick', 1) * tr('dim', 1);
+      o.torch.forEach((T) => { const q = 1 + 0.22 * Math.sin(t * 14 + T.i * 2) + 0.12 * Math.sin(t * 27 + T.i), fp = (w, h, sw) => [[-w, 0], [-w * 0.7, -h * 0.4], [-w * 0.2 + sw, -h * 0.8], [sw * 1.4, -h], [w * 0.3 + sw, -h * 0.65], [w * 0.8, -h * 0.35], [w, 0]].map((p) => f2(T.x + p[0]) + ',' + f2(548 + p[1])).join(' '); T.a.setAttribute('points', fp(26, 100 * q, 6 * Math.sin(t * 8 + T.i))); T.b.setAttribute('points', fp(17, 70 * q, 4 * Math.sin(t * 10 + T.i))); T.c.setAttribute('points', fp(8, 38 * q, 2 * Math.sin(t * 12))); T.gl.setAttribute('opacity', f2(fl * (0.8 + 0.2 * Math.sin(t * 17 + T.i) * Math.sin(t * 9)))); [T.a, T.b, T.c].forEach((e) => e.setAttribute('opacity', f2(Math.min(1, fl * 1.4)))); });
+      o.nicheG.setAttribute('opacity', f2(fl * (0.8 + 0.2 * Math.sin(t * 11)))); o.pool.setAttribute('opacity', f2(fl * (0.85 + 0.15 * Math.sin(t * 13)))); o.bw.forEach((e) => e.setAttribute('opacity', f2(0.5 * fl)));
+      o.dust.forEach((m) => { const q = (t * m.sp + m.ph) % 1; m.e.setAttribute('cx', f2(m.x + 40 * Math.sin(q * 6 + m.ph * 9))); m.e.setAttribute('cy', f2(1100 - q * 700)); m.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * 0.5 * fl)); });
+    };
+    return o;
+  }
+  function buildHill(cfg) {
+    const L = mkLayers('apollo-hill'), o = { key: 'apollo-hill' }, r = mulberry(29), HZ = 880, H0 = -1600, HH = 2560, stp = (y) => (y - H0) / HH;
+    R(L.bg, X0, H0, X1 - X0, HH, lin([[0, '#04040e'], [stp(320), '#0e1030'], [stp(700), '#1c1a44'], [stp(HZ), '#3a2c58'], [1, '#3a2c58']]));
+    o.sk = R(L.bg, X0, H0, X1 - X0, HH, lin([[0, '#06100e'], [stp(320), '#12261e'], [stp(700), '#2a4a38'], [stp(HZ), '#6a8a6a'], [1, '#6a8a6a']]), { opacity: 0 });
+    o.stars = Array.from({ length: 70 }, (_, i) => E(L.bg, X0 + r() * (X1 - X0), -500 + r() * 1100, 1.2 + 1.8 * r(), 1.2 + 1.8 * r(), '#f0f4ff'));
+    o.moon = $('g', {}, L.bg); E(o.moon, 250, 380, 380, 380, rad('#a8c0ff', [[0, 0.5], [0.4, 0.16], [1, 0]])); E(o.moon, 250, 380, 92, 92, '#e6eeff'); E(o.moon, 226, 360, 22, 20, '#c0ccec', { opacity: 0.7 }); E(o.moon, 282, 404, 16, 14, '#c0ccec', { opacity: 0.6 }); E(o.moon, 270, 340, 11, 11, '#c0ccec', { opacity: 0.5 });
+    const ridge = (g, y0, amp, col, seed, op) => { const pts = [[X0, HZ + 160]]; for (let x = X0; x <= X1; x += 70) pts.push([x, y0 - amp * (0.5 + 0.5 * Math.sin(x * 0.0031 + seed) * Math.cos(x * 0.0013 + seed * 2.1)) - amp * 0.3 * Math.sin(x * 0.0097 + seed * 3)]); pts.push([X1, HZ + 160]); return PG(g, pts, col, { opacity: op }); };
+    ridge(L.far, HZ - 30, 260, '#1a1c42', 1.1, 0.9); ridge(L.far, HZ + 10, 190, '#12122e', 3.3, 1);
+    o.lights = Array.from({ length: 14 }, (_, i) => E(L.far, -100 + i * 120 + 30 * r(), HZ + 80 + 14 * r(), 5, 3.4, '#ff9a50', { opacity: 0.9 })); o.campGl = E(L.far, 380, HZ + 70, 620, 90, rad('#ff6a30', [[0, 0.4], [1, 0]]));
+    o.fogF = E(L.far, 380, HZ + 90, 900, 120, rad('#8cf0b4', [[0, 0.5], [1, 0]]));
+    ridge(L.far, HZ + 70, 110, '#0a0a1e', 5.7, 1);
+    // gr: the hill itself: crest at the right (the god's seat), slope to the left
+    PG(L.gr, [[X0, 1300], [X0, 1090], [-300, 1070], [0, 1050], [300, 1020], [520, 968], [640, 930], [780, 902], [1000, 896], [1280, 904], [1500, 930], [2000, 960], [2600, 1000], [X1, 1000], [X1, 1500]], lin([[0, '#14142c'], [1, '#07070f']]));
+    PG(L.gr, [[520, 968], [640, 930], [780, 902], [1000, 896], [1280, 904], [1500, 930], [1300, 940], [1000, 930], [780, 950], [640, 980]], '#2a2c50', { opacity: 0.55 });
+    R(L.gr, X0, 1100, X1 - X0, 900, '#07060e'); for (let i = 0; i < 40; i++) { const x = -600 + r() * 3000, y = 1030 + r() * 220, w = 30 + 70 * r(); PG(L.gr, [[x - w, y + 18], [x - w * 0.6, y - 16], [x + w * 0.3, y - 22], [x + w, y + 18]], '#0b0a18', { opacity: 0.9 }); }
+    PG(L.gr, [[1480, 906], [1470, 760], [1440, 700], [1470, 720], [1486, 640], [1496, 730], [1530, 690], [1500, 780], [1510, 906]], '#05050c');
+    o.fog = [0, 1, 2, 3, 4].map((i) => ({ e: E(L.near, 0, 1040 + i * 70, 760, 56, rad('#8cf0b4', [[0, 0.4], [1, 0]])), sp: 10 + 6 * i, x0: i * 800 }));
+    PG(L.near, [[X0, 1900], [X0, 1560], [-1000, 1520], [-640, 1700], [-300, 1900]], '#05040a'); PG(L.near, [[X1, 1900], [X1, 1600], [2100, 1540], [1800, 1720], [1500, 1900]], '#05040a');
+    o.upd = (t, tr) => { const sk = clamp(tr('sick', 0)); o.sk.setAttribute('opacity', f2(sk * 0.85)); o.stars.forEach((e, i) => e.setAttribute('opacity', f2((0.35 + 0.4 * Math.sin(t * 1.3 + i)) * (1 - sk * 0.7)))); o.fogF.setAttribute('opacity', f2(0.25 + 0.75 * sk)); o.campGl.setAttribute('opacity', f2(0.7 + 0.2 * Math.sin(t * 9))); o.lights.forEach((e, i) => e.setAttribute('opacity', f2(0.5 + 0.5 * hash(Math.floor(t * 5) * 3.1 + i)))); o.fog.forEach((m) => { m.e.setAttribute('cx', f2(X0 + ((m.x0 + t * m.sp) % 4500))); m.e.setAttribute('opacity', f2(0.3 + 0.7 * sk)); }); };
+    return o;
+  }
+
+  const BUILD = { 'station-rain': buildStation, underpass: buildUnderpass, izakaya: buildIzakaya, 'apartment-kitchen': buildKitchen, 'edo-night': buildEdo, clinic: buildClinic, 'classroom-1979': buildClassroom, 'gifu-street': buildExterior('gifu-street'), schoolyard: buildExterior('schoolyard'), 'school-gate': buildExterior('school-gate'), 'chryse-shore': buildShore, 'camp-red': buildCamp, 'temple-chryse': buildTemple, 'apollo-hill': buildHill };
   G.SETS = {
     init(ctx) { C = ctx; SET = {}; },
     build() { const cfg = C.TL.sets || {}; for (const k in BUILD) { const s = BUILD[k](cfg[k] || {}); s.ev = normEv(C.TL.lightsOut || []); SET[k] = s; } },
