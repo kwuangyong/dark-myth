@@ -149,6 +149,7 @@ SHK(T0[39], 0.6, 10);
 ACT('kgE', 'king', 560, 1140, 1.0, { flip: -1, rim: WARM });
 SH(40, 'kgE', 'clench', {}); SHOT(40, 'ecu', { scene: CAMP, actor: 'kgE', at: 'head', zoom: cuz(1.0), push: 1.12 });
 ACT('shipB', 'ship', 120, 1100, 0.95, { rim: DUSK });
+ACT('glB', 'girl_silhouette', 700, 1120, 0.5, { rim: DUSK, flip: -1 }); SH(41, 'glB', 'idle', { sil: 0.95 });
 CUE('shipB', 'wave', T0[41], T1[41], { x: [120, 560] }); tl.actors.shipB.variant = 1; SHOT(41, 'wide', { scene: SHORE, cx: 540, cy: 860, zoom: 1.0, push: 1.06, pan: [60, -10] });
 FX('dust', T0[41], { x: 300, y: 1000, dur: T1[41] - T0[41], n: 12, spread: 800, fill: 'url(#gFog)' });
 ACT('chL', 'chryses', 480, 1150, 0.95, { rim: DUSK, flip: 1 }); ACT('gl', 'girl_silhouette', 640, 1150, 0.95, { rim: DUSK, flip: -1 });
@@ -183,7 +184,7 @@ SHOT(51, 'low', { x: 560, zoom: 1.0, ground: 0.9, push: 1.05, pan: [20, 0], scen
 SHOT(52, 'wide', { cx: 540, cy: 840, zoom: 1.75, dutch: -4, dutchTo: -2, push: 1.1 });
 ['sw0', 'sw1', 'sw2', 'sw3'].forEach((n, i) => { ACT(n, 'soldier', 240 + i * 200, 1135 + (i % 2) * 12, 0.9, { variant: 1, rim: DAWN, z: i, flip: i % 2 ? 1 : 1 }); SH(53, n, 'snap-turn', { t1: 0.01, t2: 0.02, t3: 0.03 }); });
 SHOT(53, 'wide', { cx: 540, cy: 900, zoom: 1.05, dutch: 3, dutchTo: 0, push: 0.93, pan: [0, 0] }); TR('god', T0[53], T1[53], 1);
-FX('revshadow', T0[53] + 0.05, { x: 1180, y: 960, dir: -1, len: 1500, w: 340, opacity: 0.92, dur: T1[53] - T0[53], grow: 0.9, sunX: 150, sunY: 780 });
+FX('revshadow', T0[53] + 0.05, { x: 1180, y: 1060, dir: -1, len: 1700, w: 300, opacity: 0.97, dur: T1[53] - T0[53], grow: 0.7, sunX: 150, sunY: 780, color: '#000000' });
 ACT('apW', 'apollo', 830, 904, 1.0, { flip: -1, rim: COLD, rimPx: 6, rim2: '#d8fff0', aura: AURA(300, 380) });
 SH(54, 'apW', 'smile-tilt', { aura: 1, plague: 1, eyeGlow: 1, pupil: 1 }); SHOT(54, 'ecu', { scene: HILL, actor: 'apW', at: 'head', zoom: 4.2, push: 1.02, hand: 0.15 }); TR('sick', T0[54] - 0.01, T0[54], 1);
 ACT('apZ', 'apollo', 830, 904, 1.0, { flip: -1, rim: COLD, rimPx: 6, rim2: '#d8fff0', aura: AURA(300, 380) });

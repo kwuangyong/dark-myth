@@ -67,28 +67,31 @@ Dialogue: 0,0:00:57.02,0:00:58.26,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,
 Dialogue: 0,0:00:58.26,0:00:59.00,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FOR {\c&H002F26E3&}NINE{\c&H00EBF2F5&} DAYS
 Dialogue: 0,0:00:59.00,0:01:00.21,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND SOON NO ONE
 Dialogue: 0,0:01:00.21,0:01:01.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS LEFT TO WEEP
-Dialogue: 0,0:01:01.66,0:01:02.47,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT AT LAST
-Dialogue: 0,0:01:02.47,0:01:03.29,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE KING SENT
-Dialogue: 0,0:01:03.29,0:01:04.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE GIRL HOME
-Dialogue: 0,0:01:04.53,0:01:05.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND CHRYSES {\c&H002F26E3&}PRAYED{\c&H00EBF2F5&}
-Dialogue: 0,0:01:05.53,0:01:06.76,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AGAIN IN ALMOST
-Dialogue: 0,0:01:06.76,0:01:08.10,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE SAME WORDS
-Dialogue: 0,0:01:08.11,0:01:09.08,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND APOLLO
-Dialogue: 0,0:01:09.08,0:01:10.48,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}HEARD{\c&H00EBF2F5&} HIM AGAIN
-Dialogue: 0,0:01:10.48,0:01:11.26,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE SAME GOD
-Dialogue: 0,0:01:11.26,0:01:12.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ALMOST THE SAME PRAYER
-Dialogue: 0,0:01:12.56,0:01:13.58,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND THE BOW
-Dialogue: 0,0:01:13.58,0:01:14.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WENT {\c&H002F26E3&}SILENT{\c&H00EBF2F5&}
-Dialogue: 0,0:01:14.79,0:01:16.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE TEARS WERE {\c&H002F26E3&}PAID{\c&H00EBF2F5&}
-Dialogue: 0,0:01:16.79,0:01:17.59,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO ALL DAY
-Dialogue: 0,0:01:17.59,0:01:18.39,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE GREEKS SANG
-Dialogue: 0,0:01:18.39,0:01:19.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO {\c&H002F26E3&}SOOTHE{\c&H00EBF2F5&} HIM
-Dialogue: 0,0:01:19.64,0:01:20.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND HOMER SAYS
-Dialogue: 0,0:01:20.53,0:01:21.43,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE GOD'S HEART WAS
-Dialogue: 0,0:01:21.43,0:01:23.35,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}GLAD{\c&H00EBF2F5&} AS HE LISTENED
-Dialogue: 0,0:01:23.35,0:01:23.84,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT THEN
-Dialogue: 0,0:01:23.84,0:01:25.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE SINGING {\c&H002F26E3&}STOPPED{\c&H00EBF2F5&}
-Dialogue: 0,0:01:25.96,0:01:28.10,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE IS STILL LISTENING
-Dialogue: 0,0:01:28.14,0:01:28.65,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WHO WOULD
-Dialogue: 0,0:01:28.65,0:01:29.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YOU PRAY AGAINST
-Dialogue: 0,0:01:29.66,0:01:30.67,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT
+Dialogue: 0,0:01:01.66,0:01:02.60,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ONLY ONE THING
+Dialogue: 0,0:01:02.60,0:01:03.42,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COULD STOP IT:
+Dialogue: 0,0:01:03.42,0:01:04.12,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE GIRL
+Dialogue: 0,0:01:04.12,0:01:04.82,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO AT LAST
+Dialogue: 0,0:01:04.82,0:01:05.29,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE KING
+Dialogue: 0,0:01:05.29,0:01:06.43,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SENT HER HOME
+Dialogue: 0,0:01:06.43,0:01:07.42,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND CHRYSES {\c&H002F26E3&}PRAYED{\c&H00EBF2F5&}
+Dialogue: 0,0:01:07.42,0:01:08.66,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AGAIN IN ALMOST
+Dialogue: 0,0:01:08.66,0:01:10.00,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE SAME WORDS
+Dialogue: 0,0:01:10.00,0:01:10.97,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND APOLLO
+Dialogue: 0,0:01:10.97,0:01:12.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}HEARD{\c&H00EBF2F5&} HIM AGAIN
+Dialogue: 0,0:01:12.38,0:01:13.16,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE SAME GOD
+Dialogue: 0,0:01:13.16,0:01:14.45,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ALMOST THE SAME PRAYER
+Dialogue: 0,0:01:14.45,0:01:15.47,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND THE BOW
+Dialogue: 0,0:01:15.47,0:01:16.69,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WENT {\c&H002F26E3&}SILENT{\c&H00EBF2F5&}
+Dialogue: 0,0:01:16.69,0:01:18.68,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE TEARS WERE {\c&H002F26E3&}PAID{\c&H00EBF2F5&}
+Dialogue: 0,0:01:18.68,0:01:19.48,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO ALL DAY
+Dialogue: 0,0:01:19.48,0:01:20.28,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE GREEKS SANG
+Dialogue: 0,0:01:20.28,0:01:21.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO {\c&H002F26E3&}SOOTHE{\c&H00EBF2F5&} HIM
+Dialogue: 0,0:01:21.53,0:01:22.42,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND HOMER SAYS
+Dialogue: 0,0:01:22.42,0:01:23.32,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE GOD'S HEART WAS
+Dialogue: 0,0:01:23.32,0:01:25.25,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}GLAD{\c&H00EBF2F5&} AS HE LISTENED
+Dialogue: 0,0:01:25.25,0:01:25.74,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT THEN
+Dialogue: 0,0:01:25.74,0:01:27.57,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE SINGING {\c&H002F26E3&}STOPPED{\c&H00EBF2F5&}
+Dialogue: 0,0:01:27.85,0:01:29.99,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE IS STILL LISTENING
+Dialogue: 0,0:01:30.04,0:01:30.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WHO WOULD
+Dialogue: 0,0:01:30.54,0:01:31.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}YOU PRAY AGAINST
+Dialogue: 0,0:01:31.56,0:01:32.57,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT
