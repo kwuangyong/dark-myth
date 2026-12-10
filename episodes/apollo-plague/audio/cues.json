@@ -1,0 +1,23 @@
+{
+ "stinger1_hook": 0.0,
+ "plague_drone_down": 17.69,
+ "mouse_scratch": 20.85,
+ "tear": 34.32,
+ "heard_note_1": 39.62,
+ "bow_rang": 44.57,
+ "heart_accel": [
+  41.78,
+  58.11
+ ],
+ "stinger2_crash": 65.22,
+ "heard_note_2": 65.22,
+ "bow_silent": 69.69,
+ "strings_paean": [
+  72.33,
+  80.39
+ ],
+ "music_cut": 80.39,
+ "whisper": 81.19,
+ "stinger3": 81.15,
+ "final_heartbeat": 84.88
+}
