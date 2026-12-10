@@ -1097,7 +1097,7 @@
     // mouth polygon
     const wob = fear * 1.0 * Math.sin(t * 11), op = clamp(P.mouth, 0, 1.3) * 17 + fear * 3, sm = clamp(P.smile, -1.2, 1.2) - 0.7 * fear, wm = 17 + 5 * Math.max(0, sm) - 5 * fear + 3 * clamp(P.mouth, 0, 1) * (P.shoutW || 0);
     const N = 10, up = [], dn = [];
-    for (let i = 0; i <= N; i++) { const u = i / N, x = -wm + 2 * wm * u, cu = 1 - Math.pow(2 * u - 1, 2), corner = my - sm * 6 + wob * (i % 2 ? 1 : -1) * 0.6; up.push([x, corner + (-3 - (-sm * 6)) * cu * 0.0 + (my - 2 - corner) * cu]); dn.push([x, corner + (my + 3 + op + Math.max(0, sm) * 3 - corner) * 0 + (my + 3 + op - corner + Math.max(0, sm) * 3) * cu]); }
+    for (let i = 0; i <= N; i++) { const u = i / N, x = -wm + 2 * wm * u, cu = 1 - Math.pow(2 * u - 1, 2), corner = my - sm * 6 + wob * (i % 2 ? 1 : -1) * 0.6; up.push([x, corner + (-3 - (-sm * 6)) * cu * 0.0 + (my - 2 - corner) * cu]); dn.push([x, corner + (my - 2 - corner) * cu + (op + (5 + Math.max(0, sm) * 3) * ((P.thin && op < 3) ? 0.22 : 1)) * cu]); }
     const fmt = (a) => a.map((q) => f2(q[0]) + ',' + f2(q[1])).join(' ');
     f.mo.setAttribute('points', fmt(up.concat(dn.reverse()))); f.mo.setAttribute('display', 'inline');
     const th = op > 6 && sm > -0.1 ? Math.min(7, op * 0.45) : 0; const upv = up; const tp = upv.map((q, i) => [q[0] * 0.92, q[1] + 0.8]); const tb = upv.map((q) => [q[0] * 0.92, q[1] + th]);
@@ -1555,6 +1555,7 @@
     // back of head (turned away)
     rig.backH = $('g', { display: 'none' }, H);
     ell(rig.backH, 0, hy, 50, 58, AP ? C.hair : CH ? C.hair : C.hair); if (AP) { poly(rig.backH, [[-52, hy], [52, hy], [70, hy + 110], [-70, hy + 110]], C.hair); poly(rig.backH, [[-4, hy - 50], [4, hy - 50], [8, hy + 108], [-8, hy + 108]], C.hairD, { opacity: 0.5 }); }
+    if (KG) { for (let i = 0; i < 9; i++) ell(rig.backH, -44 + i * 11, hy - 34 + 10 * Math.abs(i - 4) * 0.5, 13, 12, i % 2 ? C.hairL : C.hair, { opacity: i % 2 ? 0.6 : 1 }); for (let i = 0; i < 6; i++) ell(rig.backH, -32 + i * 13, hy + 14 + (i % 2) * 14, 12, 11, i % 2 ? C.hairL : C.hair, { opacity: i % 2 ? 0.5 : 1 }); poly(rig.backH, [[-52, hy - 18], [0, hy - 12], [52, hy - 18], [52, hy - 8], [0, hy - 2], [-52, hy - 8]], C.gold); ell(rig.backH, 0, hy - 6, 5, 5, rgb(158, 30, 38)); }
     if (SO) poly(rig.backH, [[-56, hy + 12], [-58, hy - 36], [-34, hy - 70], [0, hy - 78], [34, hy - 70], [58, hy - 36], [56, hy + 12], [0, hy + 20]], C.bronze);
     // ---- string / arrow group (apollo) above the head
     if (AP) { rig.strG = $('g', {}, B); rig.str = poly(rig.strG, [[0, 0], [1, 0], [1, 1]], rgb(244, 248, 255)); rig.arw = poly(rig.strG, [[0, 0], [1, 0], [1, 1]], C.silver); rig.arwH = poly(rig.strG, [[0, 0], [1, 0], [1, 1]], rgb(250, 252, 255)); rig.arwF = poly(rig.strG, [[0, 0], [1, 0], [1, 1]], rgb(238, 238, 246));
@@ -1584,7 +1585,7 @@
     if (AP) { const TM = { [C.skin]: rgb(214, 228, 224), [C.skind]: rgb(158, 178, 176), [C.hair]: rgb(238, 246, 248), [C.hairL]: rgb(255, 255, 255), [C.hairD]: rgb(168, 188, 198), [C.gold]: rgb(196, 210, 216), [C.goldD]: rgb(124, 142, 154), [C.ivory]: rgb(214, 226, 234), [C.ivd]: rgb(160, 178, 192), [C.lea]: rgb(60, 74, 84), [C.leaD]: rgb(40, 50, 60), [C.silver]: rgb(190, 232, 226), [C.lip]: rgb(150, 150, 160) };
       rig.fills.forEach((ent) => { const c0 = ent[1]; if (typeof c0 !== 'string' || c0[0] !== '#') return; rig.tn.push({ ent, c0, c1: TM[c0] || G.mixc(c0, '#9fc4bc', clamp(0.1 + 0.3 * myLum(c0))) }); }); }
     rig.N = { bodyY: 0, bodyRot: 0, shakeX: 0, shakeY: 0, sx: 1, sy: 1, head: 0, headX: 0, hs: 1, turn: 0, aL: [-6, -4], aR: [6, 8], lF: [0, 0], lB: [0, 0], back: 0, fear: 0, brow: 0, mouth: 0, smile: 0.1, squint: 0, eye: 1, look: 0, lookY: 0, shoutW: 0,
-      capeW: 0.3, capeF: 0.4, capeS: 0, capeL: 1, robeW: 0.1, seat: 0, draw: 0, slack: 0, vib: 0, arrow: 0, arrowCam: 0, bowS: 1, bowAng: 0, bow: 1, quiver: 0, palm: 0, motes: 0, fog: 0, glint: 0, staff: 1, staffAng: 0, wind: 0.6, tear: 0, clench: 0, back2: 0, cough: 0 };
+      legComp: 0.85, capeW: 0.3, capeF: 0.4, capeS: 0, capeL: 1, robeW: 0.1, seat: 0, draw: 0, slack: 0, vib: 0, arrow: 0, arrowCam: 0, bowS: 1, bowAng: 0, bow: 1, quiver: 0, palm: 0, motes: 0, fog: 0, glint: 0, staff: 1, staffAng: 0, wind: 0.6, tear: 0, clench: 0, back2: 0, cough: 0 };
     const bowPoly = (P, t) => {
       const BH = myHand(D, 'L', P.aL), gx = BH[0], gy = BH[1] - 6, th = P.bowAng / MDEG, ax = Math.sin(th), ay = -Math.cos(th), bx = Math.cos(th), by = Math.sin(th), L = 292 * P.bowS, dr = clamp(P.draw);
       const tT = [gx + ax * L - bx * (20 + 52 * dr), gy + ay * L - by * (20 + 52 * dr)], tB = [gx - ax * L - bx * (20 + 52 * dr), gy - ay * L - by * (20 + 52 * dr)];
@@ -1610,7 +1611,7 @@
     const fogCol = '#9fe8b0', stepR = [];
     rig.apply = (P, t) => {
       body.set(P.bodyRot, P.sx, P.sy, P.shakeX, P.bodyY + P.shakeY);
-      for (const [L, a] of [[rig.lF, P.lF], [rig.lB, P.lB]]) { L.th.set(-a[0]); L.sh.set(-(a[1] - a[0])); }
+      for (const [L, a] of [[rig.lF, P.lF], [rig.lB, P.lB]]) { L.th.set(-a[0] - P.bodyRot * P.legComp); L.sh.set(-(a[1] - a[0])); }
       for (const [A, a] of [[rig.aL, P.aL], [rig.aR, P.aR]]) { A.up.set(-a[0]); A.fo.set(-(a[1] - a[0])); }
       const hs = D.hs * P.hs; hd.set(P.head + 0.4 * Math.sin(t * 1.1), hs, hs, P.headX, 0);
       const bk = P.back > 0.5; rig.front.setAttribute('display', bk ? 'none' : 'inline'); rig.backC.setAttribute('display', bk ? 'inline' : 'none'); rig.face.fj.g.setAttribute('display', bk ? 'none' : 'inline'); rig.hairFront.setAttribute('display', bk ? 'none' : 'inline'); rig.hairBack.setAttribute('display', bk ? 'none' : 'inline'); rig.backH.setAttribute('display', bk ? 'inline' : 'none'); if (rig.beard) rig.beard.setAttribute('display', bk ? 'none' : 'inline');
@@ -1645,19 +1646,19 @@
 
   // ---------------------------------------------------------------- actions: apollo
   const myAr = (kind, side, x, y, b) => myArm(MD[kind], side, x, y, b);
-  const apB = (c, o) => Object.assign({ sy: 1 + 0.006 * Math.sin(c.t * 1.5), bodyY: 1.2 * Math.sin(c.t * 1.5), head: 0, brow: 0.32, smile: 1.15, mouth: 0.42, look: 0.45, capeW: 0.25 + 0.2 * Math.sin(c.t * 0.8), capeF: 0.35, quiver: 0.2, lF: [3, 2], lB: [-4, -2], glint: 0 }, o);
+  const apB = (c, o) => Object.assign({ sy: 1 + 0.006 * Math.sin(c.t * 1.5), bodyY: 1.2 * Math.sin(c.t * 1.5), head: 0, brow: 0.0, squint: 0.12, smile: 0.95, thin: 1, mouth: 0, look: 0.45, capeW: 0.25 + 0.2 * Math.sin(c.t * 0.8), capeF: 0.35, quiver: 0.2, lF: [3, 2], lB: [-4, -2], glint: 0 }, o);
   const apDraw = (d) => myAr('apollo', 'R', lerp(150, 46, d), lerp(-556, -580, d), 1);
   const apSit = (c, o) => apB(c, Object.assign({ seat: 1, bodyY: 150 + 1.2 * Math.sin(c.t * 1.5), lF: [90, 0], lB: [84, -2], aL: myAr('apollo', 'L', 250, -552, -1), bowAng: 0 }, o));
   const APOLLO = {
     idle: (c) => { const d = c.p.draw === undefined ? 0.88 : c.p.draw; return apSit(c, { draw: d, aR: apDraw(d), arrow: c.p.arrow === undefined ? 1 : c.p.arrow, glint: c.p.glint || 0, vib: c.p.vib || 0, head: 2 + 0.8 * Math.sin(c.t * 0.9), look: 0.5 }); },
     draw: (c) => { const d = EASE.inOut(c.u) * 0.9 + 0.04 * Math.sin(c.t * 0.7) * c.u; return apSit(c, { draw: d, aR: apDraw(d), arrow: 1, glint: 0.5 + 0.5 * Math.sin(c.t * 3), head: 2 * c.u, quiver: 0.4 + 0.8 * c.u }); },
-    'smile-tilt': (c) => { const lt = c.lt, hd = myJerk(lt, [[0, 0], [0.25, -13], [0.85, -13], [1.0, 9], [1.7, 9], [1.85, -5], [2.4, -5]], 0.06), hx = myJerk(lt, [[0, 0], [0.25, 4], [1.0, -3], [1.85, 2]], 0.06); return apSit(c, { draw: 0.88, aR: apDraw(0.88), arrow: 0, bow: 1, head: hd, headX: hx, brow: 0.42, look: myJerk(lt, [[0, 0.3], [0.9, -0.5], [1.8, 0.6]], 0.05), squint: 0.0, quiver: 0.2 }); },
+    'smile-tilt': (c) => { const lt = c.lt, hd = myJerk(lt, [[0, 0], [0.25, -13], [0.85, -13], [1.0, 9], [1.7, 9], [1.85, -5], [2.4, -5]], 0.06), hx = myJerk(lt, [[0, 0], [0.25, 4], [1.0, -3], [1.85, 2]], 0.06); return apSit(c, { draw: 0.88, aR: apDraw(0.88), arrow: 0, bow: 1, head: hd, headX: hx, brow: 0.05, look: myJerk(lt, [[0, 0.3], [0.9, -0.5], [1.8, 0.6]], 0.05), quiver: 0.2 }); },
     stand: (c) => apB(c, { aL: myAr('apollo', 'L', -140, -340, -1), aR: [8, 12], bowAng: 8, bow: 1, head: 1 }),
     descend: (c) => { const e = env(c.lt, 1.4), w = 0.5 + 0.3 * Math.sin(c.t * 1.3); return apB(c, { bodyY: -30 - 20 * e + 8 * Math.sin(c.t * 1.1), lF: [10, 6], lB: [-8, -4], aL: myAr('apollo', 'L', -190, -370, -1), aR: myAr('apollo', 'R', 215 * e + 90 * (1 - e), -470 - 70 * e, -1), bowAng: 10, capeS: 1.5 * e, capeL: 1 + 1.1 * e, capeF: 0.9, capeW: w + 0.6 * e, head: -3, quiver: 0.5 }); },
-    'open-hand': (c) => { const e = env(c.lt, 0.7); return apB(c, { aL: myAr('apollo', 'L', -150, -340, -1), aR: myAr('apollo', 'R', lerp(110, 205, e), lerp(-380, -452, e), -1), palm: 1, motes: e, bowAng: 8, bow: 1, head: -2 + 2 * e, brow: 0.45, capeW: 0.2 }); },
-    'plague-hand': (c) => { const e = env(c.lt, 0.5), o = APOLLO['open-hand'](c); return Object.assign(o, { fog: e, motes: 1 - e, brow: 0.2, head: 5 * e, smile: 1.15 }); },
+    'open-hand': (c) => { const e = env(c.lt, 0.7); return apB(c, { aL: myAr('apollo', 'L', -150, -340, -1), aR: myAr('apollo', 'R', lerp(110, 205, e), lerp(-380, -452, e), -1), palm: 1, motes: e, bowAng: 8, bow: 1, head: -2 + 2 * e, brow: 0.05, capeW: 0.2 }); },
+    'plague-hand': (c) => { const e = env(c.lt, 0.5), o = APOLLO['open-hand'](c); return Object.assign(o, { fog: e, motes: 1 - e, brow: 0.0, head: 5 * e, smile: 0.95 }); },
     'lower-bow': (c) => { const e = EASE.inOut(c.u); return apSit(c, { draw: 0.88 * (1 - e), slack: e, aL: myAr('apollo', 'L', lerp(250, -40, e), lerp(-552, -330, e), -1), aR: myAr('apollo', 'R', lerp(46, 20, e), lerp(-580, -300, e), 1), arrow: 1 - e, bowAng: 14 * e, head: 3 * e + 2, look: 0.2, quiver: 0.1, vib: 0.5 * (1 - e) * Math.exp(-3 * c.lt) }); },
-    'aim-cam': (c) => { const e = env(c.lt, 0.5), d = 0.95 + 0.05 * e; return apB(c, { aL: myAr('apollo', 'L', 150 + 20 * e, -560, -1), aR: myAr('apollo', 'R', 46, -580, 1), draw: d, arrow: 0, arrowCam: e, bowS: 1.2 + 0.2 * e, bowAng: 0, glint: 1, head: 0, look: 0, bodyRot: -2, lF: [6, 2], lB: [-6, -2], brow: 0.35, quiver: 0.4, shakeX: 0.4 * shiv(c.t) * 0.3 }); },
+    'aim-cam': (c) => { const e = env(c.lt, 0.5), d = 0.95 + 0.05 * e; return apB(c, { aL: myAr('apollo', 'L', 150 + 20 * e, -560, -1), aR: myAr('apollo', 'R', 46, -580, 1), draw: d, arrow: 0, arrowCam: e, bowS: 1.2 + 0.2 * e, bowAng: 0, glint: 1, head: 0, look: 0, bodyRot: -2, lF: [6, 2], lB: [-6, -2], brow: 0.0, quiver: 0.4, shakeX: 0.4 * shiv(c.t) * 0.3 }); },
     'string-snap': (c) => { const e = Math.exp(-4 * c.lt), o = apSit(c, { draw: 0.0, aR: myAr('apollo', 'R', 150, -556, 1), arrow: 0, vib: 2 * e + 0.3, glint: e, head: 1 }); return o; },
   };
   APOLLO.fade = APOLLO.idle; APOLLO.talk = APOLLO.idle;
