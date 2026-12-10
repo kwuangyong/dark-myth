@@ -2,1471 +2,1471 @@
  {
   "word": "The",
   "start": 0.27,
-  "end": 0.5,
+  "end": 0.505,
   "sent": 1
  },
  {
   "word": "god",
-  "start": 0.5,
-  "end": 0.73,
+  "start": 0.505,
+  "end": 0.741,
   "sent": 1
  },
  {
   "word": "of",
-  "start": 0.73,
-  "end": 0.96,
+  "start": 0.741,
+  "end": 0.976,
   "sent": 1
  },
  {
   "word": "healing",
-  "start": 0.96,
-  "end": 1.42,
+  "start": 0.976,
+  "end": 1.447,
   "sent": 1
  },
  {
   "word": "kills",
-  "start": 1.42,
-  "end": 1.65,
+  "start": 1.447,
+  "end": 1.683,
   "sent": 1
  },
  {
   "word": "the",
-  "start": 1.65,
-  "end": 1.88,
+  "start": 1.683,
+  "end": 1.918,
   "sent": 1
  },
  {
   "word": "animals",
-  "start": 1.88,
-  "end": 2.57,
+  "start": 1.918,
+  "end": 2.625,
   "sent": 1
  },
  {
   "word": "first",
-  "start": 2.57,
-  "end": 2.8,
+  "start": 2.625,
+  "end": 2.86,
   "sent": 1
  },
  {
   "word": "Legend",
-  "start": 3.216,
-  "end": 3.666,
+  "start": 3.306,
+  "end": 3.774,
   "sent": 2
  },
  {
   "word": "says",
-  "start": 3.666,
-  "end": 3.891,
+  "start": 3.774,
+  "end": 4.008,
   "sent": 2
  },
  {
   "word": "in",
-  "start": 3.891,
-  "end": 4.116,
+  "start": 4.008,
+  "end": 4.242,
   "sent": 2
  },
  {
   "word": "Homer's",
-  "start": 4.116,
-  "end": 4.566,
+  "start": 4.242,
+  "end": 4.711,
   "sent": 2
  },
  {
   "word": "Iliad",
-  "start": 4.566,
-  "end": 5.016,
+  "start": 4.711,
+  "end": 5.179,
   "sent": 2
  },
  {
   "word": "an",
-  "start": 5.016,
-  "end": 5.521,
+  "start": 5.179,
+  "end": 5.723,
   "sent": 2
  },
  {
   "word": "old",
-  "start": 5.521,
-  "end": 5.746,
+  "start": 5.723,
+  "end": 5.957,
   "sent": 2
  },
  {
   "word": "priest",
-  "start": 5.746,
-  "end": 5.971,
+  "start": 5.957,
+  "end": 6.191,
   "sent": 2
  },
  {
   "word": "named",
-  "start": 5.971,
-  "end": 6.421,
+  "start": 6.191,
+  "end": 6.659,
   "sent": 2
  },
  {
   "word": "Chryses",
-  "start": 6.421,
-  "end": 6.871,
+  "start": 6.659,
+  "end": 7.127,
   "sent": 2
  },
  {
   "word": "walked",
-  "start": 6.871,
-  "end": 7.321,
+  "start": 7.127,
+  "end": 7.596,
   "sent": 2
  },
  {
   "word": "into",
-  "start": 7.321,
-  "end": 7.771,
+  "start": 7.596,
+  "end": 8.064,
   "sent": 2
  },
  {
   "word": "the",
-  "start": 7.771,
-  "end": 7.996,
+  "start": 8.064,
+  "end": 8.298,
   "sent": 2
  },
  {
   "word": "Greek",
-  "start": 7.996,
-  "end": 8.221,
+  "start": 8.298,
+  "end": 8.532,
   "sent": 2
  },
  {
   "word": "camp",
-  "start": 8.221,
-  "end": 8.446,
+  "start": 8.532,
+  "end": 8.766,
   "sent": 2
  },
  {
   "word": "He",
-  "start": 8.946,
-  "end": 9.14,
+  "start": 9.261,
+  "end": 9.462,
   "sent": 3
  },
  {
   "word": "carried",
-  "start": 9.14,
-  "end": 9.526,
+  "start": 9.462,
+  "end": 9.865,
   "sent": 3
  },
  {
   "word": "the",
-  "start": 9.526,
-  "end": 9.72,
+  "start": 9.865,
+  "end": 10.067,
   "sent": 3
  },
  {
   "word": "god's",
-  "start": 9.72,
-  "end": 9.914,
+  "start": 10.067,
+  "end": 10.268,
   "sent": 3
  },
  {
   "word": "fillet",
-  "start": 9.914,
-  "end": 10.3,
+  "start": 10.268,
+  "end": 10.672,
   "sent": 3
  },
  {
   "word": "on",
-  "start": 10.3,
-  "end": 10.494,
+  "start": 10.672,
+  "end": 10.873,
   "sent": 3
  },
  {
   "word": "a",
-  "start": 10.494,
-  "end": 10.688,
-  "sent": 3
- },
- {
-  "word": "golden",
-  "start": 10.688,
+  "start": 10.873,
   "end": 11.074,
   "sent": 3
  },
  {
-  "word": "staff",
+  "word": "golden",
   "start": 11.074,
-  "end": 11.268,
+  "end": 11.478,
+  "sent": 3
+ },
+ {
+  "word": "staff",
+  "start": 11.478,
+  "end": 11.679,
   "sent": 3
  },
  {
   "word": "and",
-  "start": 11.268,
-  "end": 11.732,
+  "start": 11.679,
+  "end": 12.14,
   "sent": 3
  },
  {
   "word": "a",
-  "start": 11.732,
-  "end": 11.925,
+  "start": 12.14,
+  "end": 12.342,
   "sent": 3
  },
  {
   "word": "ransom",
-  "start": 11.925,
-  "end": 12.312,
+  "start": 12.342,
+  "end": 12.745,
   "sent": 3
  },
  {
   "word": "for",
-  "start": 12.312,
-  "end": 12.506,
+  "start": 12.745,
+  "end": 12.946,
   "sent": 3
  },
  {
   "word": "his",
-  "start": 12.506,
-  "end": 12.699,
+  "start": 12.946,
+  "end": 13.148,
   "sent": 3
  },
  {
   "word": "daughter",
-  "start": 12.699,
-  "end": 13.086,
+  "start": 13.148,
+  "end": 13.551,
   "sent": 3
  },
  {
   "word": "His",
-  "start": 13.486,
-  "end": 13.716,
+  "start": 14.005,
+  "end": 14.246,
   "sent": 4
  },
  {
   "word": "god",
-  "start": 13.716,
-  "end": 13.946,
+  "start": 14.246,
+  "end": 14.487,
   "sent": 4
  },
  {
   "word": "Apollo",
-  "start": 13.946,
-  "end": 14.636,
+  "start": 14.487,
+  "end": 15.21,
   "sent": 4
  },
  {
   "word": "gave",
-  "start": 14.636,
-  "end": 14.866,
+  "start": 15.21,
+  "end": 15.451,
   "sent": 4
  },
  {
   "word": "light",
-  "start": 14.866,
-  "end": 15.096,
+  "start": 15.451,
+  "end": 15.692,
   "sent": 4
  },
  {
   "word": "and",
-  "start": 15.096,
-  "end": 15.326,
+  "start": 15.692,
+  "end": 15.933,
   "sent": 4
  },
  {
   "word": "healing",
-  "start": 15.326,
-  "end": 16.076,
+  "start": 15.933,
+  "end": 16.686,
   "sent": 4
  },
  {
   "word": "but",
-  "start": 16.076,
-  "end": 16.306,
+  "start": 16.686,
+  "end": 16.927,
   "sent": 4
  },
  {
   "word": "the",
-  "start": 16.306,
-  "end": 16.536,
+  "start": 16.927,
+  "end": 17.168,
   "sent": 4
  },
  {
   "word": "same",
-  "start": 16.536,
-  "end": 16.766,
+  "start": 17.168,
+  "end": 17.409,
   "sent": 4
  },
  {
   "word": "hand",
-  "start": 16.766,
-  "end": 16.996,
+  "start": 17.409,
+  "end": 17.65,
   "sent": 4
  },
  {
   "word": "also",
-  "start": 16.996,
-  "end": 17.456,
+  "start": 17.65,
+  "end": 18.132,
   "sent": 4
  },
  {
   "word": "sends",
-  "start": 17.456,
-  "end": 17.686,
+  "start": 18.132,
+  "end": 18.373,
   "sent": 4
  },
  {
   "word": "plague",
-  "start": 17.686,
-  "end": 18.146,
+  "start": 18.373,
+  "end": 18.855,
   "sent": 4
  },
  {
   "word": "Later",
-  "start": 18.565,
-  "end": 18.991,
+  "start": 19.285,
+  "end": 19.748,
   "sent": 5
  },
  {
   "word": "writers",
-  "start": 18.991,
-  "end": 19.417,
+  "start": 19.748,
+  "end": 20.211,
   "sent": 5
  },
  {
   "word": "called",
-  "start": 19.417,
-  "end": 19.843,
+  "start": 20.211,
+  "end": 20.674,
   "sent": 5
  },
  {
   "word": "him",
-  "start": 19.843,
-  "end": 20.057,
+  "start": 20.674,
+  "end": 20.906,
   "sent": 5
  },
  {
   "word": "Smintheus",
-  "start": 20.057,
-  "end": 20.483,
+  "start": 20.906,
+  "end": 21.369,
   "sent": 5
  },
  {
   "word": "the",
-  "start": 20.483,
-  "end": 20.846,
+  "start": 21.369,
+  "end": 21.77,
   "sent": 5
  },
  {
   "word": "Mouse-lord",
-  "start": 20.846,
-  "end": 21.485,
+  "start": 21.77,
+  "end": 22.465,
   "sent": 5
  },
  {
   "word": "But",
-  "start": 21.898,
-  "end": 22.129,
+  "start": 22.898,
+  "end": 23.136,
   "sent": 6
  },
  {
   "word": "the",
-  "start": 22.129,
-  "end": 22.36,
+  "start": 23.136,
+  "end": 23.374,
   "sent": 6
  },
  {
   "word": "king",
-  "start": 22.36,
-  "end": 22.591,
+  "start": 23.374,
+  "end": 23.612,
   "sent": 6
  },
  {
   "word": "of",
-  "start": 22.591,
-  "end": 22.822,
+  "start": 23.612,
+  "end": 23.85,
   "sent": 6
  },
  {
   "word": "the",
-  "start": 22.822,
-  "end": 23.053,
+  "start": 23.85,
+  "end": 24.088,
   "sent": 6
  },
  {
   "word": "Greeks",
-  "start": 23.053,
-  "end": 23.284,
+  "start": 24.088,
+  "end": 24.326,
   "sent": 6
  },
  {
   "word": "refused",
-  "start": 23.284,
-  "end": 23.977,
+  "start": 24.326,
+  "end": 25.04,
   "sent": 6
  },
  {
   "word": "him",
-  "start": 23.977,
-  "end": 24.208,
+  "start": 25.04,
+  "end": 25.278,
   "sent": 6
  },
  {
   "word": "He",
-  "start": 24.63,
-  "end": 24.88,
+  "start": 25.733,
+  "end": 25.993,
   "sent": 7
  },
  {
   "word": "said",
-  "start": 24.88,
-  "end": 25.13,
+  "start": 25.993,
+  "end": 26.253,
   "sent": 7
  },
  {
   "word": "the",
-  "start": 25.13,
-  "end": 25.38,
+  "start": 26.253,
+  "end": 26.513,
   "sent": 7
  },
  {
   "word": "god's",
-  "start": 25.38,
-  "end": 25.63,
+  "start": 26.513,
+  "end": 26.773,
   "sent": 7
  },
  {
   "word": "staff",
-  "start": 25.63,
-  "end": 25.88,
+  "start": 26.773,
+  "end": 27.033,
   "sent": 7
  },
  {
   "word": "and",
-  "start": 25.88,
-  "end": 26.13,
+  "start": 27.033,
+  "end": 27.293,
   "sent": 7
  },
  {
   "word": "fillet",
-  "start": 26.13,
-  "end": 26.63,
+  "start": 27.293,
+  "end": 27.813,
   "sent": 7
  },
  {
   "word": "would",
-  "start": 26.63,
-  "end": 26.88,
+  "start": 27.813,
+  "end": 28.073,
   "sent": 7
  },
  {
   "word": "not",
-  "start": 26.88,
-  "end": 27.13,
+  "start": 28.073,
+  "end": 28.333,
   "sent": 7
  },
  {
   "word": "save",
-  "start": 27.13,
-  "end": 27.38,
+  "start": 28.333,
+  "end": 28.593,
   "sent": 7
  },
  {
   "word": "him",
-  "start": 27.38,
-  "end": 27.63,
+  "start": 28.593,
+  "end": 28.853,
   "sent": 7
  },
  {
   "word": "Afraid",
-  "start": 28.029,
-  "end": 28.46,
+  "start": 29.269,
+  "end": 29.733,
   "sent": 8
  },
  {
   "word": "the",
-  "start": 28.46,
-  "end": 28.675,
+  "start": 29.733,
+  "end": 29.965,
   "sent": 8
  },
  {
   "word": "old",
-  "start": 28.675,
-  "end": 28.89,
+  "start": 29.965,
+  "end": 30.197,
   "sent": 8
  },
  {
   "word": "man",
-  "start": 28.89,
-  "end": 29.106,
+  "start": 30.197,
+  "end": 30.429,
   "sent": 8
  },
  {
   "word": "obeyed",
-  "start": 29.106,
-  "end": 29.536,
+  "start": 30.429,
+  "end": 30.893,
   "sent": 8
  },
  {
   "word": "and",
-  "start": 29.536,
-  "end": 29.972,
+  "start": 30.893,
+  "end": 31.375,
   "sent": 8
  },
  {
   "word": "walked",
-  "start": 29.972,
-  "end": 30.402,
+  "start": 31.375,
+  "end": 31.839,
   "sent": 8
  },
  {
   "word": "the",
-  "start": 30.402,
-  "end": 30.618,
+  "start": 31.839,
+  "end": 32.071,
   "sent": 8
  },
  {
   "word": "loud",
-  "start": 30.618,
-  "end": 30.833,
+  "start": 32.071,
+  "end": 32.303,
   "sent": 8
  },
  {
   "word": "shore",
-  "start": 30.833,
-  "end": 31.048,
+  "start": 32.303,
+  "end": 32.535,
   "sent": 8
  },
  {
   "word": "alone",
-  "start": 31.048,
-  "end": 31.479,
+  "start": 32.535,
+  "end": 32.999,
   "sent": 8
  },
  {
   "word": "There",
-  "start": 31.886,
-  "end": 32.117,
+  "start": 33.442,
+  "end": 33.688,
   "sent": 9
  },
  {
   "word": "he",
-  "start": 32.117,
-  "end": 32.349,
+  "start": 33.688,
+  "end": 33.935,
   "sent": 9
  },
  {
   "word": "prayed",
-  "start": 32.349,
-  "end": 32.58,
+  "start": 33.935,
+  "end": 34.181,
   "sent": 9
  },
  {
   "word": "Let",
-  "start": 32.58,
-  "end": 32.812,
+  "start": 34.181,
+  "end": 34.428,
   "sent": 9
  },
  {
   "word": "the",
-  "start": 32.812,
-  "end": 33.043,
+  "start": 34.428,
+  "end": 34.674,
   "sent": 9
  },
  {
   "word": "Greeks",
-  "start": 33.043,
-  "end": 33.275,
+  "start": 34.674,
+  "end": 34.921,
   "sent": 9
  },
  {
   "word": "pay",
-  "start": 33.275,
-  "end": 33.506,
+  "start": 34.921,
+  "end": 35.167,
   "sent": 9
  },
  {
   "word": "for",
-  "start": 33.506,
-  "end": 33.737,
+  "start": 35.167,
+  "end": 35.413,
   "sent": 9
  },
  {
   "word": "my",
-  "start": 33.737,
-  "end": 33.969,
+  "start": 35.413,
+  "end": 35.66,
   "sent": 9
  },
  {
   "word": "tears",
-  "start": 33.969,
-  "end": 34.2,
+  "start": 35.66,
+  "end": 35.906,
   "sent": 9
  },
  {
   "word": "with",
-  "start": 34.2,
-  "end": 34.432,
+  "start": 35.906,
+  "end": 36.153,
   "sent": 9
  },
  {
   "word": "your",
-  "start": 34.432,
-  "end": 34.663,
+  "start": 36.153,
+  "end": 36.399,
   "sent": 9
  },
  {
   "word": "arrows.",
-  "start": 34.663,
-  "end": 35.126,
+  "start": 36.399,
+  "end": 36.892,
   "sent": 9
  },
  {
   "word": "To",
-  "start": 35.55,
-  "end": 35.791,
+  "start": 37.482,
+  "end": 37.732,
   "sent": 10
  },
  {
   "word": "wrong",
-  "start": 35.791,
-  "end": 36.032,
+  "start": 37.732,
+  "end": 37.982,
   "sent": 10
  },
  {
   "word": "a",
-  "start": 36.032,
-  "end": 36.272,
+  "start": 37.982,
+  "end": 38.232,
   "sent": 10
  },
  {
   "word": "god's",
-  "start": 36.272,
-  "end": 36.513,
+  "start": 38.232,
+  "end": 38.482,
   "sent": 10
  },
  {
   "word": "priest",
-  "start": 36.513,
-  "end": 36.754,
+  "start": 38.482,
+  "end": 38.732,
   "sent": 10
  },
  {
   "word": "is",
-  "start": 36.754,
-  "end": 36.995,
+  "start": 38.732,
+  "end": 38.982,
   "sent": 10
  },
  {
   "word": "to",
-  "start": 36.995,
-  "end": 37.236,
+  "start": 38.982,
+  "end": 39.232,
   "sent": 10
  },
  {
   "word": "owe",
-  "start": 37.236,
-  "end": 37.477,
+  "start": 39.232,
+  "end": 39.482,
   "sent": 10
  },
  {
   "word": "the",
-  "start": 37.477,
-  "end": 37.718,
+  "start": 39.482,
+  "end": 39.732,
   "sent": 10
  },
  {
   "word": "god",
-  "start": 37.718,
-  "end": 37.958,
+  "start": 39.732,
+  "end": 39.982,
   "sent": 10
  },
  {
   "word": "arrows",
-  "start": 37.958,
-  "end": 38.44,
+  "start": 39.982,
+  "end": 40.482,
   "sent": 10
  },
  {
   "word": "Apollo",
-  "start": 38.861,
-  "end": 39.62,
+  "start": 40.925,
+  "end": 41.738,
   "sent": 11
  },
  {
   "word": "heard",
-  "start": 39.62,
-  "end": 39.873,
+  "start": 41.738,
+  "end": 42.009,
   "sent": 11
  },
  {
   "word": "him",
-  "start": 39.873,
-  "end": 40.126,
+  "start": 42.009,
+  "end": 42.28,
   "sent": 11
  },
  {
   "word": "and",
-  "start": 40.126,
-  "end": 40.379,
+  "start": 42.28,
+  "end": 42.551,
   "sent": 11
  },
  {
   "word": "came",
-  "start": 40.379,
-  "end": 40.632,
+  "start": 42.551,
+  "end": 42.822,
   "sent": 11
  },
  {
   "word": "down",
-  "start": 40.632,
-  "end": 40.885,
+  "start": 42.822,
+  "end": 43.093,
   "sent": 11
  },
  {
   "word": "like",
-  "start": 40.885,
-  "end": 41.138,
+  "start": 43.093,
+  "end": 43.364,
   "sent": 11
  },
  {
   "word": "night",
-  "start": 41.138,
-  "end": 41.391,
+  "start": 43.364,
+  "end": 43.635,
   "sent": 11
  },
  {
   "word": "He",
-  "start": 41.798,
-  "end": 42.05,
+  "start": 44.076,
+  "end": 44.328,
   "sent": 12
  },
  {
   "word": "sat",
-  "start": 42.05,
-  "end": 42.301,
+  "start": 44.328,
+  "end": 44.579,
   "sent": 12
  },
  {
   "word": "far",
-  "start": 42.301,
-  "end": 42.553,
+  "start": 44.579,
+  "end": 44.831,
   "sent": 12
  },
  {
   "word": "from",
-  "start": 42.553,
-  "end": 42.805,
+  "start": 44.831,
+  "end": 45.083,
   "sent": 12
  },
  {
   "word": "the",
-  "start": 42.805,
-  "end": 43.056,
+  "start": 45.083,
+  "end": 45.334,
   "sent": 12
  },
  {
   "word": "ships",
-  "start": 43.056,
-  "end": 43.308,
+  "start": 45.334,
+  "end": 45.716,
   "sent": 12
  },
  {
   "word": "and",
-  "start": 43.308,
-  "end": 43.56,
+  "start": 45.716,
+  "end": 45.968,
   "sent": 12
  },
  {
   "word": "the",
-  "start": 43.56,
-  "end": 43.811,
+  "start": 45.968,
+  "end": 46.219,
   "sent": 12
  },
  {
   "word": "silver",
-  "start": 43.811,
-  "end": 44.315,
+  "start": 46.219,
+  "end": 46.723,
   "sent": 12
  },
  {
   "word": "bow",
-  "start": 44.315,
-  "end": 44.566,
+  "start": 46.723,
+  "end": 46.974,
   "sent": 12
  },
  {
   "word": "rang",
-  "start": 44.566,
-  "end": 44.818,
+  "start": 46.974,
+  "end": 47.226,
   "sent": 12
  },
  {
   "word": "The",
-  "start": 45.231,
-  "end": 45.515,
+  "start": 47.676,
+  "end": 47.968,
   "sent": 13
  },
  {
   "word": "mules",
-  "start": 45.515,
-  "end": 46.084,
+  "start": 47.968,
+  "end": 48.553,
   "sent": 13
  },
  {
   "word": "fell",
-  "start": 46.084,
-  "end": 46.369,
+  "start": 48.553,
+  "end": 48.845,
   "sent": 13
  },
  {
   "word": "first",
-  "start": 46.369,
-  "end": 46.653,
+  "start": 48.845,
+  "end": 49.137,
   "sent": 13
  },
  {
   "word": "then",
-  "start": 46.653,
-  "end": 46.938,
+  "start": 49.137,
+  "end": 49.429,
   "sent": 13
  },
  {
   "word": "the",
-  "start": 46.938,
-  "end": 47.222,
+  "start": 49.429,
+  "end": 49.722,
   "sent": 13
  },
  {
   "word": "swift",
-  "start": 47.222,
-  "end": 47.507,
+  "start": 49.722,
+  "end": 50.014,
   "sent": 13
  },
  {
   "word": "dogs",
-  "start": 47.507,
-  "end": 47.791,
+  "start": 50.014,
+  "end": 50.306,
   "sent": 13
  },
  {
   "word": "But",
-  "start": 48.218,
-  "end": 48.458,
+  "start": 50.754,
+  "end": 51.012,
   "sent": 14
  },
  {
   "word": "soon",
-  "start": 48.458,
-  "end": 48.698,
+  "start": 51.012,
+  "end": 51.27,
   "sent": 14
  },
  {
   "word": "the",
-  "start": 48.698,
-  "end": 48.938,
+  "start": 51.27,
+  "end": 51.527,
   "sent": 14
  },
  {
   "word": "men",
-  "start": 48.938,
-  "end": 49.178,
+  "start": 51.527,
+  "end": 51.785,
   "sent": 14
  },
  {
   "word": "began",
-  "start": 49.178,
-  "end": 49.658,
+  "start": 51.785,
+  "end": 52.301,
   "sent": 14
  },
  {
   "word": "to",
-  "start": 49.658,
-  "end": 49.898,
+  "start": 52.301,
+  "end": 52.558,
   "sent": 14
  },
  {
   "word": "fall",
-  "start": 49.898,
-  "end": 50.138,
+  "start": 52.558,
+  "end": 52.816,
   "sent": 14
  },
  {
   "word": "too",
-  "start": 50.138,
-  "end": 50.378,
+  "start": 52.816,
+  "end": 53.074,
   "sent": 14
  },
  {
   "word": "The",
-  "start": 50.78,
-  "end": 51.042,
+  "start": 53.51,
+  "end": 53.788,
   "sent": 15
  },
  {
   "word": "old",
-  "start": 51.042,
-  "end": 51.304,
+  "start": 53.788,
+  "end": 54.066,
   "sent": 15
  },
  {
   "word": "tellers",
-  "start": 51.304,
-  "end": 51.827,
+  "start": 54.066,
+  "end": 54.623,
   "sent": 15
  },
  {
   "word": "say",
-  "start": 51.827,
-  "end": 52.089,
+  "start": 54.623,
+  "end": 54.901,
   "sent": 15
  },
  {
   "word": "mice",
-  "start": 52.089,
-  "end": 52.351,
+  "start": 54.901,
+  "end": 55.179,
   "sent": 15
  },
  {
   "word": "crept",
-  "start": 52.351,
-  "end": 52.613,
+  "start": 55.179,
+  "end": 55.457,
   "sent": 15
  },
  {
   "word": "beneath",
-  "start": 52.613,
-  "end": 53.136,
+  "start": 55.457,
+  "end": 56.014,
   "sent": 15
  },
  {
   "word": "the",
-  "start": 53.136,
-  "end": 53.398,
+  "start": 56.014,
+  "end": 56.292,
   "sent": 15
  },
  {
   "word": "tents",
-  "start": 53.398,
-  "end": 53.66,
+  "start": 56.292,
+  "end": 56.57,
   "sent": 15
  },
  {
   "word": "Pyres",
-  "start": 54.072,
-  "end": 54.546,
+  "start": 57.019,
+  "end": 57.514,
   "sent": 16
  },
  {
   "word": "burned",
-  "start": 54.546,
-  "end": 55.02,
+  "start": 57.514,
+  "end": 58.009,
   "sent": 16
  },
  {
   "word": "thick",
-  "start": 55.02,
-  "end": 55.256,
+  "start": 58.009,
+  "end": 58.256,
   "sent": 16
  },
  {
   "word": "for",
-  "start": 55.256,
-  "end": 55.493,
+  "start": 58.256,
+  "end": 58.504,
   "sent": 16
  },
  {
   "word": "nine",
-  "start": 55.493,
-  "end": 55.73,
+  "start": 58.504,
+  "end": 58.752,
   "sent": 16
  },
  {
   "word": "days",
-  "start": 55.73,
-  "end": 55.967,
+  "start": 58.752,
+  "end": 58.999,
   "sent": 16
  },
  {
   "word": "and",
-  "start": 55.967,
-  "end": 56.364,
+  "start": 58.999,
+  "end": 59.466,
   "sent": 16
  },
  {
   "word": "soon",
-  "start": 56.364,
-  "end": 56.601,
+  "start": 59.466,
+  "end": 59.714,
   "sent": 16
  },
  {
   "word": "no",
-  "start": 56.601,
-  "end": 56.838,
+  "start": 59.714,
+  "end": 59.962,
   "sent": 16
  },
  {
   "word": "one",
-  "start": 56.838,
-  "end": 57.074,
+  "start": 59.962,
+  "end": 60.209,
   "sent": 16
  },
  {
   "word": "was",
-  "start": 57.074,
-  "end": 57.311,
+  "start": 60.209,
+  "end": 60.457,
   "sent": 16
  },
  {
   "word": "left",
-  "start": 57.311,
-  "end": 57.548,
+  "start": 60.457,
+  "end": 60.704,
   "sent": 16
  },
  {
   "word": "to",
-  "start": 57.548,
-  "end": 57.785,
+  "start": 60.704,
+  "end": 60.952,
   "sent": 16
  },
  {
   "word": "weep",
-  "start": 57.785,
-  "end": 58.022,
+  "start": 60.952,
+  "end": 61.199,
   "sent": 16
  },
  {
   "word": "But",
-  "start": 58.452,
-  "end": 58.694,
+  "start": 61.66,
+  "end": 61.931,
   "sent": 17
  },
  {
   "word": "at",
-  "start": 58.694,
-  "end": 58.936,
+  "start": 61.931,
+  "end": 62.202,
   "sent": 17
  },
  {
   "word": "last",
-  "start": 58.936,
-  "end": 59.179,
+  "start": 62.202,
+  "end": 62.473,
   "sent": 17
  },
  {
   "word": "the",
-  "start": 59.179,
-  "end": 59.421,
+  "start": 62.473,
+  "end": 62.744,
   "sent": 17
  },
  {
   "word": "king",
-  "start": 59.421,
-  "end": 59.663,
+  "start": 62.744,
+  "end": 63.016,
   "sent": 17
  },
  {
   "word": "sent",
-  "start": 59.663,
-  "end": 59.905,
+  "start": 63.016,
+  "end": 63.287,
   "sent": 17
  },
  {
   "word": "the",
-  "start": 59.905,
-  "end": 60.148,
+  "start": 63.287,
+  "end": 63.558,
   "sent": 17
  },
  {
   "word": "girl",
-  "start": 60.148,
-  "end": 60.39,
+  "start": 63.558,
+  "end": 63.829,
   "sent": 17
  },
  {
   "word": "home",
-  "start": 60.39,
-  "end": 60.632,
+  "start": 63.829,
+  "end": 64.1,
   "sent": 17
  },
  {
   "word": "And",
-  "start": 61.053,
-  "end": 61.292,
+  "start": 64.535,
+  "end": 64.782,
   "sent": 18
  },
  {
   "word": "Chryses",
-  "start": 61.292,
-  "end": 61.77,
+  "start": 64.782,
+  "end": 65.278,
   "sent": 18
  },
  {
   "word": "prayed",
-  "start": 61.77,
-  "end": 62.01,
+  "start": 65.278,
+  "end": 65.525,
   "sent": 18
  },
  {
   "word": "again",
-  "start": 62.01,
-  "end": 62.488,
+  "start": 65.525,
+  "end": 66.02,
   "sent": 18
  },
  {
   "word": "in",
-  "start": 62.488,
-  "end": 62.727,
+  "start": 66.02,
+  "end": 66.268,
   "sent": 18
  },
  {
   "word": "almost",
-  "start": 62.727,
-  "end": 63.206,
+  "start": 66.268,
+  "end": 66.762,
   "sent": 18
  },
  {
   "word": "the",
-  "start": 63.206,
-  "end": 63.445,
+  "start": 66.762,
+  "end": 67.01,
   "sent": 18
  },
  {
   "word": "same",
-  "start": 63.445,
-  "end": 63.684,
+  "start": 67.01,
+  "end": 67.258,
   "sent": 18
  },
  {
   "word": "words",
-  "start": 63.684,
-  "end": 63.923,
+  "start": 67.258,
+  "end": 67.505,
   "sent": 18
  },
  {
   "word": "And",
-  "start": 64.348,
-  "end": 64.567,
+  "start": 68.106,
+  "end": 68.348,
   "sent": 19
  },
  {
   "word": "Apollo",
-  "start": 64.567,
-  "end": 65.223,
+  "start": 68.348,
+  "end": 69.076,
   "sent": 19
  },
  {
   "word": "heard",
-  "start": 65.223,
-  "end": 65.442,
+  "start": 69.076,
+  "end": 69.318,
   "sent": 19
  },
  {
   "word": "him",
-  "start": 65.442,
-  "end": 65.66,
+  "start": 69.318,
+  "end": 69.561,
   "sent": 19
  },
  {
   "word": "again",
-  "start": 65.66,
-  "end": 66.098,
+  "start": 69.561,
+  "end": 70.046,
   "sent": 19
  },
  {
   "word": "The",
-  "start": 66.507,
-  "end": 66.753,
+  "start": 70.485,
+  "end": 70.744,
   "sent": 20
  },
  {
   "word": "same",
-  "start": 66.753,
-  "end": 66.998,
+  "start": 70.744,
+  "end": 71.004,
   "sent": 20
  },
  {
   "word": "god",
-  "start": 66.998,
-  "end": 67.244,
+  "start": 71.004,
+  "end": 71.263,
   "sent": 20
  },
  {
   "word": "almost",
-  "start": 67.244,
-  "end": 67.736,
+  "start": 71.263,
+  "end": 71.781,
   "sent": 20
  },
  {
   "word": "the",
-  "start": 67.736,
-  "end": 67.981,
+  "start": 71.781,
+  "end": 72.041,
   "sent": 20
  },
  {
   "word": "same",
-  "start": 67.981,
-  "end": 68.227,
+  "start": 72.041,
+  "end": 72.3,
   "sent": 20
  },
  {
   "word": "prayer",
-  "start": 68.227,
-  "end": 68.473,
+  "start": 72.3,
+  "end": 72.559,
   "sent": 20
  },
  {
   "word": "and",
-  "start": 68.473,
-  "end": 68.948,
+  "start": 72.559,
+  "end": 73.059,
   "sent": 20
  },
  {
   "word": "the",
-  "start": 68.948,
-  "end": 69.194,
+  "start": 73.059,
+  "end": 73.318,
   "sent": 20
  },
  {
   "word": "bow",
-  "start": 69.194,
-  "end": 69.44,
+  "start": 73.318,
+  "end": 73.577,
   "sent": 20
  },
  {
   "word": "went",
-  "start": 69.44,
-  "end": 69.686,
+  "start": 73.577,
+  "end": 73.836,
   "sent": 20
  },
  {
   "word": "silent",
-  "start": 69.686,
-  "end": 70.177,
+  "start": 73.836,
+  "end": 74.355,
   "sent": 20
  },
  {
   "word": "The",
-  "start": 70.589,
-  "end": 70.926,
+  "start": 74.794,
+  "end": 75.179,
   "sent": 21
  },
  {
   "word": "tears",
-  "start": 70.926,
-  "end": 71.264,
+  "start": 75.179,
+  "end": 75.564,
   "sent": 21
  },
  {
   "word": "were",
-  "start": 71.264,
-  "end": 71.602,
+  "start": 75.564,
+  "end": 75.949,
   "sent": 21
  },
  {
   "word": "paid",
-  "start": 71.602,
-  "end": 71.939,
+  "start": 75.949,
+  "end": 76.334,
   "sent": 21
  },
  {
   "word": "So",
-  "start": 72.349,
-  "end": 72.611,
+  "start": 76.788,
+  "end": 77.055,
   "sent": 22
  },
  {
   "word": "all",
-  "start": 72.611,
-  "end": 72.873,
+  "start": 77.055,
+  "end": 77.321,
   "sent": 22
  },
  {
   "word": "day",
-  "start": 72.873,
-  "end": 73.136,
+  "start": 77.321,
+  "end": 77.588,
   "sent": 22
  },
  {
   "word": "the",
-  "start": 73.136,
-  "end": 73.398,
+  "start": 77.588,
+  "end": 77.855,
   "sent": 22
  },
  {
   "word": "Greeks",
-  "start": 73.398,
-  "end": 73.66,
+  "start": 77.855,
+  "end": 78.121,
   "sent": 22
  },
  {
   "word": "sang",
-  "start": 73.66,
-  "end": 73.922,
+  "start": 78.121,
+  "end": 78.388,
   "sent": 22
  },
  {
   "word": "to",
-  "start": 73.922,
-  "end": 74.185,
+  "start": 78.388,
+  "end": 78.655,
   "sent": 22
  },
  {
   "word": "soothe",
-  "start": 74.185,
-  "end": 74.447,
+  "start": 78.655,
+  "end": 78.921,
   "sent": 22
  },
  {
   "word": "him",
-  "start": 74.447,
-  "end": 74.709,
+  "start": 78.921,
+  "end": 79.188,
   "sent": 22
  },
  {
   "word": "And",
-  "start": 75.14,
-  "end": 75.354,
+  "start": 79.637,
+  "end": 79.861,
   "sent": 23
  },
  {
   "word": "Homer",
-  "start": 75.354,
-  "end": 75.781,
+  "start": 79.861,
+  "end": 80.308,
   "sent": 23
  },
  {
   "word": "says",
-  "start": 75.781,
-  "end": 75.994,
+  "start": 80.308,
+  "end": 80.531,
   "sent": 23
  },
  {
   "word": "the",
-  "start": 75.994,
-  "end": 76.208,
+  "start": 80.531,
+  "end": 80.755,
   "sent": 23
  },
  {
   "word": "god's",
-  "start": 76.208,
-  "end": 76.421,
+  "start": 80.755,
+  "end": 80.978,
   "sent": 23
  },
  {
   "word": "heart",
-  "start": 76.421,
-  "end": 76.635,
+  "start": 80.978,
+  "end": 81.202,
   "sent": 23
  },
  {
   "word": "was",
-  "start": 76.635,
-  "end": 76.849,
+  "start": 81.202,
+  "end": 81.426,
   "sent": 23
  },
  {
   "word": "glad",
-  "start": 76.849,
-  "end": 77.062,
+  "start": 81.426,
+  "end": 81.649,
   "sent": 23
  },
  {
   "word": "as",
-  "start": 77.062,
-  "end": 77.276,
+  "start": 81.649,
+  "end": 81.873,
   "sent": 23
  },
  {
   "word": "he",
-  "start": 77.276,
-  "end": 77.669,
+  "start": 81.873,
+  "end": 82.246,
   "sent": 23
  },
  {
   "word": "listened",
-  "start": 77.669,
-  "end": 78.31,
+  "start": 82.246,
+  "end": 82.917,
   "sent": 23
  },
  {
   "word": "But",
-  "start": 78.717,
-  "end": 78.944,
+  "start": 83.353,
+  "end": 83.599,
   "sent": 24
  },
  {
   "word": "then",
-  "start": 78.944,
-  "end": 79.171,
+  "start": 83.599,
+  "end": 83.844,
   "sent": 24
  },
  {
   "word": "the",
-  "start": 79.171,
-  "end": 79.398,
+  "start": 83.844,
+  "end": 84.09,
   "sent": 24
  },
  {
   "word": "singing",
-  "start": 79.398,
-  "end": 79.853,
+  "start": 84.09,
+  "end": 84.582,
   "sent": 24
  },
  {
   "word": "stopped",
-  "start": 79.853,
-  "end": 80.307,
+  "start": 84.582,
+  "end": 85.073,
   "sent": 24
  },
  {
   "word": "He",
-  "start": 81.207,
-  "end": 81.442,
+  "start": 85.959,
+  "end": 86.216,
   "sent": 25
  },
  {
   "word": "is",
-  "start": 81.442,
-  "end": 81.677,
+  "start": 86.216,
+  "end": 86.472,
   "sent": 25
  },
  {
   "word": "still",
-  "start": 81.677,
-  "end": 81.912,
+  "start": 86.472,
+  "end": 86.729,
   "sent": 25
  },
  {
   "word": "listening",
-  "start": 81.912,
-  "end": 82.617,
+  "start": 86.729,
+  "end": 87.499,
   "sent": 25
  },
  {
   "word": "Who",
-  "start": 83.257,
-  "end": 83.494,
+  "start": 88.142,
+  "end": 88.396,
   "sent": 26
  },
  {
   "word": "would",
-  "start": 83.494,
-  "end": 83.732,
+  "start": 88.396,
+  "end": 88.649,
   "sent": 26
  },
  {
   "word": "you",
-  "start": 83.732,
-  "end": 83.97,
+  "start": 88.649,
+  "end": 88.903,
   "sent": 26
  },
  {
   "word": "pray",
-  "start": 83.97,
-  "end": 84.207,
+  "start": 88.903,
+  "end": 89.157,
   "sent": 26
  },
  {
   "word": "against",
-  "start": 84.207,
-  "end": 84.682,
+  "start": 89.157,
+  "end": 89.664,
   "sent": 26
  },
  {
   "word": "Comment",
-  "start": 84.682,
-  "end": 85.157,
+  "start": 89.664,
+  "end": 90.172,
   "sent": 26
  }
 ]

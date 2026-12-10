@@ -1,23 +1,23 @@
 {
  "stinger1_hook": 0.0,
- "plague_drone_down": 17.69,
- "mouse_scratch": 20.85,
- "tear": 34.32,
- "heard_note_1": 39.62,
- "bow_rang": 44.57,
+ "plague_drone_down": 18.37,
+ "mouse_scratch": 21.77,
+ "tear": 36.03,
+ "heard_note_1": 41.74,
+ "bow_rang": 46.97,
  "heart_accel": [
-  41.78,
-  58.11
+  44.06,
+  61.29
  ],
- "stinger2_crash": 65.22,
- "heard_note_2": 65.22,
- "bow_silent": 69.69,
+ "stinger2_crash": 69.08,
+ "heard_note_2": 69.08,
+ "bow_silent": 73.84,
  "strings_paean": [
-  72.33,
-  80.39
+  76.77,
+  85.14
  ],
- "music_cut": 80.39,
- "whisper": 81.19,
- "stinger3": 81.15,
- "final_heartbeat": 84.88
+ "music_cut": 85.14,
+ "whisper": 85.94,
+ "stinger3": 85.9,
+ "final_heartbeat": 89.9
 }

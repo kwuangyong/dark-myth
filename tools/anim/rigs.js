@@ -1076,10 +1076,10 @@
     poly(Ft, [[-3, hy + 2], [3, hy + 2], [9, hy + 24], [-3, hy + 27]], o.skind, { opacity: 0.75 });
     if (o.age) for (const s of [-1, 1]) { poly(Ft, [[s * 8, hy + 24], [s * 12, hy + 26], [s * 30, hy + 44], [s * 27, hy + 46]], o.skind, { opacity: 0.45 }); poly(Ft, [[s * 12, hy - 22], [s * 34, hy - 24], [s * 34, hy - 21], [s * 12, hy - 19]], o.skind, { opacity: 0.4 }); poly(Ft, [[s * 12, hy - 30], [s * 32, hy - 32], [s * 32, hy - 29], [s * 12, hy - 27]], o.skind, { opacity: 0.35 }); }
     const eyes = [-1, 1].map((s) => { const cx = s * 18, cy = hy + 2; const j = joint(Ft, cx, cy);
-      ell(j.c, cx, cy, 10.5, 7, '#f4f2ee'); const ir = ell(j.c, cx, cy, 5.4, 5.8, o.iris); const pu = ell(j.c, cx, cy, 2.6, 2.8, rgb(10, 8, 14)); const gl = ell(j.c, cx - 1.8, cy - 2, 1.8, 1.8, '#ffffff');
+      const scl = ell(j.c, cx, cy, 10.5, 7, '#f4f2ee'); const ir = ell(j.c, cx, cy, 5.4, 5.8, o.iris); const pu = ell(j.c, cx, cy, 2.6, 2.8, rgb(10, 8, 14)); const gl = ell(j.c, cx - 1.8, cy - 2, 1.8, 1.8, '#ffffff');
       poly(j.c, [[cx - 12, cy - 4], [cx, cy - 10], [cx + 12, cy - 4], [cx + 12, cy - 6.5], [cx, cy - 12.5], [cx - 12, cy - 6.5]], o.lash);
       const lid = poly(j.c, [[cx - 12, cy - 8], [cx + 12, cy - 8], [cx + 12, cy - 3], [cx, cy - 6], [cx - 12, cy - 3]], o.skin, { opacity: 0 });
-      return { j, ir, pu, gl, lid, cx, cy, s }; });
+      return { j, ir, pu, gl, lid, scl, cx, cy, s }; });
     const brows = [-1, 1].map((s) => { const j = joint(Ft, s * 19, hy - 16); poly(j.c, [[s * 32, hy - 15], [s * 7, hy - 20], [s * 7, hy - 15], [s * 32, hy - 10]], o.brow); return { j, s }; });
     const mouthG = $('g', {}, Ft); const my = hy + 40;
     const mo = G.reg($('polygon', { fill: rgb(70, 22, 30) }, mouthG), rgb(70, 22, 30)), teeth = $('polygon', { fill: '#f4f0e8' }, mouthG), lip = G.reg($('polygon', { fill: o.lip }, mouthG), o.lip);

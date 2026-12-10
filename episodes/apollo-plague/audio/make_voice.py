@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f"{HER
 sys.path.insert(0, f"{ROOT}/tools")
 import tts_kokoro as T
 from kokoro_onnx import Kokoro
-SPEED = float(os.environ.get("SPEED", "1.055")); GAP = 0.35; SR = 48000
+SPEED = float(os.environ.get("SPEED", "1.03")); GAP = 0.35; SR = 48000
 txt = open(f"{HERE}/../script.md", encoding="utf-8").read()
 S = [(int(m.group(1)), m.group(2).replace("(thì thầm)", "").strip())
      for m in (re.match(r"> (\d+)\. (.*?)(?:\s{2,}\(.*\))?$", l) for l in txt.splitlines() if l.startswith("> ")) if m]
