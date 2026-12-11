@@ -68,7 +68,7 @@ S(3, 'insert', { cx: 640, cy: 1010, zoom: 1.28, push: 1.07, pan: [34, -6], hand:
 S(4, 'wide', { cx: XC, cy: 1000, zoom: 1.05, push: 1.1, pan: [-34, -6], hand: 0.3 });                                                // #4 Cronus in the cave (pot turned dark)
 EC(5, 'cronusV', 'eye', 3.0, { push: 1.18, pan: [10, 0] });                                                                           // #5 the eye opens
 CU(6, 'cronus-bf', 'cronusV', SCV.cronus, 0.85, { dutch: 2, push: 1.1, pan: [60, 0] });                                              // #6 profile, sickle, head turns to the empty rack
-S(7, 'low', { x: XC + 40, zoom: 1.0, ground: 0.88, sy: 1.12, push: 1.08, pan: [0, 0] });                                              // #7 KHUNG A (cam shared with #26)
+S(7, 'low', { x: XC + 40, zoom: 1.3, ground: 0.88, sy: 1.12, push: 1.08, pan: [0, 0] });                                              // #7 KHUNG A (cam shared with #26)
 S(8, 'insert', { cx: XR - 40, cy: 1040, zoom: 2.2, push: 1.1, pan: [-16, 4] });                                                       // #8 Rhea swaddles the stone
 S(9, 'wide', { cx: 1760, cy: 1020, zoom: 1.12, push: 1.1, pan: [60, 0], hand: 0.3 });                                                 // #9 Rhea (back) lifts the bundle, coal light on her
 EC(10, 'cronusV', 'mouth', 2.4, { push: 1.28, pan: [-18, 0], ...whip(-1, 0.18) });                                                    // #10 mouth shuts on the bundle; crack, SHATTER 17.0
