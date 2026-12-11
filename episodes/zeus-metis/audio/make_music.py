@@ -16,12 +16,13 @@ def lp(x, fc, order=2):
     for _ in range(order): x = lfilter([1-a], [1, -a], x)
     return x
 def hp(x, fc): return x - lp(x, fc, 1)
-def noise(d): return rng.standard_normal(int(d*SR))
+def noise(d): return lp(rng.standard_normal(int(d*SR)), 4500, 2)*2.2   # warm: every noise layer band-limited (no white hiss)
 buf = np.zeros(int(TOTAL*SR)+SR*4); t_all = np.arange(len(buf))/SR
 def put(x, t, g=1.0):
     i = int(t*SR)
     if i < 0 or i >= len(buf): return
-    x = x[:len(buf)-i]; buf[i:i+len(x)] += x*g
+    x = x[:len(buf)-i].copy(); nf = min(int(0.012*SR), len(x)//2); x[:nf] *= np.linspace(0, 1, nf); x[len(x)-nf:] *= np.linspace(1, 0, nf)   # >=12 ms fades: no clicks
+    buf[i:i+len(x)] += x*g
 def sent(p, n=0): return [s for s in S["sentences"] if s["text"].startswith(p)][n]
 def fw(word, after=0.0): return [w for w in W if w["word"].lower().strip(".,?!:'\"") == word.lower() and w["start"] >= after][0]
 sm = lambda xs, ys: np.interp(t_all, xs, ys)
@@ -32,28 +33,28 @@ def boom(d=1.4, f0=80, f1=34, k=6, dec=0.4):
 def subdrop(d=3.0): t = T(d); f = 70*np.exp(-t*0.9)+22; return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t/1.4)*(1-np.exp(-t/0.01))
 def impact(d=2.6):
     t = T(d); x = boom(d, 90, 28, 6, 0.5) + 0.7*lp(noise(d), 1800, 2)*np.exp(-t/0.3) + 0.3*np.sin(2*np.pi*140*t)*np.exp(-t/0.2)
-    return np.tanh(x*1.5)*0.8
+    return x*0.55
 def thunder(d=4.0, g=1.0):
-    t = T(d); n = lp(noise(d), 160, 2)*16; roll = (0.55+0.45*np.sin(2*np.pi*3.3*t+rng.uniform(0, 6)))**1.5
+    t = T(d); n = lp(noise(d), 160, 2)*9; roll = (0.55+0.45*np.sin(2*np.pi*3.3*t+rng.uniform(0, 6)))**1.5
     return n*roll*np.minimum(t/0.25, 1)*np.exp(-t/1.6)*g
 def lightning(d=1.2):   # crack + sizzle
-    t = T(d); c = hp(noise(d), 2500)*np.exp(-t/0.05)*2.0 + hp(noise(d), 800)*np.exp(-t/0.35)*0.5*(0.6+0.4*np.sin(2*np.pi*90*t))
-    return np.tanh(c)*0.7 + thunder(d, 0.5)*np.exp(-t/0.6)
+    t = T(d); c = hp(noise(d), 2500)*np.exp(-t/0.05)*0.8 + hp(noise(d), 800)*np.exp(-t/0.35)*0.2*(0.6+0.4*np.sin(2*np.pi*90*t))
+    return c*0.7 + thunder(d, 0.5)*np.exp(-t/0.6)
 def crackle(d=1.0, dens=60):
     x = np.zeros(int(d*SR))
     for tt in rng.uniform(0, d, int(d*dens)):
         i = int(tt*SR); n = int(rng.uniform(0.001, 0.004)*SR); x[i:i+n] += rng.standard_normal(min(n, len(x)-i))*rng.uniform(0.3, 1)
-    return hp(x, 1500)
+    return lp(hp(x, 1500), 5000, 1)*0.6
 def ceramic_crack(d=0.9, g=1.0):   # glaze snaps: a few sharp ticks with ringing high pings, fine crazing after
     t = T(d); x = np.zeros(len(t))
     for c, f, a in ((0.0, 3300, 1.0), (0.05, 4100, 0.8), (0.11, 2700, 0.6), (0.2, 5200, 0.5), (0.32, 3700, 0.35)):
         i = int(c*SR); n = len(t)-i; tt = np.arange(n)/SR
-        x[i:] += (np.sin(2*np.pi*f*tt) + 0.5*np.sin(2*np.pi*f*2.41*tt))*np.exp(-tt/0.035)*a*0.5 + hp(rng.standard_normal(n), 3000)*np.exp(-tt/0.012)*a*0.9
+        x[i:] += (np.sin(2*np.pi*f*tt) + 0.5*np.sin(2*np.pi*f*2.41*tt))*np.exp(-tt/0.035)*a*0.5 + lp(hp(rng.standard_normal(n), 3000), 6000, 1)*np.exp(-tt/0.012)*a*0.6
     x += crackle(d, 40)*np.exp(-t/0.4)*0.6
-    return np.tanh(x)*g
+    return x*0.8*g
 def clang(f=830, d=1.2, g=1.0):    # struck metal: inharmonic partials (anvil / hammer in the skull)
     t = T(d); x = sum(np.sin(2*np.pi*f*r*t)*np.exp(-t/(0.5/r**0.6))*a for r, a in ((1, 1), (2.76, .7), (5.4, .5), (8.93, .3)))
-    return x*0.35*(1-np.exp(-t/0.0015))*g + hp(noise(d), 4000)*np.exp(-t/0.01)*0.3*g
+    return x*0.35*(1-np.exp(-t/0.0015))*g + hp(noise(d), 2500)*np.exp(-t/0.01)*0.08*g
 def cupclink(d=1.2): t = T(d); return (np.sin(2*np.pi*2350*t)*np.exp(-t/0.25) + 0.6*np.sin(2*np.pi*3610*t)*np.exp(-t/0.18) + 0.4*np.sin(2*np.pi*5300*t)*np.exp(-t/0.1))*0.35
 def cuproll(d=1.6):   # silver cup rolling on marble, slowing, wobble ring at the end
     t = T(d); rate = 18*np.exp(-t*0.9)+3; ph = np.cumsum(rate)/SR*2*np.pi
@@ -68,7 +69,7 @@ def wine_ripple(d=1.6, rate=1.2):   # water drops in a vessel, concentric: soft 
 def whoosh(d=0.6, f0=300, f1=4000, g=1.0, rev=False):
     t = T(d); n = noise(d); y = np.zeros(len(t)); fs = np.geomspace(f0, f1, 24); seg = len(t)//24
     for j, f in enumerate(fs): y[j*seg:(j+1)*seg] = (lp(n, f*1.3, 1)-lp(n, f*0.7, 1))[j*seg:(j+1)*seg]
-    env = np.sin(np.pi*np.minimum(t/d, 1))**2; y = y*env*g*5
+    env = np.sin(np.pi*np.minimum(t/d, 1))**2; y = y*env*g*2.2
     return y[::-1] if rev else y
 def rumble(d, g=1.0):
     t = T(d); x = np.sin(2*np.pi*np.cumsum(34+5*np.sin(2*np.pi*0.9*t))/SR) + lp(noise(d), 120, 2)*14
@@ -99,7 +100,7 @@ t_devis = sent("Devising")["start"]; t_still = sent("If Hesiod")["start"]
 fm = 73.4 + 0.6*np.sin(2*np.pi*0.05*t_all)
 drone = np.sin(2*np.pi*np.cumsum(fm)/SR)*0.5 + 0.3*np.sin(2*np.pi*np.cumsum(fm*1.5*(1+0.002*np.sin(2*np.pi*0.08*t_all)))/SR) + 0.25*np.sin(2*np.pi*np.cumsum(fm*0.5)/SR) \
         + 0.10*np.sin(2*np.pi*np.cumsum(fm*1.0595*2)/SR)*(0.5+0.5*np.sin(2*np.pi*0.06*t_all))        # b2 minor-2nd shimmer (Phrygian dread)
-wind = lp(noise(len(t_all)/SR), 700, 2)*9*(0.5+0.5*np.sin(2*np.pi*0.1*t_all+2))**1.7 + hp(lp(noise(len(t_all)/SR), 2800, 1), 900)*5*(0.4+0.6*np.sin(2*np.pi*0.15*t_all)**2)
+wind = lp(noise(len(t_all)/SR), 500, 2)*5*(0.5+0.5*np.sin(2*np.pi*0.1*t_all+2))**1.7 + hp(lp(noise(len(t_all)/SR), 1400, 2), 400)*0.9*(0.4+0.6*np.sin(2*np.pi*0.15*t_all)**2)
 gust = sm([0, t_cronus, t_cronus+1, t_marry-1, t_marry+1, t_warn, t_hatch, t_crash, t_ath+2, t_cut, TOTAL], [0.9, 0.9, 0.3, 0.3, 0.75, 0.9, 1.0, 1.0, 0.7, 0, 0])      # cave (Othrys) quieter wind
 lvl = sm([0, M["rule_end"], t_cronus, t_marry, t_warn, t_ham, t_hatch, t_hend-0.2, t_hend+0.1, t_crash-0.02, t_crash+0.05, t_ath+3, t_son, t_cut-0.03, t_cut, TOTAL],
          [0.55, 0.5, 0.45, 0.42, 0.5, 0.7, 0.8, 0.75, 0.22, 0.22, 0.9, 0.6, 0.5, 0.4, 0, 0])   # dip to thin drone after hatchet, then crash
@@ -124,7 +125,7 @@ for tt in (t_cronus+1.4, t_cronus+4.1, t_cronus+9.2): put(np.sin(2*np.pi*1500*T(
 put(thunder(3.5, 0.7), t_cronus+0.2, 0.4)
 put(whoosh(0.9, 3500, 300, 0.9, rev=False), t_newborn-0.15, 0.55); put(boom(0.6, 60, 32), t_newborn+0.7, 0.55)      # inhale then thud
 put(lp(noise(0.5), 900, 1)*np.exp(-T(0.5)/0.25)*0.5, t_stone+1.3, 0.2)            # swaddled stone thud
-put(cupclink(), t_apol+1.2, 0.8); put(hp(noise(1.2), 6000)*np.sin(np.pi*T(1.2)/1.2)**2*0.3, t_apol+1.5, 0.3)        # silver cup + pour
+put(cupclink(), t_apol+1.2, 0.8); put(lp(noise(1.2), 1800, 1)*np.sin(np.pi*T(1.2)/1.2)**2*0.2, t_apol+1.5, 0.3)        # silver cup + pour
 put(whoosh(1.0, 300, 2500, 0.8), t_vom-0.3, 0.45); put(boom(0.5, 90, 40), t_vom+0.6, 0.5)                           # retch + stone drop
 put(padchord([73.4, 110.0, 138.6], sent("Surely")["end"]-t_neverbe+0.8, 0.9), t_neverbe-0.1, 0.35)
 # ---------- Olympus: storm ----------
@@ -151,7 +152,7 @@ put(whoosh(1.3, 500, 4500, 0.9, rev=True), t_hatch+2.4, 0.5)                    
 # ---------- pause: drone-only until crash ----------
 # ---------- CRASH: white flash before the axe lands; ceramic crack + sub drop + glass ----------
 put(impact(3.0), t_crash, 1.0); put(subdrop(3.5), t_crash, 1.0); put(ceramic_crack(1.1, 1.0), t_crash, 0.8); put(lightning(1.2), t_crash, 0.5)
-put(hp(noise(2.0), 5000)*np.exp(-T(2.0)/0.6)*0.4, t_crash+0.05, 0.4)
+put(lp(noise(2.0), 2200, 2)*np.exp(-T(2.0)/0.6)*0.25, t_crash+0.05, 0.3)   # was 5 kHz hiss
 put(padchord([293.7, 440.0, 587.3], 3.0, 0.8, 0.9), t_ath, 0.12)                    # flashing gold: bright suspended chord (D-A-D)
 put(thunder(3.0, 0.8), t_shout, 0.5); put(whoosh(0.5, 800, 5000, 0.7), t_shout-0.05, 0.4)
 put(boom(0.7, 70, 30), sent("The daughter")["start"]+0.55, 0.6)                   # "anyway"
@@ -180,7 +181,10 @@ put(bedfill(99.7, 100.8, 0.4), 99.7, 1.0)                     # after "yet", int
 put(boom(1.0, 55, 30, 8, 0.3), t_eye, 0.7); put(ceramic_crack(0.7, 0.8), t_eye, 0.55)
 put(np.sin(2*np.pi*2900*T(1.0))*np.exp(-T(1.0)/0.3)*0.25 + np.sin(2*np.pi*3090*T(1.0))*np.exp(-T(1.0)/0.35)*0.2, t_eye+0.05, 0.4)   # thin cracked-glaze ring
 buf *= sm([0, t_wh-0.32, t_wh-0.16, t_wh+0.0, t_wh+0.01, TOTAL+5], [1, 1, 0, 0, 1, 1])[:len(buf)]                                                   # silent bed under the whisper and CTA
-x = buf[:int(TOTAL*SR)]; x = np.tanh(x*0.9)/0.72; pk = np.abs(x).max(); x = x/pk*0.85
+from scipy.signal import butter, sosfilt
+x = buf[:int(TOTAL*SR)]
+x = sosfilt(butter(2, 25, 'hp', fs=SR, output='sos'), x); x = sosfilt(butter(4, 7000, 'lp', fs=SR, output='sos'), x)   # no DC/rumble, nothing above 7 kHz
+x = x - x.mean(); pk = np.abs(x).max(); x = x/pk*0.85
 with wave.open(f"{H}/music.wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype(np.int16).tobytes())
 cues = {"stinger_hook": 0.0, "lightning_flash": 1.7, "snapback": round(t_snap, 2), "cronus_cave": round(t_cronus, 2), "apollodorus_plate": round(t_apol, 2),
