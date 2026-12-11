@@ -1,4 +1,4 @@
-# 11 · Luật playbook (bắt buộc cho writer, producer, scout)
+# 11 · Luật playbook (bắt buộc cho cả công ty: đội Haiku hk-*, đội Sonnet sn-*, lead Opus)
 
 Rút từ `docs/research/playbook-1…8` (2026-11-29). Chỉ giữ điều có nguồn hoặc Boss đã duyệt; ý chưa xác minh không thành luật. Tra chi tiết + nguồn: playbook tương ứng ghi trong ngoặc.
 
@@ -36,5 +36,5 @@ Rút từ `docs/research/playbook-1…8` (2026-11-29). Chỉ giữ điều có n
 23. Sau 7 ngày: ghi view + % xem hết vào `episodes/_registry.md`; mỗi tuần chỉ đổi **1 biến** (kiểu hook, độ dài, giờ đăng).
 24. Trước khi đăng: kiểm trang YouTube về khai báo nội dung tổng hợp cho giọng TTS. (pb8)
 
-## Cổng 2 bổ sung (Boss chấm thêm, không cộng điểm, trượt là trả writer)
+## Cổng 2 bổ sung (Boss chấm thêm, không cộng điểm, trượt là trả lead-story)
 - Có triple/quiz hook hoặc in medias res · re-hook mỗi 15–20 s · but/therefore · luật được cài trước · quái chưa lộ trước 50 s.

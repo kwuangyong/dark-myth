@@ -9,7 +9,7 @@ Danh sách chuẩn cho vòng quay. **Chỉ lấy** nhân vật nổi tiếng tro
 
 **Không lấy**: Việt Nam, Trung Quốc, Hàn Quốc, Đông Nam Á, Nam Á, Trung Đông hiện đại (ngoài thần thoại Lưỡng Hà cổ). Các mục cũ thuộc nhóm này đã bị gỡ khỏi `episodes/_format-dual-spin/01-research-*.md` (2026-11-25).
 
-Cột **Research**: ✅ = đã có mục trong `episodes/_format-dual-spin/01-research-*.md` · ➕ = cần `scout` tra bảng sức mạnh có nguồn trước khi dùng (Cổng 1). Mỗi tập vẫn phải có **≥ 3 sức mạnh có nguồn** cho mỗi bên ([docs/08 mục G](08-he-thong-bien-the.md)).
+Cột **Research**: ✅ = đã có mục trong `episodes/_format-dual-spin/01-research-*.md` · ➕ = cần `hk-lore` tra bảng sức mạnh có nguồn trước khi dùng (Cổng 1). Mỗi tập vẫn phải có **≥ 3 sức mạnh có nguồn** cho mỗi bên ([docs/08 mục G](08-he-thong-bien-the.md)).
 
 ## 1. MONSTER (cột trái, luôn đứng TRÁI)
 

@@ -5,7 +5,7 @@ Luật bắt buộc, chép từ `horror-short` docs/07 mục 8, 9, 11, 12, 13 v�
 ## 1. Engine (cấm ảnh tĩnh)
 - 100% dựng bằng engine khớp xương SVG `tools/anim/`: `rigs.js` · `stage.js` (cảnh, camera, shot) · `sakuga.js` (fx, letterbox, embers, aura, rise) · `render.js` (Playwright → mp4) · timeline `episodes/<slug>/anim/make_timeline.js` cắt theo mốc từ `words.json`.
 - **CẤM**: ảnh tĩnh + Ken Burns, slideshow, chữ giải thích dài.
-- Nhân vật chưa có rig → producer thêm vào `rigs.js` trước (turnaround + 3 pose chính, Boss duyệt).
+- Nhân vật chưa có rig → `sn-rig` thêm vào `rigs.js` trước (turnaround + 3 pose chính, Boss duyệt).
 
 ## 2. Tạo hình
 **Phong cách chung**: flat-vector, **không viền**, khối hình rõ, nền tối có ánh trăng/ánh lửa, máu chỉ ở mức hoạt hình (thần thoại đen tối: ưu tiên bóng và lộ diện, gần như không máu).
