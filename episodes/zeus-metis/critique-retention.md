@@ -34,3 +34,21 @@ Người chấm: Lead Retention. Không chấm hình (art-direction đang viết
 6. **CTA kéo comment (dòng 139).** Đổi sang câu chia phe: "Monster… or just afraid? Comment." (giọng bình thản theo docs/11 #10). Câu "trust him?" là câu có/không, không có gì để cãi.
 
 Dự đoán điểm rơi khi chưa sửa: 3 s, 7 s, 13–20 s, **92 s** (lớn nhất), 60–75 s.
+
+## Bản dựng (preview/zeus-metis-draft.mp4, 104,77 s, chưa phụ đề)
+Người chấm: Lead Retention. Trích khung 1 fps + đo chuyển động 4 fps (không cảnh nào đứng im hẳn > 1,25 s) + silencedetect −40 dB.
+
+| Giây | Vấn đề | Người sửa |
+|---|---|---|
+| 0–3 | Có chuyển động, nhưng hình #1 là Zeus black-figure giơ sét, không thấy hàm mở hay bóng nữ, nên tắt tiếng thì không hiểu "ate his wife". Chữ hook chưa ghép; build cuối phải có slam chữ ở 0,0. | sn-camera (#1), sn-qc (chữ) |
+| **~17** | Lóe trắng, rồi bình gốm đổi sang SVG phẳng (Metis, Zeus kiểu hoạt hình). Nằm ở giữa khúc Cronus, đúng vùng rơi 13–20 s, và không có lý do kể chuyện, nên người xem thấy như "video khác" → **điểm rơi lớn nhất**. Hướng sửa: hoặc giữ black-figure tới hết #14 (27,6 s) rồi đổi ở cú cắt sang Olympus, hoặc phủ lớp viền/texture gốm lên SVG để giữ một chất. | lead-art quyết, sn-camera |
+| 21–23, 29–31, 42–45 | Cảnh gần như lặp: 3 khung Cronus giống nhau; Metis cu 3 s; cảnh bóng tường + chén 4 s chỉ push nhẹ. | sn-motion |
+| 56–71 (leo thang) | Cắt không nhanh dần: các wide 62–65 và 66–67 lặp cùng khung, 68 là khung đen gần như trống. Cần cắt theo 2,0 → 1,5 → 1,1 s. | sn-camera |
+| 76,9–78,3 | Không đo được khoảng im (drone vẫn > −40 dB). Chấp nhận nếu tai nghe thấy rõ rút âm; nếu không thì hạ thêm 6 dB. | sn-audio |
+| 96,1–97,0 · 98,3–99,0 | Có im ngoài kế hoạch trước nhịp im 99,7. Ba khoảng lặng liền nhau làm mất lực của cú im thật. Lấp bằng tiếng tim/drone. | sn-audio |
+| 100–101 | Mắt trong bóng đọc rõ. Tốt. | — |
+| 100–104,8 | Bản dựng ngắn 1,7 s so với script (104,8 so với 106,5). Hết phim trên Zeus cười/miệng mở, **không có ecu mắt trắng dã #64**, CTA chưa có chữ. 5 s cuối chưa đạt. | sn-lead (timeline), sn-qc (CTA) |
+| 80–90 | Athena giáp vàng có lực. Zeus SVG kiểu "ông già hiền" nên mặt tối giảm sức dọa. | lead-art |
+
+**Dự đoán điểm rơi:** 17–20 s (đổi chất hình, nặng nhất), 2–3 s (hình hook không tự kể), 60–68 s (leo thang lặp khung), 88 s (smash sang tiệc).
+**Kết luận: SỬA.** Ưu tiên theo thứ tự: chỗ chuyển 17 s, đoạn kết #64 + CTA, khoảng im 96–99 s, nhịp cắt leo thang.
