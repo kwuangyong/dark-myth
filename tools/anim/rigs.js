@@ -1394,14 +1394,14 @@
   function zmEyes(Hc, o) {
     const E = [];
     for (const s of [-1, 1]) {
-      const cx = o.ox + s * o.dx, cy = o.y, e = joint(Hc, cx, cy);
-      const halo = $('circle', { cx, cy, r: o.ew * 2.2, fill: ZC, opacity: 0 }, Hc);
+      const cx = o.ox + s * o.dx, cy = o.y, e = joint(Hc, cx, cy), ewS = o.ew * (s < 0 && o.farK ? o.farK : 1), ehS = o.eh * (s < 0 && o.farK ? 0.92 : 1);
+      const halo = $('circle', { cx, cy, r: ewS * 2.2, fill: ZC, opacity: 0 }, Hc);
       // almond eye (pointed corners, cream white, black glaze edge), iris+pupil kept inside the lens
-      const wh = $('path', { d: `M${f2(cx - o.ew)} ${f2(cy)} Q${f2(cx)} ${f2(cy - o.eh * 1.9)} ${f2(cx + o.ew)} ${f2(cy)} Q${f2(cx)} ${f2(cy + o.eh * 1.9)} ${f2(cx - o.ew)} ${f2(cy)}Z`, fill: o.white, stroke: ZK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, e.c); G.reg(wh, o.white);
-      const iy = Math.min(o.ir * 1.05, o.eh * 0.92), ir = ell(e.c, cx + 2, cy, o.ir, iy, o.iris), pu = ell(e.c, cx + 2, cy, o.ir * 0.55, iy * 0.62, o.pupil), gl = ell(e.c, cx - 0.5, cy - o.ir * 0.3, 1.3, 1.3, ZC);
-      const lid = ell(Hc, cx, cy + o.eh * 0.95, o.ew * 1.18, 0.01, o.lid);
-      const bj = joint(Hc, cx, cy - o.eh - o.bgap); const bw = o.bw;
-      poly(bj.c, [[cx - bw, cy - o.eh - o.bgap - o.bt * 0.4], [cx + bw, cy - o.eh - o.bgap - o.bt * 0.4], [cx + bw * 0.86, cy - o.eh - o.bgap + o.bt * 0.7], [cx - bw * 0.86, cy - o.eh - o.bgap + o.bt * 0.7]], o.brow);
+      const wh = $('path', { d: `M${f2(cx - ewS)} ${f2(cy)} Q${f2(cx)} ${f2(cy - ehS * 1.9)} ${f2(cx + ewS)} ${f2(cy)} Q${f2(cx)} ${f2(cy + ehS * 1.9)} ${f2(cx - ewS)} ${f2(cy)}Z`, fill: o.white, stroke: ZK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, e.c); G.reg(wh, o.white);
+      const iy = Math.min(o.ir * 1.05, ehS * 0.92), ir = ell(e.c, cx + 2, cy, o.ir, iy, o.iris), pu = ell(e.c, cx + 2, cy, o.ir * 0.55, iy * 0.62, o.pupil), gl = ell(e.c, cx - 0.5, cy - o.ir * 0.3, 1.3, 1.3, ZC);
+      const lid = ell(Hc, cx, cy + ehS * 0.95, ewS * 1.18, 0.01, o.lid);
+      const bj = joint(Hc, cx, cy - ehS - o.bgap); const bw = o.bw;
+      poly(bj.c, [[cx - bw, cy - ehS - o.bgap - o.bt * 0.4], [cx + bw, cy - ehS - o.bgap - o.bt * 0.4], [cx + bw * 0.86, cy - ehS - o.bgap + o.bt * 0.7], [cx - bw * 0.86, cy - ehS - o.bgap + o.bt * 0.7]], o.brow);
       E.push({ s, cx, cy, e, wh, ir, pu, gl, lid, bj, halo });
     }
     return E;
@@ -1495,7 +1495,10 @@
     zInc(rig, Hc, [[-30, -586], [-16, -594], [4, -594], [20, -588]], 2.6, ZK); zInc(rig, Hc, [[-22, -566], [-14, -560], [-6, -562]], 2, ZK); zInc(rig, Hc, [[20, -566], [28, -560], [34, -566]], 2, ZK);
     zInc(rig, Hc, [[-25, -565], [-31, -556], [-30, -546]], 2.4, ZK); zInc(rig, Hc, [[27, -565], [33, -556], [32, -546]], 2.4, ZK); zInc(rig, Hc, [[-12, -556], [-16, -550]], 2, ZK); zInc(rig, Hc, [[16, -556], [20, -550]], 2, ZK);
     zInc(rig, Hc, [[-32, -588], [-38, -574]], 1.6, ZK); zInc(rig, Hc, [[34, -588], [40, -574]], 1.6, ZK);
-    for (const k of [-54, -42, -30, -18, -6, 6, 18, 30, 42, 54]) { const m = Math.abs(k); zInc(rig, J, [[k * 1.15, -538], [k * 1.1 + (k > 0 ? 3 : -3), -478 - m * 0.2], [k * 0.8, -420 - m * 0.4], [k * 0.55, -372 - m * 0.55]], 1.5); }
+    for (const k of [-48, -24, 0, 24, 48]) { const m = Math.abs(k); poly(J, [[k * 1.1 - 9, -532], [k * 1.1 + 9, -532], [k * 0.85 + 7, -440 - m * 0.2], [k * 0.5, -386 - m * 0.4], [k * 0.7 - 8, -440 - m * 0.2]], ZV, { opacity: 0.6 }); }
+    for (const k of [-54, -42, -30, -18, -6, 6, 18, 30, 42, 54]) { const m = Math.abs(k); zInc(rig, J, [[k * 1.15, -538], [k * 1.1 + (k > 0 ? 3 : -3), -478 - m * 0.2], [k * 0.8, -420 - m * 0.4], [k * 0.55, -372 - m * 0.55]], 2.8); }
+    for (const k of [-36, -12, 12, 36]) zInc(rig, J, [[k * 1.05, -526], [k * 1.2 + (k > 0 ? 4 : -4), -470], [k * 0.9, -410]], 2.4, ZO);
+    zInc(rig, J, [[50, -546], [66, -520], [78, -470], [66, -440], [74, -412], [46, -424], [40, -384], [18, -406]], 3.4, ZO); zInc(rig, J, [[-50, -546], [-66, -520], [-78, -470], [-66, -440]], 2.4, ZO);
     for (const k of [-24, -12, 12, 24]) zInc(rig, Hc, [[k * 0.4, -556], [k * 1.3, -551], [k * 2, -544]], 1.6);
     for (const x of [-64, -44, -22, 22, 44, 64]) zInc(rig, rig.hairB.c, [[x * 0.8, -630 + Math.abs(x) * 0.25], [x * 1.05, -586], [x * 1.12, -540]], 1.5);
     for (const x of [-34, -10, 14, 36]) zInc(rig, B, [[x, -330], [x * 1.1, -250], [x * 1.3, -190], [x * 1.4, -120]], 1.6, ZK);
@@ -1590,13 +1593,13 @@
     poly(B, [[-8, -520], [8, -520], [10, -496], [-10, -496]], ZM.mSkinD); poly(B, [[-17, -508], [17, -508], [0, -470]], ZM.mSkin); zInc(rig, B, [[-24, -508], [0, -462], [24, -508]], 2.2); zInc(rig, B, [[-44, -350], [0, -344], [44, -350]], 1.6); zInc(rig, B, [[-50, -64], [0, -60], [50, -64]], 1.6); for (const x of [-38, -22, -8, 8, 22, 38]) zInc(rig, B, [[x * 1.05, -330], [x * 1.2, -200], [x * 1.3, -60]], 1.4);
     rig.stars = [[-24, -440], [16, -470], [26, -410], [-10, -390], [6, -300], [-22, -270], [24, -250], [-4, -200], [28, -160], [-26, -130], [10, -100], [-20, -70]].map(([x, y], i) => ({ el: $('circle', { cx: x, cy: y, r: 3 + (i % 3) * 0.7, fill: ZM.star }, B), i }));
     const hd = joint(B, 0, -512); rig.head = hd; const Hc = hd.c;
-    poly(Hc, [[-8, -524], [8, -524], [10, -498], [-10, -498]], ZM.mSkinD); ell(Hc, 2, -572, 29, 38, ZM.mSkin); poly(Hc, [[-26, -580], [-6, -540], [-26, -544]], ZM.mSkinD, { opacity: 0.35 }); poly(Hc, [[6, -582], [13, -562], [6, -558], [2, -564]], ZM.mSkinD);
+    poly(Hc, [[-8, -524], [8, -524], [10, -498], [-10, -498]], ZM.mSkinD); ell(Hc, 2, -572, 29, 38, ZM.mSkin); poly(Hc, [[-26, -580], [-6, -540], [-26, -544]], ZM.mSkinD, { opacity: 0.35 }); poly(Hc, [[5, -582], [8.5, -582], [12.5, -560], [10, -555], [5.5, -556], [8, -566]], ZM.mSkinD, { opacity: 0.5 });
     const EO = { ox: 3, dx: 12.5, y: -574, ew: 11.5, eh: 5, ir: 4.2, white: '#f3e6cf', iris: ZV, pupil: ZK, lid: ZM.mSkinD, brow: ZK, bt: 3.4, bw: 12, bgap: 4, lk: 3 }; rig.EO = EO; rig.eyes = zmEyes(Hc, EO);
     rig.mouth = zmMouth(Hc, 4, -546, 8, ZV);
     // face detail: cheek tint, lid creases + lashes, eyeshadow, nostril, lip gloss (kept flat, no outlines)
     ell(Hc, -12, -554, 9, 6, ZO, { opacity: 0.3 }); ell(Hc, 17, -556, 7, 5, ZO, { opacity: 0.28 }); ell(Hc, -9.5, -566, 10, 3, ZM.mSkinD, { opacity: 0.35 }); ell(Hc, 15.5, -566, 9, 3, ZM.mSkinD, { opacity: 0.3 });
     for (const cx of [-9.5, 15.5]) { ell(Hc, cx, -585, 12, 4, ZV, { opacity: 0.3 }); poly(Hc, [[cx - 13, -580], [cx - 4, -589], [cx + 6, -589], [cx + 14, -581], [cx + 6, -586], [cx - 4, -586]], ZK); poly(Hc, [[cx - 13, -580], [cx - 19, -588], [cx - 10, -584]], ZK); }
-    ell(Hc, 12, -556, 2.2, 1.4, ZM.mSkinD); ell(Hc, 7, -562, 3, 2, '#f6e0cc', { opacity: 0.6 }); poly(Hc, [[-4, -549], [4, -551.5], [12, -549], [4, -547.5]], ZV); ell(Hc, 4, -540.5, 6.5, 2.2, ZO, { opacity: 0.5 }); zInc(rig, Hc, [[-30, -566], [-26, -552], [-18, -540], [-6, -534], [8, -532], [20, -538], [30, -550], [34, -566]], 2.2, ZK); zInc(rig, Hc, [[-2, -586], [2, -574], [8, -562], [12, -558]], 2, ZK);
+    ell(Hc, 10.5, -555.5, 3, 1.6, ZM.mSkinD); ell(Hc, 11.5, -555.5, 1.4, 0.9, ZK); ell(Hc, 9.5, -570, 1.6, 6, '#f6e0cc', { opacity: 0.5 }); poly(Hc, [[-4, -549], [4, -551.5], [12, -549], [4, -547.5]], ZV); ell(Hc, 4, -540.5, 6.5, 2.2, ZO, { opacity: 0.5 }); zInc(rig, Hc, [[-30, -566], [-26, -552], [-18, -540], [-6, -534], [8, -532], [20, -538], [30, -550], [34, -566]], 2.2, ZK); zInc(rig, Hc, [[6, -584], [8, -572], [10, -562], [13, -557]], 1.8, ZK);
     poly(Hc, [[-30, -580], [-28, -608], [-2, -622], [30, -610], [36, -576], [24, -594], [4, -604], [-12, -596], [-26, -566]], ZM.mHair); poly(Hc, [[-30, -588], [-40, -540], [-48, -470], [-40, -466], [-30, -520], [-24, -560]], ZM.mHair); poly(Hc, [[28, -590], [36, -548], [38, -490], [30, -486], [26, -540]], ZM.mHair);
     for (const k of [-50, -40, -30, -20]) zInc(rig, HB, [[k * 0.95 - 4, -540], [k * 1.4 - 8, -380], [k * 1.55 - 6, -240], [k * 1.4 - 6, -120]], 1.4); for (const k of [-14, -4, 8, 18]) zInc(rig, Hc, [[k * 1.5, -616], [k * 1.9, -604], [k * 1.9 - 2, -590]], 1.4); zInc(rig, Hc, [[-34, -548], [-42, -500], [-44, -472]], 1.4); zInc(rig, Hc, [[32, -552], [36, -510], [34, -490]], 1.4);
     rig.aL = zmArm(B, -50, -494, 100, 94, 22, 18, 15, ZM.mSkinD, ZM.mSkinD, ZM.mSkinD, 11, ZM.mDress); rig.aR = zmArm(B, 50, -494, 100, 94, 22, 18, 15, ZM.mSkin, ZM.mSkin, ZM.mSkin, 11, ZM.mDress);
@@ -1635,9 +1638,9 @@
     for (const [L, x] of [[rig.lB, -26], [rig.lF, 26]]) poly(L.sh.c, [[x - 19, -150], [x + 19, -150], [x + 15, -40], [x - 15, -40]], AG);
     poly(B, [[-60, -340], [60, -340], [82, -140], [-82, -140]], ZC); for (let x = -70; x <= 56; x += 28) poly(B, [[x, -150], [x + 24, -150], [x + 22, -92], [x + 2, -92]], AGD); for (let x = -70; x <= 56; x += 28) poly(B, [[x + 2, -150], [x + 12, -150], [x + 10, -96], [x + 4, -96]], AGL, { opacity: 0.7 });
     poly(B, [[-88, -504], [88, -504], [74, -420], [56, -320], [-56, -320], [-74, -420]], AG); poly(B, [[-88, -504], [-30, -504], [-24, -320], [-56, -320], [-74, -420]], AGD, { opacity: 0.55 }); poly(B, [[6, -496], [34, -496], [30, -360], [10, -360]], AGL, { opacity: 0.55 });
-    poly(B, [[-80, -496], [-4, -480], [-8, -420], [-70, -430]], AGL, { opacity: 0.4 }); poly(B, [[80, -496], [4, -480], [8, -420], [70, -430]], AGL, { opacity: 0.25 }); for (const y of [-400, -372]) { poly(B, [[-38, y], [-4, y + 3], [-4, y + 8], [-38, y + 5]], AGD, { opacity: 0.8 }); poly(B, [[38, y], [4, y + 3], [4, y + 8], [38, y + 5]], AGD, { opacity: 0.8 }); }
-    poly(B, [[-4, -488], [4, -488], [4, -352], [-4, -352]], AGD, { opacity: 0.6 }); ell(B, 0, -452, 16, 16, AGD); ell(B, 0, -452, 11, 11, AGL); ell(B, 0, -452, 4, 4, AGD); for (let x = -80; x <= 60; x += 28) poly(B, [[x + 6, -332], [x + 26, -332], [x + 22, -296], [x + 10, -296]], ZK);
-    poly(B, [[-58, -350], [58, -350], [58, -330], [-58, -330]], AGD); ell(B, 0, -340, 9, 9, AGL); ell(B, -86, -490, 32, 26, AGD); ell(B, 86, -490, 32, 26, AGD);
+    poly(B, [[-80, -496], [-4, -480], [-8, -420], [-70, -430]], AGL, { opacity: 0.4 }); poly(B, [[80, -496], [4, -480], [8, -420], [70, -430]], AGL, { opacity: 0.25 }); 
+    poly(B, [[-4, -488], [4, -488], [4, -352], [-4, -352]], AGD, { opacity: 0.6 }); poly(B, [[0, -466], [14, -450], [0, -432], [-14, -450]], AGD); poly(B, [[0, -460], [8, -450], [0, -440], [-8, -450]], AGL); for (let x = -80; x <= 60; x += 28) poly(B, [[x + 6, -332], [x + 26, -332], [x + 22, -296], [x + 10, -296]], ZK);
+    poly(B, [[-58, -350], [58, -350], [58, -330], [-58, -330]], AGD); ell(B, 0, -340, 9, 9, AGL); poly(B, [[-112, -500], [-70, -516], [-62, -470], [-100, -452]], ZC); poly(B, [[112, -500], [70, -516], [62, -470], [100, -452]], ZC); poly(B, [[-112, -500], [-70, -516], [-66, -496], [-108, -480]], ZM.mSkinD, { opacity: 0.4 }); poly(B, [[-62, -508], [-18, -506], [0, -478], [18, -506], [62, -508], [56, -490], [0, -452], [-56, -490]], ZC);
     const hd = joint(B, 0, -512); rig.head = hd; const Hc = hd.c;
     poly(Hc, [[-9, -522], [9, -522], [11, -498], [-11, -498]], ZM.mSkinD);
     // crest: red horsehair mane on a bronze crest-holder (Attic helmet), swings with `plume`
@@ -1647,14 +1650,15 @@
     for (const k of [-30, -16, 0, 14, 28]) poly(PC, [[k - 1.5, -640], [k + 1.5, -640], [k * 1.5 + 1.5, -780], [k * 1.5 - 1.5, -780]], ZK, { opacity: 0.45 });
     poly(PC, [[-26, -644], [26, -644], [30, -626], [-30, -626]], AGD); poly(PC, [[-26, -644], [26, -644], [24, -638], [-24, -638]], AGL, { opacity: 0.8 });
     ell(Hc, 2, -572, 33, 41, ZM.mSkin); poly(Hc, [[-28, -580], [-6, -536], [-28, -540]], ZM.mSkinD, { opacity: 0.35 }); poly(Hc, [[6, -580], [14, -560], [7, -556], [2, -562]], ZM.mSkinD);
-    const EO = { ox: 5, dx: 13, y: -572, ew: 11.5, eh: 5.2, ir: 4.4, white: '#f3e6cf', iris: ZV, pupil: ZK, lid: ZM.mSkinD, brow: ZK, bt: 5, bw: 14, bgap: 3.5, lk: 3 }; rig.EO = EO; rig.eyes = zmEyes(Hc, EO);
-    rig.mouth = zmMouth(Hc, 5, -540, 9, ZV);
-    ell(Hc, 2, -614, 44, 34, AG); poly(Hc, [[-44, -614], [44, -614], [46, -586], [34, -594], [-30, -594], [-44, -586]], AG); poly(Hc, [[-46, -596], [-36, -540], [-22, -530], [-24, -584]], AGD); poly(Hc, [[44, -596], [38, -540], [24, -530], [26, -584]], AGD); poly(Hc, [[-1, -592], [10, -592], [8, -552], [1, -552]], AGD); ell(Hc, -10, -626, 18, 8, AGL, { opacity: 0.7 });
+    const EO = { ox: 9, dx: 12, farK: 0.78, y: -572, ew: 11.5, eh: 4.6, ir: 4.0, white: '#f3e6cf', iris: ZV, pupil: ZK, lid: ZM.mSkinD, brow: ZK, bt: 5, bw: 14, bgap: 3.5, lk: 3 }; rig.EO = EO; rig.eyes = zmEyes(Hc, EO);
+    rig.mouth = zmMouth(Hc, 9, -541, 7, ZO);
+    poly(Hc, [[10, -574], [13, -574], [17, -553], [14, -549], [8, -550], [11, -560]], ZM.mSkinD, { opacity: 0.5 }); ell(Hc, -12, -552, 10, 6, ZO, { opacity: 0.22 }); ell(Hc, 22, -554, 6, 4, ZO, { opacity: 0.2 }); ell(Hc, 14, -566, 1.8, 6, '#f6e0cc', { opacity: 0.5 }); zInc(rig, Hc, [[9, -576], [12, -566], [15, -555], [17, -551]], 1.6, ZK); ell(Hc, 15, -549.5, 2.6, 1.3, ZM.mSkinD);
+    ell(Hc, 2, -614, 44, 34, AG); poly(Hc, [[-44, -614], [44, -614], [46, -586], [34, -594], [-30, -594], [-44, -586]], AG); poly(Hc, [[-46, -596], [-38, -556], [-30, -548], [-26, -584]], AGD); poly(Hc, [[44, -596], [40, -560], [34, -552], [32, -584]], AGD); ell(Hc, -10, -626, 18, 8, AGL, { opacity: 0.7 });
     poly(Hc, [[-46, -600], [46, -600], [46, -590], [-46, -590]], AGD); for (const x of [-34, -20, -6, 8, 22, 36]) ell(Hc, x, -595, 3, 3, AGL);   // brow band with studs
     poly(Hc, [[-48, -604], [-40, -640], [-18, -648], [-30, -612]], AGL, { opacity: 0.35 }); poly(Hc, [[36, -540], [46, -590], [30, -594]], AGL, { opacity: 0.4 });
-    for (const y of [-470, -440, -410, -380]) { zInc(rig, B, [[-60, y], [-30, y + 8], [-4, y + 4]], 1.6, ZK); zInc(rig, B, [[60, y], [30, y + 8], [4, y + 4]], 1.6, ZK); }
+    zInc(rig, B, [[-62, -480], [-34, -430], [-8, -396]], 2, ZK); zInc(rig, B, [[62, -480], [34, -430], [8, -396]], 2, ZK); zInc(rig, B, [[-70, -440], [-50, -400], [-30, -372]], 1.6, ZK); zInc(rig, B, [[70, -440], [50, -400], [30, -372]], 1.6, ZK);
     for (const x of [-60, -36, -12, 12, 36, 60]) zInc(rig, B, [[x, -150], [x * 1.05, -120], [x * 1.1, -92]], 1.5, ZK);
-    for (const x of [-30, -14, 2, 18, 32]) zInc(rig, Hc, [[x, -588], [x * 1.1, -552]], 1.3, ZK); zInc(rig, Hc, [[-30, -626], [-4, -640], [26, -628]], 1.6); zInc(rig, Hc, [[-10, -540], [2, -534], [14, -540]], 1.6, ZK);
+    for (const x of [-30, -14, 2, 18, 32]) zInc(rig, Hc, [[x, -588], [x * 1.1, -552]], 1.3, ZK); zInc(rig, Hc, [[-30, -626], [-4, -640], [26, -628]], 1.6); zInc(rig, Hc, [[0, -531], [9, -528], [18, -532]], 1.6, ZK);
     rig.aL = zmArm(B, -88, -494, 100, 94, 38, 32, 26, ZM.mSkinD, ZM.mSkinD, ZM.mSkinD, 13, AGD); rig.aR = zmArm(B, 88, -494, 100, 94, 38, 32, 26, ZM.mSkin, ZM.mSkin, ZM.mSkin, 13, AGD);
     // shield on the near forearm
     const scx = 88 + 34, scy = rig.aR.hy - 46; rig.shJ = joint(rig.aR.fo.c, scx, scy); const SC = rig.shJ.c;

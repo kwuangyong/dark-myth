@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Builds episodes/zeus-metis/preview/rigs-sheet-v3.png (v2: black-figure bf row on terracotta + fixed SVG rigs; ONLY=substr env filters panels): per rig turnaround (flip +1 / -1) + 3 poses (pose override), expression table, and a 1/4-size silhouette lineup.
+// Builds (v4: Athena 3/4 face, Zeus beard locks, Metis Greek nose) episodes/zeus-metis/preview/rigs-sheet-v4.png (v2: black-figure bf row on terracotta + fixed SVG rigs; ONLY=substr env filters panels): per rig turnaround (flip +1 / -1) + 3 poses (pose override), expression table, and a 1/4-size silhouette lineup.
 //   node tools/anim/make_zeus_sheet.js [out.png]
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
-const OUT = process.argv[2] || path.join(__dirname, '../../episodes/zeus-metis/preview/rigs-sheet-v3.png'); fs.mkdirSync(path.dirname(OUT), { recursive: true });
+const OUT = process.argv[2] || path.join(__dirname, '../../episodes/zeus-metis/preview/rigs-sheet-v4.png'); fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'zr-'));
 const base = (o) => Object.assign({ fps: 30, duration: 4, camInit: { cx: 540, cy: 960, zoom: 1 }, life: false, tracks: {}, scenes: [{ t0: 0, s: 'domain-sheet' }], domains: { sheet: { sky: ['#a2512a', '#c8692f'], glow: '#c8692f', floor: ['#8f4423', '#7a3a1c'], motif: 'none', sigil: null, motes: false, mist: false } }, actors: {}, cues: [], shots: [{ t: 0, type: 'wide', cx: 540, cy: 960, zoom: 1 }], props: [], fx: [], text: [], voices: { v: { words: [[0, 9]] } } }, o);
 // items: {kind, a, label, p (pose override), flip, scale, y, sil, rim, rimPx}
