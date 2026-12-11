@@ -1994,6 +1994,147 @@
 
   [ZEUS, ZSHADOW, METIS, ATHENA, HEPH, CRONUS].forEach((T) => { T.fade = T.idle; });
 
+  // ---------------------------------------------------------------- ep zeus-metis ACTIONS (sn-motion). Every action = the kind's idle (breath, sway, cloth lag) + overrides.
+  // Rules: anticipation -> action -> overshoot -> settle; limbs/cloth/hair lag the body (overlap); nothing > 3 Hz except the deliberate steps of the "entity" kinds (cronus*, zeus-shadow = held pose + snap, humans stay smooth).
+  const mapv = (f, ...vs) => Array.isArray(vs[0]) ? vs[0].map((_, i) => f(...vs.map((v) => v[i]))) : f(...vs);
+  // kf(x, [[t,v],..]): C1 Hermite through keys (zero velocity at first/last key), v = number or array. Overshoot = put a key beyond the target.
+  const kf = (x, K) => { const n = K.length; if (x <= K[0][0]) return K[0][1]; if (x >= K[n - 1][0]) return K[n - 1][1]; let i = 0; while (x >= K[i + 1][0]) i++;
+    const [t0, v0] = K[i], [t1, v1] = K[i + 1], h = t1 - t0, s = (x - t0) / h, s2 = s * s, s3 = s2 * s;
+    const m = (j) => (j === 0 || j === n - 1) ? null : mapv((b, a) => (b - a) / (K[j + 1][0] - K[j - 1][0]), K[j + 1][1], K[j - 1][1]);
+    const m0 = m(i), m1 = m(i + 1), z = mapv(() => 0, v0);
+    return mapv((a, b, ta, tb) => (2 * s3 - 3 * s2 + 1) * a + (s3 - 2 * s2 + s) * h * ta + (-2 * s3 + 3 * s2) * b + (s3 - s2) * h * tb, v0, v1, m0 || z, m1 || z); };
+  const stepT = (t, per, ph = 0) => { const x = (t + ph) / per, k = Math.floor(x); return (k + EASE.smooth(clamp((x - k) / 0.2))) * per - ph; };   // held time + snap (entities)
+  const sayAmp = (c) => c.p.voice ? (c.amp || 0) : (c.p.say ? 0.3 + 0.3 * Math.abs(Math.sin(c.t * 5.5)) : 0);
+  const mkAct = (base, fn) => (c) => Object.assign(base(c), fn(c));
+  const Z = (fn) => mkAct(ZEUS.idle, fn), Mt = (fn) => mkAct(METIS.idle, fn), At = (fn) => mkAct(ATHENA.idle, fn), Hp = (fn) => mkAct(HEPH.idle, fn), Cr = (fn) => mkAct(CRONUS.idle, fn);
+  const tgt = (c, k, d) => c.p[k] === undefined ? d : c.p[k];
+  const zWalkLegs = (f, A, Bd) => ({ lF: legPh(f, 0, A, Bd), lB: legPh(f + Math.PI, 0, A, Bd) });
+
+  Object.assign(ZEUS, {
+    'idle-regal': Z((c) => ({ sy: 1 + 0.009 * Math.sin(c.t * 1.5), bodyRot: 0.9 * Math.sin(c.t * 0.7), head: -2.5 + 1.2 * Math.sin(c.t * 0.9 - 0.5), brow: 0.15, hair: 1.8 * Math.sin(c.t * 1.2 - 0.9), beard: 2.5 * Math.sin(c.t * 1.1 - 0.7), cloak: 1.1, aura: 0.75 })),
+    'speak-sweet': Z((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.18, -0.25], [0.6, 1.08], [0.85, 1]]), a = sayAmp(c);   // small dip (anticipation) then the smile settles in
+      return { talk: a * 0.8, smile: 0.85 * e, eyeCold: Math.min(1, e), brow: -0.1 * e, head: -1 + 3 * e + 1.2 * Math.sin(c.t * 1.1 - 0.6) + 1.5 * a, hx: 2 * e, look: 0.3 * e, bodyRot: 1.5 * e + 0.8 * Math.sin(c.t * 0.8), aL: [-8 - 38 * e - 4 * a * Math.sin(c.t * 2.6), -6 - 66 * e - 5 * a], boltGlow: 0.2 }; }),
+    'grip-bolt': Z((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.16, -0.35], [0.5, 1.06], [0.7, 1]]), sh = shiv(c.t, 0.9) * kf(lt, [[0.4, 0], [0.8, 1]]);
+      return { aR: [10 + 62 * e + 1.8 * sh, 14 + 112 * e + 2.2 * sh], boltAng: 180 - 30 * e, boltGlow: 0.3 + 0.4 * e, jaw: 0, brow: 0.5 * e, head: 2 + 3 * e, bodyRot: -3 * e, shakeX: 1.4 * sh, look: 0.5 * e }; }),
+    'listen-wary': Z((c) => { const e = kf(c.lt, [[0, 0], [0.2, 0.2], [0.55, 1.05], [0.8, 1]]);
+      return { wary: 1 * e, look: 0.9 * e, brow: 0.3 * e, head: -6 * e + 1.2 * Math.sin(c.t * 0.9), hx: -8 * e, bodyRot: -5 * e + 0.7 * Math.sin(c.t * 0.7), aR: [10 + 10 * e, 14 + 8 * e], aL: [-8 - 6 * e, -6 - 22 * e], lF: [2 + 5 * e, 0], lB: [-2 - 4 * e, 0], jaw: 0, aura: 0.7 }; }),
+    'fear-jaw': Z((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.1, -0.1], [0.3, 1.15], [0.55, 1]]), sh = shiv(c.t, 0.8);
+      return { fear: 0.9 * e, look: 1 * e, lookY: 0.2 * e, brow: 0.1, jaw: 0, bodyRot: -4 * e + 0.5 * sh * e, hx: -5 * e, head: -4 * e, shakeX: 0.9 * sh * e, aR: [10 + 14 * e, 14 + 10 * e], aL: [-8 - 12 * e, -6 - 16 * e], aura: 0.7 }; }),
+    'walk': Z((c) => { const sp = tgt(c, 'speed', 0.8), A = tgt(c, 'stride', 22), f = 2 * Math.PI * sp * c.lt, e = kf(c.lt, [[0, 0], [0.4, 1]]), sw = Math.sin(f);   // x speed ~ 2*sp*stride*pi/180*300*scale px/s; set cue x to match (no foot slide)
+      return Object.assign(zWalkLegs(f, A * e, 34 * e), { bodyY: -5 * e * Math.abs(sw) + 1.6 * Math.sin(c.t * 1.8), bodyRot: 3 * e * Math.sin(f - 0.3), sy: 1 + 0.008 * Math.sin(2 * f), head: -2 + 1.8 * Math.sin(f - 0.8), hx: 2 * e, aR: [10 - 11 * e * sw, 14 + 6 * e * sw], aL: [-8 + 17 * e * sw, -6 + 12 * e * Math.max(0, sw)], cloak: 1.6 + 0.8 * e, beard: 4 * Math.sin(f - 1.0), hair: 3 * Math.sin(f - 1.2) }); }),
+    'stride-throne': Z((c) => { const f = 2 * Math.PI * tgt(c, 'speed', 0.62) * c.lt, e = kf(c.lt, [[0, 0], [0.5, 1]]), sw = Math.sin(f);
+      return Object.assign(zWalkLegs(f, 18 * e, 30 * e), { bodyY: -3.5 * e * Math.abs(sw) + 1.4 * Math.sin(c.t * 1.8), bodyRot: 1.8 * e * Math.sin(f - 0.3) - 1.5, head: -4 + 1.3 * Math.sin(f - 0.8), brow: 0.2, aR: [10 - 7 * e * sw, 14], aL: [-8 + 12 * e * sw, -6 + 8 * e * Math.max(0, sw)], cloak: 2.0, beard: 3 * Math.sin(f - 1), hair: 2.5 * Math.sin(f - 1.2), aura: 0.8 }); }),
+    'sit-enthroned': Z((c) => { const e = kf(c.lt, [[0, 0], [0.18, -0.12], [0.7, 1.06], [0.95, 1]]);   // bodyY keeps the hip on the seat: set actor y so the seat is at the hip line
+      return { lF: [86 * e, 4 * e], lB: [78 * e, -2 * e], bodyY: 8 * e + 1.2 * Math.sin(c.t * 1.8), bodyRot: -3 * e, head: -3 * e + 1.2 * Math.sin(c.t * 0.9 - 0.5), brow: 0.25, aR: [10 + 24 * e, 14 + 58 * e], aL: [-8 - 6 * e, -6 + 36 * e], cloak: 0.6, aura: 0.8 }; }),
+    'spin-head': Z((c) => { const lt = c.lt, hd = kf(lt, [[0, 0], [0.12, 5], [0.38, -16], [0.62, 12], [0.9, -4], [1.15, 0]]), hx = kf(lt, [[0, 0], [0.12, 2], [0.38, -9], [0.62, 7], [0.9, -2], [1.15, 0]]);   // hunted look-around, 1.2 s, no per-frame noise
+      return { head: hd, hx, look: kf(lt, [[0, 0], [0.38, -1], [0.62, 1], [1.0, 0]]), fear: 0.5 * Math.min(1, lt / 0.3), brow: 0.3, bodyRot: -hd * 0.25, hair: -hd * 0.5 + 2, beard: hd * 0.4 }; }),
+    'clutch-head': Z((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.15, -0.1], [0.55, 1], [0.75, 0.97], [1.0, 1]]), sh = shiv(c.t, 0.9);
+      return { pain: Math.max(0, e), bolt: 0, bodyRot: -2 * (1 - e) + 4 * e + 1.2 * sh * e, shakeX: 1.5 * sh * e, hair: 6 * e + 2 * Math.sin(c.t * 1.7), beard: 3 * Math.sin(c.t * 1.2), aura: 0.9, dark: 0.35 + 0.35 * e, fear: 0.3 * e }; }),
+    'pain': Z((c) => { const v = tgt(c, 'v', 1), e = kf(c.lt, [[0, 0], [0.12, -0.05], [0.45, 1.04], [0.65, 1]]) * v, sh = shiv(c.t, 0.8);
+      return { pain: Math.max(0, e), bolt: tgt(c, 'bolt', 0), bodyRot: 3 * e + 0.8 * sh * e, shakeX: 1.1 * sh * e, hair: 4 * e, aura: 0.85, dark: 0.3 + 0.5 * e }; }),
+    'kneel-collapse': Z((c) => { const lt = c.lt, bY = kf(lt, [[0, 0], [0.22, -5], [0.62, 156], [0.8, 150], [1.0, 150]]), rot = kf(lt, [[0, 0], [0.2, -4], [0.62, 3], [1.2, 15], [1.6, 17]]);   // sway back, knees hit (soft bounce), then fold forward
+      return { lF: kf(lt, [[0, [2, 0]], [0.22, [4, 2]], [0.62, [14, -76]], [0.85, [10, -82]]]), lB: kf(lt, [[0, [-2, 0]], [0.22, [-1, 3]], [0.62, [-4, -70]], [0.85, [-6, -80]]]), bodyY: bY, bodyRot: rot, sy: 1 - 0.015 * kf(lt, [[0.55, 0], [0.65, 1], [0.9, 0]]), pain: kf(lt, [[0, 0.3], [0.5, 0.8], [1.0, 1]]), bolt: 0, hair: kf(lt, [[0, 0], [0.62, -6], [1.2, 10]]), cloak: 2 + 4 * kf(lt, [[0.4, 0], [0.7, 1], [1.4, 0.2]]), aura: 0.8, dark: 0.7, head: 6 * Math.min(1, lt / 1.2) }; }),
+    'reach-up-brace': Z((c) => { const e = kf(c.lt, [[0, 0], [0.14, -0.12], [0.42, 1.05], [0.6, 1]]), sh = shiv(c.t, 0.8) * e;
+      return { aR: [10 + 152 * e, 14 + 160 * e], aL: [-8 - 150 * e, -6 - 164 * e], bolt: 0, bodyRot: -6 * e, head: -9 * e, fear: 0.7 * e, brow: -0.2, look: 0.2 * e, lookY: -0.6 * e, lF: [2 + 6 * e, -20 * e], lB: [-2 - 4 * e, -14 * e], bodyY: 14 * e, shakeX: 1.2 * sh, cloak: 3 }; }),
+    'roar': Z((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.22, -0.4], [0.45, 1.1], [0.7, 1]]), j = Math.max(0, kf(lt, [[0, 0], [0.2, 0], [0.4, 0.95], [0.6, 0.85]]));
+      return { jaw: j * 0.95, talk: sayAmp(c) * 0.3, brow: 0.8 * Math.max(0, e), head: -10 * e, bodyRot: -5 * e, sy: 1 + 0.018 * kf(lt, [[0, 0], [0.22, 1], [0.5, 0]]), aura: 0.9 + 0.5 * Math.max(0, e), dark: 0.4, cloak: 3 * e + 1, hair: 5 * e }; }),
+    'toast': Z((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.2, -0.15], [0.7, 1.06], [0.95, 1]]);
+      return { aL: [-8 - 112 * e, -6 - 122 * e], cup: 1, bolt: 0, head: -9 * e, smile: 1 * e, eyeCold: 0, eye: 1 - 0.3 * e, brow: -0.2 * e, bodyRot: -4 * e, hair: -3 * e, beard: 2 * e, aura: 0.7, dark: 0.15 }; }),
+    'smile-fade': Z((c) => { const e = kf(c.lt, [[0, 0], [0.3, 0.05], [1.3, 1]]);   // the mouth stays, the warmth leaves the eyes first
+      return { smile: 1 - 0.9 * e, eyeCold: Math.min(1, e * 1.5), eye: 0.78 + 0.22 * e, brow: -0.1 * (1 - e), cup: tgt(c, 'cup', 1), head: -3 + 3 * e, dark: 0.15 + 0.3 * e }; }),
+    'hand-belly': Z((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.18, -0.15], [0.62, 1.05], [0.85, 1]]), b = tgt(c, 'belly', 0.8);
+      return { aR: [10 + 8 * e, 14 - 92 * e], bolt: 0, belly: b * Math.min(1, lt / 0.4), head: 7 * e, lookY: 0.5 * e, look: 0.2 * e, bodyRot: 2 * e, brow: 0.2 * e, dark: 0.5 + 0.3 * e, aura: 0.6 }; }),
+    'stare-white': Z((c) => { const e = kf(c.lt, [[0, 0], [0.5, 1]]); return { eyeWhite: e, jaw: 0.25 * e, bolt: 0, aura: 1.1, dark: 1, head: -2 * e, brow: -0.2 * e }; }),
+  });
+
+  // wall shadow: the shadow is an entity, so it moves in held poses with quick snaps (stepT); `lag` is fed by the idle/follow time shift
+  Object.assign(ZSHADOW, {
+    follow: (c) => { const lag = tgt(c, 'lag', 2), tt = c.t - lag / 30, w = tgt(c, 'walk', 0), f = 2 * Math.PI * tgt(c, 'speed', 0.8) * tt;   // feed head/body at t - lag/30: lags the live Zeus by `lag` frames
+      return { lag, bodyY: 1.8 * Math.sin(tt * 1.8) - 5 * w * Math.abs(Math.sin(f)), bodyRot: 3 * w * Math.sin(f - 0.3) + 0.9 * Math.sin(tt * 0.7), head: 1.4 * Math.sin(tt * 1.1) + 1.8 * w * Math.sin(f - 0.8) + (c.p.turn || 0), hx: 2 * w }; },
+    'jaw-open': (c) => { const lt = c.lt, to = tgt(c, 'to', 1.6), d = tgt(c, 'delay', 0.3), z = Math.max(0, lt - d);   // 3 held snaps: little, wide, widest
+      const j = tgt(c, 'from', 0.3) + (to - tgt(c, 'from', 0.3)) * kf(stepT(z, 0.34), [[0, 0], [0.34, 0.45], [0.68, 0.85], [1.02, 1]]);
+      return { sjaw: lt < d ? tgt(c, 'from', 0.3) : j, lag: tgt(c, 'lag', 2), bodyY: 1.8 * Math.sin(c.t * 1.8), head: 1.4 * Math.sin(c.t * 1.1) - 3 * Math.min(1, z / 0.6) }; },
+    'hunch-cronus': (c) => { const lt = c.lt, e = kf(stepT(lt, 0.5), [[0, 0], [0.5, 0.5], [1.0, 1]]);   // hunched, shoulders skewed: the shadow becomes Cronus
+      return { sx: 1 + 0.2 * e, bodyRot: 7 * e, hx: 14 * e, head: 9 * e, sy: 1 - 0.04 * e, lag: tgt(c, 'lag', 2), bodyY: 1.8 * Math.sin(c.t * 1.8) + 6 * e, shadowA: 0.85 }; },
+    'eye-open': (c) => { const lt = c.lt, v = kf(lt, [[0, 0], [0.35, 0], [0.5, 0.35], [1.0, 0.35], [1.15, 1]]);   // opens in two held beats, then stares (no blink)
+      return { sEye: v, lag: 0, bodyY: 1.2 * Math.sin(c.t * 1.8), head: 0.8 * Math.sin(c.t * 1.1) - 2 * v, shadowA: 0.85 }; },
+  });
+
+  Object.assign(METIS, {
+    calm: Mt((c) => ({ glow: 0.12, twinkle: 1, head: 1.8 * Math.sin(c.t * 0.8 - 0.3) + 2, hx: 1, smile: 0.2, brow: -0.1, talk: sayAmp(c) * 0.7, aL: [-6 - 5 * Math.sin(c.t * 0.9), -22 + 3 * Math.sin(c.t * 0.9)], aR: [8, 30 + 3 * Math.sin(c.t * 1.1 - 0.5)], bodyRot: 0.8 * Math.sin(c.t * 0.6), hair: 2.2 * Math.sin(c.t * 1.0 - 0.8), look: 0.4 })),
+    'offer-cup': Mt((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.2, -0.25], [0.65, 1.07], [0.9, 1]]);
+      return { aR: [4 + 76 * e, 6 + 92 * e], aL: [-4 - 8 * e, -3 + 18 * e], bodyRot: -3 * e, head: 4 * e, lookY: 0.4 * e, glow: 0.1, hair: -2.5 * e, smile: 0.1 }; }),
+    wary: Mt((c) => { const e = kf(c.lt, [[0, 0], [0.12, -0.15], [0.38, 1.12], [0.6, 1]]);
+      return { wary: e, look: 0.5 * e, brow: 0.2 * e, bodyRot: -2 * e, aR: [4 + 16 * e, 6 + 34 * e], aL: [-4 + 6 * e, -3 + 24 * e], head: 1 - 2 * e, glow: 0.05 }; }),
+    plead: Mt((c) => { const e = kf(c.lt, [[0, 0], [0.2, -0.1], [0.55, 1.08], [0.8, 1]]), sh = shiv(c.t, 0.7);
+      return { plead: Math.max(0, e), fear: 0.45 * e, glow: 0.7 * e, brow: 0.2 * e, head: 3 * e, bodyRot: -2 * e + 0.5 * sh * e, hx: -2 * e, hair: 3 * e, talk: sayAmp(c) * 0.5 }; }),
+    recoil: Mt((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.09, 1.2], [0.3, 0.9], [0.6, 1]]);   // fast pull-back (~0.1 s), settles
+      return { fear: Math.min(1, e), bodyRot: -9 * e, hx: -8 * e, bodyY: -2 * e, head: -5 * e, aR: [4 + 36 * e, 6 + 96 * e], aL: [-4 + 30 * e, -3 + 90 * e], hair: 9 * e, glow: 0.3 * e, plead: 0.3 * e, look: 0.3 }; }),
+    'swallowed-fade': Mt((c) => { const lt = c.lt, u = c.u, e = kf(lt, [[0, 0], [0.25, -0.05], [1.2, 1]]);   // flares, then folds into a silver spark; cue `alpha:[1,0]` finishes it
+      const k = Math.max(0, e), sc = 1 - 0.82 * k * k;
+      return { glow: Math.min(1.5, 0.3 + 1.4 * k), sx: sc, sy: 1 - 0.7 * k * k, bodyRot: -14 * k, fear: 0.6, plead: 0.4 * (1 - k), hx: -10 * k, bodyY: 40 * k, hair: 8 * k, twinkle: 2.5 }; }),
+  });
+  for (const [nm, v] of [['shift-water', 1], ['shift-fire', 2], ['shift-bird', 3]]) METIS[nm] = Mt((c) => { const e = kf(c.lt, [[0, 0], [0.18, -0.06], [0.9, 1]]);
+    return { shift: v * Math.max(0, e), glow: 0.6 * e, fear: 0.4, bodyRot: -3 * e, hair: 4 * e, twinkle: 2 }; });
+
+  Object.assign(CRONUS, {
+    swallow: Cr((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.25, -0.35], [0.6, 1.1], [0.9, 1]]);   // rears back, then lunges the head and opens
+      return { jaw: Math.max(0, kf(lt, [[0, 0], [0.3, 0], [0.62, 1.05], [0.9, 1]])), bodyRot: 12 * e, head: 10 * e, eyeGlow: 1.2, aL: [4 + 6 * e, 6 + 10 * e] }; }),
+    retch: Cr((c) => { const lt = c.lt, v = tgt(c, 'v', 0.8), e = kf(lt, [[0, 0], [0.3, -0.25], [0.75, 1.05], [1.0, 1]]), pulse = 0.85 + 0.15 * Math.abs(Math.sin(c.lt * 7.5));   // ~2.4 Hz heaves
+      return { retch: Math.max(0, e) * v * pulse, jaw: 0.5 * Math.max(0, e), bodyRot: -6 * Math.min(0, e), eyeGlow: 1.1, aL: [4 + 12 * e, 6 + 10 * e], aR: [-6 + 8 * e, -4 + 6 * e] }; }),
+    rage: Cr((c) => { const e = kf(c.lt, [[0, 0], [0.2, -0.2], [0.6, 1.1], [0.9, 1]]);
+      return { rage: Math.max(0, e), eyeGlow: 1 + 0.4 * e, head: 6 * e, bodyRot: 4 * e, aR: [-6 + 16 * e, -4 + 14 * e], sickle: 180 - 14 * e, jaw: 0.35 * e, bodyY: 4 * e, aL: [4 + 10 * e, 6 + 8 * e] }; }),
+    'raise-sickle': Cr((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.25, -0.2], [0.8, 1.06], [1.05, 1]]);
+      return { aR: [-6 + 150 * e, -4 + 156 * e], sickle: 180 - 10 * e, bodyRot: -4 * e, head: -4 * e, eyeGlow: 1 }; }),
+  });
+
+  Object.assign(ATHENA, {
+    'rise-from-light': At((c) => { const lt = c.lt, to = tgt(c, 'to', 0.6), r = kf(lt, [[0, 0], [0.5, 0.1], [1.4, to * 1.05], [1.8, to]]);   // eases out of the light, front foot lands first (rig)
+      return { rise: r, glow: kf(lt, [[0, 0.3], [0.6, 1.4], [1.8, 1.0]]) * (1 - 0.3 * Math.min(1, r)), plume: -6 * kf(lt, [[0, 0], [0.7, 1], [1.8, 0.2]]), bodyRot: 0, aR: [20, 30], spear: 0 }; }),
+    shout: At((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.16, -0.5], [0.34, 1.1], [0.6, 1]]), so = Math.max(0, e);   // inhale (chin down), burst, hold
+      return { shout: so, head: -6 * Math.min(0, e), bodyRot: -3 * Math.min(0, e), spear: -6 * so, plume: 5 * so - 3 * Math.sin(c.t * 2.2), glow: 0.5 * so, brow: 0.3 + 0.4 * so, aR: [20 + 14 * so, 30 + 14 * so], bodyY: -3 * so, shakeX: 0.6 * so * shiv(c.t, 0.7), eyeCold: 0 }; }),
+    'stand-guard': At((c) => ({ rise: 1, shield: 1, spear: 2 * Math.sin(c.t * 0.5), head: 1.2 * Math.sin(c.t * 0.9) - 2, plume: 1.5 * Math.sin(c.t * 1.4 - 0.7), brow: 0.4, glow: 0.12 })),
+    'spear-raise': At((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.2, -0.2], [0.6, 1.08], [0.85, 1]]);
+      return { rise: 1, spear: -12 * e, aL: [-6 + 34 * e, -4 + 36 * e], aR: [20, 30], head: -5 * e, bodyRot: -3 * e, plume: -6 * e, shield: 1, brow: 0.5, glow: 0.2 * e }; }),
+  });
+
+  Object.assign(HEPH, {
+    'raise-hatchet': Hp((c) => { const lt = c.lt, f = tgt(c, 'from', 0.5), to = tgt(c, 'to', 1), r = f + (to - f) * kf(lt, [[0, 0], [0.18, -0.1], [0.7, 1.05], [0.95, 1]]);   // dips (wind-up), lifts with overshoot
+      return { raise: r, bodyRot: 2 * Math.sin(c.t * 0.8), bodyY: 2 * Math.sin(c.t * 1.5) + 5 * kf(lt, [[0, 0], [0.18, 1], [0.5, 0]]), head: 1.2 * Math.sin(c.t * 0.8), lF: [-2 - 3 * Math.min(1, lt / 0.4), 4], lB: [2 + 3 * Math.min(1, lt / 0.4), -2] }; }),
+    'swing-stop': Hp((c) => { const lt = c.lt, stop = tgt(c, 'stop', 0.85), s = kf(lt, [[0, 0], [0.22, -0.06], [0.52, stop], [0.62, stop - 0.03], [0.8, stop - 0.02]]);   // winds back, swings, halts BEFORE contact (smear ghosts <= stop)
+      return { raise: 1, swing: Math.max(0, s), bodyRot: 8 * Math.min(0, s), bodyY: 3 * kf(lt, [[0.45, 0], [0.55, 1], [0.8, 0.3]]), shakeX: 0.8 * kf(lt, [[0.5, 0], [0.56, 1], [0.9, 0]]) * shiv(c.t, 0.8), head: 2 * Math.max(0, s) }; }),
+  });
+
+  // ---- black-figure (bf) rigs: zeus-bf / rhea-bf / babe-bf move smoothly (human), cronus-bf in held poses + snaps (entity)
+  const BZ = (fn) => (c) => Object.assign(ZEUSBF.idle(c), fn(c)), BC = (fn) => (c) => { const q = Object.assign({}, c, { t: stepT(c.t, 0.34), lt: stepT(c.lt, 0.34) }); return Object.assign(CRONBF.idle(q), fn(q)); }, BR = (fn) => (c) => Object.assign(RHEABF.idle(c), fn(c));
+  Object.assign(ZEUSBF, {
+    'bf-keraunos-hold': BZ((c) => ({ sy: 1 + 0.012 * Math.sin(c.t * 1.5), bodyRot: 0.8 * Math.sin(c.t * 0.7), head: -3 + 1.2 * Math.sin(c.t * 0.9 - 0.6), wAng: 5 * Math.sin(c.t * 0.8 - 0.4), drape: 4 * Math.sin(c.t * 1.1 - 0.9), bodyY: 1.5 * Math.sin(c.t * 1.5), anger: 0.15 })),
+    'bf-jaw-wide': BZ((c) => { const lt = c.lt, to = tgt(c, 'to', 1.4), e = kf(lt, [[0, 0], [0.2, -0.1], [0.7, 1.06], [1.0, 1]]);   // only legal when sil > 0.7
+      return { jaw: to * Math.max(0, e), head: -6 * e, bodyRot: -2 * e, sy: 1 + 0.015 * e, anger: 0.3 * e }; }),
+    'bf-eat': BZ((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.2, -0.15], [0.8, 1.05], [1.1, 1]]);   // stand + hand to mouth (receive swallow)
+      return { stand: Math.max(0, e), bolt: 0, aF: [-141 * Math.max(0, e), -99 * Math.max(0, e)], jaw: 1.1 * Math.max(0, kf(lt, [[0.6, 0], [1.0, 1]])), head: -3 * e, drape: 3 * Math.sin(c.t * 1.2) }; }),
+  });
+  Object.assign(CRONBF, {
+    'bf-idle-breathe': BC((c) => ({ sy: 1 + 0.018 * Math.sin(c.t * 1.4), bodyRot: 7 + 1.6 * Math.sin(c.t * 0.6), head: 5 + 3 * Math.sin(c.t * 0.9), drape: 5 * Math.sin(c.t * 1.2), bodyY: 3 * Math.sin(c.t * 1.4) })),
+    'bf-eye-open': BC((c) => { const lt = c.lt, v = kf(lt, [[0, 0.04], [0.4, 0.04], [0.55, 0.45], [1.0, 0.45], [1.15, 1]]);   // opens in two held beats
+      return { eye: v, bodyRot: 7, head: 5 - 2 * v, look: 0.2 * v, anger: 0.2 * v, sy: 1 + 0.01 * Math.sin(c.t * 1.4) }; }),
+    'bf-sickle-turn': BC((c) => { const lt = c.lt, e = kf(stepT(lt, 0.6), [[0, 0], [0.6, 0.35], [1.2, 0.75], [1.8, 1]]);   // slow head turn in held beats toward the swaddling rack; harpe lifts a notch
+      return { harpe: 1, head: 5 - 24 * e, hx: -10 * e, bodyRot: 7 - 6 * e, look: -0.6 * e, aB: [-14 * e, 0], wAng: 0, eye: 1, anger: 0.2 }; }),
+    'bf-lean-swallow': BC((c) => { const lt = c.lt, e = kf(lt, [[0, 0], [0.4, -0.3], [0.9, 1.08], [1.3, 1]]), j = kf(lt, [[0, 0], [0.7, 0], [1.0, 1.0]]);   // rears back, lunges, jaw 1.0 (shared 5 gold streaks suck into the mouth, fx)
+      return { aF: [-75 * Math.max(0, e), -55 * Math.max(0, e)], jaw: Math.max(0, j), bodyRot: 7 + 9 * e, head: 5 + 8 * e, hx: 6 * e, anger: 0.5 * Math.max(0, e), harpe: 1 }; }),
+    'bf-jaw-close': BC((c) => { const e = kf(c.lt, [[0, 1], [0.35, 0.05], [0.6, 0]]);   // #10 jaw 1 -> 0, aF stays at the mouth then drops
+      return { jaw: Math.max(0, e), aF: [-75 * kf(c.lt, [[0, 1], [0.8, 0.4]]), -55 * kf(c.lt, [[0, 1], [0.8, 0.4]])], bodyRot: 11 - 3 * kf(c.lt, [[0, 0], [0.8, 1]]), head: 9 - 3 * kf(c.lt, [[0, 0], [0.8, 1]]), harpe: 1 }; }),
+  });
+  Object.assign(RHEABF, {
+    'bf-swaddle': BR((c) => { const lt = c.lt, hh = kf(lt, [[0, 0], [0.5, 1]]), wr = Math.sin(lt * 5.2) * kf(lt, [[0.3, 0], [0.8, 1]]);   // cradle + bundle; hands wrap (<= 1 Hz stroke 0.8 Hz)
+      return { hold: hh, bundle: 1, stone: 1, nA: [3 * wr, -4 * wr], fA: [-3 * wr, 5 * wr], sad: 0.5, head: 4 * hh + 1.2 * Math.sin(lt * 0.9), bodyRot: 1.2 * hh }; }),
+    'bf-offer-up': BR((c) => { const lt = c.lt, hh = kf(lt, [[0, 1], [0.2, 1]]), e = kf(lt, [[0, 0], [0.2, -0.2], [0.75, 1.08], [1.0, 1]]);   // lifts the bundle, one soft step forward
+      return { hold: 1, offer: Math.max(0, e), bundle: 1, stone: 1, nA: [-40 * e, -30 * e], fA: [-34 * e, -22 * e], bodyRot: -3 * e, bodyY: -3 * e + 1.2 * Math.sin(c.t * 1.4), sad: 0.4, head: -3 * e }; }),
+  });
+  Object.assign(BABEBF, {
+    'bf-wriggle': (c) => { const lt = c.lt, w = kf(lt, [[0, 0.15], [0.4, 1], [1.5, 1]]); return { wriggle: w, bodyRot: 7 * Math.sin(c.t * 2.4) * w, bodyY: 3 * Math.abs(Math.sin(c.t * 2.4)) * w - 4 * kf(lt, [[0.3, 0], [0.6, 1], [1.0, 0]]) }; },
+  });
+
   const ACTIONS = { grim: GRIM, vry: VRY, kid: KID, cerberus: CERB, bec: BEC, apep: APEP, thor: THOR, kuchisake: KUCHI, wife: WIFE, mother: WIFE, kenji: KENJI, barkeep: BARKEEP, samurai: SAMURAI, doctor: DOCTOR, student: STUDENT, zeus: ZEUS, 'zeus-shadow': ZSHADOW, metis: METIS, cronus: CRONUS, athena: ATHENA, hephaestus: HEPH, 'zeus-bf': ZEUSBF, 'cronus-bf': CRONBF, 'rhea-bf': RHEABF, 'babe-bf': BABEBF };
   const RIGS = { grim: buildGrim, vry: buildVry, kid: buildKid, cerberus: buildCerberus, bec: buildBec, apep: buildApep, thor: buildThor, kuchisake: buildKuchisake, wife: buildWife, mother: buildWife, kenji: buildKenji, barkeep: buildBarkeep, samurai: (v) => buildSil('samurai', v), doctor: (v) => buildSil('doctor', v), student: (v) => buildSil('student', v), zeus: buildZeus, 'zeus-shadow': buildZeusShadow, metis: buildMetis, cronus: buildCronus, athena: buildAthena, hephaestus: buildHephaestus, 'zeus-bf': (v) => buildBfMan(false, v), 'cronus-bf': (v) => buildBfMan(true, v), 'rhea-bf': buildRheaBf, 'babe-bf': buildBabeBf };
   Object.assign(G, { ACTIONS, RIGS });
