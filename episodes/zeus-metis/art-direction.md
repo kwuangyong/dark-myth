@@ -1,3 +1,112 @@
+# Art direction v2 · zeus-metis · TRANH BÌNH GỐM BLACK-FIGURE (Lead Art)
+
+**Quyết định người dùng 2026-12-11**: thiết kế v1 (flat-vector horror-short, `preview/rigs-sheet.png`, `preview/sets-sheet.png`) bị bác cả 4 mặt (dáng búp bê giấy, mặt đơn giản, thiếu chất liệu, phong cách không hợp). Tập này **ngoại lệ có chủ ý** với docs/02 "giữ chất horror-short": toàn bộ hình là **tranh trên bình gốm Hy Lạp hình đen (Attic black-figure, ~550–520 TCN, lối Exekias/Amasis)**. Luật chống inauthentic docs/11 #20 càng ủng hộ: tạo hình, bảng màu, bối cảnh khác hẳn mọi tập trước. v1 lưu ở cuối file.
+
+**Chuẩn hình bắt buộc bám (khung mẫu, Lead Art dựng):**
+- `episodes/zeus-metis/style/style-a-zeus-metis-dien.png`: khung định vị (Zeus giơ sét, Metis đối diện, ô tranh trên bình).
+- `episodes/zeus-metis/style/style-b-zeus-can-mat.png`: cận mặt Zeus nghiêng, râu tóc khắc.
+- `episodes/zeus-metis/style/style-c-bong-nuot-binh-ran.png`: đầu-bóng khổng lồ hàm mở hút vệt bạc Metis, bình rạn qua đầu Zeus.
+- Mã: `style/style-frame.html` (`?f=a|b|c`), chụp `node episodes/zeus-metis/style/shoot.js [a b c]`. Hàm `zeus()`, `metis()`, `bolt()`, `shadowHead()`, `meander()`, `palmLotusBand()`, `fracture()` và bước quấn trụ + ánh men là **bản tham chiếu** để sn-rig/sn-set port sang `rigs.js`/`sets.js` (không copy nguyên, nhưng tọa độ, tỉ lệ, màu phải khớp).
+
+## 1. Quy ước black-figure (luật vẽ, không tùy hứng)
+1. **Nền** = đất nung cam để trơn (không vẽ trời, không phối cảnh, không ánh sáng trong tranh). Không gian = một dải đất (ground line) + khoảng trống. Bối cảnh chỉ gợi bằng 1 vật (cột Doric, ngai, vạc) vẽ cùng lối đen.
+2. **Hình** = bóng đen bóng phẳng (men đen). Mọi chi tiết bên trong là **nét khắc** lộ màu đất (`#d0844c`), mảnh, đều, đầu tròn. Không tô khối, không gradient trên người, không rim light, không đổ bóng.
+3. **Màu thêm** chỉ hai: **đỏ tía** (dải buộc tóc, vạt áo, gấu, lá vòng, xen kẽ cánh palmette) và **trắng** (da nữ, chấm ba điểm trên vải, mắt nữ). Vàng **chỉ** cho sét (xem mục 6).
+4. **Da phụ nữ TRẮNG**: Metis, Athena, Gaia (nếu có). Nét mặt nữ vẽ **đen mảnh** lên lớp trắng (không khắc). Mắt nữ = hạnh nhân hẹp + chấm đồng tử đen. Mắt nam = hạnh nhân **chính diện trên mặt nghiêng** + vòng tròng khắc + chấm.
+5. **Mặt luôn nghiêng** (profile); thân có thể xoay 3/4 (vai rộng chính diện, hông và chân nghiêng). Không vẽ mặt chính diện, trừ Gorgon (không dùng tập này).
+6. **Chữ khắc tên** (ΖΕΥΣ, ΜΕΤΙΣ, ΑΘΕΝΑ…) viết dọc cạnh đầu, nét men loãng: đúng lối gốm, thay cho plate tên. Mỗi nhân vật chỉ ghi tên một lần ở khung giới thiệu (docs/02 "tên một lần").
+7. **Red-figure / đảo màu**: chỉ được dùng ở 2 khoảnh khắc: (a) **Athena ra đời** (bước ngoặt): khung đảo, nền đen, hình đất nung, như bình chuyển kỹ thuật; (b) **khung kết cú lửng** nếu cần nhấn "thế giới đã đổi chủ". Ngoài hai chỗ này, cấm đảo.
+
+## 2. Tỉ lệ và dáng (gốm cổ, không búp bê giấy)
+- Chiều cao 7 đầu (Zeus 7.0, Metis 6.8, Athena 6.6, Hephaestus 6.4 nhưng vai rộng hơn Zeus).
+- **Nam**: vai rất rộng (≈ 1.6 đầu), ngực nở, **eo thắt** (≈ 0.85 đầu), mông-đùi khỏe, bắp chân căng rõ (đường cong bắp ở mặt sau ống chân), mắt cá khắc tròn, bàn chân dài phẳng. Tay khép chụm, ngón dài.
+- **Nữ**: thân dạng **cột** (peplos ôm thẳng tới mắt cá, hơi nở hông), cổ dài, một tay nắm vạt váy trước eo, tay kia giơ lòng bàn tay (lời nói).
+- **Mặt nghiêng**: trán dốc nối **sống mũi thẳng một đường**, mắt hạnh to, môi nhỏ, cằm nam ẩn trong râu.
+- **Râu**: khối nhọn hình nêm chĩa xuống-trước, khắc **nét song song lượn hội tụ** về mũi râu (cận: 16–18 nét; toàn thân: 8). Ria rủ xuống, không cuộn lên (cuộn lên = mặt cười vui).
+- **Tóc**: lọn dài sau lưng dạng **chuỗi hạt** (cận: đường dọc + vòng cung hạt; xa: đường dọc + gạch ngang), hàng **xoắn tròn** dưới dải buộc trán, đỉnh đầu nét lượn tỏa.
+- **Vải**: nếp **xếp ly dọc** khắc trên chiton, vạt himation rủ từ cẳng tay thành **mép bậc thang zigzag** nhọn đuôi; viền đỏ một mép; hoa văn **ba chấm trắng**, chữ thập/sao khắc trên váy nữ.
+- **Dáng hành động** (chỉ dùng tư thế có trong gốm cổ): Zeus Keraunios (chân bước rộng, tay sau giơ sét ngang trên đầu, tay trước duỗi), **chạy quỳ** (Knielauf: một gối gần chạm đất, thân thẳng, tay vung, cho cảnh chạy/hoảng/Athena lao ra), ngồi ngai nghiêng (tiệc), cúi gập ôm đầu (đau), đứng giơ lòng bàn tay (nữ nói), Athena Promachos (giáo giơ cao, khiên tròn trước ngực). Động = đổi tư thế theo khung khóa của gốm + nội suy khớp; **không** nhún nhảy cao su, không squash-stretch.
+
+## 3. Khung, diềm, bình
+- Tranh nằm trong **ô (panel) đất nung** trên thân **amphora đen**. Trên ô: **chuỗi palmette-sen** (palmette 9 cánh đen/đỏ xen + nụ sen ngược, nối bằng dây cung). Dưới chân: vạch đất + **diềm meander** (phím Hy Lạp). Vai bình: **lưỡi gà đỏ/đen**. Chân bình: **tia đen** trên nền đất. Thân đen có 2 vạch đỏ mảnh.
+- Các diềm là **vật thể của bình**, nên khi máy quay lướt, diềm cong theo thân (mục 5), còn hình người nằm phẳng trên mặt cong.
+
+## 4. Chất liệu (mỗi khung phải có đủ 5)
+1. **Ánh men cong**: vệt phản chiếu cửa sổ dọc, mềm, bám pháp tuyến trụ; mạnh trên men đen, rất nhẹ trên đất. Đặt **lệch khỏi mặt nhân vật** (ở mép ô hoặc thân đen). Không để vệt sáng đè mắt.
+2. **Tối dần hai mép** theo cos góc trụ (bình tròn), không vignette tròn kiểu phim.
+3. **Hạt + đốm nung**: nhiễu mịn toàn khung (±6/255), đất có loang nung rất nhẹ (không sọc gỗ).
+4. **Mòn**: men đen bong lấm tấm lộ đất (thưa, ≤ 2% diện tích hình); lớp trắng bong lộ đen (tay, chân Metis; **không trên mặt**, đốm đen trên mặt trắng đọc thành máu/dãi).
+5. **Rạn/ghép mảnh**: 2–3 đường gãy phục chế mảnh (lõi `#26120a` + mép sáng `#f0b27a` lệch 1 px) ở khung thường; đứt gãy lớn chỉ từ bước ngoặt.
+
+## 5. Máy quay (bình là sân khấu)
+- **Diềm chạy ngang**: các cảnh liên tiếp nằm trên cùng một dải tranh quanh bình; chuyển cảnh = **bình xoay** (pan ngang theo thân trụ, 0.6–0.9 s, ease-in-out), không cắt cứng trong cùng một hồi. Đổi hồi (nguồn gốc → Olympus → bước ngoặt) = sang **bình khác** hoặc mặt sau (tối qua thân đen).
+- Góc nhìn: θmax (nửa cung nhìn thấy) 60° ở toàn cảnh (thấy rõ đây là bình), 45–50° ở trung cảnh, ≤ 28° ở cận (gần như phẳng). **Push-in** = giảm θmax + phóng; cận mặt/cận tay luôn là push vào chi tiết **trên mặt bình**.
+- Mắt máy hơi trên tâm ô: diềm trên cong ∩, diềm dưới cong ∪ nhẹ (bow 0.13).
+- Không xoay nghiêng khung (dutch) quá 4°, không rung tay kiểu found-footage (lạc phong cách). Rung chỉ khi rìu bổ: 3 khung, biên độ 6 px, như bình bị gõ.
+- Kỹ thuật tham chiếu: vẽ tranh **trải phẳng** rộng `W·θmax/sinθmax`, quấn từng cột theo `u = θ/θmax`, `sinθ = s·sinθmax`; ánh sáng trộn sau (xem `render()` trong style-frame.html).
+
+## 6. Kinh dị trong phong cách này (không máu)
+- **Bóng đen nuốt nền**: men đen lan trên đất nung; ở khung c là **đầu-bóng Zeus khổng lồ**, men loãng sẫm `#1a0b06` (opacity 0.9), **cứng mép**, tràn khỏi ô tranh qua cả diềm palmette (thứ không thể có trên gốm thật = điều sai). Tan dần xuống dưới.
+- **Hàm mở bất thường chỉ ở dạng bóng**: tách khối râu quay quanh bản lề má (≈ 26°), khe miệng lộ nền; **vệt bạc** từ Metis chảy ngược **vào miệng bóng**, không vào miệng người. Người thật (Zeus đen) vẫn ngậm miệng, tay chỉ vươn.
+- **Metis bị hút**: cả người chuyển sang **bạc** (`#f4f6f6`→`#a7b0b5`, viền xám 1.6 px), thân dưới mờ thành sợi bạc dọc bốc lên; mặt và mắt vẫn rõ tới khung cuối của cảnh.
+- **Sét = vệt men vàng** (`#94601a`/`#e2a83a`/`#f3cf6a`): thoi thon hai đầu, mỗi đầu 3 lưỡi lửa có gân, viền vàng sẫm. Lóe sét = vàng chảy dọc theo vạch đất/diềm 2–3 khung, **không** flash trắng cả khung.
+- **Bình rạn ở bước ngoặt**: khi rìu bổ, **đứt gãy góc cạnh** chạy từ miệng bình xuống **đúng đỉnh đầu Zeus** (khung c đã gài trước ở dạng mảnh); cắt trắng 0.12 s ngay trước chạm; khung sau: đường nứt mở rộng thành khe sáng, Athena (red-figure, mục 1.7) bước ra từ khe. Không thấy đầu tách.
+- **Mắt Metis trong bóng Zeus** (cú lửng): trong khối đen không khắc của Zeus (hoặc đầu-bóng), mở **một mắt nữ**: hạnh nhân trắng `#ebe0c4` + đồng tử đen + lông mày trắng mảnh. Chỉ dùng ở cú lửng (không cùng khung với mặt Metis thật).
+- "Chỉ gợi" trước 50 s: bóng cùng hướng nhưng **trễ 2–3 khung** khi Zeus quay; một khung bóng to hơn người 10%; vết rạn mảnh xuất hiện thêm từng cái sau mỗi lời nói dối. Không lộ đầu-bóng trước cảnh nuốt (trừ hook 0–3 s).
+
+## 7. Bảng màu (hex)
+| Dùng cho | Hex |
+|---|---|
+| Đất nung (nền ô, diềm) | `#c8692f`; sáng `#d98042`; tối `#a9521f`; đất mới gãy `#dba071` |
+| Men đen | `#15100d`; ánh nâu chỗ men mỏng `#3b2418` |
+| Nét khắc | `#d0844c` |
+| Đỏ tía thêm | `#7e2c22` |
+| Trắng thêm (da nữ) | `#ebe0c4`; tối `#cdbf9f` |
+| Vàng sét | `#94601a` / `#e2a83a` / `#f3cf6a` |
+| Bạc Metis (khi bị hút) | `#f4f6f6` / `#dfe4e6` / `#a7b0b5`; viền `#3c3f42` |
+| Bóng (men loãng sẫm) | `#1a0b06` |
+| Rạn | lõi `#26120a`, mép `#f0b27a` |
+| Cảnh Othrys (Cronus) | cùng hệ, **bình khác**: đất sẫm hơn `#a9521f`, đỏ tía nhiều hơn (áo, mắt), không vàng |
+| Cảnh tiệc → lạnh (cú lửng) | tiệc: thêm đỏ tía + trắng chấm; lạnh: hạ sáng đất 25% và đẩy lam nhẹ trong bước hậu kỳ (không đổi màu vẽ) |
+Cấm: xanh lá, tím, hồng, lam điện, gradient trên hình người, mọi màu ngoài bảng.
+
+## 8. Danh sách cấm (Lead Art trích khung kiểm ở lượt 3)
+1. Bất cứ thứ gì giống phim/game (God of War, Hercules Disney, Assassin's Creed): cơ bắp 3D, ánh rim, mặt chính diện, giáp chi tiết kiểu game.
+2. Silhouette thành khối đen vô nghĩa: mọi hình đen phải có **khe âm** (tay tách thân, khoảng giữa hai chân, đầu-cổ-râu rời) và đọc được ở 1/4.
+3. Hình đen **không khắc** ở cận (trừ bóng có chủ ý): cận luôn có mắt, ria, râu, tóc khắc.
+4. Đốm đen/đỏ trên mặt trắng; đỏ chảy dọc; bất cứ gì đọc như máu.
+5. Mặt cười vui ở Zeus (ria cuộn lên, má cong), trừ cảnh tiệc có `smile`.
+6. Vệt ánh men đè mắt hoặc mặt đang nói.
+7. Quầng sáng/glow quanh Zeus; glow duy nhất được phép là ánh bạc mờ quanh Metis khi bị hút (opacity ≤ 0.35).
+8. Đảo red-figure ngoài 2 khoảnh khắc ở mục 1.7.
+9. Nhân vật đứng tạo dáng: mỗi cảnh một động từ (giơ sét, nói, lùi, ôm đầu, nâng cốc, chạy quỳ).
+10. Chữ hiện đại trên tranh (ngoài phụ đề và hook); chữ Hy Lạp chỉ là tên khắc.
+
+## 9. Tham số rig/set cần có (giao sn-rig / sn-set)
+**Chung mọi rig gốm** (`sn-rig`, port từ `zeus()`/`metis()`):
+- `inc` 0/1 (nét khắc), `incW` px màn hình (toàn thân 1.6–1.8, cận 3.2–3.6; **non-scaling**), `detail` `lo|hi` (số nét râu/tóc/ly), `sil` 0/1 (bóng thuần, tắt đỏ/trắng/khắc), `fill` (màu bóng), `wear` seed + mật độ, `flipX` (nhìn trái/phải; nhân vật nữ vẽ nhìn phải rồi lật).
+- Khớp: `armBack`, `armFront`, `legBack`, `legFront` là chuỗi `[x,y,wTrái,wPhải]` qua `limb()` (dải bo, bắp chân/đùi lệch bề), để nội suy giữa **tư thế khóa** `keraunos | knielauf | speak | clutch-head | enthroned | reach | promachos`.
+**zeus**: `bolt` 0/1 + `boltGlaze` 0..1 (vệt chảy vàng), `pose` như trên, `drape` (vạt himation lắc chậm theo tay), `jaw` 0 cố định (hàm người không mở), `smile` (chỉ tiệc: ria hơi nâng, mắt không đổi), `bellyEye` 0..1 (mắt nữ trong khối đen, chỉ khi `sil`=1).
+**zeus-shadow** (`shadowHead()` + thân): `scale` 1–5, `rot`, `sjaw` 0..30° (quay quanh bản lề má), `lag` 0–4 khung, `fade` (mask tan dưới), `opacity` 0.85–0.93, `sEye` 0..1.
+**metis**: `silver` 0..1 (trắng/đen → bạc toàn thân, kèm viền xám), `dissolve` 0..1 (mask thân dưới + sợi bạc dọc), `streak` 0..1 (số và độ dài vệt bạc tới đích `target(x,y)`), `palm` (lòng bàn tay giơ), `step`.
+**athena**: `redFigure` 0/1, `rise` 0..1 (bước ra khỏi khe nứt), `spear`, `shield` (khiên tròn có hình huy hiệu: cú, khắc), `shout`.
+**hephaestus**: luôn `sil` có khắc tối thiểu (không mặt), `labrys` raise/swing, mũ thợ (pilos) đỉnh nhọn.
+**cronus**: vẽ cùng lối, khổ ×1.6, mắt hạnh trắng thêm (không đỏ phát sáng), lưỡi liềm (harpe) đen viền đỏ.
+**Set** (`sn-set`, port từ `vaseFrame()/panelBands()/lowerBody()` + `render()`):
+- `vase` `amphora|hydria|kylix-tondo` (kylix tondo tròn cho cảnh tiệc), `thetaMax` 20–65°, `rotate` (độ, cho pan diềm), `eyeY`, `bow` 0.13, `spec` [θ chính, θ phụ], `specGain`.
+- `panel` [x0,y0,x1,y1], `ground` y, `bands` (tongues, palmLotus, meander, rays: bật/tắt, cỡ), `prop` (`column|throne|krater|none`).
+- `crackSeed`, `crack` 0..1 (độ lan, nối điểm đích = đỉnh đầu Zeus), `crackOpen` 0..1 (khe sáng cho Athena), `restoreLines` 0..3.
+- `flood` 0..1 (men đen lan nền), `cold` 0..1 (hạ đất 25% + đẩy lam nhẹ cho cú lửng), `grain` seed.
+
+## 10. Ghi chú cho người làm
+- Thứ tự vẽ: thân đen → khắc → đỏ/trắng → vòng lá → **mòn** (filter trên nhóm) → quấn trụ → ánh men → hạt. Ánh men luôn sau cùng, không bao giờ nằm "trong" tranh.
+- Kiểm 1/4: thu khung 270×480, mọi nhân vật vẫn đọc ra (Zeus: sét + râu nhọn + bước rộng; Metis: cột trắng-đen + tay giơ; bóng: đầu khổng lồ hàm mở).
+- Phụ đề: vùng an toàn là thân đen dưới ô tranh (y 1560–1700) hoặc trên diềm lưỡi gà; không đặt chữ trên mặt nhân vật.
+
+---
+
+# Lưu trữ v1 (đã bị người dùng bác 2026-12-11; chỉ để tham khảo lịch sử)
+
 # Art direction · zeus-metis (Lead Art, lượt 1: trước sản xuất)
 
 Nguồn: `00-brief.md` (research chưa có phần tạo hình; khi `research/lore.md` có chi tiết trang phục/đạo cụ khác, theo lore và báo Lead Art). Phong cách: flat-vector không viền, khối + `rim`, như `rigs.js` (thor/kuchisake). Không lấy thiết kế phim/game (God of War, Disney Hercules), không dùng lại `buildThor`.
