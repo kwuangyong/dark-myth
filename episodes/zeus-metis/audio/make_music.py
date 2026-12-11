@@ -159,16 +159,27 @@ put(whoosh(0.8, 300, 4000, 0.7, rev=True), t_son-0.7, 0.4)
 # ---------- music HARD CUT (applied to everything above via lvl; SFX gate below) ----------
 cutmask = sm([0, t_cut-0.02, t_cut, TOTAL], [1, 1, 0, 0])
 buf *= cutmask
+buf *= sm([0, 76.9, 77.2, 77.85, 77.94, TOTAL], [1, 1, 0.3, 0.3, 1, 1])   # rut am nhe giua "gold" va "She": nhip tho truoc tieng thet (-10 dB)
 # ---------- after the cut: only diegetic sounds (feast, cup, wine). No music. ----------
 put(cupclink(0.9), t_feast+2.4, 0.5)                                              # raised cup
 put(cuproll(1.7), t_wine-0.35, 0.5)                                               # silver cup rolls
 rip = fw("ripple", t_wine)["start"]; hb = fw("heartbeat", t_wine)["start"]
 put(wine_ripple(2.2, 1.0), rip-0.1, 0.5)                                          # wine rings, heartbeat-slow
 put(boom(0.5, 60, 34), hb+0.25, 0.5); put(boom(0.4, 56, 34), hb+0.5, 0.35)
+# ---------- bed filler: low drone + wind + wine ripple so only ONE intentional silence (96.2-96.98) remains ----------
+def bedfill(t0, t1, g):
+    d = t1-t0; tt = T(d)
+    w = lp(noise(d), 380, 2)*(0.7+0.3*np.sin(2*np.pi*0.3*tt)) + 0.8*np.sin(2*np.pi*73.4*tt)*0.5
+    return w*np.minimum(tt/0.5, 1)*np.minimum((d-tt)/0.4, 1)*g
+t_vend = sent("No ancient")["end"]
+put(bedfill(t_cut+0.3, t_vend+0.1, 0.5), t_cut+0.3, 1.0)      # under "But the wine ... born" (gap 93.0-96.1 was dead air)
+put(wine_ripple(1.6, 0.9), t_src-0.9, 0.3)
+put(bedfill(98.0, 98.95, 0.45), 98.0, 1.0)                    # between "Not" and "yet" (whisper bed, very low)
+put(bedfill(99.7, 100.8, 0.4), 99.7, 1.0)                     # after "yet", into CTA
 # ---------- eye open (100.3 in script): short dry stinger in the silence, then nothing before the whisper ----------
 put(boom(1.0, 55, 30, 8, 0.3), t_eye, 0.7); put(ceramic_crack(0.7, 0.8), t_eye, 0.55)
 put(np.sin(2*np.pi*2900*T(1.0))*np.exp(-T(1.0)/0.3)*0.25 + np.sin(2*np.pi*3090*T(1.0))*np.exp(-T(1.0)/0.35)*0.2, t_eye+0.05, 0.4)   # thin cracked-glaze ring
-buf *= sm([0, t_wh-0.32, t_wh-0.16, TOTAL+5], [1, 1, 0, 0])[:len(buf)]                                                   # silent bed under the whisper and CTA
+buf *= sm([0, t_wh-0.32, t_wh-0.16, t_wh+0.0, t_wh+0.01, TOTAL+5], [1, 1, 0, 0, 1, 1])[:len(buf)]                                                   # silent bed under the whisper and CTA
 x = buf[:int(TOTAL*SR)]; x = np.tanh(x*0.9)/0.72; pk = np.abs(x).max(); x = x/pk*0.85
 with wave.open(f"{H}/music.wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype(np.int16).tobytes())
