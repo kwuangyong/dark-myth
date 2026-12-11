@@ -1,3 +1,9 @@
+# QUYẾT ĐỊNH NGƯỜI DÙNG (2026-12-11, THẮNG mọi mục dưới): BẢN KẾT HỢP
+- **0,0–41,6 s: BÌNH GỐM black-figure** (mục v2 bên dưới + khung mẫu `style/`): hook, Cronus nuốt con, đá tã, Metis đưa thuốc, cưới, lời tiên tri, lừa "cunning words".
+- **41,6–44,7 s: CHUYỂN** ("He swallowed her…"): bóng Zeus hút vệt bạc Metis trên bình, vết rạn lan khắp thân bình → bình **vỡ tung** (mảnh gốm bay về phía camera, flash, sub drop) đúng 44,7 s.
+- **44,7 s → hết: SVG flat-vector như cũ** (mục "Lưu trữ v1" + rig/set hiện có trong engine), sửa các lỗi đã soi: Hephaestus không được là khối đen thuần (rim + chi tiết, rìu đồng một lưỡi rõ hình), mũ Athena kiểu Corinth/Attic có chóp lông bờm (không mũ phù thủy), giáp vàng; Zeus vai không tròn như bóng, trạng thái hàm mở phải có rim/chi tiết; mặt Metis bớt trơn; set: không để nửa dưới khung đen trống, olympus-storm có bức tường lớn để in bóng Zeus.
+- Một mảnh gốm vỡ có thể tái xuất ở cú lửng (trên bàn tiệc) như vật nối hai thế giới (story).
+
 # Art direction v2 · zeus-metis · TRANH BÌNH GỐM BLACK-FIGURE (Lead Art)
 
 **Quyết định người dùng 2026-12-11**: thiết kế v1 (flat-vector horror-short, `preview/rigs-sheet.png`, `preview/sets-sheet.png`) bị bác cả 4 mặt (dáng búp bê giấy, mặt đơn giản, thiếu chất liệu, phong cách không hợp). Tập này **ngoại lệ có chủ ý** với docs/02 "giữ chất horror-short": toàn bộ hình là **tranh trên bình gốm Hy Lạp hình đen (Attic black-figure, ~550–520 TCN, lối Exekias/Amasis)**. Luật chống inauthentic docs/11 #20 càng ủng hộ: tạo hình, bảng màu, bối cảnh khác hẳn mọi tập trước. v1 lưu ở cuối file.
