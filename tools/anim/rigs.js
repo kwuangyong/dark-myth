@@ -1501,7 +1501,7 @@
     for (const x of [-34, -10, 14, 36]) zInc(rig, B, [[x, -330], [x * 1.1, -250], [x * 1.3, -190], [x * 1.4, -120]], 1.6, ZK);
     zInc(rig, B, [[-90, -480], [-60, -450], [-8, -420]], 1.6); zInc(rig, B, [[-60, -500], [-20, -470], [30, -428]], 1.6); zInc(rig, B, [[-110, -440], [-100, -380], [-112, -330]], 1.6);
     // arms (in front of the head so hands can reach the temples)
-    rig.aL = zmArm(B, -98, -492, 100, 96, 40, 34, 28, ZM.skinD, ZM.skinD, ZM.skinD, 15, ZM.chiton); rig.aR = zmArm(B, 98, -492, 100, 96, 42, 36, 30, ZM.skin, ZM.skin, ZM.skin, 16, ZM.chiton);
+    rig.aL = zmArm(B, -98, -492, 100, 96, 40, 34, 28, ZM.skinD, ZM.skinD, ZM.skinD, 15, ZM.him); rig.aR = zmArm(B, 98, -492, 100, 96, 42, 36, 30, ZM.skin, ZM.skin, ZM.skin, 16, ZM.him);
     poly(rig.aR.up.c, [[78, -440], [118, -440], [118, -430], [78, -430]], ZM.gold); poly(rig.aL.up.c, [[-118, -440], [-78, -440], [-78, -430], [-118, -430]], ZM.gold);
     const bx = rig.aR.sx, by = rig.aR.hy; rig.boltJ = joint(rig.aR.fo.c, bx, by); const zz = [[0, -4], [22, 90], [-18, 104], [16, 204], [-4, 218], [12, 272]];
     rig.boltG = $('g', {}, rig.boltJ.c); rig.boltGl = $('circle', { cx: bx, cy: by + 130, r: 62, fill: ZM.boltG, opacity: 0 }, rig.boltG);
