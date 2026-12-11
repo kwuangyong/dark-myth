@@ -103,7 +103,7 @@ S(30, 'follow', { actor: 'zeusS', dx: 40, dy: -230, zoom: 2.3, push: 1.06, pan: 
 S(31, 'low', { x: 400, zoom: 2.2, ground: 0.86, sy: 1.12, push: 1.1, pan: [-18, 0], ...whip(-1, 0.2) });                              // #31 his shadow is Cronus
 S(32, 'wide', { cx: 220, cy: 890, zoom: 2.9, push: 1.05, pan: [-30, 0] });                                                             // #32 tiny Zeus, empty hall
 S(33, 'high', { x: 1000, zoom: 1.25, ground: 0.6, sy: 0.8, push: 1.1, dutch: 4, dutchTo: 2, pan: [-60, 0] });                                                                       // #33 POV: empty corridor
-S(34, 'insert', { cx: 300, cy: 700, zoom: 2.0, push: 1.14, dutch: 3, dutchTo: 1, pan: [18, 0] });                                      // #34 brazier flame leans against the wind
+S(34, 'insert', { cx: 450, cy: 700, zoom: 1.6, push: 1.14, dutch: 3, dutchTo: 1, pan: [18, 0] });                                      // #34 brazier flame leans against the wind
 S(35, 'low', { x: 420, zoom: 2.3, ground: 0.86, sy: 1.12, push: 1.08, pan: [-50, 0] });                                               // #35 every flame leans to Zeus
 CU(36, 'zeus', 'zeusS', SCS.zeus, 0.8, { push: 1.14, pan: [-20, 0], ...whip(-1, 0.14) });                                              // #36 head snaps round, "tick"
 EC(37, 'zeusS', 'head', 2.2, { push: 1.25, hand: 0.5, dy: 120 });                                                                      // #37 temple, hammer
@@ -132,7 +132,7 @@ EC(59, 'zeusF', 'hand', 3.0, { dutch: 5, dutchTo: 3, push: 1.25, hand: 0.6 });  
 S(60, 'wide', { cx: 440, cy: 820, zoom: 2.4, push: 1.06, pan: [0, 0] });                                                               // #60 KHUNG C2 = #55 (cold)
 CU(61, 'zeus', 'zeusF', SCS.zeus, 0.9, { push: 1.08, pan: [14, 0] });                                                                  // #61 cold face (silence 96.2..96.98)
 EC(62, 'zshF', 'eye', 3.8, { push: 1.15, pan: [0, 0], hand: 0.2 });                                                                    // #62 a woman's eye opens in the wall shadow; "Not... yet."
-S('62b', 'insert', { cx: 540, cy: 640, zoom: 5.0, push: 1.12, pan: [0, 0] });                                       // #62b the whispered 'yet': the eye widens
+S('62b', 'cu', { actor: 'zshF', at: 'eye', zoom: 3.0, dy: 107, push: 1.12, pan: [0, 0] });                                       // #62b the whispered 'yet': the eye widens
 S(63, 'wide', { cx: 450, cy: 820, zoom: 3.0, push: 0.8, pan: [0, 0] });                                                              // #63 slow pull-out, Zeus inside his own shadow (CTA 100.66)
 EC(64, 'zeusF', 'eye', 5.2, { push: 1.05, pan: [0, 0], hand: 0.1 });                                                                   // #64 white eyes, hold to the end
 
