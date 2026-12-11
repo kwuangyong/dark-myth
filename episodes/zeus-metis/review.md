@@ -26,3 +26,6 @@ Hình: người dùng chọn phong cách tranh bình gốm Hy Lạp (black-figur
 
 ## Cổng 2 · Kịch bản (vòng 2): 9/10 → ĐẠT
 Hook 2 (snapback 3,0 s, bỏ dip đen) · Tempo 1,5 (257 từ, ~106,5 s; còn "Apollodorus says" + "Hesiod wrote" là chủ ý) · Lore 2 · Phân cảnh 2 (64 cảnh, 47% cận mặt) · Kết 1,5→2 ("And the son?" hâm vòng, "Not… yet." rõ nghĩa, CTA chia phe). Đủ 6 sửa của lead-retention. Cho thu âm.
+
+## Cổng 2c · Rig + set (bản kết hợp): ĐẠT
+Bình gốm 0–17 s: zeus-bf, cronus-bf, rhea-bf, babe-bf khớp khung mẫu (nghiêng kiểu gốm, nét khắc, da nữ trắng, khớp xương + hàm); scene `vase` có rạn/vỡ/biến thể tối. SVG từ 17 s: Athena mũ Attic lông bờm đỏ + giáp vàng, Hephaestus có rim/chi tiết + rìu đồng một lưỡi, set hết nửa dưới đen trống, tường cẩm thạch lớn, đá tã vẽ lại. Còn: thêm 4 kind bf vào HEADSZ/HEADOFF (stage.js, giao sn-camera); Zeus SVG vẫn "mềm" hơn bản bf.

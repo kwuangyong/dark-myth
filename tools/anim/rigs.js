@@ -1565,6 +1565,10 @@
     poly(Hc, [[-8, -524], [8, -524], [10, -498], [-10, -498]], ZM.mSkinD); ell(Hc, 2, -572, 29, 38, ZM.mSkin); poly(Hc, [[-26, -580], [-6, -540], [-26, -544]], ZM.mSkinD, { opacity: 0.35 }); poly(Hc, [[6, -582], [13, -562], [6, -558], [2, -564]], ZM.mSkinD);
     const EO = { ox: 3, dx: 12.5, y: -574, ew: 9.5, eh: 6.6, ir: 5.5, white: '#f4f0ea', iris: ZM.silver, pupil: '#1a1f44', lid: ZM.mSkinD, brow: ZM.mHair, bt: 3, bw: 11, bgap: 4.5, lk: 3 }; rig.EO = EO; rig.eyes = zmEyes(Hc, EO);
     rig.mouth = zmMouth(Hc, 4, -546, 8, '#7a3a3a');
+    // face detail: cheek tint, lid creases + lashes, eyeshadow, nostril, lip gloss (kept flat, no outlines)
+    ell(Hc, -12, -554, 9, 6, '#d49a8a', { opacity: 0.4 }); ell(Hc, 17, -556, 7, 5, '#d49a8a', { opacity: 0.35 }); ell(Hc, -9.5, -566, 10, 3, ZM.mSkinD, { opacity: 0.35 }); ell(Hc, 15.5, -566, 9, 3, ZM.mSkinD, { opacity: 0.3 });
+    for (const cx of [-9.5, 15.5]) { ell(Hc, cx, -585, 12, 4, '#8a7aa8', { opacity: 0.32 }); poly(Hc, [[cx - 12, -581], [cx - 4, -588], [cx + 6, -588], [cx + 13, -582], [cx + 6, -585], [cx - 4, -585]], '#1a1530'); poly(Hc, [[cx - 12, -581], [cx - 18, -588], [cx - 10, -584]], '#1a1530'); }
+    ell(Hc, 12, -556, 2.2, 1.4, ZM.mSkinD); ell(Hc, 7, -562, 3, 2, '#f6e0cc', { opacity: 0.6 }); poly(Hc, [[-4, -549], [4, -551.5], [12, -549], [4, -547.5]], '#a85a62'); ell(Hc, 4, -540.5, 6.5, 2.2, '#e0a4a8', { opacity: 0.6 });
     poly(Hc, [[-30, -580], [-28, -608], [-2, -622], [30, -610], [36, -576], [24, -594], [4, -604], [-12, -596], [-26, -566]], ZM.mHair); poly(Hc, [[-30, -588], [-40, -540], [-48, -470], [-40, -466], [-30, -520], [-24, -560]], ZM.mHair); poly(Hc, [[28, -590], [36, -548], [38, -490], [30, -486], [26, -540]], ZM.mHair);
     rig.aL = zmArm(B, -50, -494, 100, 94, 22, 18, 15, ZM.mSkinD, ZM.mSkinD, ZM.mSkinD, 11, ZM.mDress); rig.aR = zmArm(B, 50, -494, 100, 94, 22, 18, 15, ZM.mSkin, ZM.mSkin, ZM.mSkin, 11, ZM.mDress);
     mk('head', Hc, 2, -572); mk('eye', Hc, 5, -574); mk('mouth', Hc, 4, -546); mk('hand', rig.aR.fo.c, 50, rig.aR.hy); mk('handL', rig.aL.fo.c, -50, rig.aL.hy); mk('body', B, 0, -400); mk('star', B, 0, -440);
@@ -1687,7 +1691,7 @@
       body.set(P.bodyRot - 5 * ra + 10 * sw, P.sx, P.sy * (1 + 0.012 * ra), P.shakeX, P.bodyY + P.shakeY);
       for (const [L, a] of [[rig.lF, P.lF], [rig.lB, P.lB]]) { L.th.set(-a[0]); L.sh.set(-(a[1] - a[0])); }
       hd.set(P.head - 8 * ra + 0.5 * Math.sin(t * 1.1), 1, 1, P.hx, 0);
-      const ang = P.hAng + 62 * sw - (1 - ra) * 78, dy = 140 * (1 - ra); rig.axeJ.set(ang, 1, 1, 0, dy); rig.ghost1.set(ang - 16 * Math.min(1, sw * 3), 1, 1, 0, dy); rig.ghost2.set(ang - 32 * Math.min(1, sw * 3), 1, 1, 0, dy);
+      const ang = P.hAng + 62 * sw - (1 - ra) * 30, dy = 260 * (1 - ra); rig.axeJ.set(ang, 1, 1, 0, dy); rig.ghost1.set(ang - 16 * Math.min(1, sw * 3), 1, 1, 0, dy); rig.ghost2.set(ang - 32 * Math.min(1, sw * 3), 1, 1, 0, dy);
       rig.ghost1.g.setAttribute('opacity', f2(clamp(sw * 3))); rig.ghost2.g.setAttribute('opacity', f2(clamp(sw * 3)));
       const cr = Math.cos(ang / deg), sr = Math.sin(ang / deg), gp = (gy) => { const lx = 0, ly = gy + 660; return [lx * cr - ly * sr, -660 + dy + lx * sr + ly * cr]; };
       const hR = gp(-636), hL = gp(-690); ik(rig.aR, 1, hR[0], hR[1]); ik(rig.aL, -1, hL[0], hL[1]);

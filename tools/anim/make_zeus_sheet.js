@@ -25,7 +25,7 @@ const RIGS = {
   athena: { rim: '#f0b070', sc: 0.45, fy: 1100, crop: [700, 1150], face: { scale: 2.0, y: 1900, cropY: [330, 900] }, poses: [
     ['DUNG (gold armour)', {}], ['HET TRAN: shout', { shout: 1, glow: 0.6, spear: -6 }], ['RISE 0.5: buoc ra vet sang', { rise: 0.45, glow: 1 }]],
     faces: [['neutral', {}], ['hat tran shout', { shout: 1 }], ['nhin: look', { look: 1 }], ['cuoi nhat', { smile: 0.6, brow: 0 }]], extra: [['KHIEN 0.4', { shield: 0.4 }], ['GIAO nghieng', { spear: 14 }], ['GLOW 1.2', { glow: 1.2 }]] },
-  hephaestus: { rim: '#fff3c4', rimPx: 6, sc: 0.42, fy: 1100, crop: [650, 1150], sil: 1, poses: [
+  hephaestus: { rim: '#fff3c4', rimPx: 6, sc: 0.42, fy: 1100, crop: [560, 1150], poses: [
     ['IDLE (hatchet low)', {}], ['RAISE 1 (hatchet overhead)', { raise: 1 }], ['SWING: smear (cat truoc cham)', { raise: 1, swing: 0.8 }]],
     faces: null, extra: [['RAISE 0.5', { raise: 0.5 }], ['SWING 0.4', { raise: 1, swing: 0.4 }]] },
   cronus: { rim: '#c2340f', rimPx: 10, sc: 0.13, fy: 1150, crop: [780, 1220], poses: [
@@ -55,7 +55,7 @@ bfAdd('CRONUS-BF: expressions (x1.6)', bfFace('cronus-bf', [['neutral', {}], ['a
 const RF = [['neutral', {}], ['fear 1', { fear: 1 }], ['sad 1', { sad: 1 }]];
 bfAdd('RHEA-BF: expressions (white face, black features)', bfFace('rhea-bf', RF, 2.5, -502, { variant: 1 }).map((i) => Object.assign(i, { dx: 60 })), [830, 1290]);
 const Lq = (kind, p, o) => Object.assign({ kind, a: 'idle', label: kind, p: p || {}, scale: 0.25, y: 1100, ly: 1150, ls: 14 }, o || {});
-bfAdd('1/4-SIZE LINEUP (bf on terracotta): zeus / cronus / rhea / babe / zeus sil=1', [Lq('zeus-bf', {}, { scale: 0.25 }), Lq('cronus-bf', {}, { scale: 0.25 }), Lq('rhea-bf', { hold: 1, bundle: 1 }, { scale: 0.25 }), Lq('babe-bf', {}, { scale: 0.5 }), Lq('zeus-bf', { inc: 0 }, { scale: 0.25, sil: 1 })], [880, 1180]);
+bfAdd('1/4-SIZE LINEUP (bf on terracotta): zeus / cronus / rhea / babe / zeus sil=1', [Lq('zeus-bf', {}, { scale: 0.25 }), Lq('cronus-bf', {}, { scale: 0.16 }), Lq('rhea-bf', { hold: 1, bundle: 1 }, { scale: 0.25 }), Lq('babe-bf', {}, { scale: 0.5 }), Lq('zeus-bf', { inc: 0, bolt: 0 }, { scale: 0.25, sil: 1 })], [880, 1180]);
 
 const panels = bfPanels.slice();   // [title, timeline, cropY0, cropY1]
 const act = { zeus: 'idle', metis: 'idle', athena: 'idle', hephaestus: 'idle', cronus: 'idle' };
