@@ -926,7 +926,7 @@
     let xf = document.getElementById('xfade');
     if (!xf) { xf = document.createElement('canvas'); xf.id = 'xfade'; xf.width = W; xf.height = H; xf.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;display:none'; document.body.appendChild(xf); }
     const tr = TL.shots && TL.shots.length ? trAt(t) : { fade: null };
-    if (!tr.fade) { xf.style.display = 'none'; G.renderFrame(t); return true; }
+    if (!tr.fade) { xf.style.display = 'none'; G.renderFrame(t); if (G.SETS && G.SETS.ready) await G.SETS.ready(); return true; }
     TL.__force = tr.fade.i - 1; TL.__sceneT = TL.shots[tr.fade.i].t - 0.001; G.renderFrame(t);
     const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg)); await img.decode();
     xf.getContext('2d').clearRect(0, 0, W, H); xf.getContext('2d').drawImage(img, 0, 0, W, H);

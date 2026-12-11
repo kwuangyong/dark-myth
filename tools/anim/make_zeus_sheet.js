@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Builds episodes/zeus-metis/preview/rigs-sheet.png: per rig turnaround (flip +1 / -1) + 3 poses (pose override), expression table, and a 1/4-size silhouette lineup.
+// Builds episodes/zeus-metis/preview/rigs-sheet-v2.png (v2: black-figure bf row on terracotta + fixed SVG rigs; ONLY=substr env filters panels): per rig turnaround (flip +1 / -1) + 3 poses (pose override), expression table, and a 1/4-size silhouette lineup.
 //   node tools/anim/make_zeus_sheet.js [out.png]
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
-const OUT = process.argv[2] || path.join(__dirname, '../../episodes/zeus-metis/preview/rigs-sheet.png'); fs.mkdirSync(path.dirname(OUT), { recursive: true });
+const OUT = process.argv[2] || path.join(__dirname, '../../episodes/zeus-metis/preview/rigs-sheet-v2.png'); fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'zr-'));
 const base = (o) => Object.assign({ fps: 30, duration: 4, camInit: { cx: 540, cy: 960, zoom: 1 }, life: false, tracks: {}, scenes: [{ t0: 0, s: 'domain-sheet' }], domains: { sheet: { sky: ['#2a2c44', '#3a3c5c'], glow: '#6a6aa0', floor: ['#34364c', '#242638'], motif: 'none', sigil: null, motes: false, mist: false } }, actors: {}, cues: [], shots: [{ t: 0, type: 'wide', cx: 540, cy: 960, zoom: 1 }], props: [], fx: [], text: [], voices: { v: { words: [[0, 9]] } } }, o);
 // items: {kind, a, label, p (pose override), flip, scale, y, sil, rim, rimPx}
@@ -32,7 +32,32 @@ const RIGS = {
     ['IDLE (hunch, sickle up)', {}], ['JAW OPEN 1 (nuot)', { jaw: 1, eyeGlow: 1.4 }], ['RETCH 1 + rage', { retch: 1, rage: 1, sickle: 220 }]],
     faces: [['neutral', {}], ['rage', { rage: 1 }], ['jaw 1.2', { jaw: 1.2 }]], face: { scale: 0.4, y: 1900, cropY: [990, 1330], dx: -98 }, extra: [['SICKLE 150', { sickle: 150 }], ['EYE 0.4', { eyeGlow: 0.4 }]] },
 };
-const panels = [];   // [title, timeline, cropY0, cropY1]
+
+// ---- black-figure row (terracotta ground) ----
+const CLAY = { domains: { sheet: { sky: ['#c8692f', '#d98042'], glow: '#d98042', floor: ['#b85c28', '#a9521f'], motif: 'none', sigil: null, motes: false, mist: false } } };
+const bfI = (kind, label, p, o) => Object.assign({ kind, a: 'idle', label, p: p || {}, scale: 0.8, y: 1100, ly: 1150, ls: 15, rim: '#000', rimPx: 0 }, o || {});
+const ZP = { keraunos: {}, stand: { stand: 1, bolt: 0, bodyRot: 0 }, eat: { stand: 1, bolt: 0, jaw: 1.1, aF: [-141, -99], head: -3 }, reach: { aB: [-150, -30], bolt: 0, aF: [-10, 8] } };
+const bfPanels = [];
+const BFSC = 0.6, BFC = [560, 1150];
+const bfFace = (kind, F, sc, eyeY, extra) => F.map(([l, p]) => bfI(kind, l, Object.assign({ inc: 1, incW: 3.4, stand: 1, bolt: 0, harpe: 0, head: 0, bodyRot: 0 }, p), Object.assign({ scale: sc, y: 1000 - eyeY * sc, ly: 1330, ls: 20 }, extra || {})));
+const bfAdd = (title, items, crop, v, extraBg) => bfPanels.push([title, grid(items, 1100, Object.assign({}, CLAY, extraBg || {})), crop[0], crop[1], 0]);
+bfAdd('ZEUS-BF: turnaround flip +1 / -1 + keraunos (hook pose)', [bfI('zeus-bf', 'front flip+1', ZP.keraunos), bfI('zeus-bf', 'back flip-1', ZP.keraunos, { flip: -1 }), bfI('zeus-bf', 'KERAUNOS bolt (default)', {})].map((i) => Object.assign(i, { scale: BFSC })), BFC);
+bfAdd('ZEUS-BF: 3 poses  stand (regal) / EAT jaw 1.1 + arm to mouth / reach', [bfI('zeus-bf', 'STAND (regal, bolt off)', { stand: 1, bolt: 0 }), bfI('zeus-bf', 'EAT: jaw 1.1', { stand: 1, bolt: 0, jaw: 1.1, aF: [-141, -99], head: -3 }), bfI('zeus-bf', 'REACH (back arm drops)', ZP.reach)].map((i) => Object.assign(i, { scale: BFSC })), [560, 1150]);
+bfAdd('CRONUS-BF: turnaround + idle (x1.6, harpe)', [bfI('cronus-bf', 'front flip+1', {}), bfI('cronus-bf', 'back flip-1', {}, { flip: -1 }), bfI('cronus-bf', 'IDLE harpe up (wAng 0)', { wAng: 12 })].map((i) => Object.assign(i, { scale: 0.5 })), [160, 1160]);
+bfAdd('CRONUS-BF: 3 poses  SWALLOW (jaw 1.2, hand to mouth) / RECEIVE stone (arm out, harpe down) / RAGE', [bfI('cronus-bf', 'SWALLOW jaw 1.2', { jaw: 1.2, aF: [-75, -55], bodyRot: 10, head: 4 }), bfI('cronus-bf', 'RECEIVE (arm out, harpe off)', { harpe: 0, aF: [-6, 0], aB: [-134, -41], head: 3 }), bfI('cronus-bf', 'RAGE anger 1 + jaw .5', { anger: 1, jaw: 0.5, aB: [-25, 15] })].map((i) => Object.assign(i, { scale: 0.5 })), [160, 1160]);
+bfAdd('RHEA-BF: turnaround flip +1 / -1 + stand (white skin)', [bfI('rhea-bf', 'front flip+1', {}), bfI('rhea-bf', 'back flip-1', {}, { flip: -1 }), bfI('rhea-bf', 'SPEAK palm 1', { palm: 1 })].map((i) => Object.assign(i, { scale: 0.85 })), [540, 1150]);
+bfAdd('RHEA-BF: HOLD bundle (baby) / OFFER stone (stone=1) / FEAR', [bfI('rhea-bf', 'HOLD baby', { hold: 1, bundle: 1 }), bfI('rhea-bf', 'OFFER stone', { hold: 1, offer: 1, bundle: 1, stone: 1 }), bfI('rhea-bf', 'FEAR + sad', { hold: 1, bundle: 1, fear: 1, sad: 1 })].map((i) => Object.assign(i, { scale: 0.85 })), [540, 1150]);
+bfAdd('BABE-BF: baby Zeus / stone / wriggle', [bfI('babe-bf', 'baby', {}, { scale: 1.2, y: 1000, ly: 1060 }), bfI('babe-bf', 'stone', { stone: 1 }, { scale: 1.2, y: 1000, ly: 1060 }), bfI('babe-bf', 'wriggle', { wriggle: 1 }, { scale: 1.2, y: 1000, ly: 1060 })], [880, 1080]);
+const ZF = [['neutral', {}], ['anger 1', { anger: 1 }], ['fear 1', { fear: 1 }], ['talk 0.7 (jaw)', { talk: 1 }], ['smile 1 (feast only)', { smile: 1 }], ['jaw 1.4 (eat)', { jaw: 1.4 }]];
+bfAdd('ZEUS-BF: expression table (variant 1 = hi detail, wear 1)', bfFace('zeus-bf', ZF.slice(0, 3), 2.3, -522, { variant: 1 }).map((i, k) => Object.assign(i, { p: Object.assign({ wear: 1 }, i.p), dx: 40 })), [830, 1290]);
+bfAdd('ZEUS-BF: expression table (cont.)', bfFace('zeus-bf', ZF.slice(3), 2.3, -522, { variant: 1 }).map((i) => Object.assign(i, { dx: 40 })), [830, 1290]);
+bfAdd('CRONUS-BF: expressions (x1.6)', bfFace('cronus-bf', [['neutral', {}], ['anger 1', { anger: 1 }], ['jaw 1.2 (swallow)', { jaw: 1.2 }]], 1.45, -835, { variant: 1 }).map((i) => Object.assign(i, { dx: 50 })), [830, 1290]);
+const RF = [['neutral', {}], ['fear 1', { fear: 1 }], ['sad 1', { sad: 1 }]];
+bfAdd('RHEA-BF: expressions (white face, black features)', bfFace('rhea-bf', RF, 2.5, -502, { variant: 1 }).map((i) => Object.assign(i, { dx: 60 })), [830, 1290]);
+const Lq = (kind, p, o) => Object.assign({ kind, a: 'idle', label: kind, p: p || {}, scale: 0.25, y: 1100, ly: 1150, ls: 14 }, o || {});
+bfAdd('1/4-SIZE LINEUP (bf on terracotta): zeus / cronus / rhea / babe / zeus sil=1', [Lq('zeus-bf', {}, { scale: 0.25 }), Lq('cronus-bf', {}, { scale: 0.25 }), Lq('rhea-bf', { hold: 1, bundle: 1 }, { scale: 0.25 }), Lq('babe-bf', {}, { scale: 0.5 }), Lq('zeus-bf', { inc: 0 }, { scale: 0.25, sil: 1 })], [880, 1180]);
+
+const panels = bfPanels.slice();   // [title, timeline, cropY0, cropY1]
 const act = { zeus: 'idle', metis: 'idle', athena: 'idle', hephaestus: 'idle', cronus: 'idle' };
 for (const k of Object.keys(RIGS)) {
   const R = RIGS[k], mk = (label, p, extra) => { const o = Object.assign({ kind: k, a: 'idle', label, p, scale: R.sc, rim: R.rim, rimPx: R.rimPx || 3, sil: R.sil }, extra || {}); if (o.sil) o.rimPx = Math.max(o.rimPx, 8); return o; };
@@ -51,6 +76,7 @@ panels.push(['ZEUS-SHADOW on marble: neutral / lag / sjaw 1.6 / sEye 1', grid([s
 const L = (kind, p, o) => Object.assign({ kind, a: 'idle', label: kind, p: p || {}, scale: 0.25, sil: 1, ls: 18 }, o || {});
 panels.push(['1/4 SILHOUETTE LINEUP (sil=1 + rim): zeus / metis / athena / hephaestus / cronus / shadow', grid([L('zeus', { bolt: 1 }, { rim: '#ffd45a' }), L('metis', {}, { rim: '#cfd8ff' }), L('athena', {}, { rim: '#f0b070' }), L('hephaestus', { raise: 1 }, { rim: '#fff3c4', rimPx: 8 }), L('cronus', {}, { rim: '#c2340f', rimPx: 10, scale: 0.0875 * 1 }), L('zeus-shadow', {}, { sil: 0, rim: '#8a96a8' })], 1100, wall), 700, 1130, 0]);
 panels.push(['SAME lineup, flat colour (sil=0), 1/4 size', grid([L('zeus', {}, { sil: 0, rim: '#ffd45a' }), L('metis', {}, { sil: 0, rim: '#cfd8ff' }), L('athena', {}, { sil: 0, rim: '#f0b070' }), L('hephaestus', { raise: 1 }, { sil: 0, rim: '#fff3c4' }), L('cronus', {}, { sil: 0, rim: '#c2340f', scale: 0.0875 })], 1100), 700, 1130, 0]);
+const ONLY = process.env.ONLY; const keep = panels.map((p, i) => i).filter((i) => !ONLY || panels[i][0].includes(ONLY)); const P2 = keep.map((i) => panels[i]); panels.length = 0; P2.forEach((p) => panels.push(p));
 const imgs = [];
 panels.forEach(([nm, tl, c0, c1, face], i) => { const f = path.join(TMP, `p${i}.json`); fs.writeFileSync(f, JSON.stringify(tl)); const d = path.join(TMP, `d${i}`);
   const r = spawnSync('node', [path.join(__dirname, 'render.js'), '--timeline', f, '--dump', '1.2', '--dump-dir', d, '--scale', '0.75', '--blur', '1'], { encoding: 'utf8' }); if (r.status) { console.error(r.stdout, r.stderr); process.exit(1); } imgs.push(path.join(d, fs.readdirSync(d)[0])); });
