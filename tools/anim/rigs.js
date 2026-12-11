@@ -1358,7 +1358,7 @@
     skin: '#c99a72', skinD: '#9c6f4e', hair: '#e8e4dc', hairD: '#a8a39a', chiton: '#e9e2cf', chitonD: '#b9b09a', him: '#2e2357', himD: '#1c1640', himL: '#4a3f86', gold: '#d9a63a',
     bolt: '#fff6d6', boltG: '#ffd45a', indigo: '#5b5cff', star: '#d8dcf0', silver: '#cfd8ff', wall: '#05050c', leather: '#4a2f1c',
     mSkin: '#e8cdb4', mSkinD: '#c4a68e', mDress: '#1d2f5e', mDressD: '#13203f', mHair: '#12162e', mShawl: '#2b4684',
-    bronze: '#b87333', bronzeD: '#7a4a22', bronzeL: '#f0b070', plume: '#2b2a6b', plumeL: '#4a49a0',
+    bronze: '#d9a63a', bronzeD: '#8a6420', bronzeL: '#ffe08a', plume: '#2b2a6b', plumeL: '#4a49a0',
     sF0: '#0e0c10', sF1: '#1d1824', cF0: '#0b0708', cF1: '#1a1214', cF2: '#2a1a18', ember: '#c2340f', emberL: '#ff5a1f', emberC: '#ff8a3d',
   };
   const zmMkr = (rig) => { rig.mk = {}; return (n, p, x, y) => { rig.mk[n] = $('circle', { cx: x, cy: y, r: 1, fill: 'none' }, p); }; };
@@ -1373,7 +1373,7 @@
   };
   const zmArm = (par, sx, sy, L1, L2, w0, w1, w2, cUp, cFo, cHand, hr, sleeve) => {
     const up = joint(par, sx, sy); limb(up.c, [sx, sy], [sx, sy + L1], w0, w1, cUp); const fo = joint(up.c, sx, sy + L1); limb(fo.c, [sx, sy + L1], [sx, sy + L1 + L2], w1, w2, cFo);
-    const hy = sy + L1 + L2 + hr * 0.6; ell(fo.c, sx, hy, hr, hr * 1.18, cHand); if (sleeve) ell(up.c, sx, sy + 12, w0 * 0.78, w0 * 0.8, sleeve);
+    const hy = sy + L1 + L2 + hr * 0.6; ell(fo.c, sx, hy, hr, hr * 1.18, cHand); if (sleeve) ell(up.c, sx, sy + 10, w0 * 0.58, w0 * 0.55, sleeve);
     return { up, fo, sx, sy, hy };
   };
   // eyes + brows + lower-lid: o = {ox,dx,y,ew,eh,ir,white,iris,pupil,lid,brow,bt,bw,bgap,lk}
@@ -1445,7 +1445,7 @@
     poly(B, [[-98, -420], [-34, -430], [40, -388], [36, -380], [-34, -421], [-98, -411]], ZM.gold);
     poly(B, [[-108, -470], [-62, -446], [-80, -296], [-124, -330]], ZM.himD); poly(B, [[-110, -470], [-98, -464], [-110, -330], [-124, -330]], ZM.him, { opacity: 0.6 });
     poly(B, [[-62, -346], [62, -346], [64, -322], [-64, -322]], ZM.gold); ell(B, 0, -334, 9, 9, ZM.skin);
-    ell(B, -98, -488, 34, 28, ZM.chiton); ell(B, 98, -488, 34, 28, ZM.chiton);
+    ell(B, -98, -490, 26, 20, ZM.chiton); ell(B, 98, -490, 26, 20, ZM.chiton);
     poly(B, [[-18, -520], [18, -520], [22, -496], [-22, -496]], ZM.skinD);
     // head
     const hd = joint(B, 0, -510); rig.head = hd; const Hc = hd.c;
@@ -1471,7 +1471,7 @@
     rig.aL = zmArm(B, -98, -492, 100, 96, 40, 34, 28, ZM.skinD, ZM.skinD, ZM.skinD, 15, ZM.chiton); rig.aR = zmArm(B, 98, -492, 100, 96, 42, 36, 30, ZM.skin, ZM.skin, ZM.skin, 16, ZM.chiton);
     poly(rig.aR.up.c, [[78, -440], [118, -440], [118, -430], [78, -430]], ZM.gold); poly(rig.aL.up.c, [[-118, -440], [-78, -440], [-78, -430], [-118, -430]], ZM.gold);
     const bx = rig.aR.sx, by = rig.aR.hy; rig.boltJ = joint(rig.aR.fo.c, bx, by); const zz = [[0, -4], [22, 90], [-18, 104], [16, 204], [-4, 218], [12, 272]];
-    rig.boltG = $('g', {}, rig.boltJ.c); rig.boltGl = $('circle', { cx: bx, cy: by + 150, r: 120, fill: ZM.boltG, opacity: 0 }, rig.boltG);
+    rig.boltG = $('g', {}, rig.boltJ.c); rig.boltGl = $('circle', { cx: bx, cy: by + 130, r: 62, fill: ZM.boltG, opacity: 0 }, rig.boltG);
     $('polyline', { points: zmPts(zz.map((q) => [bx + q[0], by + q[1]])), fill: 'none', stroke: ZM.boltG, 'stroke-width': 22, 'stroke-linejoin': 'miter', opacity: 0.55 }, rig.boltG);
     $('polyline', { points: zmPts(zz.map((q) => [bx + q[0], by + q[1]])), fill: 'none', stroke: ZM.bolt, 'stroke-width': 9, 'stroke-linejoin': 'miter' }, rig.boltG);
     const cx0 = rig.aL.sx, cy0 = rig.aL.hy; rig.cupJ = joint(rig.aL.fo.c, cx0, cy0); rig.cupG = $('g', { opacity: 0 }, rig.cupJ.c); const CG = rig.cupG;
@@ -1489,8 +1489,8 @@
       // jaw: normal 0..1, abnormal 1..2 only when the rig is a silhouette (sil > 0.7)
       const j0 = P.jaw + 0.55 * P.talk, je = j0 <= 1 ? Math.max(0, j0) : 1 + (j0 - 1) * clamp(((rig.sil || 0) - 0.7) / 0.3), dy = je * 44;
       rig.jaw.set(P.beard * 0.5 + 0.8 * Math.sin(t * 1.7), 1 + 0.06 * Math.max(0, je - 1), 1 + 0.3 * Math.max(0, je - 1), 0, dy);
-      const jw = 20 + 11 * je; rig.cav.setAttribute('d', `M-26 -550L26 -550L${f2(jw)} ${f2(-536 + dy)}L${f2(-jw)} ${f2(-536 + dy)}Z`); rig.cav.setAttribute('opacity', dy > 2 ? 1 : 0);
-      rig.suck.setAttribute('cy', f2(-540 + dy * 0.55)); rig.suck.setAttribute('ry', f2(2 + dy * 0.42)); rig.suck.setAttribute('rx', f2(8 + je * 12)); rig.suck.setAttribute('opacity', f2(dy > 4 ? clamp(P.suck) * 0.95 : 0));
+      const jw = 20 + 11 * je; rig.cav.setAttribute('d', `M-26 -550L26 -550L${f2(jw)} ${f2(-536 + dy)}L${f2(-jw)} ${f2(-536 + dy)}Z`); rig.cav.setAttribute('opacity', dy > 2 ? 1 : 0); rig.cav.setAttribute('fill', G.mixc('#07040c', '#3a3d78', clamp(rig.sil || 0)));
+      rig.suck.setAttribute('cy', f2(-540 + dy * 0.55)); rig.suck.setAttribute('ry', f2(2 + dy * 0.26)); rig.suck.setAttribute('rx', f2(5 + je * 7)); rig.suck.setAttribute('opacity', f2(dy > 4 ? clamp(P.suck) * 0.95 : 0));
       const sm = P.smile; rig.smile.setAttribute('d', `M-15 ${f2(-543 - sm * 3)} Q0 ${f2(-541 + sm * 11)} 15 ${f2(-543 - sm * 3)}`); rig.smile.setAttribute('opacity', f2(clamp(1 - je * 4) * (Math.abs(sm) > 0.03 ? 1 : 0.55)));
       zmEyesApply(rig.eyes, rig.EO, Object.assign({}, P, { fear: P.fear, brow: P.brow }), t, 3.9);
       // belly: indigo vein glow + silver dots, heartbeat
@@ -1511,12 +1511,12 @@
   // ---------------------------------------------------------------- ZEUS-SHADOW (wall shadow, 1.4x tall, perspective-skewed). `lag`: feed `head`/`hx` already delayed by lag/30 s (see README).
   function buildZeusShadow() {
     const rig = newRig(), root = $('g'), mk = zmMkr(rig), W = ZM.wall;
-    const lift = $('g', { transform: 'skewX(-14) scale(1 1.4)' }, root); const S = $('g', { opacity: 0.85 }, lift);
+    const lift = $('g', { transform: 'skewX(-6) scale(1 1.4)' }, root); const S = $('g', { opacity: 0.85 }, lift);
     const body = joint(S, 0, -300); rig.body = body; const B = body.c; const sp = (pts, p) => $('polygon', { points: zmPts(pts), fill: W }, p || B);
-    sp([[-100, -506], [100, -506], [106, -470], [70, -300], [92, -140], [-92, -140], [-70, -300], [-106, -470]]); sp([[-104, -470], [-62, -446], [-80, -296], [-124, -330]]);
+    sp([[-100, -468], [100, -468], [106, -440], [70, -300], [92, -140], [-92, -140], [-70, -300], [-106, -440]]); sp([[-104, -440], [-62, -430], [-80, -296], [-124, -330]]); sp([[-20, -500], [20, -500], [22, -460], [-22, -460]]);
     const hd = joint(B, 0, -510); rig.head = hd; const Hc = hd.c;
     const mane = [[0, -644], [40, -636], [66, -606], [80, -574], [94, -548], [84, -532], [98, -508], [84, -490], [88, -458]];
-    sp(mane.concat([[70, -470], [-70, -470]], zmMir(mane.slice(1, -1))), Hc); $('ellipse', { cx: 0, cy: -572, rx: 39, ry: 45, fill: W }, Hc);
+    sp(mane.slice(0, 6).concat([[70, -540], [-70, -540]], zmMir(mane.slice(1, 6))), Hc); $('ellipse', { cx: 0, cy: -572, rx: 39, ry: 45, fill: W }, Hc);
     rig.jaw = joint(Hc, 0, -548); sp([[-50, -548], [-17, -548], [-9, -535], [9, -535], [17, -548], [50, -548], [66, -520], [78, -470], [66, -440], [74, -412], [46, -424], [40, -384], [18, -406], [0, -362], [-18, -406], [-40, -384], [-46, -424], [-74, -412], [-66, -440], [-78, -470], [-66, -520]], rig.jaw.c);
     // the woman's eye, opens inside the shadow head (silver iris, tiny glint)
     rig.eyeJ = joint(Hc, 6, -578); const Ec = rig.eyeJ.c;
@@ -1527,7 +1527,7 @@
     rig.apply = (P, t) => {
       body.set(P.bodyRot, P.sx, P.sy, P.shakeX, P.bodyY + P.shakeY); hd.set(P.head, 1, 1, P.hx, 0); S.setAttribute('opacity', f2(P.shadowA));
       const dy = clamp(P.sjaw, 0, 2) * 44; rig.jaw.set(0, 1, 1 + 0.3 * Math.max(0, P.sjaw - 1), 0, dy);
-      rig.eyeJ.set(0, 1, Math.max(0.001, clamp(P.sEye)));
+      rig.eyeJ.set(0, 1.5, 1.5 * Math.max(0.001, clamp(P.sEye)));
     };
     return rig;
   }
@@ -1538,7 +1538,7 @@
     const rig = newRig(), root = $('g'), mk = zmMkr(rig);
     rig.gl = [1, 0.78, 0.56].map((k) => $('ellipse', { cx: 0, cy: -320, rx: 150 * k, ry: 340 * k, fill: ZM.silver, opacity: 0 }, root));
     // forms for shift: water / fire / bird (simple silver-starred shapes)
-    rig.morph = $('g', {}, root); rig.fW = $('g', { opacity: 0 }, rig.morph); rig.fF = $('g', { opacity: 0 }, rig.morph); rig.fB = $('g', { opacity: 0 }, rig.morph);
+    rig.morph = $('g', { transform: 'scale(1.3)' }, root); rig.fW = $('g', { opacity: 0 }, rig.morph); rig.fF = $('g', { opacity: 0 }, rig.morph); rig.fB = $('g', { opacity: 0 }, rig.morph);
     rig.wave = $('path', { fill: '#3a74c0' }, rig.fW); rig.wave2 = $('path', { fill: '#8fc0ec' }, rig.fW);
     $('polygon', { points: zmPts([[-64, -10], [-78, -150], [-46, -270], [-34, -180], [-8, -400], [14, -260], [36, -340], [46, -196], [78, -280], [68, -10]]), fill: '#ff8a3d' }, rig.fF); $('polygon', { points: zmPts([[-40, -10], [-46, -130], [-22, -220], [-6, -140], [8, -290], [24, -190], [42, -230], [40, -10]]), fill: '#ffd45a' }, rig.fF);
     $('polygon', { points: zmPts([[0, -330], [-170, -460], [-120, -360], [-60, -300], [-8, -286], [8, -286], [60, -300], [120, -360], [170, -460]]), fill: ZM.silver }, rig.fB); $('polygon', { points: zmPts([[-18, -340], [-8, -250], [8, -250], [18, -340], [0, -390]]), fill: ZM.mDress }, rig.fB);
@@ -1602,7 +1602,7 @@
     ell(Hc, 2, -572, 33, 41, ZM.mSkin); poly(Hc, [[-28, -580], [-6, -536], [-28, -540]], ZM.mSkinD, { opacity: 0.35 }); poly(Hc, [[6, -580], [14, -560], [7, -556], [2, -562]], ZM.mSkinD);
     const EO = { ox: 5, dx: 13, y: -572, ew: 9.6, eh: 6.4, ir: 5.4, white: '#f4f0ea', iris: ZM.silver, pupil: '#1a1f44', lid: ZM.mSkinD, brow: '#5a3a28', bt: 4.5, bw: 13, bgap: 4, lk: 3 }; rig.EO = EO; rig.eyes = zmEyes(Hc, EO);
     rig.mouth = zmMouth(Hc, 5, -540, 9, '#6a2a2a');
-    ell(Hc, 2, -594, 44, 40, ZM.bronze); poly(Hc, [[-44, -594], [44, -594], [46, -560], [34, -586], [-30, -586], [-44, -556]], ZM.bronze); poly(Hc, [[-46, -596], [-36, -540], [-22, -530], [-24, -584]], ZM.bronzeD); poly(Hc, [[44, -596], [38, -540], [24, -530], [26, -584]], ZM.bronzeD); poly(Hc, [[-1, -592], [10, -592], [8, -552], [1, -552]], ZM.bronzeD); ell(Hc, -10, -612, 18, 9, ZM.bronzeL, { opacity: 0.7 });
+    ell(Hc, 2, -614, 44, 34, ZM.bronze); poly(Hc, [[-44, -614], [44, -614], [46, -586], [34, -594], [-30, -594], [-44, -586]], ZM.bronze); poly(Hc, [[-46, -596], [-36, -540], [-22, -530], [-24, -584]], ZM.bronzeD); poly(Hc, [[44, -596], [38, -540], [24, -530], [26, -584]], ZM.bronzeD); poly(Hc, [[-1, -592], [10, -592], [8, -552], [1, -552]], ZM.bronzeD); ell(Hc, -10, -626, 18, 8, ZM.bronzeL, { opacity: 0.7 });
     poly(Hc, [[-18, -634], [22, -634], [26, -622], [-22, -622]], ZM.bronzeD);
     rig.aL = zmArm(B, -88, -494, 100, 94, 38, 32, 26, ZM.mSkinD, ZM.mSkinD, ZM.mSkinD, 13, ZM.bronzeD); rig.aR = zmArm(B, 88, -494, 100, 94, 38, 32, 26, ZM.mSkin, ZM.mSkin, ZM.mSkin, 13, ZM.bronzeD);
     // shield on the near forearm
@@ -1627,7 +1627,7 @@
   }
   const ATHENA = { idle: (c) => ({ bodyY: 1.6 * Math.sin(c.t * 1.7), head: 1.1 * Math.sin(c.t * 1.0), aR: [20, 30 + 2 * Math.sin(c.t * 1.2)], plume: 1.2 * Math.sin(c.t * 1.5), glow: 0, rise: 1 }) };
 
-  // ---------------------------------------------------------------- HEPHAESTUS (silhouette only: no face, labrys overhead)
+  // ---------------------------------------------------------------- HEPHAESTUS (silhouette only: no face, single-blade bronze hatchet overhead)
   function buildHephaestus(variant = 0) {
     const rig = newRig(), root = $('g'), mk = zmMkr(rig), F0 = ZM.sF0, F1 = ZM.sF1;
     const lift = $('g', {}, root), body = joint(lift, 0, -290); rig.body = body; const B = body.c;
@@ -1640,10 +1640,9 @@
     poly(Hc, [[-30, -540], [30, -540], [34, -504], [-34, -504]], F0); ell(Hc, 4, -566, 34, 38, F0); poly(Hc, [[-34, -580], [-22, -612], [4, -604], [30, -614], [42, -580], [30, -590], [4, -588], [-22, -590]], F1);
     poly(Hc, [[-24, -544], [34, -544], [26, -490], [10, -470], [-8, -496]], F1);
     rig.aR = (() => { const sx = 118, sy = -480, up = joint(B, sx, sy); limb(up.c, [sx, sy], [sx, sy + 112], 78, 66, F0); const fo = joint(up.c, sx, sy + 112); limb(fo.c, [sx, sy + 112], [sx, sy + 218], 64, 54, F0); ell(fo.c, sx, sy + 238, 34, 38, F0); return { up, fo, sx, sy, hy: sy + 238 }; })();
-    // labrys: a joint on the body, pivot at the hands (0,-660). Ghost blades for the swing smear.
-    const mkAxe = (parent, op) => { const g = $('g', { opacity: op }, parent), R = [[8, -950], [8, -902], [46, -866], [112, -846], [132, -898], [118, -968], [62, -1008], [26, -1000]];
-      poly(g, [[-7, -540], [7, -540], [7, -1000], [-7, -1000]], F1); poly(g, R, F0); poly(g, zmMir(R), F0); poly(g, [[8, -940], [8, -912], [60, -884], [100, -876], [96, -910], [60, -950]], F1);  poly(g, zmMir([[8, -940], [8, -912], [60, -884], [100, -876], [96, -910], [60, -950]]), F1);
-      poly(g, [[112, -846], [132, -898], [118, -968], [112, -962], [124, -898], [106, -852]], '#dfe6f0'); poly(g, zmMir([[112, -846], [132, -898], [118, -968], [112, -962], [124, -898], [106, -852]]), '#dfe6f0'); return g; };
+    // hatchet: a joint on the body, pivot at the hands (0,-660). Ghost blades for the swing smear.
+    const mkAxe = (parent, op) => { const g = $('g', { opacity: op }, parent), R = [[8, -966], [8, -890], [46, -862], [118, -842], [140, -902], [124, -972], [64, -1010], [26, -1004]], E = [[118, -842], [140, -902], [124, -972], [118, -966], [132, -902], [112, -848]];
+      poly(g, [[-7, -540], [7, -540], [7, -1010], [-7, -1010]], F1); poly(g, R, F0); poly(g, [[8, -950], [8, -902], [60, -880], [104, -874], [100, -912], [60, -946]], F1); poly(g, [[-7, -1004], [-30, -990], [-7, -968]], F0); poly(g, E, '#dfe6f0'); return g; };   // single-blade bronze hatchet (Pindar O7)
     rig.axeJ = joint(B, 0, -660); rig.ax = mkAxe(rig.axeJ.c, 1); rig.ghost1 = joint(B, 0, -660); mkAxe(rig.ghost1.c, 0.28); rig.ghost2 = joint(B, 0, -660); mkAxe(rig.ghost2.c, 0.14);
     // the fore hand sits on the shaft
     rig.gripR = joint(B, 0, -660); ell(rig.gripR.c, 14, -640, 36, 40, F0); ell(rig.gripR.c, -22, -700, 34, 38, F1);
