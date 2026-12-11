@@ -83,6 +83,13 @@ module.exports = function (tl, ctx) {
   tl.tints.push({ t0: 96.9, t1: DUR, a: 0.14, color: '#2a1a5a', fadeIn: 1.2, fadeOut: 0.5 });
   shake(CUES.cta, 0.2, 6);
 
+  // ---------------- wall shadow (sakuga wallShadow): sits on the marble wall right behind Zeus (cast from the left braziers), whole figure on the panel, lean <= 8 deg
+  tl.actors.zshS.wallShadow = { skew: -6, k: 0.8, sy: 1.12, blur: 2.5 }; tl.actors.zshF.wallShadow = { skew: -6, k: 0.8, sy: 1.12, blur: 2.5 };
+  const zxAt = (t) => { const z = tl.cues.filter((c) => c.actor === 'zeusS' && c.params && c.params.x && c.t0 <= t + 0.01 && c.t1 > t).pop(); return z ? z.params.x[0] : 330; };
+  tl.cues.filter((c) => c.actor === 'zshS' && c.params && c.params.x).forEach((c) => {
+    if (c.action === 'follow') c.params.x = [330, 660]; else c.params.x = [Math.min(zxAt(c.t0) + 150, 600)].concat([Math.min(zxAt(c.t0) + 150, 600)]);
+  });
+
   // tracks are sequential tweens: keep every track sorted by t0 after merging with make_timeline's segments
   for (const k in tl.tracks) tl.tracks[k].sort((a, b) => a.t0 - b.t0);
   tl.flash.sort((a, b) => a.t0 - b.t0);

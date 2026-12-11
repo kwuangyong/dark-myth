@@ -292,19 +292,22 @@
         e.g.setAttribute('display', r <= 0.002 ? 'none' : 'inline'); e.m1.setAttribute('display', r <= 0.002 ? 'none' : 'inline'); e.m2.setAttribute('display', r <= 0.002 ? 'none' : 'inline'); e.shadow.setAttribute('opacity', f2(0.28 * r)); }); } };
 
 
-  // ---------------------------------------------------------------- wall shadow of Zeus: replaces the rig's block torso by a robed silhouette
-  // (broad shoulders, robe flaring to the hem, raised arm with a bolt), projected obliquely (skewX + stretch) with a soft edge. The rig's head/jaw/eye stay (open/suck + Metis' eye).
-  // actor option wallShadow:{skew:-10, sy:1.55, blur:3, op:0.82}
+  // ---------------------------------------------------------------- wall shadow of Zeus: replaces the rig's block torso by a readable robed silhouette
+  // (sloped shoulders, round hair crown + wide beard from the rig, robe to the hem, hanging arm, raised arm with a hand + zig-zag bolt), cast obliquely (skewX <= 8 deg) with a soft edge.
+  // The rig's head/jaw/eye stay (jaw opens to swallow, Metis' eye opens). actor option wallShadow:{skew:-6, sy:1.12, k:1, blur:2.5}
   function wallShadow(d) {
     const rig = d.rig, o = d.wallShadow || {}, lift = rig.root.firstChild, B = rig.body && rig.body.c; if (!lift || !B) return;
     const kids = Array.prototype.slice.call(B.childNodes); kids.slice(0, 2).forEach((k) => k.setAttribute('display', 'none'));   // old torso + shoulder block (keep the neck, then the head joint)
-    const col = '#05050c', pg = (pts) => $('polygon', { points: P(pts), fill: col }, B), sg = (pts) => $('polygon', { points: P(pts), fill: col }, B);
-    B.insertBefore(pg([[-104, -470], [104, -470], [118, -436], [100, -330], [88, -226], [128, -110], [158, -4], [-158, -4], [-132, -110], [-90, -226], [-100, -330], [-118, -436]]), kids[2] || null);   // himation + robe to the hem
-    B.insertBefore(pg([[-118, -440], [-150, -330], [-176, -214], [-150, -204], [-122, -310], [-96, -420]]), kids[2] || null);                                                                   // hanging arm
-    B.insertBefore(pg([[100, -448], [150, -486], [188, -560], [170, -574], [128, -514], [92, -420]]), kids[2] || null);                                                                       // raised arm
-    B.insertBefore(sg([[170, -574], [214, -650], [196, -652], [232, -730], [200, -668], [218, -664], [180, -586]]), kids[2] || null);                                                           // bolt
-    lift.setAttribute('transform', `skewX(${o.skew === undefined ? -10 : o.skew}) scale(1 ${o.sy || 1.55})`);
-    rig.root.style.filter = `blur(${o.blur === undefined ? 3 : o.blur}px)`;
+    const col = '#04040a', at = kids[2] || null, pg = (pts) => B.insertBefore($('polygon', { points: P(pts), fill: col }), at);
+    pg([[-34, -520], [34, -520], [96, -486], [128, -452], [122, -400], [104, -330], [90, -226], [130, -110], [160, -4], [-160, -4], [-132, -110], [-92, -226], [-106, -330], [-124, -400], [-130, -452], [-96, -486]]);   // sloped shoulders + himation + robe to the hem
+    pg([[-122, -456], [-150, -400], [-172, -300], [-182, -212], [-150, -202], [-132, -300], [-108, -400]]);                                                                                                              // hanging arm
+    pg([[96, -470], [140, -520], [176, -588], [212, -622], [236, -596], [206, -552], [166, -470], [126, -430]]);                                                                                                        // raised arm + fist (thick, clear of the head)
+    pg([[222, -612], [250, -690], [226, -692], [262, -768], [212, -700], [236, -698], [206, -612]]);                                                                                                                    // bolt (zig-zag)
+    // hair crown: rounder, wider than the rig's mane so the head reads as a head (hair falls to the shoulders)
+    const Hc = rig.head && rig.head.c; if (Hc) { $('ellipse', { cx: 0, cy: -590, rx: 62, ry: 58, fill: col }, Hc); $('polygon', { points: P([[-60, -600], [-86, -560], [-96, -500], [-70, -470], [-58, -520]]), fill: col }, Hc); $('polygon', { points: P([[60, -600], [86, -560], [96, -500], [70, -470], [58, -520]]), fill: col }, Hc); }
+    lift.setAttribute('transform', `skewX(${o.skew === undefined ? -6 : o.skew}) scale(${o.k || 1} ${(o.k || 1) * (o.sy || 1.12)})`);
+    rig.root.style.filter = `blur(${o.blur === undefined ? 2.5 : o.blur}px)`;
+    [B, Hc, rig.jaw && rig.jaw.c].forEach((g) => g && Array.prototype.forEach.call(g.childNodes, (n) => { if (/^(polygon|ellipse)$/.test(n.tagName) && n.getAttribute('display') !== 'none') n.setAttribute('fill', col); }));   // one flat ink: beard/mane no lighter than the robe
   }
   // ---------------------------------------------------------------- actor aura + rim light
   // actor { aura:{colors:[outer..inner], r=230, h=190 (center height above feet), motes:true}, rim:'#ffe39a', rimPx=7 }  cue param aura:[a,b] scales it.
