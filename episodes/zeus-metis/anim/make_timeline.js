@@ -39,6 +39,7 @@ const C = {
   49: W('armed', 76.1), 50: T.shout, 51: W('shout', 79.1), 52: W('He', 80.0), 53: W('The', 81.6), 54: T.son - 0.3, 55: T.feast, 56: W('if', 87.2, 0.4), 57: T.musicCut + 0.29, 58: W('Like', 91.5),
   59: W('heartbeat', 92.2, 0.7), 60: T.musicCut + 5.09, 61: T.musicCut + 6.5, 62: T.eyeOpen, 63: W('yet', 99) + 0.82, 64: W('Comment', 102.6, -0.2),
 };
+C['13b'] = r3(W('vomited', 22.1, 0.9)); C['14b'] = r3(C[14] + 1.5); C['62b'] = r3(W('yet', 99) - 0.8);
 C[14] = r3(C[14]); C[56] = r3(C[56]); C[59] = r3(C[59]);
 for (let i = 2; i <= 64; i++) if (!(C[i] > C[i - 1])) throw new Error('shot order ' + i);
 
@@ -52,7 +53,7 @@ const SCS = { zeus: 0.62, metis: 0.6, athena: 0.58, heph: 0.55, cronus: 0.2, sha
 
 // ---------------------------------------------------------------- shots
 let PK = 0; const SHOTS = []; const IDX = {};
-const S = (n, type, o) => { o = Object.assign({}, o || {}); const t = C[n]; if (!o.push) o.push = type === 'ecu' ? 1.22 : type === 'wide' ? 1.1 : 1.14; if (!o.pan) { PK++; const a = type === 'ecu' ? 14 : type === 'cu' ? 22 : 44; o.pan = [PK % 2 ? a : -a, PK % 3 ? -8 : 8]; } IDX[n] = SHOTS.length; SHOTS.push(Object.assign({ t, type, n }, o)); };
+const S = (n, type, o) => { o = Object.assign({}, o || {}); const t = C[n]; if (t === undefined) throw new Error('shot ' + n); if (!o.push) o.push = type === 'ecu' ? 1.22 : type === 'wide' ? 1.1 : 1.14; if (!o.pan) { PK++; const a = type === 'ecu' ? 14 : type === 'cu' ? 22 : 44; o.pan = [PK % 2 ? a : -a, PK % 3 ? -8 : 8]; } IDX[n] = SHOTS.length; SHOTS.push(Object.assign({ t, type, n }, o)); };
 // vertical frame: eye on the upper third (screen y ~ 640 of 1920) -> cy = head y + 320/zoom
 const cuZ = (kind, sc, fill) => fill * 1080 / (HEADSZ[kind] * sc);
 const CU = (n, kind, actor, sc, fill, o) => { const z = cuZ(kind, sc, fill); S(n, 'cu', Object.assign({ actor, fill, dy: Math.round(300 / z) }, o || {})); };
@@ -77,7 +78,9 @@ EC(10, 'cronusV', 'mouth', 2.4, { push: 1.28, pan: [-18, 0], ...whip(-1, 0.18) }
 S(11, 'insert', { scene: OTH, cx: 880, cy: 880, zoom: 2.0, push: 1.1, dutch: 2, dutchTo: 0, pan: [-14, 4] });                           // #11 Metis' hand + silver cup, no face (PLATE 17.56)
 CU(12, 'metis', 'metisS', SCS.metis, 0.8, { push: 1.1, pan: [-28, 0], ...whip(1, 0.22) });                                             // #12 Metis' face, calm
 EC(13, 'cronusS', 'mouth', 2.0, { slow: 0.5, push: 1.2, pan: [0, 10] });                                                              // #13 Cronus doubles over, stone then 5 shadows (slow 0.5)
+S('13b', 'insert', { cx: 420, cy: 1040, zoom: 1.7, push: 1.12, pan: [-30, 0] });                                                   // #13b stone + 5 gold shades on the floor
 CU(14, 'zeus', 'zeusS', SCS.zeus, 0.8, { push: 1.12, pan: [26, 0], ...whip(-1, 0.2) });                                                // #14 Zeus watches the gold shades; stooped wall shadow one beat
+S('14b', 'wide', { cx: 560, cy: 860, zoom: 1.1, push: 1.08, pan: [30, 0] });                                                      // #14b wall shadow stoops like Cronus
 S(15, 'high', { scene: STM, x: 360, zoom: 1.25, ground: 0.66, sy: 0.74, push: 1.1, pan: [30, -10] });                                  // #15 throne, long shadow
 S(16, 'wide', { cx: 560, cy: 880, zoom: 0.95, push: 1.06, pan: [22, 0] });                                                            // #16 Zeus L small / Metis R far
 CU(17, 'metis', 'metisS', SCS.metis, 0.85, { push: 1.1, pan: [-24, 0], rack: { bg: 3 } });                                             // #17 wisest
@@ -126,6 +129,7 @@ EC(59, 'zeusF', 'hand', 3.0, { dutch: 5, dutchTo: 3, push: 1.25, hand: 0.6 });  
 S(60, 'wide', { cx: 540, cy: 900, zoom: 1.0, push: 1.06, pan: [0, 0] });                                                               // #60 KHUNG C2 = #55 (cold)
 CU(61, 'zeus', 'zeusF', SCS.zeus, 0.9, { push: 1.08, pan: [14, 0] });                                                                  // #61 cold face (silence 96.2..96.98)
 EC(62, 'zshF', 'eye', 3.0, { push: 1.15, pan: [0, 0], hand: 0.2 });                                                                    // #62 a woman's eye opens in the wall shadow; "Not... yet."
+S('62b', 'insert', { actor: 'zshF', cx: 560, cy: 700, zoom: 2.2, push: 1.1, pan: [0, -10] });                                       // #62b the whispered 'yet': the eye widens
 S(63, 'wide', { cx: 540, cy: 900, zoom: 1.35, push: 0.78, pan: [0, 0] });                                                              // #63 slow pull-out, Zeus inside his own shadow (CTA 100.66)
 EC(64, 'zeusF', 'eye', 3.0, { push: 1.05, pan: [0, 0], hand: 0.1 });                                                                   // #64 white eyes, hold to the end
 
@@ -167,83 +171,81 @@ VIS('metisS', [C[11], C[15] + 99]); VIS('cronusS', [C[11], C[14]]); VIS('zeusS',
 VIS('hephS', [C[42] - 0.1, T.crash]); VIS('athenaS', [T.crash, C[55]]); VIS('zeusF', [C[55], DUR]); VIS('zshF', [C[55], DUR]);
 tl.actors.metisS.vis = [[C[11], C[14]], [C[15], C[26] + 1.4]];   // swallowed at 41.6..43.5 (alpha fade by cue)
 
-// ================================================================ cues: vase
-// hook
-A('zeusV', 'bf-jaw-wide', 0, C[2], { sil: [0.85, 0.85], pose: { jaw: 1.4 } });                                      // POSE: #1 jaw 1.4 (sil only valid > 0.7)
-A('zeusV', 'bf-keraunos-hold', C[2], C[4], { sil: [0, 0], pose: { smile: 0.5 } });                                  // #2-#3 regal chin up, bolt tilted
+// ================================================================ cues (actions = sn-motion rigs.js ACTIONS)
+// hook (vase)
+A('zeusV', 'bf-jaw-wide', 0, C[2], { sil: [0.85, 0.85] });                                                           // #1 jaw wide (valid only with sil > 0.7)
+A('zeusV', 'bf-keraunos-hold', C[2], C[4] + 0.1, { sil: [0, 0] });                                                   // #2-#3 chest, chin up, bolt tilted
 A('metisV', 'idle', 0, C[3], { x: [XM, XM], scale: SCV.zeus, sil: [0.9, 0.9], pose: { bundle: 0, hold: 0 } });
-A('metisV', 'idle', C[3], C[4], { x: [940, 960], y: [GYV + 80, GYV + 80], scale: 1.9, sil: [0.95, 0.95], pose: { bundle: 0, hold: 0 } });   // #3 her back, big, lower R
-A('zshV', 'jaw-open', C[3], C[4] + 0.1, { lag: 2, pose: { sjaw: 0.3, lag: 2 } });                                    // POSE: shadow opens its jaw while Zeus smiles
+A('metisV', 'idle', C[3], C[4] + 0.1, { x: [940, 960], y: [GYV + 80, GYV + 80], scale: 1.9, sil: [0.95, 0.95], pose: { bundle: 0, hold: 0 } });   // #3 her back, big, lower R
+A('zshV', 'jaw-open', C[3], C[4] + 0.1, { lag: 2, from: 0.3, to: 0.45 });                                            // #3 shadow opens its jaw, Zeus smiles
 // Cronus cave
-A('cronusV', 'bf-idle-breathe', C[4] - 0.1, C[5], {});                                                              // #4
-A('cronusV', 'bf-eye-open', C[5], C[6], { pose: { eye: 1 } });                                                       // #5 (eyeGlow)
-A('cronusV', 'bf-sickle-turn', C[6], C[7], { pose: { head: -6 } });                                                  // #6
-A('cronusV', 'bf-lean-swallow', C[7], C[8], { pose: { jaw: 1.0, bodyRot: 10, head: 4 } });                          // #7 KHUNG A  (POSE jaw 1.0)
-A('cronusV', 'bf-idle-breathe', C[8], C[9], { pose: { harpe: 0, aF: [-6, 0], head: 3 } });                          // #8 receives
-A('cronusV', 'bf-idle-breathe', C[9], C[10], { pose: { harpe: 0, aF: [-6, 0], head: 3 } });
-A('cronusV', 'bf-lean-swallow', C[10], C[11], { u: 1, pose: { jaw: 0, bodyRot: 6 } });                              // #10 jaw 1 -> 0 on the bundle
-A('rheaV', 'bf-swaddle', C[8] - 0.1, C[9], { pose: { hold: 1, bundle: 1, stone: 1 } });                             // #8 swaddle the stone (stone 1)
-A('rheaV', 'bf-offer-up', C[9], C[11], { pose: { hold: 1, offer: 1, bundle: 1, stone: 1 }, x: [XR, XR - 30], sil: [0.9, 0.9] });   // #9 back silhouette lifts the bundle
-A('babeV', 'bf-wriggle', T.crackFrom - 0.1, C[11], { x: [XR - 70, XR - 200], pose: { wriggle: 1 } });             // baby Zeus gets away 15.5..17.0
+A('cronusV', 'bf-idle-breathe', C[4] - 0.1, C[5], {});                                                               // #4
+A('cronusV', 'bf-eye-open', C[5], C[6], {});                                                                         // #5
+A('cronusV', 'bf-sickle-turn', C[6], C[7], {});                                                                      // #6
+A('cronusV', 'bf-lean-swallow', C[7], C[8], {});                                                                     // #7 KHUNG A
+A('cronusV', 'bf-idle-breathe', C[8], C[10], { pose: { harpe: 0, aF: [-6, 0], head: 3 } });                          // #8-#9 receives the bundle
+A('cronusV', 'bf-jaw-close', C[10], C[11], {});                                                                      // #10 jaw 1 -> 0
+A('rheaV', 'bf-swaddle', C[8] - 0.1, C[9], {});                                                                      // #8
+A('rheaV', 'bf-offer-up', C[9], C[11], { x: [XR, XR - 30], sil: [0.9, 0.9] });                                       // #9 back silhouette lifts the bundle
+A('babeV', 'bf-wriggle', T.crackFrom - 0.1, C[11], { x: [XR - 70, XR - 200] });                                      // baby Zeus gets away 15.5..17.0
 
-// ================================================================ cues: SVG
-// othrys #11..#14
-A('metisS', 'offer-cup', C[11], C[12], { x: [880, 880], pose: { aR: [60, 70] } });                                  // #11 hand-cup (POSE arm)
-A('metisS', 'calm', C[12], C[14], { x: [800, 800], pose: { look: -0.2 } });                                         // #12
-A('cronusS', 'idle', C[11], C[13], { x: [260, 260], pose: { jaw: 0, retch: 0 } });
-A('cronusS', 'retch', C[13], C[14], { pose: { retch: 0.8, rage: 0.3 } });                                           // #13 bends double
-A('zeusS', 'idle', C[14], C[15], { x: [420, 420], scale: SCS.zeus, pose: { dark: 0.4 } });                          // #14 (sil 0.4 stand-in below)
-A('zshS', 'hunch-cronus', C[14], C[15], { x: [700, 700], pose: { lag: 2 } });
-// storm
-A('zeusS', 'sit-enthroned', C[15], C[16], { x: [360, 360] });                                                       // #15
-A('zeusS', 'stride-throne', C[16], C[19], { x: [330, 330] });                                                       // #16..#18 (stands, small)
+// ---- othrys #11..#14 (+ sub-cuts 13b, 14b)
+A('metisS', 'offer-cup', C[11], C[12], { x: [880, 880] });                                                           // #11
+A('metisS', 'calm', C[12], C[14], { x: [800, 800] });                                                                // #12
+A('cronusS', 'swallow', C[11], C[13], { x: [260, 260] });
+A('cronusS', 'retch', C[13], C[14], { v: 0.8 });                                                                     // #13 bends double
+A('zeusS', 'idle-regal', C[14], C['14b'], { x: [420, 420], pose: { dark: 0.4 } });                                   // #14
+A('zeusS', 'fear-jaw', C['14b'], C[15], { x: [420, 420] });
+A('zshS', 'hunch-cronus', C['14b'], C[15], { x: [700, 700] });                                                       // #14b wall shadow stoops one beat
+// ---- storm
+A('zeusS', 'sit-enthroned', C[15], C[16], { x: [360, 360] });                                                        // #15
+A('zeusS', 'stride-throne', C[16], C[17], { x: [260, 330] });                                                        // #16
+A('zeusS', 'idle-regal', C[17], C[19], { x: [330, 330] });                                                           // #17-#18
 A('metisS', 'calm', C[15], C[19], { x: [800, 800] });
-A('zeusS', 'idle', C[19], C[20], { x: [330, 330], pose: { look: 0.6, lookY: -0.8, aura: 0.9, dark: 0.15 } });       // #19 looks up
+A('zeusS', 'listen-wary', C[19], C[21], { x: [330, 330], pose: { look: 0.6, lookY: -0.8 } });                        // #19-#20
 A('metisS', 'plead', C[19], C[20], {});
-A('zeusS', 'listen-wary', C[20], C[22], { pose: { look: -1, brow: 0.2, fear: 0.5 } });                              // #20-#21
 A('metisS', 'wary', C[20], C[24], {});
-A('zeusS', 'grip-bolt', C[22], C[23], { pose: { aR: [70, 130], boltGlow: 1, fear: 0.6, dark: 0.4 } });             // #22 grip (POSE arm)
-A('zeusS', 'walk', C[23], C[24], { x: [330, 420], speed: 0.6 });                                                    // #23
-A('zeusS', 'speak-sweet', C[24], C[26], { x: [420, 420], pose: { smile: 1, eyeCold: 1 } });                         // #24 smile + cold eyes
+A('zeusS', 'fear-jaw', C[21], C[22], {});                                                                            // #21
+A('zeusS', 'grip-bolt', C[22], C[23], {});                                                                           // #22
+A('zeusS', 'walk', C[23], C[24], { x: [330, 420], speed: 0.8 });                                                     // #23 stands into the lightning
+A('zeusS', 'speak-sweet', C[24], C[26], { x: [420, 420], say: 1 });                                                  // #24 smile + cold eyes
 A('metisS', 'recoil', C[24], C[26], {});
-A('zshS', 'jaw-open', C[26], C[27], { x: [420, 420], y: [GY - 30, GY - 30], scale: 1.3, pose: { sjaw: 1.6, lag: 2 } });    // #26 KHUNG B shadow jaw 1.6
-A('metisS', 'swallowed-fade', C[26], C[26] + 1.4, { pose: { glow: 1 }, alpha: [1, 0] });
-A('zeusS', 'idle', C[26], C[28], { x: [420, 420], pose: { jaw: 0, suck: 1 } });
-A('zeusS', 'idle', C[28], C[29], { x: [420, 420], pose: { look: 0.8, eyeCold: 0.6, aura: 0.5, dark: 0.3 } });       // #28 dark eyes
-A('zeusS', 'hand-belly', C[29], C[30], { x: [420, 420], pose: { belly: 0.15, aR: [50, 118] } });                    // #29 (POSE belly)
-A('zeusS', 'walk', C[30], C[31], { x: [200, 880], speed: 0.5 });                                                    // #30 along the colonnade
-A('zshS', 'follow', C[30], C[31], { x: [200, 880], lag: 3, pose: { lag: 3 } });
-A('zeusS', 'sit-enthroned', C[31], C[32], { x: [420, 420] });                                                       // #31
-A('zshS', 'hunch-cronus', C[31], C[32], { x: [560, 560], scale: 1.1, pose: { sx: 1.2, bodyRot: -6 } });             // hunched like Cronus
-A('zeusS', 'idle', C[32], C[34], { x: [220, 220], scale: 0.5 });                                                    // #32 tiny
-A('zeusS', 'idle', C[34], C[36], { x: [420, 420], scale: SCS.zeus });                                               // #34..#35
-A('zeusS', 'spin-head', C[36], C[37], { pose: { head: 60 } });                                                       // #36 head snaps (POSE)
-A('zeusS', 'pain', C[37], C[38], { pose: { pain: 0.3, brow: 0.6 } });                                               // #37
-A('zeusS', 'clutch-head', C[38], C[41], { pose: { pain: 0.7, aL: [-150, -60], aR: [150, 60] } });                    // #38 (+ #39..#40)
-A('zshS', 'jaw-open', C[39], C[40], { x: [420, 420], lag: 3, pose: { sjaw: 0.5, lag: 3 } });                         // #39
-A('zeusS', 'hand-belly', C[40], C[41], { pose: { belly: 0.4 } });                                                    // #40
-A('zeusS', 'idle', C[41], C[42], { pose: { look: 1, brow: 0.4, fear: 0.4 } });                                       // #41
-A('zeusS', 'kneel-collapse', C[42], C[43], { x: [330, 330], pose: { pain: 0.4 } });                                  // #42 kneels L
-A('hephS', 'raise-hatchet', C[42] - 0.1, C[45], { x: [840, 840], pose: { raise: 1 } });                             // #42 raise 0.5 -> 1 at #44
-A('zeusS', 'reach-up-brace', C[43], C[46], { pose: { look: 0.5, lookY: -1, aL: [-150, -60], aR: [150, 60], fear: 0.8 } });   // #43-#45
-A('hephS', 'swing-stop', C[45], T.crash, { pose: { raise: 1, swing: 0.4 } });                                       // #45 peak, stop before the hit
-A('zeusS', 'pain', C[46], T.crash, { pose: { pain: 1.0, head: 20 } });                                              // #46-#47 slumps
-A('zeusS', 'kneel-collapse', T.crash, C[54], { x: [330, 330], pose: { pain: 0.5, fear: 0.7 } });                    // #48.. kneeling
-A('zshS', 'idle', T.crash, C[50], { x: [330, 330], pose: { sjaw: 0, lag: 0 } });                                    // wall shadow carries the light crack
-A('athenaS', 'rise-from-light', T.crash, C[49], { pose: { rise: 0.6, glow: 1 } });                                  // #48 steps out R
-A('athenaS', 'stand-guard', C[49], C[50], { pose: { rise: 1, glow: 0.6, shield: 1 } });                             // #49
-A('athenaS', 'shout', C[50], C[51], { pose: { shout: 1, glow: 0.6, spear: -6 } });                                  // #50
-A('athenaS', 'stand-guard', C[51], C[53], { pose: { brow: 0.3 } });                                                 // #52
-A('athenaS', 'spear-raise', C[53], C[55], { pose: { spear: 14 } });                                                  // #53
-A('metisS', 'idle', C[26] + 1.4, C[26] + 1.5, {});
+A('zshS', 'jaw-open', C[26], C[27], { x: [420, 420], y: [GY - 30, GY - 30], scale: 1.3, lag: 2, from: 0.3, to: 1.6 }); // #26 KHUNG B shadow jaw 1.6
+A('metisS', 'swallowed-fade', C[26], C[26] + 1.4, { alpha: [1, 0] });
+A('zeusS', 'idle-regal', C[26], C[28], { x: [420, 420], pose: { suck: 1 } });
+A('zeusS', 'listen-wary', C[28], C[29], { x: [420, 420], pose: { eyeCold: 0.6, look: 0.8 } });                       // #28 dark eyes
+A('zeusS', 'hand-belly', C[29], C[30], { x: [420, 420], belly: 0.15 });                                              // #29 belly pulses
+A('zeusS', 'walk', C[30], C[31], { x: [200, 880], speed: 0.62 });                                                    // #30 along the colonnade
+A('zshS', 'follow', C[30], C[31], { x: [200, 880], lag: 3, walk: 1 });
+A('zeusS', 'sit-enthroned', C[31], C[32], { x: [420, 420] });                                                        // #31
+A('zshS', 'hunch-cronus', C[31], C[32], { x: [560, 560], scale: 1.1 });
+A('zeusS', 'idle-regal', C[32], C[34], { x: [220, 220], scale: 0.5 });                                               // #32 tiny
+A('zeusS', 'listen-wary', C[34], C[36], { x: [420, 420], scale: SCS.zeus });                                         // #34-#35
+A('zeusS', 'spin-head', C[36], C[37], {});                                                                           // #36
+A('zeusS', 'pain', C[37], C[38], { v: 0.3 });                                                                        // #37
+A('zeusS', 'clutch-head', C[38], C[40], {});                                                                         // #38-#39
+A('zshS', 'jaw-open', C[39], C[40], { x: [420, 420], lag: 3, from: 0.3, to: 0.5 });                                  // #39
+A('zeusS', 'hand-belly', C[40], C[41], { belly: 0.4 });                                                              // #40
+A('zeusS', 'listen-wary', C[41], C[42], {});                                                                         // #41
+A('zeusS', 'kneel-collapse', C[42], C[43], { x: [330, 330] });                                                       // #42
+A('hephS', 'raise-hatchet', C[42] - 0.1, C[45], { x: [840, 840], from: 0.5, to: 1 });                                // #42-#44
+A('zeusS', 'reach-up-brace', C[43], C[46], {});                                                                      // #43-#45
+A('hephS', 'swing-stop', C[45], T.crash, { stop: 0.85 });                                                            // #45 stops before contact
+A('zeusS', 'pain', C[46], T.crash, { v: 1 });                                                                        // #46-#47
+A('zeusS', 'kneel-collapse', T.crash, C[54], { x: [330, 330], pose: { fear: 0.7 } });                                // #48.. kneeling
+A('zshS', 'idle', T.crash, C[50], { x: [330, 330] });
+A('athenaS', 'rise-from-light', T.crash, C[49], { to: 0.6 });                                                        // #48
+A('athenaS', 'stand-guard', C[49], C[50], {});                                                                       // #49
+A('athenaS', 'shout', C[50], C[51], {});                                                                             // #50
+A('athenaS', 'stand-guard', C[51], C[53], {});                                                                       // #51-#52
+A('athenaS', 'spear-raise', C[53], C[55], {});                                                                       // #53
 // feast
-A('zeusF', 'toast', C[55], C[57], { x: [420, 420], pose: { cup: 1, smile: 1 } });                                    // #55-#56 laughs, raises the kylix
-A('zeusF', 'smile-fade', C[57], C[59], { pose: { cup: 1 } });                                                        // #57-#58 smile dies
-A('zeusF', 'hand-belly', C[59], C[60], { pose: { belly: 0.8, aR: [50, 118], cup: 0 } });                             // #59
-A('zeusF', 'idle', C[60], C[62], { pose: { eyeCold: 1, belly: 0.8, aura: 0.3, dark: 0.8, cup: 0 } });                // #60-#61 cold
-A('zeusF', 'idle', C[62], C[64], { pose: { eyeCold: 1, belly: 0.8, aura: 0.3, dark: 0.8, cup: 0 } });                // #62-#63
-A('zeusF', 'idle', C[64], DUR, { pose: { eyeWhite: 1, aura: 1.2, dark: 1, jaw: 0.3, belly: 0.8, cup: 0 } });         // #64 white eyes (only here)
-A('zshF', 'eye-open', C[62], DUR, { x: [540, 540], scale: 1.6, pose: { sEye: 1 } });                                  // #62 woman's eye in the wall shadow
+A('zeusF', 'toast', C[55], C[57], { x: [420, 420] });                                                                // #55-#56
+A('zeusF', 'smile-fade', C[57], C[59], { cup: 1 });                                                                  // #57-#58
+A('zeusF', 'hand-belly', C[59], C[60], { belly: 0.8 });                                                              // #59
+A('zeusF', 'idle-regal', C[60], C[64], { pose: { eyeCold: 1, belly: 0.8, aura: 0.3, dark: 0.8, cup: 0 } });         // #60-#63
+A('zeusF', 'stare-white', C[64], DUR, {});                                                                           // #64 white eyes (only here)
+A('zshF', 'eye-open', C[62], DUR, { x: [540, 540], scale: 1.6 });                                                    // #62 woman's eye in the wall shadow
 
 // props: cup (stand-in = kylix; sn-fx / sn-set swap in the silver cup), kylix on the table
 tl.props.push({ type: 'kylix', x: 880, y: 930, scale: 0.8, z: 3, scene: OTH });                                       // #11 cup in Metis' hand (stand-in)
