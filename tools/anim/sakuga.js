@@ -291,10 +291,27 @@
           s.setAttribute('points', P([[px - tx / L * bw, py - ty / L * bw], [px + tx / L * bw, py + ty / L * bw], [px + nx * up * hs - tx / L * bw * 0.6, py + ny * up * hs - ty / L * bw * 0.6]])); });
         e.g.setAttribute('display', r <= 0.002 ? 'none' : 'inline'); e.m1.setAttribute('display', r <= 0.002 ? 'none' : 'inline'); e.m2.setAttribute('display', r <= 0.002 ? 'none' : 'inline'); e.shadow.setAttribute('opacity', f2(0.28 * r)); }); } };
 
+
+  // ---------------------------------------------------------------- wall shadow of Zeus: replaces the rig's block torso by a robed silhouette
+  // (broad shoulders, robe flaring to the hem, raised arm with a bolt), projected obliquely (skewX + stretch) with a soft edge. The rig's head/jaw/eye stay (open/suck + Metis' eye).
+  // actor option wallShadow:{skew:-10, sy:1.55, blur:3, op:0.82}
+  function wallShadow(d) {
+    const rig = d.rig, o = d.wallShadow || {}, lift = rig.root.firstChild, B = rig.body && rig.body.c; if (!lift || !B) return;
+    const kids = Array.prototype.slice.call(B.childNodes); kids.slice(0, 2).forEach((k) => k.setAttribute('display', 'none'));   // old torso + shoulder block (keep the neck, then the head joint)
+    const col = '#05050c', pg = (pts) => $('polygon', { points: P(pts), fill: col }, B), sg = (pts) => $('polygon', { points: P(pts), fill: col }, B);
+    B.insertBefore(pg([[-104, -470], [104, -470], [118, -436], [100, -330], [88, -226], [128, -110], [158, -4], [-158, -4], [-132, -110], [-90, -226], [-100, -330], [-118, -436]]), kids[2] || null);   // himation + robe to the hem
+    B.insertBefore(pg([[-118, -440], [-150, -330], [-176, -214], [-150, -204], [-122, -310], [-96, -420]]), kids[2] || null);                                                                   // hanging arm
+    B.insertBefore(pg([[100, -448], [150, -486], [188, -560], [170, -574], [128, -514], [92, -420]]), kids[2] || null);                                                                       // raised arm
+    B.insertBefore(sg([[170, -574], [214, -650], [196, -652], [232, -730], [200, -668], [218, -664], [180, -586]]), kids[2] || null);                                                           // bolt
+    lift.setAttribute('transform', `skewX(${o.skew === undefined ? -10 : o.skew}) scale(1 ${o.sy || 1.55})`);
+    rig.root.style.filter = `blur(${o.blur === undefined ? 3 : o.blur}px)`;
+  }
   // ---------------------------------------------------------------- actor aura + rim light
   // actor { aura:{colors:[outer..inner], r=230, h=190 (center height above feet), motes:true}, rim:'#ffe39a', rimPx=7 }  cue param aura:[a,b] scales it.
   function setupActor(d) {
-    if (d.rim) d.rig.root.style.filter = `drop-shadow(0 0 ${d.rimPx || 7}px ${d.rim}) drop-shadow(0 0 2px ${d.rim})`;
+    if (d.rimHard) d.rig.root.style.filter = `drop-shadow(-${d.rimHard}px 0 0.6px ${d.rim})`;   // ceramic rim: hard ~2 px edge on the fire side, no glow
+    else if (d.rim) d.rig.root.style.filter = `drop-shadow(0 0 ${d.rimPx || 7}px ${d.rim}) drop-shadow(0 0 2px ${d.rim})`;
+    if (d.kind === 'zeus-shadow' && d.wallShadow !== false) wallShadow(d);
     if (!d.aura) return; const a = d.aura, cols = a.colors || ['#7ad8ff', '#ffe39a', '#ffffff'];
     d.auraG = $('g', {}, d.wrap); d.wrap.insertBefore(d.auraG, d.rig.root);
     d.auraL = cols.map((c) => $('ellipse', { fill: radial(c, [[0, 0.65], [0.55, 0.28], [1, 0]]) }, d.auraG));
@@ -311,13 +328,46 @@
 
   // ---------------------------------------------------------------- screen overlays: embers + cinema letterbox
   // embers:[[t0,t1,color?]]  cinema:[[t0,t1]] (bars 150 px, slide in/out 0.25 s)
+  // ---------------------------------------------------------------- ceramic overlay (SVG part wears the pot's material) + shard bridge
+  // track `ceramic` 0..1: fine grain (feTurbulence 0.9, overlay) + warm earth multiply + warm vignette. Track `bridge` 0..1 (or tl.bridge{t0,t1,from}): full-frame mosaic of
+  // fired-clay shards (black glaze, ember-orange broken rims, no white) that falls away under gravity and reveals the live scene behind it.
+  function buildCeramic(s) {
+    const id = gid('ceG'), f = $('filter', { id, x: '0', y: '0', width: '100%', height: '100%' }, C.defs); C.cerT = $('feTurbulence', { type: 'fractalNoise', baseFrequency: 0.9, numOctaves: 1, seed: 3 }, f);
+    $('feColorMatrix', { type: 'matrix', values: '0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.6 -0.3' }, f);
+    const vg = gid('ceV'), rg = $('radialGradient', { id: vg, cx: 0.5, cy: 0.5, r: 0.78 }, C.defs); [[0.45, 0], [0.8, 0.28], [1, 0.62]].forEach(([o, a]) => $('stop', { offset: o, 'stop-color': '#2a0d04', 'stop-opacity': a }, rg));
+    C.cer = $('g', { display: 'none' }, s);
+    C.cerW = $('rect', { x: 0, y: 0, width: W, height: H, fill: '#d9a066', style: 'mix-blend-mode:multiply', opacity: 0.4 }, C.cer);
+    C.cerG = $('rect', { x: 0, y: 0, width: W, height: H, fill: '#000', filter: `url(#${id})`, style: 'mix-blend-mode:overlay', opacity: 0.2 }, C.cer);
+    $('rect', { x: 0, y: 0, width: W, height: H, fill: `url(#${vg})` }, C.cer);
+    // shard mosaic: jittered grid cut into triangles / quads
+    C.brG = $('g', { display: 'none' }, s); const r = mulberry(61), gx = 5, gy = 8, jx = [];
+    for (let j = 0; j <= gy; j++) { jx[j] = []; for (let i = 0; i <= gx; i++) jx[j][i] = [i * W / gx + (i && i < gx ? (r() - 0.5) * 120 : 0) + (i === 0 ? -30 : i === gx ? 30 : 0), j * H / gy + (j && j < gy ? (r() - 0.5) * 150 : 0) + (j === 0 ? -30 : j === gy ? 30 : 0)]; }
+    const polys = []; for (let j = 0; j < gy; j++) for (let i = 0; i < gx; i++) { const a = jx[j][i], b = jx[j][i + 1], c = jx[j + 1][i + 1], d = jx[j + 1][i]; if ((i + j * 2) % 3 === 0) { polys.push([a, b, c]); polys.push([a, c, d]); } else polys.push([a, b, c, d]); }
+    C.brS = polys.map((pl, n) => { const g = $('g', {}, C.brG), c = pl.reduce((q, p) => [q[0] + p[0] / pl.length, q[1] + p[1] / pl.length], [0, 0]);
+      $('polygon', { points: P(pl), fill: n % 4 === 1 ? '#7a1f12' : '#1a0f0a', stroke: '#b5532a', 'stroke-width': 3, 'stroke-linejoin': 'round' }, g);
+      $('polygon', { points: P(pl.map((p) => [c[0] + (p[0] - c[0]) * 0.72, c[1] + (p[1] - c[1]) * 0.72])), fill: n % 3 === 0 ? '#2a1409' : '#120a07', opacity: 0.8 }, g);
+      if (n % 5 === 2) $('path', { d: `M${f2(c[0] - 60)} ${f2(c[1])} h120 M${f2(c[0] - 60)} ${f2(c[1] + 18)} h90`, stroke: '#e8d3b0', 'stroke-width': 2, opacity: 0.5 }, g);
+      return { g, c, dl: r() * 0.2 + (1 - c[1] / H) * 0.15, sp: (r() - 0.5) * 120, dx: (r() - 0.5) * 260, k: 0.7 + r() * 0.9 }; });
+  }
+  function updateCeramic(t) {
+    const cz = clamp(C.trk('ceramic', t, 0)); C.cer.setAttribute('display', cz > 0.003 ? 'inline' : 'none');
+    if (cz > 0.003) { C.cerW.setAttribute('opacity', f2(0.4 * cz)); C.cerG.setAttribute('opacity', f2(0.2 * cz)); C.cer.setAttribute('opacity', f2(cz)); C.cerT.setAttribute('seed', 3 + (Math.floor(t * 12) % 7)); }
+    let b = 0; const B = C.TL.bridge; if (B) b = clamp((t - B.t0) / (B.t1 - B.t0)) * (1 - (B.from || 0)) + (t >= B.t0 ? (B.from || 0) : 0); b = Math.max(b, clamp(C.trk('bridge', t, 0)));
+    const on = b > 0.001 && b < 0.999; C.brG.setAttribute('display', on ? 'inline' : 'none'); if (!on) return;
+    C.brS.forEach((q) => { const u = clamp((b - q.dl) / 0.55), e = u * (0.35 + 0.65 * u), dy = e * (H * 0.9 + 500 * q.k), dx = q.dx * e, rot = q.sp * e;
+      q.g.setAttribute('transform', `translate(${f2(dx)} ${f2(dy)}) rotate(${f2(rot)} ${f2(q.c[0])} ${f2(q.c[1])})`); q.g.setAttribute('opacity', f2(1 - clamp((u - 0.7) / 0.3))); });
+  }
+
+  // screen overlays
   function buildOverlay() {
     const s = C.svg; C.emb = $('g', { display: 'none' }, s); C.embP = Array.from({ length: 44 }, (_, i) => ({ e: $('circle', { r: 2 + (i % 4) * 1.5, fill: '#ffb04a' }, C.emb), x: hash(i * 2.1 + 5) * W, ph: hash(i * 4.4), sp: 0.12 + hash(i * 9.7) * 0.2, sw: 20 + hash(i) * 50 }));
+    buildCeramic(s);
     C.bars = $('g', { display: 'none' }, s); C.barT = $('rect', { x: 0, y: 0, width: W, height: 150, fill: '#000' }, C.bars); C.barB = $('rect', { x: 0, y: H - 150, width: W, height: 150, fill: '#000' }, C.bars);
   }
   function updateOverlay(t) {
     let ew = null; for (const w of (C.TL.embers || [])) if (t >= w[0] && t < w[1]) ew = w;
     C.emb.setAttribute('display', ew ? 'inline' : 'none'); if (ew) C.embP.forEach((p) => { const q = (t * p.sp + p.ph) % 1; p.e.setAttribute('cx', f2(p.x + p.sw * Math.sin(t * 1.7 + p.ph * 9))); p.e.setAttribute('cy', f2(H + 40 - q * (H + 120))); p.e.setAttribute('fill', ew[2] || '#ffb04a'); p.e.setAttribute('opacity', f2(Math.sin(q * Math.PI) * (0.5 + 0.5 * Math.sin(t * 7 + p.ph * 20)))); });
+    updateCeramic(t);
     let k = 0; for (const w of (C.TL.cinema || [])) if (t >= w[0] && t < w[1]) k = Math.max(k, Math.min(clamp((t - w[0]) / 0.25), clamp((w[1] - t) / 0.25)));
     C.bars.setAttribute('display', k > 0 ? 'inline' : 'none'); if (k > 0) { const hh = 150 * EASE.outCubic(k); C.barT.setAttribute('height', f2(hh)); C.barB.setAttribute('y', f2(H - hh)); C.barB.setAttribute('height', f2(hh)); }
   }

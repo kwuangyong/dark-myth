@@ -20,7 +20,18 @@ module.exports = function (tl, ctx) {
   // ---------------- vase: crack 15.5..17.0 (track exists in make_timeline), shatter 17.0
   tr('flick', 15.5, 17.0, 1.4, 'in'); tr('flick', 17.0, 17.3, 0.6);                                // coal/crack flicker grows with the cracks
   shake(15.6, 1.4, 6, true);                                                                       // tiny creaking tremor while it cracks
-  flash(T.shatter, 0.12, 0.9, PALE); shake(T.shatter, 0.5, 34);                                   // 17.0 shatter = flash cut + sub drop
+  flash(T.shatter, 0.066, 0.5, '#ffd9a0'); shake(T.shatter, 0.5, 34);                              // 17.0 shatter = 2-frame warm blink (no full white) + sub drop
+
+  // ---------------- bridge 17.0 -> 18.0: pot shards fly (vase scene, shatter capped < 0.78 so sets.js adds no white), hard cut to the SVG hall at CUT, then a mosaic of
+  // fired-clay shards (sakuga `bridge`) falls away and reveals the live scene. Ceramic overlay (grain + warm multiply + warm vignette) stays on from here to the end.
+  const CUT = 17.25;
+  tl.tracks.shatter = [{ t0: 0, t1: 0.01, v: 0 }, { t0: T.shatter, t1: CUT, v: 0.76, ease: 'in' }];
+  tl.scenes.forEach((s) => { if (s.t0 === T.shatterEnd) s.t0 = CUT; }); tl.shots.forEach((s) => { if (s.t === T.shatterEnd) s.t = CUT; });
+  tl.bridge = { t0: CUT, t1: 18.0, from: 0.22 };
+  tr('ceramic', 0, 0.01, 0); tr('ceramic', CUT, CUT + 0.01, 1);
+  // SVG actors: warm-earth hard 2 px rim instead of the white/colored glow; no halo auras (art-direction ban)
+  for (const k of ['metisS', 'zeusS', 'zeusF', 'hephS', 'athenaS', 'cronusS']) if (tl.actors[k]) { tl.actors[k].rim = '#b5532a'; tl.actors[k].rimHard = 2; }
+  tl.cues.forEach((c) => { const p = c.params && c.params.pose; if (p && /S$|F$/.test(c.actor)) { if (p.aura > 0.12) p.aura = 0.12; if (p.glow > 0.08) p.glow = 0.08; } });
 
   // ---------------- Cronus cave (vase 'dark') embers
   fx({ type: 'dust', t0: C[4], dur: 2.4, x: 1500, y: 1180, n: 8, spread: 500, seed: 4 });         // low fog in the cave
@@ -56,7 +67,7 @@ module.exports = function (tl, ctx) {
   const R0 = CUES.he_became_father_crack, R1 = CUES.crash_stinger_subdrop;
   tl.cues.forEach((c) => {
     if (c.actor === 'zeusS' && c.t0 >= R0 && c.t0 <= R1 + 0.05) { const k = Math.min(1, (c.t0 - R0) / (R1 - R0)); c.params = c.params || {}; const p = c.params.pose = c.params.pose || {};
-      p.dark = Math.max(p.dark || 0, r3(0.3 + 0.4 * k)); p.aura = Math.max(p.aura || 0, r3(0.5 + 0.4 * k)); }
+      p.dark = Math.max(p.dark || 0, r3(0.3 + 0.4 * k)); p.aura = Math.max(p.aura || 0, r3(0.1 + 0.02 * k)); }
     else if (c.actor === 'zeusS' && c.t0 < R0) { const p = ((c.params = c.params || {}).pose = c.params.pose || {}); if (p.dark === undefined) p.dark = 0.12; }
   });
   tl.tints.push({ t0: R0, t1: 66, a: 0.1, color: '#4b1a7a', fadeIn: 3, fadeOut: 1 }, { t0: 66, t1: r3(R1 - 0.2), a: 0.2, color: '#4b1a7a', fadeIn: 2, fadeOut: 0.3 });
