@@ -40,3 +40,11 @@ Zeus ai cũng biết là "vua các thần, ném sét". Mặt tối ít ai kể: 
 
 ## An toàn
 Không máu, không thấy vết bổ, không cảnh nuốt chi tiết (chỉ bóng + ánh sáng bị hút), không tình dục (Metis = "người vợ", không cảnh gần gũi). Quái chỉ gợi trước 50 s: "quái" ở đây là **mặt tối của Zeus**, lộ dần (aura vàng → tím), lộ hẳn ở cú lửng.
+
+## Cổng 1: điều chỉnh của Boss (THẮNG mọi mục trên khi mâu thuẫn)
+- Nguồn đúng: Zeus lừa bằng "**cunning words**" (không "lời ngọt"); Metis "**devise for him both good and evil**" từ trong bụng ông (không "cố vấn"/"báo") — đây là trụ cột. Câu kịch bản gợi ý: "Hesiod wrote she was put inside him, to devise for him both good and evil."
+- Metis đưa thuốc nôn: "**Apollodorus says**". Metis "the wisest"; con gái Ocean (Oceanid), không gọi "Titaness".
+- **Bỏ** biến hình nước/lửa/chim (không nguồn); nếu cần chỉ "she changed into many shapes" và ghi (story) — mặc định bỏ.
+- Bổ đầu: rìu đồng (bronze hatchet), **không** labrys; "Prometheus — or some say Hephaestus". Athena: **giáp vàng**, "mighty shout", trời đất rùng mình. Không gọi là "hét trận".
+- Metis rèn giáp, giọng cô thì thầm ban đêm, "thề không thành cha", "The son is still coming": đều **(story)**. Cú lửng giữ ý "con trai chưa từng ra đời… chưa" nhưng phải là câu gợi, không khẳng định.
+- Cronus: liềm có nguồn (Theog. 175), chỉ dùng làm đạo cụ/silhouette, không kể chuyện Uranus.
