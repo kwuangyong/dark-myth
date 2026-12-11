@@ -62,130 +62,138 @@ const PL=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" 
    o.inc: có nét khắc; o.w: độ dày nét khắc (px màn hình); o.hi: chi tiết dày (cận);
    o.sil: chỉ bóng (không khắc, không đỏ); o.bolt
    ===================================================================== */
+function zig(x0,y0,x1,y1,n,amp,side){ // mép nếp gấp bậc thang (zigzag) từ (x0,y0) tới (x1,y1)
+  const pts=[];
+  for(let i=0;i<=n;i++){ const t=i/n; const x=x0+(x1-x0)*t, y=y0+(y1-y0)*t; pts.push([x,y]); if(i<n){ const t2=(i+0.5)/n; pts.push([x0+(x1-x0)*t2+amp*side, y0+(y1-y0)*t2+4]); } }
+  return pts;
+}
 function zeus(o){
   const w=o.w||1.6, hi=!!o.hi, sil=!!o.sil, K=P.gloss;
+  const C=(cx,cy,r,ww)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${P.inc}" stroke-width="${ww||w}" vector-effect="non-scaling-stroke"/>`;
   let s='';
-  // --- tay sau giơ sét (vẽ trước, nằm sau thân)
-  const armBack=limb([[-56,124,18,18],[-88,92,16,15],[-116,56,13,13],[-116,10,12,11],[-104,-52,10,10]]);
-  s+=path(armBack,K);
+  // --- tay sau giơ sét (sau thân)
+  s+=path(limb([[-58,124,18,18],[-88,94,16,15],[-114,60,13,13],[-114,12,12,11],[-104,-52,10,10]]),K);
   // --- chân sau
-  const legB=limb([[-22,292,30,24],[-46,338,29,25],[-66,380,20,18],[-79,404,15,14],[-93,432,19,11],[-109,466,12,9],[-121,494,9,8]]);
-  const footB='M-131 490 L-112 492 C-98 503 -82 509 -66 514 C-62 516 -62 521 -68 521 L-137 521 C-141 511 -139 498 -131 490 Z';
-  s+=path(legB,K)+path(footB,K);
-  // --- tóc sau (khối tóc dài đổ xuống lưng)
-  const hairBack=cr([[-24,-50],[-52,-44],[-67,-20],[-68,20],[-70,60],[-74,104],[-58,112],[-40,108],[-22,104],[-8,64]],true);
-  s+=path(hairBack,K);
-  // --- thân (chiton ngắn) + vai rộng, eo thon
-  const torso=cr([[-26,88],[-62,102],[-77,124],[-70,165],[-54,203],[-36,224],[-44,256],[-62,290],[-80,318],
-                  [-40,312],[0,318],[46,312],[90,316],[70,286],[54,256],[44,226],[56,196],[66,160],[66,128],[54,104],[22,90]],true);
-  s+=path(torso,K);
+  s+=path(limb([[-22,292,30,24],[-46,338,29,25],[-66,380,20,18],[-79,404,15,14],[-93,432,19,11],[-109,466,12,9],[-121,494,9,8]]),K);
+  s+=path('M-131 490 L-112 492 C-98 503 -82 509 -66 514 C-62 516 -62 521 -68 521 L-137 521 C-141 511 -139 498 -131 490 Z',K);
+  // --- tóc sau: lọn dài đổ xuống lưng
+  s+=path(cr([[-14,-54],[-44,-49],[-62,-28],[-66,10],[-68,60],[-73,116],[-58,124],[-42,120],[-26,117],[-16,70],[-18,20],[-2,-44]],true),K);
+  // --- thân: vai rộng, ngực nở, eo thon, chiton loe
+  s+=path(cr([[-24,100],[-58,107],[-71,124],[-62,168],[-50,200],[-34,222],[-40,254],[-58,286],[-76,316],
+              [-38,311],[0,317],[46,311],[90,316],[72,286],[54,256],[40,224],[56,190],[68,156],[62,124],[46,106],[14,100]],true),K);
   // --- chân trước
-  const legF=limb([[26,292,27,27],[60,334,25,29],[92,375,18,21],[107,402,15,14],[118,430,20,11],[128,462,13,9],[136,494,9,8]]);
-  const footF='M126 490 L146 492 C160 503 176 509 192 514 C196 516 196 521 190 521 L122 521 C118 511 119 498 126 490 Z';
-  s+=path(legF,K)+path(footF,K);
-  // --- đầu: mặt nghiêng, mũi thẳng nối trán, râu nhọn
-  const head='M-24 -50 C-4 -56 12 -50 19 -39 L31 -12 L46 13 C46 16 42 18 36 18 L37 22 L32 25.5 L36 29 C39 52 43 78 47 104 C31 94 13 80 -2 64 L-10 90 L-30 92 Z';
-  s+=path(head,K);
-  // --- tay trước duỗi về Metis + bàn tay mở
-  const armF=limb([[48,122,17,17],[84,138,15,14],[118,150,12,12],[150,143,10,10],[172,135,8,8]]);
-  const handF='M168 126 C176 120 188 117 200 118 C206 119 206 124 200 125 L188 126 C196 127 206 128 210 131 C213 134 209 137 203 136 L188 135 C184 142 176 146 168 144 Z M176 127 C180 118 186 110 190 108 C194 107 194 112 191 116 L184 126 Z';
-  s+=path(armF,K)+path(handF,K);
-  // --- himation vắt qua vai + tay trước, rủ nếp zigzag
-  const him='M30 100 C52 98 70 108 80 128 L100 146 L132 146 L150 140 L156 170 L146 176 L154 200 L144 206 L152 232 L140 238 L148 264 L134 270 L140 296 L120 300 C112 250 104 200 98 168 C80 172 66 176 54 172 C46 150 36 126 30 100 Z';
-  s+=path(him,K);
-  // --- tay sau: nắm đấm
+  s+=path(limb([[26,292,27,27],[60,334,25,29],[92,375,18,21],[107,402,15,14],[118,430,20,11],[128,462,13,9],[136,494,9,8]]),K);
+  s+=path('M126 490 L146 492 C160 503 176 509 192 514 C196 516 196 521 190 521 L122 521 C118 511 119 498 126 490 Z',K);
+  // --- đầu + cổ: trán dốc nối sống mũi thẳng, râu nhọn
+  s+=path('M-14 -54 C4 -56 16 -46 17 -33 C20 -24 25 -18 27 -12 L44 11 C45 14 42 16 37 16 L37 19 C40 20 40 23 37 24 L33 25 C37 26 37 29 35 30 C38 48 42 72 48 97 L47 101 C30 92 14 78 2 62 C-2 74 -2 92 4 110 L-40 112 L-30 0 Z',K);
+  // --- tay trước duỗi về phía Metis + bàn tay mở
+  s+=path(limb([[48,122,17,17],[84,138,15,14],[118,150,12,12],[150,143,10,10],[172,135,8,8]]),K);
+  s+=path('M168 126 C176 120 188 117 200 118 C206 119 206 124 200 125 L188 126 C196 127 206 128 210 131 C213 134 209 137 203 136 L188 135 C184 142 176 146 168 144 Z M176 127 C180 118 186 110 190 108 C194 107 194 112 191 116 L184 126 Z',K);
+  // --- vạt himation rủ từ cẳng tay: hai mép bậc thang, mũi nhọn dưới
+  const L=zig(98,150,112,300,6,-6,1), R=zig(154,142,140,300,6,6,1);
+  const drape=[[92,140],...L,[126,318],...R.reverse(),[160,134],[130,140]];
+  s+=path('M'+drape.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z',K);
+  // --- dải himation chéo ngực (vai trước -> hông sau)
+  const band='M30 102 C44 100 58 106 64 118 C40 150 0 196 -36 226 L-44 206 C-10 176 20 140 30 102 Z';
+  s+=path(band,K);
+  // --- nắm tay sau
   s+=`<ellipse cx="-103" cy="-66" rx="13" ry="12" fill="${K}"/>`;
 
   if(!sil){
-    // đỏ tía: dải buộc tóc, viền himation, viền gấu chiton, mảng nếp himation
-    s+=path('M17 -33 C0 -40 -30 -44 -60 -30 L-62 -22 C-32 -36 -2 -33 14 -26 Z',P.red);
-    s+=path('M100 146 L132 146 L150 140 L156 170 L146 176 L154 200 L144 206 L152 232 L140 238 L148 264 L134 270 L140 296 L128 298 L134 272 L127 268 L138 238 L132 234 L142 206 L134 202 L142 176 L136 170 L140 150 Z',P.red);
-    s+=path('M-78 306 L-40 300 L0 306 L46 300 L88 304 L90 316 L46 312 L0 318 L-40 312 L-80 318 Z',P.red);
-    s+=path('M54 172 C46 150 36 126 30 100 C40 100 46 104 50 112 C56 132 62 152 68 172 Z',P.red);
-    // chấm trắng ba điểm (hoa văn vải)
-    const dots=[[112,180],[124,226],[118,262],[-30,268],[10,262],[-50,236]];
-    dots.forEach(([x,y])=>{ s+=`<g fill="${P.white}"><circle cx="${x}" cy="${y}" r="2.6"/><circle cx="${x+5}" cy="${y+3}" r="2.6"/><circle cx="${x}" cy="${y+6}" r="2.6"/></g>`; });
+    // vòng lá sồi (đỏ tía / đen xen) trên dải buộc tóc
+    s+=path('M16 -31 C0 -42 -32 -45 -61 -27 L-62 -20 C-32 -38 -2 -35 14 -24 Z',P.red);
+    const wr=[[8,-36],[-4,-40],[-16,-42],[-28,-41],[-40,-38],[-52,-32]];
+    wr.forEach(([x,y],i)=>{ const a=-160+i*4; s+=`<ellipse cx="${x}" cy="${y-5}" rx="7.5" ry="3" transform="rotate(${a+(i%2?18:-12)} ${x} ${y-5})" fill="${i%2?P.red:P.gloss}" stroke="${P.inc}" stroke-width="${w*0.7}" vector-effect="non-scaling-stroke"/>`; });
+    // viền đỏ dải himation chéo + vạt rủ
+    s+=path('M30 102 C44 100 58 106 64 118 L58 124 C52 114 42 108 32 110 Z',P.red);
+    s+=path('M-36 226 C0 196 40 150 64 118 L58 124 C34 154 -2 198 -38 220 Z',P.red);
+    const RR=zig(154,142,140,300,6,6,1);
+    s+=path('M'+[[154,142],...RR,[126,318],[130,300],...RR.map(p=>[p[0]-8,p[1]]).reverse(),[146,142]].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z',P.red);
+    // gấu chiton đỏ có hàng chấm
+    s+=path('M-76 304 L-38 299 L0 305 L46 299 L88 304 L90 316 L46 311 L0 317 L-38 311 L-76 316 Z',P.red);
+    // hoa văn ba chấm trắng trên chiton
+    [[-26,262],[12,258],[-48,284],[28,282],[-6,286]].forEach(([x,y])=>{ s+=`<g fill="${P.white}"><circle cx="${x}" cy="${y}" r="2.4"/><circle cx="${x+5}" cy="${y+3}" r="2.4"/><circle cx="${x}" cy="${y+6}" r="2.4"/></g>`; });
+    [[118,190],[124,238],[120,276]].forEach(([x,y])=>{ s+=`<g fill="${P.white}"><circle cx="${x}" cy="${y}" r="2.2"/><circle cx="${x+5}" cy="${y+3}" r="2.2"/><circle cx="${x}" cy="${y+6}" r="2.2"/></g>`; });
   }
   if(o.inc && !sil){
-    // ---- mắt hạnh nhân (lối gốm: mắt chính diện trên mặt nghiêng)
-    s+=I('M-12 0 C-4 -8 12 -9 23 -1 C12 6 -2 6 -12 0 Z',w);
-    s+=`<circle cx="6" cy="-1" r="4.4" fill="none" stroke="${P.inc}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
-    s+=`<circle cx="6" cy="-1" r="1.4" fill="${P.inc}"/>`;
-    s+=I('M-14 -11 C0 -18 16 -17 27 -10',w);                       // lông mày
-    s+=I('M36 14 C33 11 33 8 36 6',w);                              // cánh mũi
-    s+=I('M33 25.5 L22 25',w);                                      // miệng
-    s+=I('M37 18 C30 22 22 22 14 19',w);                            // ria
-    s+=I('M-6 -8 C-18 6 -14 30 6 36 C16 34 26 30 32 30',w);         // biên râu/má
-    // tai
-    s+=I('M-30 -2 C-40 -2 -42 18 -32 22 C-26 22 -24 14 -28 10',w);
-    s+=I('M-32 4 C-36 8 -34 14 -31 15',w);
-    // tóc trán: hạt cuộn
-    for(let i=0;i<7;i++){ const t=i/6, x=14-44*t, y=-36-10*Math.sin(t*Math.PI*0.8); s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="none" stroke="${P.inc}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`; }
-    // mái tóc trên đầu: nét song song tỏa
-    for(let i=0;i<5;i++){ s+=I(`M${-6-i*9} -44 C${-14-i*9} -36 ${-24-i*8} -26 ${-36-i*5} -18`,w); }
-    // tóc sau: lọn chuỗi hạt (dọc + gạch ngang)
-    const nT = hi?6:4;
+    // mắt hạnh nhân chính diện trên mặt nghiêng
+    s+=I('M-11 0 C-3 -8 12 -9 23 -1 C12 6 -2 6 -11 0 Z',w);
+    s+=I('M-11 0 L-15 1',w);
+    s+=C(6,-1,4.4); s+=`<circle cx="6" cy="-1" r="1.5" fill="${P.inc}"/>`;
+    s+=I('M-12 -11 C0 -17 15 -16 26 -9',w);                // lông mày
+    s+=I('M37 13 C34 11 34 8 37 6',w);                      // cánh mũi
+    s+=I('M33 25 L26 25',w);                                // miệng
+    s+=I('M37 18 C30 21 22 22 16 20 C12 18 12 14 16 13',w); // ria cuộn
+    s+=I('M-12 12 C-6 24 6 30 20 28 C26 27 30 27 33 26',w); // biên râu má
+    s+=I('M2 62 C14 78 30 92 47 101',w);                    // mép sau râu (trên cổ)
+    // tai lối cổ: vành C + xoáy trong
+    s+=I('M-18 -4 C-28 -6 -32 8 -28 16 C-24 22 -16 20 -16 14',w);
+    s+=I('M-21 2 C-25 6 -24 11 -20 12',w);
+    // tóc trán: cuộn tròn dưới vòng lá
+    for(let i=0;i<5;i++){ const x=14-i*7.5, y=-27-i*1.6; s+=C(x,y,2.6); if(hi) s+=`<circle cx="${x}" cy="${y}" r="0.9" fill="${P.inc}"/>`; }
+    // tóc đỉnh đầu: nét lượn song song từ đỉnh xuống vòng lá
+    for(let i=0;i<(hi?8:5);i++){ const t=i/((hi?8:5)-1); const x=8-t*64; s+=I(`M${(x+4).toFixed(1)} ${(-54+t*14+Math.abs(t-0.4)*6).toFixed(1)} C${(x+1).toFixed(1)} -46 ${(x-2).toFixed(1)} -42 ${(x-3).toFixed(1)} ${(-38+t*10).toFixed(1)}`,w*0.85); }
+    // lọn tóc sau: chuỗi hạt
+    const nT=hi?6:4, tw=40/nT;
     for(let k=0;k<nT;k++){
-      const x0=-30-k*(36/(nT-1));
-      s+=I(`M${x0} -16 C${x0-3} 20 ${x0-2} 60 ${x0-4} 104`,w);
-      if(hi){ for(let y=-6;y<100;y+=9){ s+=I(`M${x0-3} ${y} L${x0+(36/(nT-1))-5} ${y+2}`,w*0.8); } }
+      const xc=-24-k*tw-tw/2;
+      if(hi){ for(let y=-12;y<114;y+=7){ s+=`<ellipse cx="${(xc-y*0.03).toFixed(1)}" cy="${y}" rx="${(tw/2-0.6).toFixed(1)}" ry="3.2" fill="none" stroke="${P.inc}" stroke-width="${w*0.8}" vector-effect="non-scaling-stroke"/>`; } }
+      else { s+=I(`M${xc+tw/2} -14 C${xc+tw/2-2} 30 ${xc+tw/2-2} 70 ${xc+tw/2-4} 114`,w); for(let y=-4;y<110;y+=10) s+=I(`M${xc-tw/2+1} ${y} L${xc+tw/2-1} ${y+1.5}`,w*0.7); }
     }
-    // râu: nét song song theo hướng râu
-    const nB = hi?11:7;
+    // râu: nét lượn hội tụ về mũi râu
+    const nB=hi?16:8;
     for(let k=0;k<nB;k++){
       const t=k/(nB-1);
-      const x0=-4+t*36, y0=36-t*6;
-      const x1=4+t*40, y1=70+t*30;
-      s+=I(`M${x0.toFixed(1)} ${y0.toFixed(1)} C${(x0+6).toFixed(1)} ${(y0+20).toFixed(1)} ${(x1-4).toFixed(1)} ${(y1-22).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`,w);
+      const x0=-8+t*38, y0=16+Math.sin(t*Math.PI*0.9)*14+t*10;  // dọc biên má
+      const x1=30+t*16, y1=86+t*12;
+      s+=I(`M${x0.toFixed(1)} ${y0.toFixed(1)} C${(x0+4).toFixed(1)} ${(y0+16).toFixed(1)} ${(x1-12).toFixed(1)} ${(y1-30).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`,w*0.9);
     }
-    if(hi){ for(let k=0;k<10;k++){ const t=k/9; s+=I(`M${(0+t*30).toFixed(1)} ${(46+t*6).toFixed(1)} c3 4 4 8 3 12`,w*0.8);} }
-    // đường cổ / vai / ngực
-    s+=I('M-28 96 C-12 100 6 100 22 94',w);
-    s+=I('M-60 108 C-40 116 -20 120 4 118',w);
-    s+=I('M8 130 C30 150 46 170 50 196',w);                         // đường ngực
-    s+=I('M-38 222 C-6 228 24 228 44 222',w); s+=I('M-38 230 C-6 236 24 236 44 230',w); // thắt lưng đôi
-    // nếp chiton dọc (lượn)
-    const nP = hi?14:9;
-    for(let k=0;k<nP;k++){ const t=k/(nP-1), x=-34+t*80; s+=I(`M${x.toFixed(1)} 238 C${(x-3).toFixed(1)} 262 ${(x-6+t*10).toFixed(1)} 282 ${(x-12+t*28).toFixed(1)} 302`,w*0.9); }
-    // nếp himation (zigzag) + mép
-    s+=I('M98 168 C106 210 112 250 122 298',w);
-    s+=I('M84 128 C92 160 98 200 104 250',w);
-    s+=I('M66 118 C74 140 80 160 84 172',w);
-    // tay: khuỷu, cổ tay, ngón
-    s+=I('M-98 80 C-108 84 -114 74 -110 66',w); s+=I('M-108 -36 L-98 -38',w);
+    if(hi){ for(let k=0;k<6;k++){ const x=6+k*6; s+=I(`M${x} ${38+k*1.5} c2 5 1 10 3 15`,w*0.7);} }
+    // cổ áo, tay áo ngắn, thắt lưng, ngực
+    s+=I('M-22 104 C-6 110 8 110 18 104',w);
+    s+=I('M-62 134 C-54 124 -46 120 -40 122',w);
+    s+=I('M64 132 C70 140 72 146 70 152',w);
+    s+=I('M-36 224 C-6 230 24 230 42 224',w); s+=I('M-38 232 C-6 238 24 238 44 232',w);
+    s+=I('M10 140 C24 156 36 172 44 196',w*0.85);
+    // nếp dải himation chéo
+    s+=I('M40 124 C16 156 -10 186 -36 210',w*0.85); s+=I('M46 134 C24 164 -2 192 -30 216',w*0.85);
+    // nếp chiton dọc (lượn, xòe theo bước chân)
+    const nP=hi?14:9;
+    for(let k=0;k<nP;k++){ const t=k/(nP-1), x=-34+t*76; s+=I(`M${x.toFixed(1)} 240 C${(x-3).toFixed(1)} 262 ${(x-6+t*10).toFixed(1)} 282 ${(x-14+t*30).toFixed(1)} 302`,w*0.85); }
+    // nếp vạt himation rủ
+    s+=I('M112 156 C114 200 118 250 124 304',w*0.85); s+=I('M126 150 C128 200 130 250 128 308',w*0.85);
+    // tay: khuỷu, cổ tay, nắm tay, ngón
+    s+=I('M-100 84 C-110 86 -114 76 -110 68',w); s+=I('M-108 -34 L-98 -36',w);
     s+=I('M-112 -72 C-104 -76 -96 -74 -92 -68',w); s+=I('M-114 -62 C-106 -64 -98 -62 -93 -58',w);
-    s+=I('M188 126 L172 130',w); s+=I('M188 135 L172 136',w);
-    // chân: xương bánh chè, bắp, mắt cá, đùi
+    s+=I('M188 126 L172 130',w); s+=I('M188 135 L172 136',w); s+=I('M168 128 L168 142',w);
+    // chân: bánh chè, bắp chân, mắt cá, cơ đùi, ngón
     s+=I('M100 392 C110 394 116 402 114 412',w); s+=I('M96 410 C104 416 108 424 106 432',w);
-    s+=I('M110 430 C114 448 120 462 126 470',w); s+=`<circle cx="134" cy="496" r="4" fill="none" stroke="${P.inc}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
+    s+=I('M108 432 C112 448 118 462 124 470',w); s+=C(134,496,4);
     s+=I('M44 330 C60 346 74 362 84 380',w);
-    s+=I('M-70 392 C-62 396 -60 406 -64 414',w); s+=I('M-90 434 C-96 450 -104 464 -112 474',w);
-    s+=`<circle cx="-120" cy="496" r="4" fill="none" stroke="${P.inc}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
-    s+=I('M-30 330 C-42 350 -54 368 -62 386',w);
+    s+=I('M-70 392 C-62 396 -60 406 -64 414',w); s+=I('M-90 436 C-96 450 -104 464 -112 474',w);
+    s+=C(-120,496,4); s+=I('M-30 330 C-42 350 -54 368 -62 386',w);
     for(const fx of [170,180]) s+=I(`M${fx} 512 L${fx+2} 520`,w);
     for(const fx of [-86,-76]) s+=I(`M${fx} 512 L${fx+2} 520`,w);
   }
-  if(sil && o.eye){ // chỉ mắt khắc trong bóng
-    s+=I('M-12 0 C-4 -8 12 -9 23 -1 C12 6 -2 6 -12 0 Z',w);
-  }
+  if(sil && o.eye){ s+=I('M-11 0 C-3 -8 12 -9 23 -1 C12 6 -2 6 -11 0 Z',w); }
   return s;
 }
-/* tia sét: thoi men vàng, mỗi đầu ba ngạnh lửa */
+/* tia sét: thoi men vàng, mỗi đầu năm lưỡi lửa */
 function bolt(){
-  const G=P.gold;
-  let s='';
-  const half=(dir)=>{
-    const d=dir;
-    return `<path d="M0 -4 C${30*d} -6 ${52*d} -14 ${70*d} -12 C${92*d} -10 ${108*d} -4 ${124*d} 0 C${108*d} 4 ${92*d} 10 ${70*d} 12 C${52*d} 14 ${30*d} 6 0 4 Z" fill="${G}"/>`+
-      `<path d="M${118*d} 0 C${138*d} -2 ${152*d} 0 ${172*d} 0 C${152*d} 3 ${138*d} 4 ${118*d} 2 Z" fill="${G}"/>`+
-      `<path d="M${112*d} -2 C${124*d} -14 ${140*d} -24 ${160*d} -26 C${146*d} -18 ${132*d} -10 ${120*d} 0 Z" fill="${G}"/>`+
-      `<path d="M${112*d} 2 C${124*d} 14 ${140*d} 24 ${160*d} 26 C${146*d} 18 ${132*d} 10 ${120*d} 0 Z" fill="${G}"/>`+
-      `<path d="M${76*d} -10 L${88*d} -24 L${86*d} -8 Z M${76*d} 10 L${88*d} 24 L${86*d} 8 Z" fill="${G}"/>`+
-      `<path d="M${12*d} -2 C${40*d} -4 ${70*d} -6 ${110*d} -1" fill="none" stroke="${P.goldHi}" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`+
-      `<path d="M${30*d} 3 C${60*d} 7 ${90*d} 6 ${116*d} 2" fill="none" stroke="${P.goldLo}" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
+  const G=P.gold; let s='';
+  const flame=(d,ang,len,wd)=>{ // lưỡi lửa lượn, nhọn
+    const r=ang*Math.PI/180, ex=Math.cos(r)*len*d, ey=Math.sin(r)*len;
+    const nx=-Math.sin(r)*wd*d, ny=Math.cos(r)*wd;
+    const bx=106*d;
+    return `<path d="M${bx} ${-wd*0.7} C${bx+ex*0.35+nx} ${ey*0.35-ny} ${bx+ex*0.7-nx*0.6} ${ey*0.7+ny*0.6} ${bx+ex} ${ey} C${bx+ex*0.6+nx*0.2} ${ey*0.6+ny*1.4} ${bx+ex*0.3+nx*1.2} ${ey*0.3+ny*0.6} ${bx} ${wd*0.7} Z" fill="${G}"/>`;
   };
+  const half=(d)=>
+    `<path d="M0 -6 C${30*d} -7 ${60*d} -15 ${84*d} -14 C${100*d} -12 ${112*d} -5 ${120*d} 0 C${112*d} 5 ${100*d} 12 ${84*d} 14 C${60*d} 15 ${30*d} 7 0 6 Z" fill="${G}"/>`+
+    flame(d,0,96,7)+flame(d,-16,82,6)+flame(d,16,82,6)+flame(d,-34,60,5)+flame(d,34,60,5)+
+    `<path d="M${12*d} -2 C${40*d} -6 ${80*d} -9 ${116*d} -1" fill="none" stroke="${P.goldHi}" stroke-width="2" vector-effect="non-scaling-stroke"/>`+
+    `<path d="M${24*d} -8 L${24*d} 8 M${40*d} -11 L${40*d} 11 M${96*d} -9 L${96*d} 9" fill="none" stroke="${P.goldLo}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
   s+=half(1)+half(-1);
-  s+=`<rect x="-9" y="-7" width="18" height="14" rx="3" fill="${P.goldLo}"/>`;
+  s+=`<rect x="-10" y="-8" width="20" height="16" rx="3" fill="${P.goldLo}"/>`;
   return s;
 }
 /* =====================================================================
@@ -193,77 +201,76 @@ function bolt(){
    nét mặt vẽ đen mảnh lên lớp trắng. Gốc = tâm mắt, chân y≈504.
    ===================================================================== */
 function metis(o){
-  const w=o.w||1.4, K=P.gloss, W=o.silver?P.silver:P.white;
-  let s='';
+  const w=o.w||1.4, K=P.gloss, W=o.silver?P.silver:P.white, hi=!!o.hi;
+  let s=''; const FL=o.silver?'':'filter="url(#whiteFlake)"';
   const BL=(d,ww)=>`<path d="${d}" fill="none" stroke="${P.gloss}" stroke-width="${ww||w}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
-  // tay xa giơ lên (sau thân)
-  s+=path(limb([[36,118,11,11],[58,158,10,10],[74,192,9,9],[90,168,8,8],[102,140,7,7]]),W);
-  s+=path('M96 142 C96 130 98 118 102 110 C104 106 108 107 107 112 L106 124 L110 108 C112 104 116 106 115 110 L112 126 L116 114 C118 110 122 112 120 116 L116 134 C114 142 108 148 100 148 Z',W);
+  // tay xa giơ lên, lòng bàn tay mở (sau thân)
+  s+=path(limb([[34,106,11,11],[54,146,10,10],[70,180,9,9],[88,160,8,8],[100,134,7,7]]),W,FL);
+  s+=path('M94 138 C94 126 96 114 100 106 C102 102 106 103 105 108 L104 120 L108 104 C110 100 114 102 113 106 L110 122 L114 110 C116 106 120 108 118 112 L114 130 C112 138 106 144 98 144 Z',W,FL);
   // tóc dài sau lưng
-  s+=path(cr([[18,-34],[4,-52],[-24,-54],[-52,-44],[-62,-16],[-62,40],[-64,110],[-66,170],[-50,178],[-36,172],[-28,110],[-20,40],[-14,0],[-4,-24],[12,-28]],true),K);
-  // peplos
-  const pep=cr([[-22,92],[18,92],[38,100],[48,122],[50,150],[42,184],[40,226],[46,290],[52,380],[60,476],[10,482],[-40,480],[-44,390],[-46,300],[-44,226],[-52,180],[-52,128],[-40,102]],true);
-  s+=path(pep,K);
-  // bàn chân trắng
-  s+=path('M30 470 L50 472 C62 482 74 488 86 494 C90 497 88 502 82 502 L28 502 Z',W);
-  s+=path('M-38 472 L-18 474 C-8 484 2 490 14 496 C18 499 16 503 10 503 L-40 503 Z',W);
-  // mặt + cổ trắng
-  s+=path('M13 -30 L26 -10 L39 12 C39 15 35 16 30 15.5 L32 20 L28 22.5 L31 25 C31 31 29 37 24 40 C18 44 10 44 6 44 L14 96 L-16 96 L-16 36 L-14 -10 Z',W);
-  // tóc mái + đỉnh đầu (đè lên mặt)
-  s+=path('M18 -32 C14 -46 0 -54 -22 -54 C-34 -54 -44 -48 -50 -40 L-18 -6 C-14 -16 -4 -24 13 -27 Z',K);
+  s+=path(cr([[16,-34],[2,-52],[-24,-55],[-50,-46],[-60,-18],[-60,40],[-62,110],[-64,168],[-48,176],[-34,170],[-28,110],[-20,40],[-14,0],[-4,-24],[12,-28]],true),K);
+  // peplos: cột thẳng, hơi nở hông, hẹp dần tới mắt cá
+  s+=path(cr([[-22,84],[18,84],[38,92],[48,118],[50,148],[42,184],[40,226],[46,290],[52,380],[60,474],[10,480],[-40,478],[-44,390],[-46,300],[-44,226],[-52,180],[-52,126],[-40,96]],true),K);
+  // bàn chân
+  s+=path('M30 468 L50 470 C62 480 74 486 86 492 C90 495 88 500 82 500 L28 500 Z',W,FL);
+  s+=path('M-38 470 L-18 472 C-8 482 2 488 14 494 C18 497 16 501 10 501 L-40 501 Z',W,FL);
+  // mặt + cổ
+  s+=path('M13 -30 L25 -11 L37 10 C37 13 34 14 30 13.5 L32 18 L28 20.5 L31 23 C31 28 30 31 27 34 C22 39 14 41 8 41 L13 90 L-16 90 L-16 36 L-14 -10 Z',W,FL);
+  // tóc mái + đỉnh đầu
+  s+=path('M17 -32 C14 -46 0 -55 -22 -55 C-34 -55 -44 -49 -50 -40 L-18 -6 C-14 -16 -4 -24 12 -27 Z',K);
   s+=path('M-14 -10 C-18 2 -18 20 -16 40 L-30 40 L-34 -14 Z',K);
-  // tai trắng + hoa tai đỏ
-  s+=path('M-8 4 C-14 2 -16 14 -12 20 C-8 22 -5 18 -6 12 Z',W);
-  s+=`<circle cx="-10" cy="25" r="3.4" fill="${P.red}"/>`;
+  // tai + hoa tai đỏ
+  s+=path('M-8 2 C-14 0 -16 12 -12 18 C-8 20 -5 16 -6 10 Z',W,FL);
+  s+=`<circle cx="-10" cy="23" r="3.2" fill="${P.red}"/>`;
   // dải buộc tóc đỏ
   s+=path('M15 -28 C0 -40 -30 -46 -56 -34 L-58 -27 C-30 -38 -2 -34 12 -22 Z',P.red);
-  // nếp gấp trên (apoptygma) đỏ, mép zigzag
-  s+=path('M-40 104 C-30 96 -20 94 -4 94 L20 94 C36 100 46 114 49 132 C51 150 47 170 42 196 L44 214 L34 222 L28 212 L18 224 L10 212 L0 224 L-10 212 L-20 224 L-30 212 L-40 224 L-48 214 C-52 180 -52 130 -40 104 Z',o.silver?K:P.red);
-  // tay gần buông, nắm vạt váy (trên thân)
-  s+=path(limb([[0,110,12,12],[-4,160,11,10],[-2,206,9,9],[14,250,8,8],[30,286,7,7]]),W);
-  s+=path('M24 280 C32 276 42 280 44 290 C46 298 40 304 32 302 C26 300 22 292 24 280 Z',W);
+  // apoptygma (nếp gấp trên): đen, viền đỏ, mép zigzag
+  const apo='M-42 98 C-34 88 -22 84 -6 84 L18 84 C34 90 46 106 49 126 C51 146 47 168 43 192 L44 212 L34 220 L28 210 L18 222 L10 210 L0 222 L-10 210 L-20 222 L-30 210 L-40 222 L-48 212 C-52 176 -52 126 -42 98 Z';
+  s+=path(apo,K);
+  if(!o.silver) s+=path('M44 200 L44 212 L34 220 L28 210 L18 222 L10 210 L0 222 L-10 210 L-20 222 L-30 210 L-40 222 L-48 212 L-48 200 Z',P.red);
+  // tay gần: gập khuỷu, tay đặt trước eo nắm mép áo
+  s+=path(limb([[0,100,12,12],[-6,146,11,10],[-4,190,9,9],[14,214,8,8],[30,222,7,7]]),W,FL);
+  s+=path('M26 214 C34 210 44 214 45 224 C46 232 40 236 32 234 C26 232 22 224 26 214 Z',W,FL);
   if(!o.silver){
-    // nét mặt (đen trên trắng)
-    s+=BL('M-6 1 C0 -4 10 -4 17 0 C10 3 0 3 -6 1');
-    s+=`<circle cx="8" cy="0.4" r="1.9" fill="${P.gloss}"/>`;
-    s+=BL('M-8 -8 C2 -13 14 -12 22 -7');
-    s+=BL('M28 23 L20 23');
-    s+=BL('M34 12 C31 10 31 7 33 5',w*0.8);
-    s+=BL('M-10 8 C-12 12 -11 16 -9 17',w*0.8);
-    // khắc trên tóc / áo (lộ màu đất)
-    for(let k=0;k<4;k++){ const x=-28-k*9; s+=I(`M${x} -8 C${x-2} 40 ${x-2} 100 ${x-4} 172`,w); }
-    for(let y=0;y<170;y+=10) s+=I(`M-60 ${y} L-28 ${y+2}`,w*0.7);
-    for(let i=0;i<6;i++){ const t=i/5, x=14-46*t, y=-34-12*Math.sin(t*Math.PI*0.85); s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="none" stroke="${P.inc}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`; }
-    // viền apoptygma
-    s+=PL('M-46 200 L42 200',w,P.gloss);
-    // váy: dải dọc trước (đỏ ô vuông) + sao chữ thập khắc
-    s+=path('M18 228 L34 228 C38 300 42 390 48 470 L30 472 C26 390 22 300 18 228 Z',P.red);
-    for(let y=240;y<470;y+=22){ const x=26+(y-228)*0.05; s+=I(`M${x-6} ${y} L${x+6} ${y} M${x} ${y-6} L${x} ${y+6}`,w*0.8); }
-    const r2=rng(11);
+    // nét mặt: đen mảnh trên lớp trắng
+    s+=BL('M-7 0 C0 -6 11 -6 19 -1 C11 3 0 3 -7 0');
+    s+=`<circle cx="8" cy="-0.6" r="2.1" fill="${P.gloss}"/>`;
+    s+=BL('M-9 -9 C2 -15 14 -14 23 -8');
+    s+=BL('M28 21 L21 21');
+    s+=BL('M33 10 C30 8 30 5 32 3',w*0.8);
+    s+=BL('M-10 6 C-12 10 -11 14 -9 15',w*0.8);
+    s+=BL('M6 48 C10 52 14 52 16 50',w*0.6); // nếp cổ (vòng cổ)
+    // tóc trán: cuộn tròn
+    for(let i=0;i<6;i++){ const t=i/5, x=13-44*t, y=-33-12*Math.sin(t*Math.PI*0.85); s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="none" stroke="${P.inc}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`; }
+    // lọn tóc chuỗi hạt
+    const nT=hi?5:3, tw=30/nT;
+    for(let k=0;k<nT;k++){ const xc=-30-k*tw-tw/2;
+      for(let y=-6;y<166;y+=hi?7:9) s+=`<ellipse cx="${(xc-y*0.02).toFixed(1)}" cy="${y}" rx="${(tw/2-0.8).toFixed(1)}" ry="${hi?3.1:3.8}" fill="none" stroke="${P.inc}" stroke-width="${w*0.75}" vector-effect="non-scaling-stroke"/>`; }
+    // viền + nếp apoptygma, hoa thị khắc
+    s+=I('M-48 200 L44 200',w);
+    for(let k=0;k<5;k++){ const x=-36+k*18; s+=I(`M${x} 110 C${x-2} 140 ${x-2} 170 ${x+1} 198`,w*0.8); }
+    [[-24,130],[4,122],[26,150],[-12,168]].forEach(([x,y])=>{ s+=I(`M${x-5} ${y} L${x+5} ${y} M${x} ${y-5} L${x} ${y+5} M${x-3.5} ${y-3.5} L${x+3.5} ${y+3.5} M${x+3.5} ${y-3.5} L${x-3.5} ${y+3.5}`,w*0.8); });
+    // váy: dải dọc đỏ phía trước có ô khắc
+    s+=path('M18 226 L34 226 C38 300 42 390 48 466 L30 468 C26 390 22 300 18 226 Z',P.red);
+    for(let y=240;y<462;y+=22){ const x=26+(y-226)*0.05; s+=I(`M${x-7} ${y} L${x+7} ${y}`,w*0.8); s+=`<circle cx="${x}" cy="${y+11}" r="1.6" fill="${P.gloss}"/>`; }
+    // sao chữ thập (con gái Đại Dương: chấm sao trên váy)
     for(let row=0;row<8;row++) for(let col=0;col<3;col++){
-      const y=246+row*28+(col%2)*12, x=-34+col*16+(y-230)*0.0;
-      if(x>14) continue;
-      s+=I(`M${x-4} ${y-4} L${x+4} ${y+4} M${x+4} ${y-4} L${x-4} ${y+4}`,w*0.8);
-      s+=`<circle cx="${x+0}" cy="${y-8}" r="1.1" fill="${P.inc}"/>`;
+      const y=244+row*27+(col%2)*13, x=-34+col*16; if(x>12) continue;
+      s+=I(`M${x-4} ${y} L${x+4} ${y} M${x} ${y-4} L${x} ${y+4}`,w*0.8);
+      s+=`<circle cx="${x}" cy="${y}" r="1.1" fill="${P.white}"/>`;
     }
-    // gấu váy đỏ + đường khắc
-    s+=path('M-41 452 C-10 456 30 454 58 450 L60 476 L10 482 L-40 480 Z',P.red);
-    s+=I('M-41 452 C-10 456 30 454 58 450',w);
-    // nếp dọc váy
-    for(let k=0;k<4;k++){ const x=-38+k*12; s+=I(`M${x} 232 C${x-1} 300 ${x-2} 380 ${x-2} 448`,w*0.8); }
-    // nếp apoptygma
-    for(let k=0;k<5;k++){ const x=-36+k*18; s+=I(`M${x} 120 C${x-2} 150 ${x-2} 180 ${x+2} ${212}`,w*0.8); }
-    // chấm trắng ba điểm trên apoptygma
-    [[-20,150],[10,140],[28,170]].forEach(([x,y])=>{ s+=`<g fill="${P.white}"><circle cx="${x}" cy="${y}" r="2.3"/><circle cx="${x+5}" cy="${y+3}" r="2.3"/><circle cx="${x}" cy="${y+6}" r="2.3"/></g>`; });
-    // ngón tay / cổ tay (đen trên trắng)
-    s+=BL('M98 150 L104 146',w*0.8); s+=BL('M30 284 L36 286',w*0.8);
+    // gấu váy đỏ
+    s+=path('M-41 448 C-10 452 30 450 58 446 L60 472 L10 478 L-40 476 Z',P.red);
+    s+=I('M-41 448 C-10 452 30 450 58 446',w); s+=I('M-41 458 C-10 462 30 460 59 456',w*0.7);
+    for(let k=0;k<4;k++){ const x=-38+k*12; s+=I(`M${x} 230 C${x-1} 300 ${x-2} 380 ${x-2} 444`,w*0.75); }
+    s+=BL('M96 140 L102 136',w*0.7); s+=BL('M34 222 L40 224',w*0.7);
   }
   return s;
 }
 
 /* ---------- chữ khắc tên (nét men loãng) ---------- */
 const GL={
-  Z:[[0,0,10,0],[5,0,5,20],[0,20,10,20]],
+  Z:[[0,0,10,0],[10,0,0,20],[0,20,10,20]],
   E:[[0,0,0,20],[0,0,10,0],[0,10,8,10],[0,20,10,20]],
   Y:[[0,0,5,9],[10,0,5,9],[5,9,5,20]],
   S:[[10,0,0,0],[0,0,6,10],[6,10,0,20],[0,20,10,20]],
@@ -290,23 +297,24 @@ function meander(x0,x1,y,h,col){ // phím Hy Lạp chạy liên tục
 function palmette(cx,by,sz,red){
   let s=''; const n=9;
   for(let i=0;i<n;i++){
-    const a=(-80+160*i/(n-1))*Math.PI/180, L=sz*(0.78+0.22*Math.cos(a*1.1));
-    const tx=cx+Math.sin(a)*L, ty=by-Math.cos(a)*L;
-    const mx=cx+Math.sin(a)*L*0.5, my=by-Math.cos(a)*L*0.5;
-    const nx=Math.cos(a)*sz*0.085, ny=Math.sin(a)*sz*0.085;
-    s+=`<path d="M${cx} ${by-sz*0.18} Q${mx+nx} ${my+ny} ${tx} ${ty} Q${mx-nx} ${my-ny} ${cx} ${by-sz*0.18} Z" fill="${(i%2&&red)?P.red:P.gloss}"/>`;
+    const ad=-78+156*i/(n-1), a=ad*Math.PI/180, L=sz*(0.62+0.38*Math.pow(Math.cos(a),1.5));
+    const f=(i%2&&red)?P.red:P.gloss;
+    s+=`<path transform="translate(${cx} ${by-sz*0.2}) rotate(${ad})" d="M0 0 C${L*0.07} ${-L*0.35} ${L*0.17} ${-L*0.78} ${L*0.02} ${-L} C${-L*0.1} ${-L*1.04} ${-L*0.17} ${-L*0.8} ${-L*0.07} ${-L*0.35} Z" fill="${f}"/>`;
   }
-  s+=`<path d="M${cx-sz*0.22} ${by} C${cx-sz*0.2} ${by-sz*0.32} ${cx+sz*0.2} ${by-sz*0.32} ${cx+sz*0.22} ${by} Z" fill="${P.gloss}"/>`;
+  // lõi tim + hai cuộn xoắn
+  s+=`<path d="M${cx-sz*0.2} ${by-sz*0.02} C${cx-sz*0.22} ${by-sz*0.3} ${cx+sz*0.22} ${by-sz*0.3} ${cx+sz*0.2} ${by-sz*0.02} Z" fill="${P.gloss}"/>`;
+  for(const d of [-1,1]) s+=`<path d="M${cx} ${by-sz*0.05} C${cx+d*sz*0.28} ${by-sz*0.08} ${cx+d*sz*0.42} ${by+sz*0.02} ${cx+d*sz*0.36} ${by+sz*0.12} C${cx+d*sz*0.3} ${by+sz*0.2} ${cx+d*sz*0.2} ${by+sz*0.12} ${cx+d*sz*0.26} ${by+sz*0.06}" fill="none" stroke="${P.gloss}" stroke-width="${sz*0.05}" stroke-linecap="round"/>`;
   return s;
 }
-function lotus(cx,by,sz){
-  return `<path d="M${cx} ${by} C${cx-sz*0.12} ${by-sz*0.4} ${cx-sz*0.32} ${by-sz*0.55} ${cx-sz*0.42} ${by-sz*0.9} C${cx-sz*0.18} ${by-sz*0.72} ${cx-sz*0.08} ${by-sz*0.7} ${cx} ${by-sz*1.02} C${cx+sz*0.08} ${by-sz*0.7} ${cx+sz*0.18} ${by-sz*0.72} ${cx+sz*0.42} ${by-sz*0.9} C${cx+sz*0.32} ${by-sz*0.55} ${cx+sz*0.12} ${by-sz*0.4} ${cx} ${by} Z" fill="${P.gloss}"/>`;
+function lotus(cx,by,sz){ // nụ sen: hai đài cong ra + cánh giữa nhọn, lõi đỏ
+  return `<path d="M${cx} ${by} C${cx-sz*0.1} ${by-sz*0.3} ${cx-sz*0.34} ${by-sz*0.5} ${cx-sz*0.46} ${by-sz*0.86} C${cx-sz*0.3} ${by-sz*0.7} ${cx-sz*0.16} ${by-sz*0.62} ${cx-sz*0.1} ${by-sz*0.6} C${cx-sz*0.08} ${by-sz*0.8} ${cx-sz*0.04} ${by-sz*0.95} ${cx} ${by-sz*1.05} C${cx+sz*0.04} ${by-sz*0.95} ${cx+sz*0.08} ${by-sz*0.8} ${cx+sz*0.1} ${by-sz*0.6} C${cx+sz*0.16} ${by-sz*0.62} ${cx+sz*0.3} ${by-sz*0.7} ${cx+sz*0.46} ${by-sz*0.86} C${cx+sz*0.34} ${by-sz*0.5} ${cx+sz*0.1} ${by-sz*0.3} ${cx} ${by} Z" fill="${P.gloss}"/>`+
+         `<path d="M${cx} ${by-sz*0.25} C${cx-sz*0.06} ${by-sz*0.5} ${cx-sz*0.04} ${by-sz*0.7} ${cx} ${by-sz*0.82} C${cx+sz*0.04} ${by-sz*0.7} ${cx+sz*0.06} ${by-sz*0.5} ${cx} ${by-sz*0.25} Z" fill="${P.red}"/>`;
 }
 function palmLotusBand(x0,x1,y,h){
   let s=''; const step=h*1.25; let k=0;
   for(let x=x0; x<x1; x+=step, k++){
     if(k%2===0){ s+=palmette(x, y+h*0.92, h*0.72, true); }
-    else { s+=lotus(x, y+h*0.12, -h*0.0) ; s+=`<g transform="translate(${x} ${y+h*0.08}) scale(1 -1)">${lotus(0,0,h*0.62)}</g>`; }
+    else { s+=`<g transform="translate(${x} ${y+h*0.06}) scale(1 -1)">${lotus(0,0,h*0.66)}</g>`; }
   }
   // dây liên kết: chuỗi cung
   let d='';
@@ -361,28 +369,36 @@ function crackTree(seed,x,y,ang,len,depth,wd){
 /* ---------- bộ lọc chất liệu (trong SVG) ---------- */
 const DEFS=`
 <filter id="mottle" x="0" y="0" width="100%" height="100%">
-  <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.009" numOctaves="4" seed="4"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.0028 0.0045" numOctaves="4" seed="4"/>
   <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.17  0 0 0 0 0.05  1.6 0 0 0 -0.62"/>
 </filter>
 <filter id="mottleLt" x="0" y="0" width="100%" height="100%">
-  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="3" seed="9"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.004 0.007" numOctaves="3" seed="9"/>
   <feColorMatrix type="matrix" values="0 0 0 0 0.92  0 0 0 0 0.62  0 0 0 0 0.38  1.5 0 0 0 -0.78"/>
 </filter>
 <filter id="wear" x="-5%" y="-5%" width="110%" height="110%">
-  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="21" result="n"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="21" result="n"/>
   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/>
-  <feComponentTransfer in="na" result="holes"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1"/></feComponentTransfer>
-  <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="2" seed="5" result="n2"/>
+  <feComponentTransfer in="na" result="holes"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1"/></feComponentTransfer>
+  <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="5" result="n2"/>
   <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na2"/>
-  <feComponentTransfer in="na2" result="patch"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1"/></feComponentTransfer>
+  <feComponentTransfer in="na2" result="patch"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1"/></feComponentTransfer>
   <feComposite in="holes" in2="patch" operator="over" result="allholes"/>
   <feComposite in="SourceGraphic" in2="allholes" operator="out"/>
 </filter>
 <filter id="whiteWear" x="-5%" y="-5%" width="110%" height="110%">
   <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="33" result="n"/>
   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/>
-  <feComponentTransfer in="na" result="holes"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1"/></feComponentTransfer>
+  <feComponentTransfer in="na" result="holes"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1"/></feComponentTransfer>
   <feComposite in="SourceGraphic" in2="holes" operator="out"/>
+</filter>
+<filter id="whiteFlake" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="33" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/>
+  <feComponentTransfer in="na" result="holes"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1"/></feComponentTransfer>
+  <feFlood flood-color="#1a120d"/><feComposite in2="holes" operator="in" result="blk"/>
+  <feComposite in="blk" in2="SourceAlpha" operator="in" result="blk2"/>
+  <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="blk2"/></feMerge>
 </filter>
 <filter id="goldGlaze" x="-10%" y="-30%" width="120%" height="160%">
   <feTurbulence type="fractalNoise" baseFrequency="0.05 0.2" numOctaves="2" seed="8" result="n"/>
@@ -442,11 +458,11 @@ function fractures(seed,list){ // đường ghép mảnh phục chế (mảnh v�
 }
 
 function frameA(){
-  const o={panel:[110,232,970,1560],tongY:40,ground:1400,redY:1610,rayY:1690};
+  const o={panel:[64,232,1016,1560],tongY:40,ground:1400,redY:1610,rayY:1690};
   let s=vaseFrame(o);
   s+=panelBands(o);
-  const kz=1.34, km=1.27;
-  const zx=372, zy=o.ground-521*kz, mx=858, my=o.ground-503*km;
+  const kz=1.46, km=1.38;
+  const zx=380, zy=o.ground-521*kz, mx=872, my=o.ground-503*km;
   // sét (sau tay)
   s+=`<g filter="url(#wear)">`;
   s+=`<g transform="translate(${zx} ${zy}) scale(${kz})">${zeus({inc:true,w:1.7})}</g>`;
@@ -455,12 +471,12 @@ function frameA(){
   // nắm tay đè lên sét
   s+=`<g filter="url(#wear)"><ellipse cx="${zx-103*kz}" cy="${zy-66*kz}" rx="${12*kz}" ry="${11*kz}" fill="${P.gloss}"/>`+
      `<path d="M${zx-111*kz} ${zy-70*kz} C${zx-104*kz} ${zy-74*kz} ${zx-97*kz} ${zy-72*kz} ${zx-93*kz} ${zy-67*kz}" stroke="${P.inc}" stroke-width="1.7" fill="none"/></g>`;
-  s+=`<g filter="url(#whiteWear)"><g filter="url(#wear)"><g transform="translate(${mx} ${my}) scale(${-km} ${km})">${metis({w:1.5})}</g></g></g>`;
-  s+=word('ZEYS',528,560,34);
-  s+=word('METIS',712,548,30);
+  s+=`<g filter="url(#wear)"><g transform="translate(${mx} ${my}) scale(${-km} ${km})">${metis({w:1.5})}</g></g>`;
+  s+=word('ZEYS',556,520,34);
+  s+=word('METIS',730,520,30);
   s+=lowerBody(o);
   s+=fractures(7,[[-100,980,0.1,520],[640,1560,-1.3,260],[1000,300,2.0,300]]);
-  return {svg:s, thetaMax:62, eye:820};
+  return {svg:s, thetaMax:62, eye:820, spec:[-0.74,0.86]};
 }
 function frameB(){
   const o={panel:[-300,0,1400,2000],tongY:-400,ground:2600};
@@ -473,7 +489,7 @@ function frameB(){
   s+=`<g filter="url(#wear)"><ellipse cx="${zx-103*k}" cy="${zy-66*k}" rx="${12*k}" ry="${11*k}" fill="${P.gloss}"/></g>`;
   s+=word('ZEYS',930,560,70);
   s+=fractures(3,[[-200,1300,-0.25,900],[700,-50,1.75,700]]);
-  return {svg:s, thetaMax:26, eye:900};
+  return {svg:s, thetaMax:26, eye:900, spec:[-0.37,0.40]};
 }
 function frameC(){
   const o={panel:[110,232,970,1560],tongY:40,ground:1400,redY:1610,rayY:1690};
@@ -514,7 +530,7 @@ function frameC(){
   s+=crackTree(53,hx,hy+30,1.6,520,2,3.4);
   s+=word('METIS',990,560,28,P.gloss);
   s+=lowerBody(o);
-  return {svg:s, thetaMax:48, eye:860};
+  return {svg:s, thetaMax:48, eye:860, spec:[-0.62,0.70]};
 }
 
 /* =================== quấn lên thân bình + ánh men =================== */
@@ -543,7 +559,7 @@ async function render(){
   }
   // ---- ánh sáng: khuếch tán theo pháp tuyến trụ + vệt phản chiếu chỉ mạnh trên men đen
   const im=g.getImageData(0,0,OW,OH), d=im.data; const R=rng(99);
-  const thL=-0.42, thS=-0.20, thS2=0.62;
+  const thL=-0.42, thS=fr.spec[0], thS2=fr.spec[1];
   const wob=new Float32Array(OH); for(let y=0;y<OH;y++) wob[y]=0.018*Math.sin(y*0.004)+0.01*Math.sin(y*0.013+1.3);
   for(let y=0;y<OH;y++){
     const vy=y/OH, vfade=0.55+0.45*Math.sin(Math.PI*Math.min(1,Math.max(0,vy*1.05)));
@@ -554,10 +570,10 @@ async function render(){
       const gloss=Math.pow(Math.max(0,1-lum*2.6),1.4); // gần 1 trên men đen
       const dif=0.30+0.78*Math.max(0,Math.cos(th-thL));
       r*=dif; gg*=dif; b*=dif;
-      const t1=(th-thS-wob[y])/0.055, t2=(th-thS2+wob[y]*0.5)/0.11;
-      const sp=Math.exp(-t1*t1)*0.95+Math.exp(-((th-thS-0.09-wob[y])/0.02)**2)*0.5+Math.exp(-t2*t2)*0.35;
+      const t1=(th-thS-wob[y])/0.075, t2=(th-thS2+wob[y]*0.5)/0.11;
+      const sp=Math.exp(-t1*t1)*0.8+Math.exp(-Math.pow((th-thS-0.05-wob[y])/0.018,2))*0.35+Math.exp(-t2*t2)*0.3;
       const k=sp*vfade*(0.10+0.9*gloss);
-      r+=k*205; gg+=k*196; b+=k*186;
+      r+=k*170; gg+=k*164; b+=k*156;
       // men đen ánh nâu ở chỗ mỏng
       if(gloss>0.5){ const br=0.5+0.5*Math.sin(x*0.011+y*0.007)*Math.sin(y*0.0031); r+=br*10*gloss; gg+=br*5*gloss; }
       const n=(R()-0.5)*13; r+=n; gg+=n*0.95; b+=n*0.9;

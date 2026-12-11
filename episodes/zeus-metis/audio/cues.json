@@ -1,0 +1,31 @@
+{
+ "stinger_hook": 0.0,
+ "lightning_flash": 1.7,
+ "snapback": 3.1,
+ "cronus_cave": 5.24,
+ "apollodorus_plate": 17.56,
+ "thunder_warning": 32.81,
+ "bolt_grip": 36.59,
+ "swallow_her": 41.6,
+ "he_became_father_crack": 52.15,
+ "hammer_start": 63.02,
+ "pause_start": 73.28,
+ "crash_stinger_subdrop": 74.86,
+ "athena_gold": 75.01,
+ "athena_shout": 77.94,
+ "son_loop": 83.95,
+ "feast": 85.81,
+ "music_cut": 89.21,
+ "wine_ripple": 90.84,
+ "eye_open_stinger": 96.98,
+ "whisper": 97.48,
+ "cta": 100.66,
+ "silence": [
+  73.28,
+  74.86
+ ],
+ "silence_full": [
+  96.2,
+  96.98
+ ]
+}

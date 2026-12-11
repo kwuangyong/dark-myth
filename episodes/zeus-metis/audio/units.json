@@ -1,0 +1,1647 @@
+[
+ {
+  "text": "Zeus had one rule: no child takes his throne.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_00.wav",
+  "words": [
+   {
+    "word": "Zeus",
+    "start": 0.02,
+    "end": 0.22153846153846155
+   },
+   {
+    "word": "had",
+    "start": 0.22153846153846155,
+    "end": 0.42307692307692313
+   },
+   {
+    "word": "one",
+    "start": 0.42307692307692313,
+    "end": 0.8261538461538462
+   },
+   {
+    "word": "rule",
+    "start": 0.8261538461538462,
+    "end": 1.2292307692307693
+   },
+   {
+    "word": "no",
+    "start": 1.2292307692307693,
+    "end": 1.4307692307692308
+   },
+   {
+    "word": "child",
+    "start": 1.4307692307692308,
+    "end": 1.6323076923076925
+   },
+   {
+    "word": "takes",
+    "start": 1.6323076923076925,
+    "end": 2.035384615384616
+   },
+   {
+    "word": "his",
+    "start": 2.035384615384616,
+    "end": 2.236923076923077
+   },
+   {
+    "word": "throne",
+    "start": 2.236923076923077,
+    "end": 2.64
+   }
+  ],
+  "dur": 2.7205208333333335,
+  "peak_db": -5.68
+ },
+ {
+  "text": "So he ate his pregnant wife.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_01.wav",
+  "words": [
+   {
+    "word": "So",
+    "start": 0.02,
+    "end": 0.21333333333333332
+   },
+   {
+    "word": "he",
+    "start": 0.21333333333333332,
+    "end": 0.4066666666666667
+   },
+   {
+    "word": "ate",
+    "start": 0.4066666666666667,
+    "end": 0.7933333333333333
+   },
+   {
+    "word": "his",
+    "start": 0.7933333333333333,
+    "end": 0.9866666666666667
+   },
+   {
+    "word": "pregnant",
+    "start": 0.9866666666666667,
+    "end": 1.3733333333333333
+   },
+   {
+    "word": "wife",
+    "start": 1.3733333333333333,
+    "end": 1.76
+   }
+  ],
+  "dur": 1.86175,
+  "peak_db": -5.38
+ },
+ {
+  "text": "Because he had seen it before.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_02.wav",
+  "words": [
+   {
+    "word": "Because",
+    "start": 0.01,
+    "end": 0.484
+   },
+   {
+    "word": "he",
+    "start": 0.484,
+    "end": 0.6420000000000001
+   },
+   {
+    "word": "had",
+    "start": 0.6420000000000001,
+    "end": 0.8
+   },
+   {
+    "word": "seen",
+    "start": 0.8,
+    "end": 0.958
+   },
+   {
+    "word": "it",
+    "start": 0.958,
+    "end": 1.1159999999999999
+   },
+   {
+    "word": "before",
+    "start": 1.1159999999999999,
+    "end": 1.59
+   }
+  ],
+  "dur": 1.6920625,
+  "peak_db": -4.53
+ },
+ {
+  "text": "His father, Cronus, was destined to fall to his own son.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_03.wav",
+  "words": [
+   {
+    "word": "His",
+    "start": 0.02,
+    "end": 0.2293333333333333
+   },
+   {
+    "word": "father",
+    "start": 0.2293333333333333,
+    "end": 0.648
+   },
+   {
+    "word": "Cronus",
+    "start": 0.648,
+    "end": 1.0666666666666664
+   },
+   {
+    "word": "was",
+    "start": 1.0666666666666664,
+    "end": 1.4260000000000002
+   },
+   {
+    "word": "destined",
+    "start": 1.4260000000000002,
+    "end": 2.054
+   },
+   {
+    "word": "to",
+    "start": 2.054,
+    "end": 2.2633333333333328
+   },
+   {
+    "word": "fall",
+    "start": 2.2633333333333328,
+    "end": 2.472666666666666
+   },
+   {
+    "word": "to",
+    "start": 2.472666666666666,
+    "end": 2.6820000000000004
+   },
+   {
+    "word": "his",
+    "start": 2.6820000000000004,
+    "end": 2.891333333333333
+   },
+   {
+    "word": "own",
+    "start": 2.891333333333333,
+    "end": 3.1006666666666662
+   },
+   {
+    "word": "son",
+    "start": 3.1006666666666662,
+    "end": 3.3099999999999996
+   }
+  ],
+  "dur": 3.4113541666666665,
+  "peak_db": -3.12
+ },
+ {
+  "text": "So he swallowed each newborn child.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_04.wav",
+  "words": [
+   {
+    "word": "So",
+    "start": 0.02,
+    "end": 0.25555555555555554
+   },
+   {
+    "word": "he",
+    "start": 0.25555555555555554,
+    "end": 0.4911111111111111
+   },
+   {
+    "word": "swallowed",
+    "start": 0.4911111111111111,
+    "end": 1.1977777777777778
+   },
+   {
+    "word": "each",
+    "start": 1.1977777777777778,
+    "end": 1.4333333333333333
+   },
+   {
+    "word": "newborn",
+    "start": 1.4333333333333333,
+    "end": 1.9044444444444444
+   },
+   {
+    "word": "child",
+    "start": 1.9044444444444444,
+    "end": 2.14
+   }
+  ],
+  "dur": 2.2483958333333334,
+  "peak_db": -6.55
+ },
+ {
+  "text": "But Rhea fed him a swaddled stone, and baby Zeus survived.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_05.wav",
+  "words": [
+   {
+    "word": "But",
+    "start": 0.01,
+    "end": 0.21437500000000004
+   },
+   {
+    "word": "Rhea",
+    "start": 0.21437500000000004,
+    "end": 0.41875000000000007
+   },
+   {
+    "word": "fed",
+    "start": 0.41875000000000007,
+    "end": 0.6231250000000002
+   },
+   {
+    "word": "him",
+    "start": 0.6231250000000002,
+    "end": 0.8275000000000001
+   },
+   {
+    "word": "a",
+    "start": 0.8275000000000001,
+    "end": 1.031875
+   },
+   {
+    "word": "swaddled",
+    "start": 1.031875,
+    "end": 1.4406250000000003
+   },
+   {
+    "word": "stone",
+    "start": 1.4406250000000003,
+    "end": 1.8493750000000002
+   },
+   {
+    "word": "and",
+    "start": 1.8493750000000002,
+    "end": 2.05375
+   },
+   {
+    "word": "baby",
+    "start": 2.05375,
+    "end": 2.4625000000000004
+   },
+   {
+    "word": "Zeus",
+    "start": 2.4625000000000004,
+    "end": 2.666875
+   },
+   {
+    "word": "survived",
+    "start": 2.666875,
+    "end": 3.2800000000000002
+   }
+  ],
+  "dur": 3.3761875,
+  "peak_db": -2.97
+ },
+ {
+  "text": "Later, Apollodorus says, Metis, Zeus's future wife, drugged Cronus.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_06.wav",
+  "words": [
+   {
+    "word": "Later",
+    "start": 0.02,
+    "end": 0.4020000000000001
+   },
+   {
+    "word": "Apollodorus",
+    "start": 0.4020000000000001,
+    "end": 1.357
+   },
+   {
+    "word": "says",
+    "start": 1.357,
+    "end": 1.5480000000000003
+   },
+   {
+    "word": "Metis",
+    "start": 1.5480000000000003,
+    "end": 1.9300000000000002
+   },
+   {
+    "word": "Zeus's",
+    "start": 1.9300000000000002,
+    "end": 2.1210000000000004
+   },
+   {
+    "word": "future",
+    "start": 2.1210000000000004,
+    "end": 2.694
+   },
+   {
+    "word": "wife",
+    "start": 2.694,
+    "end": 3.2260000000000004
+   },
+   {
+    "word": "drugged",
+    "start": 3.2260000000000004,
+    "end": 3.608
+   },
+   {
+    "word": "Cronus",
+    "start": 3.608,
+    "end": 3.99
+   }
+  ],
+  "dur": 4.086041666666667,
+  "peak_db": -5.29
+ },
+ {
+  "text": "He vomited up the stone, then his children.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_07.wav",
+  "words": [
+   {
+    "word": "He",
+    "start": 0.02,
+    "end": 0.2058333333333333
+   },
+   {
+    "word": "vomited",
+    "start": 0.2058333333333333,
+    "end": 0.7633333333333333
+   },
+   {
+    "word": "up",
+    "start": 0.7633333333333333,
+    "end": 0.9491666666666667
+   },
+   {
+    "word": "the",
+    "start": 0.9491666666666667,
+    "end": 1.135
+   },
+   {
+    "word": "stone",
+    "start": 1.135,
+    "end": 1.5066666666666666
+   },
+   {
+    "word": "then",
+    "start": 1.5066666666666666,
+    "end": 1.6925
+   },
+   {
+    "word": "his",
+    "start": 1.6925,
+    "end": 1.8783333333333334
+   },
+   {
+    "word": "children",
+    "start": 1.8783333333333334,
+    "end": 2.25
+   }
+  ],
+  "dur": 2.3441666666666667,
+  "peak_db": -5.76
+ },
+ {
+  "text": "Surely Zeus would never become his father.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_08.wav",
+  "words": [
+   {
+    "word": "Surely",
+    "start": 0.02,
+    "end": 0.5576923076923077
+   },
+   {
+    "word": "Zeus",
+    "start": 0.5576923076923077,
+    "end": 0.736923076923077
+   },
+   {
+    "word": "would",
+    "start": 0.736923076923077,
+    "end": 0.9161538461538462
+   },
+   {
+    "word": "never",
+    "start": 0.9161538461538462,
+    "end": 1.2746153846153847
+   },
+   {
+    "word": "become",
+    "start": 1.2746153846153847,
+    "end": 1.8123076923076924
+   },
+   {
+    "word": "his",
+    "start": 1.8123076923076924,
+    "end": 1.9915384615384617
+   },
+   {
+    "word": "father",
+    "start": 1.9915384615384617,
+    "end": 2.35
+   }
+  ],
+  "dur": 2.4447083333333333,
+  "peak_db": -7.42
+ },
+ {
+  "text": "So Zeus married her.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_09.wav",
+  "words": [
+   {
+    "word": "So",
+    "start": 0.02,
+    "end": 0.28800000000000003
+   },
+   {
+    "word": "Zeus",
+    "start": 0.28800000000000003,
+    "end": 0.556
+   },
+   {
+    "word": "married",
+    "start": 0.556,
+    "end": 1.092
+   },
+   {
+    "word": "her",
+    "start": 1.092,
+    "end": 1.36
+   }
+  ],
+  "dur": 1.4617291666666667,
+  "peak_db": -3.75
+ },
+ {
+  "text": "Hesiod calls her the wisest of gods and men.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_10.wav",
+  "words": [
+   {
+    "word": "Hesiod",
+    "start": 0.02,
+    "end": 0.5236363636363637
+   },
+   {
+    "word": "calls",
+    "start": 0.5236363636363637,
+    "end": 0.7754545454545454
+   },
+   {
+    "word": "her",
+    "start": 0.7754545454545454,
+    "end": 1.0272727272727273
+   },
+   {
+    "word": "the",
+    "start": 1.0272727272727273,
+    "end": 1.279090909090909
+   },
+   {
+    "word": "wisest",
+    "start": 1.279090909090909,
+    "end": 1.7827272727272727
+   },
+   {
+    "word": "of",
+    "start": 1.7827272727272727,
+    "end": 2.0345454545454547
+   },
+   {
+    "word": "gods",
+    "start": 2.0345454545454547,
+    "end": 2.2863636363636366
+   },
+   {
+    "word": "and",
+    "start": 2.2863636363636366,
+    "end": 2.538181818181818
+   },
+   {
+    "word": "men",
+    "start": 2.538181818181818,
+    "end": 2.79
+   }
+  ],
+  "dur": 2.8680625,
+  "peak_db": -7.19
+ },
+ {
+  "text": "But Earth and Heaven warned: her daughter would equal her father.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_11.wav",
+  "words": [
+   {
+    "word": "But",
+    "start": 0.01,
+    "end": 0.19062500000000002
+   },
+   {
+    "word": "Earth",
+    "start": 0.19062500000000002,
+    "end": 0.37125
+   },
+   {
+    "word": "and",
+    "start": 0.37125,
+    "end": 0.551875
+   },
+   {
+    "word": "Heaven",
+    "start": 0.551875,
+    "end": 0.9131250000000001
+   },
+   {
+    "word": "warned",
+    "start": 0.9131250000000001,
+    "end": 1.274375
+   },
+   {
+    "word": "her",
+    "start": 1.274375,
+    "end": 1.6250000000000002
+   },
+   {
+    "word": "daughter",
+    "start": 1.6250000000000002,
+    "end": 1.9862500000000003
+   },
+   {
+    "word": "would",
+    "start": 1.9862500000000003,
+    "end": 2.166875
+   },
+   {
+    "word": "equal",
+    "start": 2.166875,
+    "end": 2.528125
+   },
+   {
+    "word": "her",
+    "start": 2.528125,
+    "end": 2.70875
+   },
+   {
+    "word": "father",
+    "start": 2.70875,
+    "end": 3.0700000000000003
+   }
+  ],
+  "dur": 3.148229166666667,
+  "peak_db": -6.96
+ },
+ {
+  "text": "Her son would rule gods and men.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_12.wav",
+  "words": [
+   {
+    "word": "Her",
+    "start": 0.02,
+    "end": 0.2625
+   },
+   {
+    "word": "son",
+    "start": 0.2625,
+    "end": 0.505
+   },
+   {
+    "word": "would",
+    "start": 0.505,
+    "end": 0.7475
+   },
+   {
+    "word": "rule",
+    "start": 0.7475,
+    "end": 1.2325
+   },
+   {
+    "word": "gods",
+    "start": 1.2325,
+    "end": 1.475
+   },
+   {
+    "word": "and",
+    "start": 1.475,
+    "end": 1.7175
+   },
+   {
+    "word": "men",
+    "start": 1.7175,
+    "end": 1.96
+   }
+  ],
+  "dur": 2.0480416666666668,
+  "peak_db": -5.42
+ },
+ {
+  "text": "So Zeus deceived her with cunning words.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_13.wav",
+  "words": [
+   {
+    "word": "So",
+    "start": 0.02,
+    "end": 0.247
+   },
+   {
+    "word": "Zeus",
+    "start": 0.247,
+    "end": 0.47400000000000003
+   },
+   {
+    "word": "deceived",
+    "start": 0.47400000000000003,
+    "end": 1.155
+   },
+   {
+    "word": "her",
+    "start": 1.155,
+    "end": 1.382
+   },
+   {
+    "word": "with",
+    "start": 1.382,
+    "end": 1.609
+   },
+   {
+    "word": "cunning",
+    "start": 1.609,
+    "end": 2.063
+   },
+   {
+    "word": "words",
+    "start": 2.063,
+    "end": 2.29
+   }
+  ],
+  "dur": 2.394083333333333,
+  "peak_db": -4.12
+ },
+ {
+  "text": "He swallowed her while she carried his child.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_14.wav",
+  "words": [
+   {
+    "word": "He",
+    "start": 0.02,
+    "end": 0.19833333333333333
+   },
+   {
+    "word": "swallowed",
+    "start": 0.19833333333333333,
+    "end": 0.7333333333333334
+   },
+   {
+    "word": "her",
+    "start": 0.7333333333333334,
+    "end": 0.9116666666666667
+   },
+   {
+    "word": "while",
+    "start": 0.9116666666666667,
+    "end": 1.2683333333333335
+   },
+   {
+    "word": "she",
+    "start": 1.2683333333333335,
+    "end": 1.4466666666666668
+   },
+   {
+    "word": "carried",
+    "start": 1.4466666666666668,
+    "end": 1.8033333333333335
+   },
+   {
+    "word": "his",
+    "start": 1.8033333333333335,
+    "end": 1.9816666666666667
+   },
+   {
+    "word": "child",
+    "start": 1.9816666666666667,
+    "end": 2.16
+   }
+  ],
+  "dur": 2.2654791666666667,
+  "peak_db": -7.54
+ },
+ {
+  "text": "The woman who saved his family.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_15.wav",
+  "words": [
+   {
+    "word": "The",
+    "start": 0.02,
+    "end": 0.193
+   },
+   {
+    "word": "woman",
+    "start": 0.193,
+    "end": 0.539
+   },
+   {
+    "word": "who",
+    "start": 0.539,
+    "end": 0.7120000000000001
+   },
+   {
+    "word": "saved",
+    "start": 0.7120000000000001,
+    "end": 1.058
+   },
+   {
+    "word": "his",
+    "start": 1.058,
+    "end": 1.2309999999999999
+   },
+   {
+    "word": "family",
+    "start": 1.2309999999999999,
+    "end": 1.75
+   }
+  ],
+  "dur": 1.8758125,
+  "peak_db": -6.0
+ },
+ {
+  "text": "Hesiod wrote she was put inside him, to devise for him both good and evil.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_16.wav",
+  "words": [
+   {
+    "word": "Hesiod",
+    "start": 0.02,
+    "end": 0.4009090909090909
+   },
+   {
+    "word": "wrote",
+    "start": 0.4009090909090909,
+    "end": 0.7818181818181817
+   },
+   {
+    "word": "she",
+    "start": 0.7818181818181817,
+    "end": 0.9722727272727272
+   },
+   {
+    "word": "was",
+    "start": 0.9722727272727272,
+    "end": 1.1627272727272726
+   },
+   {
+    "word": "put",
+    "start": 1.1627272727272726,
+    "end": 1.353181818181818
+   },
+   {
+    "word": "inside",
+    "start": 1.353181818181818,
+    "end": 2.144545454545454
+   },
+   {
+    "word": "him",
+    "start": 2.144545454545454,
+    "end": 2.3349999999999995
+   },
+   {
+    "word": "to",
+    "start": 2.3349999999999995,
+    "end": 2.525454545454545
+   },
+   {
+    "word": "devise",
+    "start": 2.525454545454545,
+    "end": 3.0968181818181812
+   },
+   {
+    "word": "for",
+    "start": 3.0968181818181812,
+    "end": 3.2872727272727267
+   },
+   {
+    "word": "him",
+    "start": 3.2872727272727267,
+    "end": 3.477727272727272
+   },
+   {
+    "word": "both",
+    "start": 3.477727272727272,
+    "end": 3.6681818181818175
+   },
+   {
+    "word": "good",
+    "start": 3.6681818181818175,
+    "end": 3.858636363636363
+   },
+   {
+    "word": "and",
+    "start": 3.858636363636363,
+    "end": 4.049090909090909
+   },
+   {
+    "word": "evil",
+    "start": 4.049090909090909,
+    "end": 4.43
+   }
+  ],
+  "dur": 4.505645833333333,
+  "peak_db": -6.32
+ },
+ {
+  "text": "He had become his father.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_17.wav",
+  "words": [
+   {
+    "word": "He",
+    "start": 0.02,
+    "end": 0.19374999999999998
+   },
+   {
+    "word": "had",
+    "start": 0.19374999999999998,
+    "end": 0.3675
+   },
+   {
+    "word": "become",
+    "start": 0.3675,
+    "end": 0.8887499999999999
+   },
+   {
+    "word": "his",
+    "start": 0.8887499999999999,
+    "end": 1.0625
+   },
+   {
+    "word": "father",
+    "start": 1.0625,
+    "end": 1.41
+   }
+  ],
+  "dur": 1.527875,
+  "peak_db": -6.13
+ },
+ {
+  "text": "But no one on Olympus dared ask where she went.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_18.wav",
+  "words": [
+   {
+    "word": "But",
+    "start": 0.01,
+    "end": 0.17933333333333337
+   },
+   {
+    "word": "no",
+    "start": 0.17933333333333337,
+    "end": 0.34866666666666674
+   },
+   {
+    "word": "one",
+    "start": 0.34866666666666674,
+    "end": 0.6873333333333335
+   },
+   {
+    "word": "on",
+    "start": 0.6873333333333335,
+    "end": 0.8566666666666668
+   },
+   {
+    "word": "Olympus",
+    "start": 0.8566666666666668,
+    "end": 1.364666666666667
+   },
+   {
+    "word": "dared",
+    "start": 1.364666666666667,
+    "end": 1.7033333333333336
+   },
+   {
+    "word": "ask",
+    "start": 1.7033333333333336,
+    "end": 1.872666666666667
+   },
+   {
+    "word": "where",
+    "start": 1.872666666666667,
+    "end": 2.2113333333333336
+   },
+   {
+    "word": "she",
+    "start": 2.2113333333333336,
+    "end": 2.380666666666667
+   },
+   {
+    "word": "went",
+    "start": 2.380666666666667,
+    "end": 2.5500000000000003
+   }
+  ],
+  "dur": 2.6370416666666667,
+  "peak_db": -6.11
+ },
+ {
+  "text": "Then the fires leaned toward him, against the wind.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_19.wav",
+  "words": [
+   {
+    "word": "Then",
+    "start": 0.02,
+    "end": 0.2123076923076923
+   },
+   {
+    "word": "the",
+    "start": 0.2123076923076923,
+    "end": 0.40461538461538465
+   },
+   {
+    "word": "fires",
+    "start": 0.40461538461538465,
+    "end": 0.7892307692307693
+   },
+   {
+    "word": "leaned",
+    "start": 0.7892307692307693,
+    "end": 1.173846153846154
+   },
+   {
+    "word": "toward",
+    "start": 1.173846153846154,
+    "end": 1.5584615384615386
+   },
+   {
+    "word": "him",
+    "start": 1.5584615384615386,
+    "end": 1.9007692307692308
+   },
+   {
+    "word": "against",
+    "start": 1.9007692307692308,
+    "end": 2.2853846153846153
+   },
+   {
+    "word": "the",
+    "start": 2.2853846153846153,
+    "end": 2.477692307692308
+   },
+   {
+    "word": "wind",
+    "start": 2.477692307692308,
+    "end": 2.67
+   }
+  ],
+  "dur": 2.7685,
+  "peak_db": -5.95
+ },
+ {
+  "text": "Soon, inside his skull, something began to hammer.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_20.wav",
+  "words": [
+   {
+    "word": "Soon",
+    "start": 0.02,
+    "end": 0.21785714285714283
+   },
+   {
+    "word": "inside",
+    "start": 0.21785714285714283,
+    "end": 0.8114285714285714
+   },
+   {
+    "word": "his",
+    "start": 0.8114285714285714,
+    "end": 1.0092857142857143
+   },
+   {
+    "word": "skull",
+    "start": 1.0092857142857143,
+    "end": 1.207142857142857
+   },
+   {
+    "word": "something",
+    "start": 1.207142857142857,
+    "end": 1.800714285714286
+   },
+   {
+    "word": "began",
+    "start": 1.800714285714286,
+    "end": 2.1964285714285716
+   },
+   {
+    "word": "to",
+    "start": 2.1964285714285716,
+    "end": 2.394285714285714
+   },
+   {
+    "word": "hammer",
+    "start": 2.394285714285714,
+    "end": 2.79
+   }
+  ],
+  "dur": 2.8777083333333335,
+  "peak_db": -4.69
+ },
+ {
+  "text": "If Hesiod is right, she was still in there.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_21.wav",
+  "words": [
+   {
+    "word": "If",
+    "start": 0.01,
+    "end": 0.21181818181818185
+   },
+   {
+    "word": "Hesiod",
+    "start": 0.21181818181818185,
+    "end": 0.6154545454545455
+   },
+   {
+    "word": "is",
+    "start": 0.6154545454545455,
+    "end": 0.8172727272727274
+   },
+   {
+    "word": "right",
+    "start": 0.8172727272727274,
+    "end": 1.019090909090909
+   },
+   {
+    "word": "she",
+    "start": 1.019090909090909,
+    "end": 1.220909090909091
+   },
+   {
+    "word": "was",
+    "start": 1.220909090909091,
+    "end": 1.4227272727272728
+   },
+   {
+    "word": "still",
+    "start": 1.4227272727272728,
+    "end": 1.6245454545454547
+   },
+   {
+    "word": "in",
+    "start": 1.6245454545454547,
+    "end": 1.8263636363636366
+   },
+   {
+    "word": "there",
+    "start": 1.8263636363636366,
+    "end": 2.23
+   }
+  ],
+  "dur": 2.3221875,
+  "peak_db": -6.95
+ },
+ {
+  "text": "Devising.",
+  "speaker": "narrator",
+  "line_first": false,
+  "file": "u_22.wav",
+  "words": [
+   {
+    "word": "Devising",
+    "start": 0.02,
+    "end": 0.78
+   }
+  ],
+  "dur": 0.8689166666666667,
+  "peak_db": -7.52
+ },
+ {
+  "text": "So at the birth, Hephaestus, some say Prometheus, raised a bronze hatchet over his head.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_23.wav",
+  "words": [
+   {
+    "word": "So",
+    "start": 0.02,
+    "end": 0.21333333333333326
+   },
+   {
+    "word": "at",
+    "start": 0.21333333333333326,
+    "end": 0.40666666666666657
+   },
+   {
+    "word": "the",
+    "start": 0.40666666666666657,
+    "end": 0.5999999999999999
+   },
+   {
+    "word": "birth",
+    "start": 0.5999999999999999,
+    "end": 0.7933333333333331
+   },
+   {
+    "word": "Hephaestus",
+    "start": 0.7933333333333331,
+    "end": 1.373333333333333
+   },
+   {
+    "word": "some",
+    "start": 1.373333333333333,
+    "end": 1.7599999999999996
+   },
+   {
+    "word": "say",
+    "start": 1.7599999999999996,
+    "end": 1.953333333333333
+   },
+   {
+    "word": "Prometheus",
+    "start": 1.953333333333333,
+    "end": 2.5333333333333323
+   },
+   {
+    "word": "raised",
+    "start": 2.5333333333333323,
+    "end": 3.15
+   },
+   {
+    "word": "a",
+    "start": 3.15,
+    "end": 3.343333333333333
+   },
+   {
+    "word": "bronze",
+    "start": 3.343333333333333,
+    "end": 3.7299999999999995
+   },
+   {
+    "word": "hatchet",
+    "start": 3.7299999999999995,
+    "end": 4.116666666666666
+   },
+   {
+    "word": "over",
+    "start": 4.116666666666666,
+    "end": 4.503333333333332
+   },
+   {
+    "word": "his",
+    "start": 4.503333333333332,
+    "end": 4.696666666666665
+   },
+   {
+    "word": "head",
+    "start": 4.696666666666665,
+    "end": 4.889999999999999
+   }
+  ],
+  "dur": 4.977458333333334,
+  "peak_db": -5.5
+ },
+ {
+  "text": "Athena leapt out, armed in flashing gold.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_24.wav",
+  "words": [
+   {
+    "word": "Athena",
+    "start": 0.02,
+    "end": 0.6745454545454544
+   },
+   {
+    "word": "leapt",
+    "start": 0.6745454545454544,
+    "end": 0.8927272727272727
+   },
+   {
+    "word": "out",
+    "start": 0.8927272727272727,
+    "end": 1.1109090909090908
+   },
+   {
+    "word": "armed",
+    "start": 1.1109090909090908,
+    "end": 1.5472727272727271
+   },
+   {
+    "word": "in",
+    "start": 1.5472727272727271,
+    "end": 1.7654545454545454
+   },
+   {
+    "word": "flashing",
+    "start": 1.7654545454545454,
+    "end": 2.2018181818181817
+   },
+   {
+    "word": "gold",
+    "start": 2.2018181818181817,
+    "end": 2.42
+   }
+  ],
+  "dur": 2.5287291666666665,
+  "peak_db": -7.24
+ },
+ {
+  "text": "She gave a mighty shout.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_25.wav",
+  "words": [
+   {
+    "word": "She",
+    "start": 0.02,
+    "end": 0.2114285714285714
+   },
+   {
+    "word": "gave",
+    "start": 0.2114285714285714,
+    "end": 0.5942857142857143
+   },
+   {
+    "word": "a",
+    "start": 0.5942857142857143,
+    "end": 0.7857142857142857
+   },
+   {
+    "word": "mighty",
+    "start": 0.7857142857142857,
+    "end": 1.1685714285714286
+   },
+   {
+    "word": "shout",
+    "start": 1.1685714285714286,
+    "end": 1.36
+   }
+  ],
+  "dur": 1.4875416666666668,
+  "peak_db": -7.5
+ },
+ {
+  "text": "He had swallowed the mother.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_26.wav",
+  "words": [
+   {
+    "word": "He",
+    "start": 0.02,
+    "end": 0.17625
+   },
+   {
+    "word": "had",
+    "start": 0.17625,
+    "end": 0.3325
+   },
+   {
+    "word": "swallowed",
+    "start": 0.3325,
+    "end": 0.80125
+   },
+   {
+    "word": "the",
+    "start": 0.80125,
+    "end": 0.9575
+   },
+   {
+    "word": "mother",
+    "start": 0.9575,
+    "end": 1.27
+   }
+  ],
+  "dur": 1.3841041666666667,
+  "peak_db": -6.14
+ },
+ {
+  "text": "The daughter came anyway.",
+  "speaker": "narrator",
+  "line_first": false,
+  "file": "u_27.wav",
+  "words": [
+   {
+    "word": "The",
+    "start": 0.02,
+    "end": 0.19874999999999998
+   },
+   {
+    "word": "daughter",
+    "start": 0.19874999999999998,
+    "end": 0.55625
+   },
+   {
+    "word": "came",
+    "start": 0.55625,
+    "end": 0.91375
+   },
+   {
+    "word": "anyway",
+    "start": 0.91375,
+    "end": 1.45
+   }
+  ],
+  "dur": 1.5290625,
+  "peak_db": -5.17
+ },
+ {
+  "text": "And the son?",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_28.wav",
+  "words": [
+   {
+    "word": "And",
+    "start": 0.02,
+    "end": 0.29666666666666663
+   },
+   {
+    "word": "the",
+    "start": 0.29666666666666663,
+    "end": 0.5733333333333333
+   },
+   {
+    "word": "son",
+    "start": 0.5733333333333333,
+    "end": 0.85
+   }
+  ],
+  "dur": 0.9818333333333333,
+  "peak_db": -4.4
+ },
+ {
+  "text": "At the feast, Zeus laughed, as if she had never existed.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_29.wav",
+  "words": [
+   {
+    "word": "At",
+    "start": 0.02,
+    "end": 0.21066666666666667
+   },
+   {
+    "word": "the",
+    "start": 0.21066666666666667,
+    "end": 0.4013333333333334
+   },
+   {
+    "word": "feast",
+    "start": 0.4013333333333334,
+    "end": 0.5920000000000001
+   },
+   {
+    "word": "Zeus",
+    "start": 0.5920000000000001,
+    "end": 0.7826666666666667
+   },
+   {
+    "word": "laughed",
+    "start": 0.7826666666666667,
+    "end": 1.1640000000000001
+   },
+   {
+    "word": "as",
+    "start": 1.1640000000000001,
+    "end": 1.354666666666667
+   },
+   {
+    "word": "if",
+    "start": 1.354666666666667,
+    "end": 1.6953333333333336
+   },
+   {
+    "word": "she",
+    "start": 1.6953333333333336,
+    "end": 1.8860000000000003
+   },
+   {
+    "word": "had",
+    "start": 1.8860000000000003,
+    "end": 2.076666666666667
+   },
+   {
+    "word": "never",
+    "start": 2.076666666666667,
+    "end": 2.458
+   },
+   {
+    "word": "existed",
+    "start": 2.458,
+    "end": 3.0300000000000002
+   }
+  ],
+  "dur": 3.117875,
+  "peak_db": -6.06
+ },
+ {
+  "text": "But the wine began to ripple.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_30.wav",
+  "words": [
+   {
+    "word": "But",
+    "start": 0.02,
+    "end": 0.19999999999999998
+   },
+   {
+    "word": "the",
+    "start": 0.19999999999999998,
+    "end": 0.38
+   },
+   {
+    "word": "wine",
+    "start": 0.38,
+    "end": 0.74
+   },
+   {
+    "word": "began",
+    "start": 0.74,
+    "end": 1.1
+   },
+   {
+    "word": "to",
+    "start": 1.1,
+    "end": 1.28
+   },
+   {
+    "word": "ripple",
+    "start": 1.28,
+    "end": 1.6400000000000001
+   }
+  ],
+  "dur": 1.7471666666666668,
+  "peak_db": -4.6
+ },
+ {
+  "text": "Like a heartbeat.",
+  "speaker": "narrator",
+  "line_first": false,
+  "file": "u_31.wav",
+  "words": [
+   {
+    "word": "Like",
+    "start": 0.02,
+    "end": 0.44800000000000006
+   },
+   {
+    "word": "a",
+    "start": 0.44800000000000006,
+    "end": 0.662
+   },
+   {
+    "word": "heartbeat",
+    "start": 0.662,
+    "end": 1.09
+   }
+  ],
+  "dur": 1.2116458333333333,
+  "peak_db": -5.85
+ },
+ {
+  "text": "No ancient source says the son was ever born.",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_32.wav",
+  "words": [
+   {
+    "word": "No",
+    "start": 0.02,
+    "end": 0.24333333333333332
+   },
+   {
+    "word": "ancient",
+    "start": 0.24333333333333332,
+    "end": 0.6900000000000001
+   },
+   {
+    "word": "source",
+    "start": 0.6900000000000001,
+    "end": 1.1366666666666667
+   },
+   {
+    "word": "says",
+    "start": 1.1366666666666667,
+    "end": 1.36
+   },
+   {
+    "word": "the",
+    "start": 1.36,
+    "end": 1.5833333333333335
+   },
+   {
+    "word": "son",
+    "start": 1.5833333333333335,
+    "end": 1.8066666666666666
+   },
+   {
+    "word": "was",
+    "start": 1.8066666666666666,
+    "end": 2.0300000000000002
+   },
+   {
+    "word": "ever",
+    "start": 2.0300000000000002,
+    "end": 2.4766666666666666
+   },
+   {
+    "word": "born",
+    "start": 2.4766666666666666,
+    "end": 2.7
+   }
+  ],
+  "dur": 2.796125,
+  "peak_db": -6.54
+ },
+ {
+  "text": "Not... yet.",
+  "speaker": "whisper",
+  "line_first": true,
+  "file": "u_33.wav",
+  "words": [
+   {
+    "word": "Not",
+    "start": 0.03958333333333333,
+    "end": 0.7921666666666667
+   },
+   {
+    "word": "yet",
+    "start": 1.536875,
+    "end": 2.356708333333333
+   }
+  ],
+  "dur": 2.356708333333333,
+  "peak_db": -4.5
+ },
+ {
+  "text": "Monster... or just afraid?",
+  "speaker": "narrator",
+  "line_first": true,
+  "file": "u_34.wav",
+  "words": [
+   {
+    "word": "Monster",
+    "start": 0.02,
+    "end": 0.5533333333333333
+   },
+   {
+    "word": "or",
+    "start": 0.5533333333333333,
+    "end": 0.8200000000000001
+   },
+   {
+    "word": "just",
+    "start": 0.8200000000000001,
+    "end": 1.0866666666666667
+   },
+   {
+    "word": "afraid",
+    "start": 1.0866666666666667,
+    "end": 1.62
+   }
+  ],
+  "dur": 1.7224583333333334,
+  "peak_db": -6.65
+ },
+ {
+  "text": "Comment.",
+  "speaker": "narrator",
+  "line_first": false,
+  "file": "u_35.wav",
+  "words": [
+   {
+    "word": "Comment",
+    "start": 0.02,
+    "end": 0.5700000000000001
+   }
+  ],
+  "dur": 0.6852708333333334,
+  "peak_db": -8.14
+ }
+]

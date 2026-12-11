@@ -1,0 +1,284 @@
+{
+ "duration": 104.17,
+ "marks": {
+  "hook": 0.0,
+  "snap": 3.1,
+  "rule_end": 2.82,
+  "cronus": 5.24,
+  "apollodorus": 17.56,
+  "married": 27.68,
+  "warned": 32.81,
+  "swallow_her": 41.6,
+  "hesiod_wrote": 46.82,
+  "father": 52.15,
+  "dared": 54.46,
+  "hammer": 63.02,
+  "hatchet_sentence": 68.3,
+  "hatchet_end": 73.28,
+  "crash": 74.86,
+  "athena": 75.01,
+  "son": 83.95,
+  "feast": 85.81,
+  "wine": 89.56,
+  "music_cut": 89.21,
+  "source_says": 93.4,
+  "silence_end": 97.48,
+  "eye_open": 96.98,
+  "whisper": 97.48,
+  "cta": 100.66
+ },
+ "sentences": [
+  {
+   "speaker": "narrator",
+   "text": "Zeus had one rule: no child takes his throne.",
+   "start": 0.1,
+   "end": 2.82,
+   "peak_db": -5.68
+  },
+  {
+   "speaker": "narrator",
+   "text": "So he ate his pregnant wife.",
+   "start": 3.1,
+   "end": 4.96,
+   "peak_db": -5.38
+  },
+  {
+   "speaker": "narrator",
+   "text": "Because he had seen it before.",
+   "start": 5.24,
+   "end": 6.93,
+   "peak_db": -4.53
+  },
+  {
+   "speaker": "narrator",
+   "text": "His father, Cronus, was destined to fall to his own son.",
+   "start": 7.33,
+   "end": 10.75,
+   "peak_db": -3.12
+  },
+  {
+   "speaker": "narrator",
+   "text": "So he swallowed each newborn child.",
+   "start": 11.03,
+   "end": 13.27,
+   "peak_db": -6.55
+  },
+  {
+   "speaker": "narrator",
+   "text": "But Rhea fed him a swaddled stone, and baby Zeus survived.",
+   "start": 13.55,
+   "end": 16.93,
+   "peak_db": -2.97
+  },
+  {
+   "speaker": "narrator",
+   "text": "Later, Apollodorus says, Metis, Zeus's future wife, drugged Cronus.",
+   "start": 17.56,
+   "end": 21.65,
+   "peak_db": -5.29
+  },
+  {
+   "speaker": "narrator",
+   "text": "He vomited up the stone, then his children.",
+   "start": 21.93,
+   "end": 24.27,
+   "peak_db": -5.76
+  },
+  {
+   "speaker": "narrator",
+   "text": "Surely Zeus would never become his father.",
+   "start": 24.55,
+   "end": 27.0,
+   "peak_db": -7.42
+  },
+  {
+   "speaker": "narrator",
+   "text": "So Zeus married her.",
+   "start": 27.68,
+   "end": 29.14,
+   "peak_db": -3.75
+  },
+  {
+   "speaker": "narrator",
+   "text": "Hesiod calls her the wisest of gods and men.",
+   "start": 29.42,
+   "end": 32.28,
+   "peak_db": -7.19
+  },
+  {
+   "speaker": "narrator",
+   "text": "But Earth and Heaven warned: her daughter would equal her father.",
+   "start": 32.81,
+   "end": 35.96,
+   "peak_db": -6.96
+  },
+  {
+   "speaker": "narrator",
+   "text": "Her son would rule gods and men.",
+   "start": 36.24,
+   "end": 38.29,
+   "peak_db": -5.42
+  },
+  {
+   "speaker": "narrator",
+   "text": "So Zeus deceived her with cunning words.",
+   "start": 38.77,
+   "end": 41.17,
+   "peak_db": -4.12
+  },
+  {
+   "speaker": "narrator",
+   "text": "He swallowed her while she carried his child.",
+   "start": 41.6,
+   "end": 43.86,
+   "peak_db": -7.54
+  },
+  {
+   "speaker": "narrator",
+   "text": "The woman who saved his family.",
+   "start": 44.36,
+   "end": 46.24,
+   "peak_db": -6.0
+  },
+  {
+   "speaker": "narrator",
+   "text": "Hesiod wrote she was put inside him, to devise for him both good and evil.",
+   "start": 46.82,
+   "end": 51.32,
+   "peak_db": -6.32
+  },
+  {
+   "speaker": "narrator",
+   "text": "He had become his father.",
+   "start": 52.15,
+   "end": 53.68,
+   "peak_db": -6.13
+  },
+  {
+   "speaker": "narrator",
+   "text": "But no one on Olympus dared ask where she went.",
+   "start": 54.46,
+   "end": 57.1,
+   "peak_db": -6.11
+  },
+  {
+   "speaker": "narrator",
+   "text": "Then the fires leaned toward him, against the wind.",
+   "start": 57.38,
+   "end": 60.15,
+   "peak_db": -5.95
+  },
+  {
+   "speaker": "narrator",
+   "text": "Soon, inside his skull, something began to hammer.",
+   "start": 60.63,
+   "end": 63.5,
+   "peak_db": -4.69
+  },
+  {
+   "speaker": "narrator",
+   "text": "If Hesiod is right, she was still in there.",
+   "start": 64.08,
+   "end": 66.41,
+   "peak_db": -6.95
+  },
+  {
+   "speaker": "narrator",
+   "text": "Devising.",
+   "start": 66.76,
+   "end": 67.62,
+   "peak_db": -7.52
+  },
+  {
+   "speaker": "narrator",
+   "text": "So at the birth, Hephaestus, some say Prometheus, raised a bronze hatchet over his head.",
+   "start": 68.3,
+   "end": 73.28,
+   "peak_db": -5.5
+  },
+  {
+   "speaker": "narrator",
+   "text": "Athena leapt out, armed in flashing gold.",
+   "start": 75.01,
+   "end": 77.54,
+   "peak_db": -7.24
+  },
+  {
+   "speaker": "narrator",
+   "text": "She gave a mighty shout.",
+   "start": 77.94,
+   "end": 79.43,
+   "peak_db": -7.5
+  },
+  {
+   "speaker": "narrator",
+   "text": "He had swallowed the mother.",
+   "start": 80.01,
+   "end": 81.39,
+   "peak_db": -6.14
+  },
+  {
+   "speaker": "narrator",
+   "text": "The daughter came anyway.",
+   "start": 81.59,
+   "end": 83.12,
+   "peak_db": -5.17
+  },
+  {
+   "speaker": "narrator",
+   "text": "And the son?",
+   "start": 83.95,
+   "end": 84.93,
+   "peak_db": -4.4
+  },
+  {
+   "speaker": "narrator",
+   "text": "At the feast, Zeus laughed, as if she had never existed.",
+   "start": 85.81,
+   "end": 88.93,
+   "peak_db": -6.06
+  },
+  {
+   "speaker": "narrator",
+   "text": "But the wine began to ripple.",
+   "start": 89.56,
+   "end": 91.31,
+   "peak_db": -4.6
+  },
+  {
+   "speaker": "narrator",
+   "text": "Like a heartbeat.",
+   "start": 91.51,
+   "end": 92.72,
+   "peak_db": -5.85
+  },
+  {
+   "speaker": "narrator",
+   "text": "No ancient source says the son was ever born.",
+   "start": 93.4,
+   "end": 96.2,
+   "peak_db": -6.54
+  },
+  {
+   "speaker": "whisper",
+   "text": "Not... yet.",
+   "start": 97.48,
+   "end": 99.83,
+   "peak_db": -4.5
+  },
+  {
+   "speaker": "narrator",
+   "text": "Monster... or just afraid?",
+   "start": 100.66,
+   "end": 102.39,
+   "peak_db": -6.65
+  },
+  {
+   "speaker": "narrator",
+   "text": "Comment.",
+   "start": 102.59,
+   "end": 103.27,
+   "peak_db": -8.14
+  }
+ ]
+}
