@@ -1,0 +1,100 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Oswald,92,&H00EBF2F5&,&H00EBF2F5&,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,5,4,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:06.04,0:00:07.35,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SEEN IT BEFORE
+Dialogue: 0,0:00:07.35,0:00:07.98,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS FATHER
+Dialogue: 0,0:00:07.98,0:00:08.76,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CRONUS WAS
+Dialogue: 0,0:00:08.76,0:00:09.81,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DESTINED TO FALL
+Dialogue: 0,0:00:09.81,0:00:11.05,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO HIS OWN {\c&H002F26E3&}SON{\c&H00EBF2F5&}
+Dialogue: 0,0:00:11.05,0:00:12.22,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO HE {\c&H002F26E3&}SWALLOWED{\c&H00EBF2F5&}
+Dialogue: 0,0:00:12.22,0:00:13.56,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}EACH NEWBORN CHILD
+Dialogue: 0,0:00:13.56,0:00:14.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT RHEA FED HIM
+Dialogue: 0,0:00:14.38,0:00:15.40,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A SWADDLED {\c&H002F26E3&}STONE{\c&H00EBF2F5&}
+Dialogue: 0,0:00:15.40,0:00:16.02,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND BABY
+Dialogue: 0,0:00:16.02,0:00:17.43,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ZEUS SURVIVED
+Dialogue: 0,0:00:17.58,0:00:18.92,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LATER APOLLODORUS
+Dialogue: 0,0:00:18.92,0:00:19.49,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAYS {\c&H002F26E3&}METIS{\c&H00EBF2F5&}
+Dialogue: 0,0:00:19.49,0:00:20.79,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ZEUS'S FUTURE WIFE
+Dialogue: 0,0:00:20.79,0:00:21.95,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DRUGGED CRONUS
+Dialogue: 0,0:00:21.95,0:00:22.69,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE VOMITED
+Dialogue: 0,0:00:22.69,0:00:23.43,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}UP THE STONE
+Dialogue: 0,0:00:23.43,0:00:24.57,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN HIS CHILDREN
+Dialogue: 0,0:00:24.57,0:00:25.29,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SURELY ZEUS
+Dialogue: 0,0:00:25.29,0:00:25.82,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WOULD {\c&H002F26E3&}NEVER{\c&H00EBF2F5&}
+Dialogue: 0,0:00:25.82,0:00:27.50,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BECOME HIS FATHER
+Dialogue: 0,0:00:27.70,0:00:28.23,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO ZEUS
+Dialogue: 0,0:00:28.23,0:00:29.44,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MARRIED HER
+Dialogue: 0,0:00:29.44,0:00:30.44,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HESIOD CALLS HER
+Dialogue: 0,0:00:30.44,0:00:31.70,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE {\c&H002F26E3&}WISEST{\c&H00EBF2F5&} OF GODS
+Dialogue: 0,0:00:31.70,0:00:32.81,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND MEN
+Dialogue: 0,0:00:32.83,0:00:33.19,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT EARTH
+Dialogue: 0,0:00:33.19,0:00:34.09,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND HEAVEN WARNED
+Dialogue: 0,0:00:34.09,0:00:34.98,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HER DAUGHTER WOULD
+Dialogue: 0,0:00:34.98,0:00:36.26,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}EQUAL{\c&H00EBF2F5&} HER FATHER
+Dialogue: 0,0:00:36.26,0:00:36.99,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HER SON WOULD
+Dialogue: 0,0:00:36.99,0:00:38.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}RULE{\c&H00EBF2F5&} GODS AND MEN
+Dialogue: 0,0:00:38.79,0:00:39.24,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO ZEUS
+Dialogue: 0,0:00:39.24,0:00:40.15,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DECEIVED HER
+Dialogue: 0,0:00:40.15,0:00:41.62,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WITH {\c&H002F26E3&}CUNNING{\c&H00EBF2F5&} WORDS
+Dialogue: 0,0:00:41.62,0:00:42.33,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE {\c&H002F26E3&}SWALLOWED{\c&H00EBF2F5&}
+Dialogue: 0,0:00:42.33,0:00:43.04,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HER WHILE SHE
+Dialogue: 0,0:00:43.04,0:00:44.36,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CARRIED HIS CHILD
+Dialogue: 0,0:00:44.38,0:00:45.07,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE WOMAN WHO
+Dialogue: 0,0:00:45.07,0:00:46.71,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}SAVED{\c&H00EBF2F5&} HIS FAMILY
+Dialogue: 0,0:00:46.84,0:00:47.79,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HESIOD WROTE SHE
+Dialogue: 0,0:00:47.79,0:00:49.15,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS PUT INSIDE HIM
+Dialogue: 0,0:00:49.15,0:00:50.29,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO {\c&H002F26E3&}DEVISE{\c&H00EBF2F5&} FOR HIM
+Dialogue: 0,0:00:50.29,0:00:51.85,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BOTH GOOD AND EVIL
+Dialogue: 0,0:00:52.17,0:00:52.52,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE HAD
+Dialogue: 0,0:00:52.52,0:00:54.16,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BECOME HIS {\c&H002F26E3&}FATHER{\c&H00EBF2F5&}
+Dialogue: 0,0:00:54.47,0:00:55.15,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT NO ONE
+Dialogue: 0,0:00:55.15,0:00:56.16,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ON OLYMPUS {\c&H002F26E3&}DARED{\c&H00EBF2F5&}
+Dialogue: 0,0:00:56.16,0:00:57.40,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ASK WHERE SHE WENT
+Dialogue: 0,0:00:57.40,0:00:58.17,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEN THE FIRES
+Dialogue: 0,0:00:58.17,0:00:59.28,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LEANED TOWARD HIM
+Dialogue: 0,0:00:59.28,0:01:00.65,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}AGAINST{\c&H00EBF2F5&} THE WIND
+Dialogue: 0,0:01:00.65,0:01:01.63,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOON INSIDE HIS
+Dialogue: 0,0:01:01.63,0:01:02.43,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SKULL SOMETHING
+Dialogue: 0,0:01:02.43,0:01:04.02,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BEGAN TO {\c&H002F26E3&}HAMMER{\c&H00EBF2F5&}
+Dialogue: 0,0:01:04.09,0:01:05.10,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IF HESIOD IS RIGHT
+Dialogue: 0,0:01:05.10,0:01:05.51,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE WAS
+Dialogue: 0,0:01:05.51,0:01:06.78,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H002F26E3&}STILL{\c&H00EBF2F5&} IN THERE
+Dialogue: 0,0:01:06.78,0:01:08.14,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DEVISING
+Dialogue: 0,0:01:08.33,0:01:09.10,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO AT THE BIRTH
+Dialogue: 0,0:01:09.10,0:01:09.68,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HEPHAESTUS
+Dialogue: 0,0:01:09.68,0:01:10.26,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SOME SAY
+Dialogue: 0,0:01:10.26,0:01:11.45,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}PROMETHEUS RAISED
+Dialogue: 0,0:01:11.45,0:01:12.42,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A BRONZE {\c&H002F26E3&}HATCHET{\c&H00EBF2F5&}
+Dialogue: 0,0:01:12.42,0:01:13.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OVER HIS HEAD
+Dialogue: 0,0:01:15.03,0:01:15.91,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ATHENA LEAPT
+Dialogue: 0,0:01:15.91,0:01:16.56,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}OUT ARMED
+Dialogue: 0,0:01:16.56,0:01:17.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IN FLASHING {\c&H002F26E3&}GOLD{\c&H00EBF2F5&}
+Dialogue: 0,0:01:17.96,0:01:18.53,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE GAVE
+Dialogue: 0,0:01:18.53,0:01:19.90,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A MIGHTY {\c&H002F26E3&}SHOUT{\c&H00EBF2F5&}
+Dialogue: 0,0:01:20.03,0:01:20.81,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE HAD SWALLOWED
+Dialogue: 0,0:01:20.81,0:01:21.61,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE MOTHER
+Dialogue: 0,0:01:21.61,0:01:22.15,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE DAUGHTER
+Dialogue: 0,0:01:22.15,0:01:23.64,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CAME {\c&H002F26E3&}ANYWAY{\c&H00EBF2F5&}
+Dialogue: 0,0:01:23.97,0:01:25.40,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND THE SON
+Dialogue: 0,0:01:25.83,0:01:26.41,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AT THE FEAST
+Dialogue: 0,0:01:26.41,0:01:26.98,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ZEUS LAUGHED
+Dialogue: 0,0:01:26.98,0:01:27.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AS IF SHE
+Dialogue: 0,0:01:27.70,0:01:29.44,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HAD NEVER EXISTED
+Dialogue: 0,0:01:29.58,0:01:30.30,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT THE WINE
+Dialogue: 0,0:01:30.30,0:01:31.53,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BEGAN TO RIPPLE
+Dialogue: 0,0:01:31.53,0:01:33.20,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LIKE A {\c&H002F26E3&}HEARTBEAT{\c&H00EBF2F5&}
+Dialogue: 0,0:01:33.42,0:01:34.54,Cap,,0,0,0,,{\pos(540,1590)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NO ANCIENT SOURCE
+Dialogue: 0,0:01:34.54,0:01:35.21,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SAYS THE SON
+Dialogue: 0,0:01:35.21,0:01:36.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS EVER BORN
+Dialogue: 0,0:01:37.52,0:01:38.87,Cap,,0,0,0,,{\pos(540,1590)\fscx70\fscy70\i1\c&H00D8C4C0&\fad(160,200)}NOT
+Dialogue: 0,0:01:39.01,0:01:40.43,Cap,,0,0,0,,{\pos(540,1344)\fscx70\fscy70\i1\c&H00D8C4C0&\fad(160,200)}YET
