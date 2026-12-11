@@ -145,3 +145,15 @@ Luật mới (engine, mọi tập):
 - `talk`: chỉ miệng dùng `c.amp` (nhanh); tay/đầu/mày dùng `c.ampS` (trung bình +-0.25 s).
 - Kuchisake: `twitch` = đứng gần như im, đầu nghiêng chậm mỗi ~2 s; giật cục chỉ ở action `jerk` (snap 0.09 s rồi giữ 0.75 s, `per` đổi nhịp), dùng đúng 2-3 khoảnh khắc chủ ý.
 - Debug số liệu: `window.markerScreen(t,actor,marker)` (px màn hình), `window.camAt(t)`, `window.markerAt` (thế giới).
+
+## Episode zeus-metis (sets.js: sn-set)
+Scenes (3 layers bg/far/gr + near + fg; cùng quy ước `mkLayers`): `othrys` (hang Cronus, đỏ than), `olympus-storm` (điện cẩm thạch đêm bão, 3 vòm cửa, tường phẳng x 220..860 cho bóng Zeus, cột fg), `olympus-feast` (cùng điện, bàn tiệc near, vạc lửa). Storm và feast cùng bố cục/vị trí vạc (cú lửng: chỉ đổi đèn).
+- Tracks othrys: `ember` 0..1.3 (độ sáng than), `emberPulse` (thở), `quake` 0..1 (rơi bụi, vải lắc), `suck` 0..1 + `suckX` (khói/lửa/vải nghiêng hút về x; vần với nuốt của Zeus).
+- Tracks olympus-*: `storm` 0..1 (mây, lá, gió), `lightning` 0..1 (chớp tay) + `boltX`, `braziers` 0..1 (master; storm mặc định 0.3, feast 1), `cold` 0..1 (ép sang chàm; mặc định tự tính = 1 - mức vạc), `suck` + `suckX` (lửa vạc nghiêng về x), `beat` 0..1 (gợn rượu trong cốc nhịp tim).
+- Sét: config `sets:{'olympus-storm':{bolts:[{t,x,seed}]}}` = 1 khung 0.07 s trắng, 0.03 s xám, 0.05 s lại bật, đuôi 0.25 s; tia hiện qua cửa vòm tại x.
+- Tắt vạc: `lightsOut:[{t,i,dur?=0.15,on?}]` (i = 0..3, hoặc 'all'; không flash).
+- Config: `sets:{ 'olympus-feast':{table:{x0,x1}, fg:[{x,w}], braziers:[x..]}, othrys:{coals:[x..], fg:[{x,w,h}]} }`.
+- Nguồn sáng để rim nhân vật: othrys = 2 vạc than x -40 và 1000 (đỏ than) + khe nứt sàn; storm = sét qua vòm x 80 / 1000 (vàng-trắng); feast = vạc x 220 / 860 (ấm) -> chàm từ bụng (trung tâm x 540).
+- Vật quen bị làm lạ: Othrys = hàm răng hang + giá phơi tã rỗng; Olympus = lửa vạc nghiêng về một điểm (`suck`) ngược gió; cốc rượu gợn theo nhịp tim (`beat`).
+- Props (đăng ký vào bảng prop của sakuga qua `G.SETS.init`): `stone-swaddle` {x,y,scale, tracks `unwrap` 0..1 (tã tuột), `swGlow` 0..1}; `kylix` {x,y,scale, tracks `beat` (gợn), `tilt` độ}.
+- Sheet: `node tools/anim/make_zeus_sets_sheet.js` -> `episodes/zeus-metis/preview/sets-sheet.png`.
