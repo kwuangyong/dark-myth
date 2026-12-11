@@ -1445,7 +1445,12 @@
     poly(B, [[-98, -420], [-34, -430], [40, -388], [36, -380], [-34, -421], [-98, -411]], ZM.gold);
     poly(B, [[-108, -470], [-62, -446], [-80, -296], [-124, -330]], ZM.himD); poly(B, [[-110, -470], [-98, -464], [-110, -330], [-124, -330]], ZM.him, { opacity: 0.6 });
     poly(B, [[-62, -346], [62, -346], [64, -322], [-64, -322]], ZM.gold); ell(B, 0, -334, 9, 9, ZM.skin);
-    ell(B, -98, -490, 26, 20, ZM.chiton); ell(B, 98, -490, 26, 20, ZM.chiton);
+    // shoulders: angular deltoid caps (not balls) with fold lines, gold clasp pins and a thin warm rim
+    for (const s of [-1, 1]) { const q = (a) => a.map((p) => [p[0] * s, p[1]]);
+      poly(B, q([[84, -518], [124, -504], [130, -466], [108, -446], [78, -468]]), ZM.chiton); poly(B, q([[84, -518], [104, -512], [100, -450], [78, -468]]), ZM.chitonD, { opacity: s < 0 ? 0.55 : 0.3 });
+      poly(B, q([[96, -506], [116, -500], [122, -470], [104, -462]]), ZM.chitonD, { opacity: 0.35 }); ell(B, s * 92, -498, 6.5, 6.5, ZM.gold); ell(B, s * 92, -498, 2.6, 2.6, ZM.himD);
+      if (s > 0) $('polyline', { points: zmPts(q([[84, -520], [124, -506], [131, -466]])), fill: 'none', stroke: '#ffe9a0', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.6 }, B); }
+    poly(B, [[-10, -500], [10, -500], [8, -470], [-8, -470]], ZM.skinD, { opacity: 0.0 }); poly(B, [[-60, -496], [-14, -480], [-18, -452], [-62, -466]], ZM.chitonD, { opacity: 0.25 }); poly(B, [[14, -480], [60, -496], [62, -466], [18, -452]], ZM.chiton, { opacity: 0.55 });
     poly(B, [[-18, -520], [18, -520], [22, -496], [-22, -496]], ZM.skinD);
     // head
     const hd = joint(B, 0, -510); rig.head = hd; const Hc = hd.c;
@@ -1458,9 +1463,10 @@
     poly(Hc, [[2, -586], [12, -558], [4, -552], [-2, -560]], ZM.skinD); ell(Hc, 0, -544, 18, 6.5, ZM.skinD);
     const EO = { ox: 3, dx: 17, y: -580, ew: 10.5, eh: 7.5, ir: 5.6, white: '#efe9dc', iris: '#46546e', pupil: '#0d0d14', lid: ZM.skinD, brow: ZM.hairD, bt: 6, bw: 15, bgap: 5, lk: 4 }; rig.EO = EO;
     rig.eyes = zmEyes(Hc, EO);
-    rig.cav = $('path', { fill: '#07040c', opacity: 0 }, Hc); rig.suck = $('ellipse', { cx: 0, cy: -520, rx: 18, ry: 12, fill: ZM.silver, opacity: 0 }, Hc);
+    rig.cav = $('path', { fill: '#07040c', opacity: 0 }, Hc); rig.tongue = ell(Hc, 0, -536, 14, 5, '#5a1f33', { opacity: 0 }); rig.teeth = poly(Hc, [[-22, -551], [22, -551], [20, -543], [-20, -543]], '#e8e0cc', { opacity: 0 }); rig.suck = $('ellipse', { cx: 0, cy: -520, rx: 18, ry: 12, fill: ZM.silver, opacity: 0 }, Hc);
     rig.jaw = joint(Hc, 0, -548); const J = rig.jaw.c;
     poly(J, [[-50, -548], [-17, -548], [-9, -535], [9, -535], [17, -548], [50, -548], [66, -520], [78, -470], [66, -440], [74, -412], [46, -424], [40, -384], [18, -406], [0, -362], [-18, -406], [-40, -384], [-46, -424], [-74, -412], [-66, -440], [-78, -470], [-66, -520]], ZM.hair);
+    rig.jrim = $('polyline', { points: zmPts([[50, -548], [66, -520], [78, -470], [66, -440], [74, -412], [46, -424], [40, -384], [18, -406], [0, -362], [-18, -406], [-40, -384], [-46, -424], [-74, -412], [-66, -440], [-78, -470], [-66, -520], [-50, -548]]), fill: 'none', stroke: '#cfd8ff', 'stroke-width': 4, 'stroke-linejoin': 'round', opacity: 0 }, J);
     poly(J, [[-44, -540], [-34, -470], [-52, -420], [-34, -440], [-22, -400], [-16, -470]], ZM.hairD, { opacity: 0.8 }); poly(J, [[44, -540], [34, -470], [52, -420], [34, -440], [22, -400], [16, -470]], ZM.hairD, { opacity: 0.8 });
     poly(J, [[-8, -520], [8, -520], [10, -440], [0, -380], [-10, -440]], ZM.hairD, { opacity: 0.55 });
     poly(Hc, [[-46, -594], [-34, -586], [-30, -558], [-18, -548], [-22, -528], [-46, -520], [-54, -562]], ZM.hair); poly(Hc, [[46, -594], [34, -586], [30, -558], [18, -548], [22, -528], [46, -520], [54, -562]], ZM.hair);
@@ -1490,6 +1496,7 @@
       const j0 = P.jaw + 0.55 * P.talk, je = j0 <= 1 ? Math.max(0, j0) : 1 + (j0 - 1) * clamp(((rig.sil || 0) - 0.7) / 0.3), dy = je * 44;
       rig.jaw.set(P.beard * 0.5 + 0.8 * Math.sin(t * 1.7), 1 + 0.06 * Math.max(0, je - 1), 1 + 0.3 * Math.max(0, je - 1), 0, dy);
       const jw = 20 + 11 * je; rig.cav.setAttribute('d', `M-26 -550L26 -550L${f2(jw)} ${f2(-536 + dy)}L${f2(-jw)} ${f2(-536 + dy)}Z`); rig.cav.setAttribute('opacity', dy > 2 ? 1 : 0); rig.cav.setAttribute('fill', G.mixc('#07040c', '#3a3d78', clamp(rig.sil || 0)));
+      rig.tongue.setAttribute('opacity', dy > 8 ? 0.9 : 0); rig.tongue.setAttribute('cy', f2(-538 + dy * 0.8)); rig.tongue.setAttribute('rx', f2(8 + 5 * je)); rig.teeth.setAttribute('opacity', dy > 5 ? 1 : 0); rig.teeth.setAttribute('points', zmPts([[-jw * 0.82, -551], [jw * 0.82, -551], [jw * 0.74, f2(-543 - Math.min(2, dy * 0.05))], [-jw * 0.74, f2(-543 - Math.min(2, dy * 0.05))]])); rig.jrim.setAttribute('opacity', f2(clamp((je - 0.15) * 1.5) * 0.85));
       rig.suck.setAttribute('cy', f2(-540 + dy * 0.55)); rig.suck.setAttribute('ry', f2(2 + dy * 0.26)); rig.suck.setAttribute('rx', f2(5 + je * 7)); rig.suck.setAttribute('opacity', f2(dy > 4 ? clamp(P.suck) * 0.95 : 0));
       const sm = P.smile; rig.smile.setAttribute('d', `M-15 ${f2(-543 - sm * 3)} Q0 ${f2(-541 + sm * 11)} 15 ${f2(-543 - sm * 3)}`); rig.smile.setAttribute('opacity', f2(clamp(1 - je * 4) * (Math.abs(sm) > 0.03 ? 1 : 0.55)));
       zmEyesApply(rig.eyes, rig.EO, Object.assign({}, P, { fear: P.fear, brow: P.brow }), t, 3.9);
