@@ -304,7 +304,12 @@
     pg([[96, -470], [140, -520], [176, -588], [212, -622], [236, -596], [206, -552], [166, -470], [126, -430]]);                                                                                                        // raised arm + fist (thick, clear of the head)
     pg([[222, -612], [250, -690], [226, -692], [262, -768], [212, -700], [236, -698], [206, -612]]);                                                                                                                    // bolt (zig-zag)
     // hair crown: rounder, wider than the rig's mane so the head reads as a head (hair falls to the shoulders)
-    const Hc = rig.head && rig.head.c; if (Hc) { $('ellipse', { cx: 0, cy: -590, rx: 62, ry: 58, fill: col }, Hc); $('polygon', { points: P([[-60, -600], [-86, -560], [-96, -500], [-70, -470], [-58, -520]]), fill: col }, Hc); $('polygon', { points: P([[60, -600], [86, -560], [96, -500], [70, -470], [58, -520]]), fill: col }, Hc); }
+    const Hc = rig.head && rig.head.c, eyeG = rig.eyeJ && rig.eyeJ.g;   // crown goes BEHIND the eye joint (it used to be appended after it and hid the eye: #62b)
+    if (Hc && rig.eyeJ) { const Ec = rig.eyeJ.c, add = (tag, at, par) => $(tag, at, par || Ec); while (Ec.firstChild) Ec.removeChild(Ec.firstChild);   // Metis' eye: cold white-blue almond, glowing, readable at 540 px
+      const al = (k) => P([[-34 * k, -578], [-12 * k, -596], [10 * k, -598], [34 * k, -582], [12 * k, -562], [-10 * k, -560]]);
+      add('ellipse', { cx: 0, cy: -579, rx: 62, ry: 34, fill: '#7fd0ff', opacity: 0.28 }); add('ellipse', { cx: 0, cy: -579, rx: 46, ry: 24, fill: '#b8e8ff', opacity: 0.35 });
+      add('polygon', { points: al(1.35), fill: '#eaffff' }); add('ellipse', { cx: 2, cy: -579, rx: 13, ry: 15, fill: '#8fd6ff' }); add('ellipse', { cx: 2, cy: -579, rx: 6, ry: 9, fill: '#1a2a5a' }); add('circle', { cx: -2, cy: -584, r: 2.6, fill: '#fff' }); }
+    if (Hc) { $('ellipse', { cx: 0, cy: -590, rx: 62, ry: 58, fill: col }, Hc); $('polygon', { points: P([[-60, -600], [-86, -560], [-96, -500], [-70, -470], [-58, -520]]), fill: col }, Hc); $('polygon', { points: P([[60, -600], [86, -560], [96, -500], [70, -470], [58, -520]]), fill: col }, Hc); if (eyeG) Hc.appendChild(eyeG); }
     lift.setAttribute('transform', `skewX(${o.skew === undefined ? -6 : o.skew}) scale(${o.k || 1} ${(o.k || 1) * (o.sy || 1.12)})`);
     rig.root.style.filter = `blur(${o.blur === undefined ? 2.5 : o.blur}px)`;
     [B, Hc, rig.jaw && rig.jaw.c].forEach((g) => g && Array.prototype.forEach.call(g.childNodes, (n) => { if (/^(polygon|ellipse)$/.test(n.tagName) && n.getAttribute('display') !== 'none') n.setAttribute('fill', col); }));   // one flat ink: beard/mane no lighter than the robe

@@ -39,6 +39,7 @@ const C = {
   49: W('armed', 76.1), 50: T.shout, 51: W('shout', 79.1), 52: W('He', 80.0), 53: W('The', 81.6), 54: T.son - 0.3, 55: T.feast, 56: W('if', 87.2, 0.4), 57: T.musicCut + 0.29, 58: W('Like', 91.5),
   59: W('heartbeat', 92.2, 0.7), 60: T.musicCut + 5.09, 61: T.musicCut + 6.5, 62: T.eyeOpen, 63: W('yet', 99) + 0.82, 64: W('Comment', 102.6, -0.2),
 };
+Object.assign(C, { 32: 54.47, 33: 56.33, 34: 58.17, 35: 59.85, 37: 62.43, 38: 62.82, 39: 64.09, 40: 65.71, 43: 69.68 });   // escalation: cut lengths ~2.0 (52-60) -> 1.6 (60-67) -> 1.2 (67-74)
 C['13b'] = r3(W('vomited', 22.1, 0.9)); C['14b'] = r3(C[14] + 1.5); C['62b'] = r3(W('yet', 99) - 0.8);
 C['10b'] = r3(16.75); C['26b'] = r3(T.swallowHer + 1.1);
 C[14] = r3(C[14]); C[56] = r3(C[56]); C[59] = r3(C[59]);
@@ -100,14 +101,14 @@ S(27, 'insert', { cx: 640, cy: 1010, zoom: 1.9, push: 1.12, dutch: 1.5, dutchTo:
 CU(28, 'zeus', 'zeusS', SCS.zeus, 0.85, { push: 1.12, pan: [-26, 0] });                                                                // #28 dark eyes, empty R (PLATE Theogony)
 S(29, 'insert', { cx: 380, cy: 840, zoom: 2.4, push: 1.1, dutch: 1.5, dutchTo: 0, pan: [10, 6] });                                      // #29 belly pulses indigo
 S(30, 'follow', { actor: 'zeusS', dx: 40, dy: -230, zoom: 2.3, push: 1.06, pan: [160, 0] });                                           // #30 walks the colonnade, shadow lags
-S(31, 'low', { x: 400, zoom: 2.2, ground: 0.86, sy: 1.12, push: 1.1, pan: [-18, 0], ...whip(-1, 0.2) });                              // #31 his shadow is Cronus
+S(31, 'low', { x: 470, zoom: 2.0, ground: 0.86, sy: 1.12, push: 1.1, pan: [-18, 0], ...whip(-1, 0.2) });                              // #31 his shadow is Cronus
 S(32, 'wide', { cx: 220, cy: 890, zoom: 2.9, push: 1.05, pan: [-30, 0] });                                                             // #32 tiny Zeus, empty hall
 S(33, 'high', { x: 1000, zoom: 1.25, ground: 0.6, sy: 0.8, push: 1.1, dutch: 4, dutchTo: 2, pan: [-60, 0] });                                                                       // #33 POV: empty corridor
-S(34, 'insert', { cx: 450, cy: 700, zoom: 1.6, push: 1.14, dutch: 3, dutchTo: 1, pan: [18, 0] });                                      // #34 brazier flame leans against the wind
+S(34, 'insert', { cx: 480, cy: 700, zoom: 1.6, push: 1.14, dutch: 3, dutchTo: 1, pan: [18, 0] });                                      // #34 brazier flame leans against the wind
 S(35, 'low', { x: 420, zoom: 2.3, ground: 0.86, sy: 1.12, push: 1.08, pan: [-50, 0] });                                               // #35 every flame leans to Zeus
 CU(36, 'zeus', 'zeusS', SCS.zeus, 0.8, { push: 1.14, pan: [-20, 0], ...whip(-1, 0.14) });                                              // #36 head snaps round, "tick"
 EC(37, 'zeusS', 'head', 2.2, { push: 1.25, hand: 0.5, dy: 120 });                                                                      // #37 temple, hammer
-CU(38, 'zeus', 'zeusS', SCS.zeus, 0.85, { dutch: 5, dutchTo: 3, push: 1.12, pan: [10, 6] });                                           // #38 clutches his head
+if (0) CU(38, 'zeus', 'zeusS', SCS.zeus, 0.85, { dutch: 5, dutchTo: 3, push: 1.12, pan: [10, 6] });                                           // #38 clutches his head
 S(39, 'insert', { cx: 280, cy: 560, zoom: 1.9, push: 1.1, dutch: 2, dutchTo: 0, pan: [14, 0] });                                       // #39 wall shadow opens its jaw
 EC(40, 'zeusS', 'belly', 2.4, { push: 1.15, dutch: -3, dutchTo: 0 });                                                                       // #40 POV down at the chest: indigo glow on the beat
 CU(41, 'zeus', 'zeusS', SCS.zeus, 0.9, { push: 1.08, pan: [-12, 0], ...whip(1, 0.14) });                                               // #41 listens, eyes dart
