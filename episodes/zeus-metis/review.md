@@ -11,3 +11,15 @@
 - Con trai tiên tri: không nguồn nào nói đã ra đời. **Mạnh** (ở dạng phủ định).
 
 Điều kiện cho kịch bản: tuân `01-research.md` mục 5 (18 đính chính brief) và mục 6 (điều cấm nói). Mọi phần sáng tác (giọng Metis ban đêm, rèn giáp, "The son is still coming", "thề không thành cha") ghi **(story)** và kể dạng gợi/giả định, không khẳng định như sự kiện.
+
+## Cổng 2 · Kịch bản (vòng 1): 8,5/10 → ĐẠT, bắt buộc sửa trước khi thu âm
+| Tiêu chí | Điểm | Ghi chú |
+|---|---|---|
+| Hook | 1,5 | Triple hook + chữ "HE ATE HIS WIFE. SHE'S STILL INSIDE." rõ, nhưng snapback bằng lời rơi ~5 s và có 0,5 s im + dip đen ngay sau |
+| Mạch lạc + tempo | 1,5 | 256 từ, ~108 s, but/therefore tốt; 8 lần chú thích nguồn trong lời làm chậm, nhất là dòng 110 ngay trước freeze |
+| Lore | 2 | Mọi chi tiết cốt lõi đúng toàn văn; story ghi rõ; plate nguồn 2 lần đúng dòng |
+| Phân cảnh | 2 | 65 cảnh, 46% cận mặt, khung Cronus ↔ bóng Zeus vần hình, freeze + slow + crash trắng trước khi rìu chạm |
+| Kết + an toàn | 1,5 | "He had swallowed the mother. The daughter came anyway." trả giá đúng; "Not… yet." mạnh nhưng "the son" đã nguội; CTA có/không ít comment; không máu |
+Cổng 2 bổ sung (docs/11): triple hook ✓ · re-hook ✓ (yếu ở 13–20 s) · but/therefore ✓ · luật cài trước ✓ · thực thể (mặt tối Zeus) chỉ gợi qua bóng trước 50 s ✓.
+**Sửa bắt buộc** = 6 điểm trong `critique-retention.md`. Giữ: "Apollodorus says" cho chi tiết thuốc (một nguồn) và "Hesiod wrote…" cho câu trụ cột 899–900; được bỏ "Hesiod says" ở dòng 75, "Pindar says" ở dòng 118, gộp dòng 110 vào 107.
+Hình: người dùng chọn phong cách tranh bình gốm Hy Lạp (black-figure) → mô tả [SHOT] sẽ được chuyển theo `art-direction.md` v2 ở bước sn-camera; thời gian và nhịp cắt giữ nguyên.
