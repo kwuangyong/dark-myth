@@ -1,7 +1,8 @@
 # QUYẾT ĐỊNH NGƯỜI DÙNG (2026-12-11, THẮNG mọi mục dưới): BẢN KẾT HỢP
-- **0,0–41,6 s: BÌNH GỐM black-figure** (mục v2 bên dưới + khung mẫu `style/`): hook, Cronus nuốt con, đá tã, Metis đưa thuốc, cưới, lời tiên tri, lừa "cunning words".
-- **41,6–44,7 s: CHUYỂN** ("He swallowed her…"): bóng Zeus hút vệt bạc Metis trên bình, vết rạn lan khắp thân bình → bình **vỡ tung** (mảnh gốm bay về phía camera, flash, sub drop) đúng 44,7 s.
-- **44,7 s → hết: SVG flat-vector như cũ** (mục "Lưu trữ v1" + rig/set hiện có trong engine), sửa các lỗi đã soi: Hephaestus không được là khối đen thuần (rim + chi tiết, rìu đồng một lưỡi rõ hình), mũ Athena kiểu Corinth/Attic có chóp lông bờm (không mũ phù thủy), giáp vàng; Zeus vai không tròn như bóng, trạng thái hàm mở phải có rim/chi tiết; mặt Metis bớt trơn; set: không để nửa dưới khung đen trống, olympus-storm có bức tường lớn để in bóng Zeus.
+- **(Sửa lần 2, người dùng: chỉ 0–15 s)** **0,0–15,5 s: BÌNH GỐM black-figure**: hook ("Zeus had one rule… So he ate his pregnant wife."), "Because he had seen it before", Cronus định số + nuốt con, Rhea đưa đá tã.
+- **15,5–17,0 s: CHUYỂN** (trên "…and baby Zeus survived."): vết rạn lan từ chỗ bé Zeus trên dải tranh khắp thân bình → bình **vỡ tung** đúng 17,0 s (mảnh gốm bay về camera, flash, sub drop) — đứa bé thoát khỏi thế giới của cha.
+- **17,0 s → hết: SVG flat-vector** (từ câu "Later, Apollodorus says, Metis…"). Cảnh Metis đưa thuốc cho Cronus dùng rig cronus SVG trong hang othrys.
+- SVG flat-vector như cũ (mục "Lưu trữ v1" + rig/set hiện có trong engine), sửa các lỗi đã soi: Hephaestus không được là khối đen thuần (rim + chi tiết, rìu đồng một lưỡi rõ hình), mũ Athena kiểu Corinth/Attic có chóp lông bờm (không mũ phù thủy), giáp vàng; Zeus vai không tròn như bóng, trạng thái hàm mở phải có rim/chi tiết; mặt Metis bớt trơn; set: không để nửa dưới khung đen trống, olympus-storm có bức tường lớn để in bóng Zeus.
 - Một mảnh gốm vỡ có thể tái xuất ở cú lửng (trên bàn tiệc) như vật nối hai thế giới (story).
 
 # Art direction v2 · zeus-metis · TRANH BÌNH GỐM BLACK-FIGURE (Lead Art)
