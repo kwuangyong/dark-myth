@@ -37,7 +37,7 @@ const C = {
   34: W('fires', 57.8), 35: W('against', 59.3), 36: W('Soon', 60.6), 37: W('skull', 61.6), 38: W('to', 62.8), 39: W('If', 64.1), 40: 65.3, 41: W('Devising', 66.8),
   42: W('So', 68.3), 43: W('say', 70.1), 44: W('raised', 70.8), 45: W('hatchet', 72.0), 46: T.hatchetEnd, 47: T.hatchetEnd + 0.82, 48: T.crash,
   49: W('armed', 76.1), 50: T.shout, 51: W('shout', 79.1), 52: W('He', 80.0), 53: W('The', 81.6), 54: T.son - 0.3, 55: T.feast, 56: W('if', 87.2, 0.4), 57: T.musicCut + 0.29, 58: W('Like', 91.5),
-  59: W('heartbeat', 92.2, 0.7), 60: T.musicCut + 5.09, 61: T.musicCut + 6.5, 62: T.eyeOpen, 63: W('yet', 99) + 0.82, 64: W('Comment', 102.6, -0.4),
+  59: W('heartbeat', 92.2, 0.7), 60: T.musicCut + 5.09, 61: T.musicCut + 6.5, 62: T.eyeOpen, 63: W('yet', 99) + 0.82, 64: W('Comment', 102.6, -0.2),
 };
 C['13b'] = r3(W('vomited', 22.1, 0.9)); C['14b'] = r3(C[14] + 1.5); C['62b'] = r3(W('yet', 99) - 0.8);
 C['10b'] = r3(16.75); C['26b'] = r3(T.swallowHer + 1.1);
@@ -83,57 +83,57 @@ EC(13, 'cronusS', 'mouth', 2.0, { slow: 0.5, push: 1.2, pan: [0, 10] });        
 S('13b', 'insert', { cx: 420, cy: 1040, zoom: 1.7, push: 1.12, pan: [-30, 0] });                                                   // #13b stone + 5 gold shades on the floor
 CU(14, 'zeus', 'zeusS', SCS.zeus, 0.8, { push: 1.12, pan: [26, 0], ...whip(-1, 0.2) });                                                // #14 Zeus watches the gold shades; stooped wall shadow one beat
 S('14b', 'wide', { cx: 560, cy: 800, zoom: 1.4, push: 1.08, pan: [30, 0] });                                                      // #14b wall shadow stoops like Cronus
-S(15, 'high', { scene: STM, x: 360, zoom: 1.25, ground: 0.66, sy: 0.74, push: 1.1, pan: [30, -10] });                                  // #15 throne, long shadow
-S(16, 'wide', { cx: 565, cy: 790, zoom: 1.45, push: 1.06, pan: [22, 0] });                                                            // #16 Zeus L small / Metis R far
+S(15, 'high', { scene: STM, x: 360, zoom: 2.1, ground: 0.66, sy: 0.74, push: 1.1, pan: [30, -10] });                                  // #15 throne, long shadow
+S(16, 'wide', { cx: 330, cy: 830, zoom: 2.4, push: 1.06, pan: [22, 0] });                                                            // #16 Zeus L small / Metis R far
 CU(17, 'metis', 'metisS', SCS.metis, 0.85, { push: 1.12, dutch: 2, dutchTo: -1, pan: [-40, 6], rack: { bg: 3 } });                                             // #17 wisest
-S(18, 'low', { x: 565, zoom: 1.45, ground: 0.9, sy: 1.1, push: 1.12, dutch: 3, dutchTo: 1, pan: [10, 4] });                                      // #18 cracked floor glows (whisper leads)
+S(18, 'low', { x: 400, zoom: 2.2, ground: 0.9, sy: 1.1, push: 1.12, dutch: 3, dutchTo: 1, pan: [10, 4] });                                      // #18 cracked floor glows (whisper leads)
 CU(19, 'zeus', 'zeusS', SCS.zeus, 0.85, { dutch: 0, push: 1.12, pan: [-14, 10] });                                                    // #19 looks up, lightning in the eye
-S(20, 'wide', { cx: 600, cy: 780, zoom: 1.5, push: 1.1, pan: [-24, 0], hand: 0.4 });                                                  // #20 ots: Metis' back R, Zeus far L listening
+S(20, 'wide', { cx: 450, cy: 830, zoom: 2.3, push: 1.1, pan: [-24, 0], hand: 0.4 });                                                  // #20 ots: Metis' back R, Zeus far L listening
 CU(21, 'zeus', 'zeusS', SCS.zeus, 0.8, { push: 1.1, pan: [12, 0] });                                                                   // #21 eyes slide away, jaw tight
 S(22, 'follow', { actor: 'zeusS', dx: 30, dy: -320, zoom: 2.3, push: 1.2, hand: 0.4 });                                                                               // #22 grips the bolt till it shakes
 S(23, 'low', { actor: 'zeusS', zoom: 1.3, ground: 0.86, sy: 1.12, push: 1.12, pan: [40, 0], ...whip(1, 0.2) });                         // #23 stands up into the lightning
 CU(24, 'zeus', 'zeusS', SCS.zeus, 0.8, { dutch: 2, dutchTo: 0, push: 1.12, pan: [-16, 0] });                                           // #24 smile on the mouth, eyes cold (no glint)
 EC(25, 'metisS', 'eye', 4.4, { push: 1.2 });                                                                                          // #25 Metis glances, wary
-S(26, 'low', { x: 540, zoom: 1.3, ground: 0.88, sy: 1.12, push: 1.08, pan: [0, 0] });                                                 // #26 KHUNG B = #7 cam: shadow jaw 1.6, silver spark into it
+S(26, 'low', { x: 480, zoom: 2.2, ground: 0.88, sy: 1.12, push: 1.08, pan: [0, 0] });                                                 // #26 KHUNG B = #7 cam: shadow jaw 1.6, silver spark into it
 S('26b', 'ecu', { actor: 'zshS', at: 'mouth', zoom: 2.0, push: 1.15, pan: [-12, 0] });                                                    // #26b the shadow's mouth takes the silver
 S(27, 'insert', { cx: 640, cy: 1010, zoom: 1.9, push: 1.12, dutch: 1.5, dutchTo: 0, pan: [18, 6] });                                    // #27 the empty cup rolls
 CU(28, 'zeus', 'zeusS', SCS.zeus, 0.85, { push: 1.12, pan: [-26, 0] });                                                                // #28 dark eyes, empty R (PLATE Theogony)
 S(29, 'insert', { cx: 380, cy: 840, zoom: 2.4, push: 1.1, dutch: 1.5, dutchTo: 0, pan: [10, 6] });                                      // #29 belly pulses indigo
-S(30, 'follow', { actor: 'zeusS', dx: 40, dy: -230, zoom: 1.1, push: 1.06, pan: [160, 0] });                                           // #30 walks the colonnade, shadow lags
-S(31, 'low', { x: 380, zoom: 1.15, ground: 0.86, sy: 1.12, push: 1.1, pan: [-18, 0], ...whip(-1, 0.2) });                              // #31 his shadow is Cronus
-S(32, 'wide', { cx: 380, cy: 820, zoom: 1.5, push: 1.05, pan: [-30, 0] });                                                             // #32 tiny Zeus, empty hall
+S(30, 'follow', { actor: 'zeusS', dx: 40, dy: -230, zoom: 2.3, push: 1.06, pan: [160, 0] });                                           // #30 walks the colonnade, shadow lags
+S(31, 'low', { x: 400, zoom: 2.2, ground: 0.86, sy: 1.12, push: 1.1, pan: [-18, 0], ...whip(-1, 0.2) });                              // #31 his shadow is Cronus
+S(32, 'wide', { cx: 220, cy: 890, zoom: 2.9, push: 1.05, pan: [-30, 0] });                                                             // #32 tiny Zeus, empty hall
 S(33, 'high', { x: 1000, zoom: 1.25, ground: 0.6, sy: 0.8, push: 1.1, dutch: 4, dutchTo: 2, pan: [-60, 0] });                                                                       // #33 POV: empty corridor
 S(34, 'insert', { cx: 300, cy: 700, zoom: 2.0, push: 1.14, dutch: 3, dutchTo: 1, pan: [18, 0] });                                      // #34 brazier flame leans against the wind
-S(35, 'low', { x: 460, zoom: 1.3, ground: 0.86, sy: 1.12, push: 1.08, pan: [-50, 0] });                                               // #35 every flame leans to Zeus
+S(35, 'low', { x: 420, zoom: 2.3, ground: 0.86, sy: 1.12, push: 1.08, pan: [-50, 0] });                                               // #35 every flame leans to Zeus
 CU(36, 'zeus', 'zeusS', SCS.zeus, 0.8, { push: 1.14, pan: [-20, 0], ...whip(-1, 0.14) });                                              // #36 head snaps round, "tick"
 EC(37, 'zeusS', 'head', 2.2, { push: 1.25, hand: 0.5, dy: 120 });                                                                      // #37 temple, hammer
 CU(38, 'zeus', 'zeusS', SCS.zeus, 0.85, { dutch: 5, dutchTo: 3, push: 1.12, pan: [10, 6] });                                           // #38 clutches his head
 S(39, 'insert', { cx: 280, cy: 560, zoom: 1.9, push: 1.1, dutch: 2, dutchTo: 0, pan: [14, 0] });                                       // #39 wall shadow opens its jaw
 EC(40, 'zeusS', 'belly', 2.4, { push: 1.15, dutch: -3, dutchTo: 0 });                                                                       // #40 POV down at the chest: indigo glow on the beat
 CU(41, 'zeus', 'zeusS', SCS.zeus, 0.9, { push: 1.08, pan: [-12, 0], ...whip(1, 0.14) });                                               // #41 listens, eyes dart
-S(42, 'low', { x: 580, zoom: 1.35, ground: 0.9, sy: 1.12, push: 1.05, pan: [-20, 0], ...whip(1, 0.2) });                                // #42 Zeus kneels L, Hephaestus raises the bronze hatchet R
+S(42, 'low', { x: 560, zoom: 2.1, ground: 0.9, sy: 1.12, push: 1.05, pan: [-20, 0], ...whip(1, 0.2) });                                // #42 Zeus kneels L, Hephaestus raises the bronze hatchet R
 EC(43, 'zeusS', 'eye', 4.4, { push: 1.22, hand: 0.8 });                                                                                // #43 eyes lift, wide
 S(44, 'follow', { actor: 'zeusS', dx: 30, dy: -300, zoom: 1.9, push: 1.1, pan: [30, 0], ...whip(-1, 0.14) });                                                // #44 both hands up
 S(45, 'insert', { cx: 780, cy: 380, zoom: 2.0, push: 1.1, pan: [8, 0] });                                                              // #45 hatchet at the peak (freeze 3 frames)
 CU(46, 'zeus', 'zeusS', SCS.zeus, 0.85, { slow: 0.4, push: 1.1, pan: [0, 6] });                                                        // #46 slumps, hair falls (slow 0.4, silence)
 EC(47, 'zeusS', 'eye', 4.2, { slow: 0.3, push: 1.18, crash: { at: T.crash - 0.12, dur: 0.12, k: 1.6 } });                              // #47 eye freezes, white BEFORE the hatchet lands (74.86)
-S(48, 'wide', { cx: 560, cy: 790, zoom: 1.4, push: 1.08, pan: [-20, 0] });                                                            // #48 crack of light on the wall shadow, Athena steps out R
+S(48, 'wide', { cx: 470, cy: 840, zoom: 2.1, push: 1.08, pan: [-20, 0] });                                                            // #48 crack of light on the wall shadow, Athena steps out R
 S(49, 'insert', { cx: 760, cy: 780, zoom: 1.7, push: 1.1, pan: [30, 0], hand: 0.5 });                                                   // #49 ots: Athena in gold (Olympus shakes)
 CU(50, 'athena', 'athenaS', SCS.athena, 0.85, { push: 1.1, pan: [-10, 0], hand: 0.8 });                                                // #50 mighty shout
 EC(51, 'zeusS', 'eye', 4.4, { push: 1.18 });                                                                                          // #51 eyes slide away, afraid
 CU(52, 'athena', 'athenaS', SCS.athena, 0.8, { push: 1.1, pan: [-28, 0] });                                                            // #52 calm, eye to eye with him
-S(53, 'low', { x: 560, zoom: 1.3, ground: 0.88, sy: 1.12, push: 1.1, dutch: 2, dutchTo: 0, pan: [10, 0] });                             // #53 Athena stands, Zeus small and kneeling
+S(53, 'low', { x: 520, zoom: 2.0, ground: 0.88, sy: 1.12, push: 1.1, dutch: 2, dutchTo: 0, pan: [10, 0] });                             // #53 Athena stands, Zeus small and kneeling
 EC(54, 'zeusS', 'eye', 3.4, { push: 1.12, pan: [24, 0], crash: { at: T.feast - 0.12, dur: 0.12, k: 1.5 } });               // #54 "And the son?": smash cut white to the feast
-S(55, 'wide', { scene: FST, cx: 470, cy: 790, zoom: 1.4, push: 1.06, pan: [0, 0] });                                                   // #55 KHUNG C1 (cam shared with #60)
-S(56, 'low', { actor: 'zeusF', zoom: 1.25, ground: 0.86, sy: 1.12, push: 1.12, pan: [20, 0], ...whip(1, 0.2) });                       // #56 laughs, raises the kylix
+S(55, 'wide', { scene: FST, cx: 440, cy: 820, zoom: 2.4, push: 1.06, pan: [0, 0] });                                                   // #55 KHUNG C1 (cam shared with #60)
+S(56, 'low', { actor: 'zeusF', zoom: 2.3, ground: 0.86, sy: 1.12, push: 1.12, pan: [20, 0], ...whip(1, 0.2) });                       // #56 laughs, raises the kylix
 S(57, 'insert', { cx: 760, cy: 900, zoom: 2.5, push: 1.12, dutch: 3, dutchTo: 1, pan: [-10, 0] });                                      // #57 wine ripples to the heartbeat (music cut 89.21)
 CU(58, 'zeus', 'zeusF', SCS.zeus, 0.85, { push: 1.12, pan: [-24, 0] });                                                                // #58 smile dies, eyes drop to the cup
 EC(59, 'zeusF', 'hand', 3.0, { dutch: 5, dutchTo: 3, push: 1.25, hand: 0.6 });                                                         // #59 hand on the belly; braziers die one by one
-S(60, 'wide', { cx: 470, cy: 790, zoom: 1.4, push: 1.06, pan: [0, 0] });                                                               // #60 KHUNG C2 = #55 (cold)
+S(60, 'wide', { cx: 440, cy: 820, zoom: 2.4, push: 1.06, pan: [0, 0] });                                                               // #60 KHUNG C2 = #55 (cold)
 CU(61, 'zeus', 'zeusF', SCS.zeus, 0.9, { push: 1.08, pan: [14, 0] });                                                                  // #61 cold face (silence 96.2..96.98)
 EC(62, 'zshF', 'eye', 3.8, { push: 1.15, pan: [0, 0], hand: 0.2 });                                                                    // #62 a woman's eye opens in the wall shadow; "Not... yet."
-S('62b', 'insert', { actor: 'zshF', cx: 560, cy: 700, zoom: 2.2, push: 1.1, pan: [0, -10] });                                       // #62b the whispered 'yet': the eye widens
-S(63, 'wide', { cx: 520, cy: 790, zoom: 1.7, push: 0.7, pan: [0, 0] });                                                              // #63 slow pull-out, Zeus inside his own shadow (CTA 100.66)
+S('62b', 'insert', { cx: 540, cy: 640, zoom: 5.0, push: 1.12, pan: [0, 0] });                                       // #62b the whispered 'yet': the eye widens
+S(63, 'wide', { cx: 450, cy: 820, zoom: 3.0, push: 0.8, pan: [0, 0] });                                                              // #63 slow pull-out, Zeus inside his own shadow (CTA 100.66)
 EC(64, 'zeusF', 'eye', 5.2, { push: 1.05, pan: [0, 0], hand: 0.1 });                                                                   // #64 white eyes, hold to the end
 
 // ---------------------------------------------------------------- tracks (sets) : vase
