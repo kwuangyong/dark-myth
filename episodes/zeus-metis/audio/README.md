@@ -9,3 +9,8 @@ Dựng lại: `cd audio && export PYTHONPATH=../../../tools && python3 make_voic
 Giọng thật nhanh hơn dự kiến META ~3,5 s: sn-camera/sn-fx canh cảnh theo `sections.json` + `words.json`, không theo giờ trong script.
 ## Nhạc/SFX (make_music.py)
 Drone bass-lyre D (Phrygian), lyre gảy thưa, gió bão, sấm; tim đập tăng nhịp từ "But Earth..." đến hết câu rìu; "hammer" = tiếng kim loại trong sọ đi theo nhịp tim; sét, gốm rạn (sàn, "father", bóng tường, crash), chén bạc leng keng/lăn, rượu gợn theo nhịp tim sau cú tắt nhạc. Không trống chiến trận. `cues.json` = mốc cho sn-fx.
+
+## Phụ đề (sn-qc)
+- Sinh: `cd episodes/zeus-metis && python3 ../../tools/make_captions.py audio/words.json --script script.md -o audio/captions.ass --max-words 4 --max-chars 18 --size 92` (speaker `whisper` = "Not… yet." chữ 70 %, nghiêng, lavender, fade).
+- Sau khi có timeline (sn-camera): `python3 tools/anim/captions_dyn.py episodes/zeus-metis/audio/captions.ass episodes/zeus-metis/anim/timeline.json episodes/zeus-metis/audio/captions-dyn.ass` rồi dựng bằng captions-dyn.ass. Dải thấp mặc định y=1590 (docs/11 an toàn 1560–1700: dùng `--low 1620`).
+- QC: `node tools/anim/validate-myth.js episodes/zeus-metis/anim/timeline.json --variant full --allow-long "104 s, Boss duyet" --turn 74.86 --max-shot 2.5`

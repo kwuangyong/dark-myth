@@ -36,6 +36,7 @@ def line_end_indexes(script: str) -> set[int]:
 RED_ASS = "&H002F26E3&"    # BGR of (227, 38, 47)
 WHITE_ASS = "&H00EBF2F5&"
 AMBER_ASS = "&H0000BFFF&"   # BGR of (255, 191, 0)
+WHISPER_ASS = "&H00D8C4C0&"   # BGR, pale lavender-grey
 SPEAKER_COLOR = {"grim": AMBER_ASS, "cerberus": "&H001E5AFF&", "children": "&H00C8BEB4&", "kid_mimic": "&H00C8BEB4&",
                  "apep": "&H00D060B0&", "thor": "&H00FFB040&", "kid": "&H00EBF2F5&"}
 
@@ -164,7 +165,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 parts.append(f"{{\\c{RED_ASS}}}{txt}{{\\c{base}}}")
             else:
                 parts.append(txt)
-        anim = f"{{\\pos({x},{y})\\fscx78\\fscy78\\t(0,90,\\fscx104\\fscy104)\\t(90,140,\\fscx100\\fscy100)}}"
+        if spk == "whisper":                          # whispered line: smaller, italic, cold lavender, soft fade (no pop)
+            anim = f"{{\\pos({x},{y})\\fscx70\\fscy70\\i1\\c{WHISPER_ASS}\\fad(160,200)}}"
+            parts = [p.replace(f"\\c{base}", f"\\c{WHISPER_ASS}") for p in parts]
+            pre = ""
+        else:
+            anim = f"{{\\pos({x},{y})\\fscx78\\fscy78\\t(0,90,\\fscx104\\fscy104)\\t(90,140,\\fscx100\\fscy100)}}"
         lines.append(f"Dialogue: 0,{ts(start)},{ts(end)},Cap,,0,0,0,,{anim}{pre}{' '.join(parts)}")
     return header + "\n".join(lines) + "\n"
 
