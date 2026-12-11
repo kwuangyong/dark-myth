@@ -23,3 +23,6 @@
 Cổng 2 bổ sung (docs/11): triple hook ✓ · re-hook ✓ (yếu ở 13–20 s) · but/therefore ✓ · luật cài trước ✓ · thực thể (mặt tối Zeus) chỉ gợi qua bóng trước 50 s ✓.
 **Sửa bắt buộc** = 6 điểm trong `critique-retention.md`. Giữ: "Apollodorus says" cho chi tiết thuốc (một nguồn) và "Hesiod wrote…" cho câu trụ cột 899–900; được bỏ "Hesiod says" ở dòng 75, "Pindar says" ở dòng 118, gộp dòng 110 vào 107.
 Hình: người dùng chọn phong cách tranh bình gốm Hy Lạp (black-figure) → mô tả [SHOT] sẽ được chuyển theo `art-direction.md` v2 ở bước sn-camera; thời gian và nhịp cắt giữ nguyên.
+
+## Cổng 2 · Kịch bản (vòng 2): 9/10 → ĐẠT
+Hook 2 (snapback 3,0 s, bỏ dip đen) · Tempo 1,5 (257 từ, ~106,5 s; còn "Apollodorus says" + "Hesiod wrote" là chủ ý) · Lore 2 · Phân cảnh 2 (64 cảnh, 47% cận mặt) · Kết 1,5→2 ("And the son?" hâm vòng, "Not… yet." rõ nghĩa, CTA chia phe). Đủ 6 sửa của lead-retention. Cho thu âm.

@@ -1,7 +1,7 @@
-# Hooks · zeus-metis (Lead Story v1, khớp `script.md`)
+# Hooks · zeus-metis (Lead Story v2, khớp `script.md` vòng 2)
 
 ## 3 phương án hook (0–3 s)
-1. **(Chọn, đang dùng trong script) Triple.** Hình: ECU hàm Zeus silhouette mở bất thường trên một bóng phụ nữ phát sáng bạc (không máu). Chữ: "HE ATE HIS WIFE. SHE'S STILL INSIDE." Lời: "Zeus had one rule. / No child would ever take his throne. (story) / So he *ate* his pregnant wife." Chữ "still inside" được trả bằng câu Hesiod ở 52,5 s ("Hesiod wrote she was put inside him, to devise for him both good and evil", Theog. 899–900).
+1. **(Chọn, đang dùng trong script) Triple.** Hình: ECU hàm Zeus silhouette mở bất thường trên một bóng phụ nữ phát sáng bạc (không máu). Chữ: "HE ATE HIS WIFE. SHE'S STILL INSIDE." Lời: "Zeus had one rule: no child takes his throne. (story; 0,1–2,8 s) / So he *ate* his pregnant wife." (cú lật 3,0 s; chữ "SHE'S STILL INSIDE." hiện cùng lúc; không im sau hook) Chữ "still inside" được trả bằng câu Hesiod ở 48,5 s ("Hesiod wrote she was put inside him, to devise for him both good and evil", Theog. 899–900).
 2. **Quiz.** Hình: chiếc chén bạc lăn rỗng trên sàn cẩm thạch, bóng Zeus khép hàm trên tường phía sau. Chữ: "SHE SAVED HIS FAMILY." Lời: "Why would the king of the gods swallow the woman who saved his family?" Đáp ở giữa tập (Apollodorus 1.2.1: Metis đưa thuốc cho Cronus; lời báo của Earth + Heaven, Theog. 893–897).
 3. **In medias res.** Hình: rìu đồng một lưỡi ở đỉnh khung, freeze, Zeus ngửa mặt bên dưới; crash trắng trước khi chạm. Chữ: "THE PROPHECY CAME ANYWAY." Lời: "A bronze hatchet is coming down on the king of the gods." → lùi ở 3–5 s: "Because of the wife he swallowed." (Pindar O7: "bronze-forged hatchet"; Apollod. 1.3.6.)
 
@@ -14,8 +14,11 @@
 
 Đề xuất thử trước: **#3** (góc chưa đối thủ nào dùng), dự phòng **#4**. Tránh "Skull Exploded / Head Exploded" (đối thủ đã dùng; tập không có vết bổ). Không dùng "Still Hears His Wife's Voice" (dựa trên chi tiết story).
 
+## CTA (cuối video, 102,6 s)
+"Monster… or just afraid? Comment." (story; câu chia phe để kéo bình luận, giọng bình thản theo docs/11 #10). Thay cho "Would you trust him?" của v1.
+
 ## Mô tả
-Zeus overthrew a father who swallowed his children. Then a prophecy warned that his own wife's son would rule gods and men, so he swallowed her, the same goddess who once saved his brothers and sisters. Hesiod wrote she was put inside him "to devise for him both good and evil." No ancient source says that son was ever born. Would you trust him?
+Zeus overthrew a father who swallowed his children. Then a prophecy warned that his own wife's son would rule gods and men, so he swallowed her, the same goddess who once saved his brothers and sisters. Hesiod wrote she was put inside him "to devise for him both good and evil." No ancient source says the son was ever born. Monster, or just afraid?
 
 Ancient sources (public-domain translations):
 - Hesiod, *Theogony* 459–500, 886–900 (tr. Evelyn-White): https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0020/tlg001/tlg0020.tlg001.perseus-eng2.xml
