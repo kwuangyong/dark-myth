@@ -64,7 +64,7 @@ const THETA = [[1, 52], [2, 40], [3, 56], [4, 60], [5, 34], [6, 44], [7, 56], [8
 const XZ = 420, XM = 760, XC = 1500, XR = 1990;
 EC(1, 'zeusV', 'mouth', 2.3, { dutch: 3, dutchTo: 5, push: 1.3, pan: [-26, 6], hand: 0.5, ...whip(1, 0.18) });                    // #1 jaw opens wrong; silver shape R
 CU(2, 'zeus-bf', 'zeusV', SCV.zeus, 0.95, { dutch: -2, push: 1.14, pan: [-22, 0], hand: 0.3 });                                       // #2 regal face, chin up (flash 1.7 = sn-fx)
-S(3, 'wide', { cx: 640, cy: 1010, zoom: 1.28, push: 1.07, pan: [34, -6], hand: 0.4 });                                                // #3 ots (Metis back R lower), shadow jaw (hard cut -> #4)
+S(3, 'insert', { cx: 640, cy: 1010, zoom: 1.28, push: 1.07, pan: [34, -6], hand: 0.4 });                                                // #3 ots (Metis back R lower), shadow jaw (hard cut -> #4)
 S(4, 'wide', { cx: XC, cy: 1000, zoom: 1.05, push: 1.1, pan: [-34, -6], hand: 0.3 });                                                // #4 Cronus in the cave (pot turned dark)
 EC(5, 'cronusV', 'eye', 3.0, { push: 1.18, pan: [10, 0] });                                                                           // #5 the eye opens
 CU(6, 'cronus-bf', 'cronusV', SCV.cronus, 0.85, { dutch: 2, push: 1.1, pan: [60, 0] });                                              // #6 profile, sickle, head turns to the empty rack
@@ -112,7 +112,7 @@ S(45, 'insert', { cx: 780, cy: 380, zoom: 2.0, push: 1.1, pan: [8, 0] });       
 CU(46, 'zeus', 'zeusS', SCS.zeus, 0.85, { slow: 0.4, push: 1.1, pan: [0, 6] });                                                        // #46 slumps, hair falls (slow 0.4, silence)
 EC(47, 'zeusS', 'eye', 3.0, { slow: 0.3, push: 1.18, crash: { at: T.crash - 0.12, dur: 0.12, k: 1.6 } });                              // #47 eye freezes, white BEFORE the hatchet lands (74.86)
 S(48, 'wide', { cx: 450, cy: 800, zoom: 0.95, push: 1.08, pan: [-20, 0] });                                                            // #48 crack of light on the wall shadow, Athena steps out R
-S(49, 'wide', { cx: 700, cy: 860, zoom: 1.25, push: 1.1, pan: [30, 0], hand: 0.5 });                                                   // #49 ots: Athena in gold (Olympus shakes)
+S(49, 'insert', { cx: 700, cy: 860, zoom: 1.25, push: 1.1, pan: [30, 0], hand: 0.5 });                                                   // #49 ots: Athena in gold (Olympus shakes)
 CU(50, 'athena', 'athenaS', SCS.athena, 0.85, { push: 1.1, pan: [-10, 0], hand: 0.8 });                                                // #50 mighty shout
 EC(51, 'zeusS', 'eye', 3.4, { push: 1.18 });                                                                                          // #51 eyes slide away, afraid
 CU(52, 'athena', 'athenaS', SCS.athena, 0.8, { push: 1.1, pan: [-28, 0] });                                                            // #52 calm, eye to eye with him
