@@ -39,5 +39,8 @@ Apollo nhắc đúng luật đã cài. Slow-mo + crash-zoom vào mặt Marsyas l
 - Props: aulos (sáo đôi), đàn lia, bộ da (prop riêng).
 - Aura: Hy Lạp vàng–trắng cho Apollo; Marsyas `rim` ấm để không chìm nền.
 
-## Phong cách hình (CHỜ CHỦ KÊNH CHỐT)
-Chủ kênh gửi mẫu "Midas" (B8: viền nâu dày, cel ấm, nền nhiều lớp). Doc 12 ở nhánh `origin/claude/magical-sagan-5yr6xv` ghi đây mới là **tham chiếu**, chưa là luật. Đề xuất: giữ họ nét B8 (viền dày, mặt biểu cảm, vẽ nguyên tư thế) nhưng đổi bảng màu sang tối cho tập này. Xem câu hỏi gửi người dùng.
+## Phong cách hình (CHỦ KÊNH CHỐT 2026-12-12: hướng mới B8 tối)
+- Họ nét B8 như mẫu "Midas": viền nâu dày, cel ấm có bóng theo nhóm, mặt biểu cảm, nền nhiều lớp, vẽ nguyên tư thế. Đổi bảng màu sang tối (hang xanh, hoàng hôn đỏ sẫm, vàng Apollo làm điểm sáng). Tham chiếu: `docs/12` ở nhánh `origin/claude/magical-sagan-5yr6xv`.
+- **Yêu cầu chuyển động: mượt.** 30 fps; mọi dịch chuyển dùng easing (ease-in-out, không tuyến tính); đổi tư thế phải có khung nối (in-between) hoặc cross-dissolve ngắn, không nhảy cắt giữa hai pose; camera push/pan có gia tốc và điểm dừng; lớp nền xa/giữa/gần trượt lệch tốc độ (parallax); thêm chuyển động phụ (thở, tóc, vải, lá) để không có khung nào đứng im.
+- Việc thử: producer làm 1 đoạn 10 s (Marsyas đứng, cầm sáo, hoảng sợ) để Boss duyệt độ mượt trước khi dựng cả tập (mốc 2c).
+- Giữ luật kênh: không gore, mọi cảnh có chuyển động máy.
