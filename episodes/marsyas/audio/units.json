@@ -1,0 +1,326 @@
+[
+ {
+  "text": "He lost a music contest.",
+  "scenes": [
+   [
+    1,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_00.wav"
+ },
+ {
+  "text": "The prize was his skin.",
+  "scenes": [
+   [
+    2,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_01.wav"
+ },
+ {
+  "text": "Marsyas was a satyr who found the flute Athena threw away.",
+  "scenes": [
+   [
+    3,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_02.wav"
+ },
+ {
+  "text": "She hated how it twisted her face.",
+  "scenes": [
+   [
+    4,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_03.wav"
+ },
+ {
+  "text": "So he grew proud, and challenged Apollo himself.",
+  "scenes": [
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    5
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_04.wav"
+ },
+ {
+  "text": "But first, they made a deal: the winner may do anything he likes to the loser.",
+  "scenes": [
+   [
+    7,
+    0
+   ],
+   [
+    8,
+    6
+   ]
+  ],
+  "silent": [
+   [
+    9,
+    1.2
+   ]
+  ],
+  "kind": "n",
+  "file": "clips/u_05.wav"
+ },
+ {
+  "text": "Marsyas nodded, without a second thought.",
+  "scenes": [
+   [
+    10,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_06.wav"
+ },
+ {
+  "text": "The Muses judged. Neither could win.",
+  "scenes": [
+   [
+    11,
+    0
+   ]
+  ],
+  "silent": [
+   [
+    12,
+    1.1
+   ],
+   [
+    13,
+    1.1
+   ],
+   [
+    14,
+    1.2
+   ]
+  ],
+  "kind": "n",
+  "file": "clips/u_07.wav"
+ },
+ {
+  "text": "But Apollo turned his lyre upside down, played the same tune, and told Marsyas to do the same.",
+  "scenes": [
+   [
+    15,
+    0
+   ],
+   [
+    16,
+    7
+   ],
+   [
+    17,
+    12
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_08.wav"
+ },
+ {
+  "text": "Marsyas tried, but a flute cannot turn.",
+  "scenes": [
+   [
+    18,
+    0
+   ],
+   [
+    19,
+    3
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_09.wav"
+ },
+ {
+  "text": "No note came out.",
+  "scenes": [
+   [
+    20,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_10.wav"
+ },
+ {
+  "text": "Apollo did not even blink.",
+  "scenes": [
+   [
+    21,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_11.wav"
+ },
+ {
+  "text": "The Muses named Apollo the winner.",
+  "scenes": [
+   [
+    22,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_12.wav"
+ },
+ {
+  "text": "So Apollo collected on the deal.",
+  "scenes": [
+   [
+    23,
+    0
+   ]
+  ],
+  "silent": [
+   [
+    24,
+    2.0
+   ]
+  ],
+  "kind": "n",
+  "file": "clips/u_13.wav"
+ },
+ {
+  "text": "They hung him from a pine tree.",
+  "scenes": [
+   [
+    25,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_14.wav"
+ },
+ {
+  "text": "The wall kept only a shadow.",
+  "scenes": [
+   [
+    26,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_15.wav"
+ },
+ {
+  "text": "His mourners' tears became a river.",
+  "scenes": [
+   [
+    27,
+    0
+   ],
+   [
+    28,
+    3
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_16.wav"
+ },
+ {
+  "text": "At dawn, it runs quiet and clear.",
+  "scenes": [
+   [
+    29,
+    0
+   ],
+   [
+    30,
+    3
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_17.wav"
+ },
+ {
+  "text": "But in the cave where it begins, a skin still hangs.",
+  "scenes": [
+   [
+    31,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_18.wav"
+ },
+ {
+  "text": "It sways, with no wind.",
+  "scenes": [
+   [
+    32,
+    0
+   ],
+   [
+    33,
+    3
+   ]
+  ],
+  "silent": [
+   [
+    34,
+    1.8
+   ]
+  ],
+  "kind": "n",
+  "file": "clips/u_19.wav"
+ },
+ {
+  "text": "Play it right side up.",
+  "scenes": [
+   [
+    35,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "w",
+  "file": "clips/u_20.wav"
+ },
+ {
+  "text": "Would you take the bet? Comment.",
+  "scenes": [
+   [
+    36,
+    0
+   ]
+  ],
+  "silent": [],
+  "kind": "n",
+  "file": "clips/u_21.wav"
+ }
+]

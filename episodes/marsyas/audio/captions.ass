@@ -1,0 +1,68 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Bebas Neue,92,&H00EBF2F5&,&H00EBF2F5&,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,5,4,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.32,0:00:00.79,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HE LOST
+Dialogue: 0,0:00:00.79,0:00:02.17,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A MUSIC CONTEST.
+Dialogue: 0,0:00:02.17,0:00:02.94,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE PRIZE
+Dialogue: 0,0:00:02.94,0:00:04.14,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WAS HIS {\c&H002F26E3&}SKIN.{\c&H00EBF2F5&}
+Dialogue: 0,0:00:04.14,0:00:05.33,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MARSYAS WAS A SATYR
+Dialogue: 0,0:00:05.33,0:00:06.38,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WHO FOUND THE {\c&H002F26E3&}FLUTE{\c&H00EBF2F5&}
+Dialogue: 0,0:00:06.38,0:00:07.83,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ATHENA THREW AWAY.
+Dialogue: 0,0:00:07.83,0:00:08.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SHE HATED HOW
+Dialogue: 0,0:00:08.64,0:00:10.14,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IT TWISTED HER FACE.
+Dialogue: 0,0:00:10.14,0:00:11.24,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO HE GREW PROUD,
+Dialogue: 0,0:00:11.24,0:00:12.03,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND CHALLENGED
+Dialogue: 0,0:00:12.03,0:00:13.32,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}APOLLO HIMSELF.
+Dialogue: 0,0:00:13.32,0:00:13.77,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT FIRST,
+Dialogue: 0,0:00:13.77,0:00:14.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEY MADE A {\c&H002F26E3&}DEAL:{\c&H00EBF2F5&}
+Dialogue: 0,0:00:14.70,0:00:15.35,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE WINNER MAY
+Dialogue: 0,0:00:15.35,0:00:16.11,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}DO ANYTHING HE
+Dialogue: 0,0:00:16.11,0:00:17.65,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}LIKES TO THE LOSER.
+Dialogue: 0,0:00:18.62,0:00:19.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MARSYAS NODDED,
+Dialogue: 0,0:00:19.64,0:00:20.07,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WITHOUT
+Dialogue: 0,0:00:20.07,0:00:21.36,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A SECOND THOUGHT.
+Dialogue: 0,0:00:21.36,0:00:23.22,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE MUSES JUDGED.
+Dialogue: 0,0:00:23.29,0:00:25.02,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NEITHER COULD WIN.
+Dialogue: 0,0:00:28.18,0:00:29.23,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT APOLLO TURNED
+Dialogue: 0,0:00:29.23,0:00:30.61,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS LYRE {\c&H002F26E3&}UPSIDE{\c&H00EBF2F5&} {\c&H002F26E3&}DOWN,{\c&H00EBF2F5&}
+Dialogue: 0,0:00:30.61,0:00:31.85,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}PLAYED THE SAME TUNE,
+Dialogue: 0,0:00:31.85,0:00:32.62,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AND TOLD MARSYAS
+Dialogue: 0,0:00:32.62,0:00:33.93,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TO DO THE SAME.
+Dialogue: 0,0:00:33.93,0:00:34.76,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}MARSYAS TRIED,
+Dialogue: 0,0:00:34.76,0:00:35.70,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT A FLUTE
+Dialogue: 0,0:00:35.70,0:00:36.72,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}CANNOT TURN.
+Dialogue: 0,0:00:36.72,0:00:38.47,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NO NOTE CAME OUT.
+Dialogue: 0,0:00:38.47,0:00:39.34,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}APOLLO DID
+Dialogue: 0,0:00:39.34,0:00:40.63,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}NOT EVEN BLINK.
+Dialogue: 0,0:00:40.63,0:00:41.59,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE MUSES NAMED
+Dialogue: 0,0:00:41.59,0:00:43.03,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}APOLLO THE {\c&H002F26E3&}WINNER.{\c&H00EBF2F5&}
+Dialogue: 0,0:00:43.03,0:00:44.34,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}SO APOLLO COLLECTED
+Dialogue: 0,0:00:44.34,0:00:45.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ON THE DEAL.
+Dialogue: 0,0:00:47.40,0:00:48.11,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THEY HUNG HIM
+Dialogue: 0,0:00:48.11,0:00:49.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}FROM A {\c&H002F26E3&}PINE{\c&H00EBF2F5&} TREE.
+Dialogue: 0,0:00:49.55,0:00:50.32,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}THE WALL KEPT
+Dialogue: 0,0:00:50.32,0:00:51.78,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}ONLY A SHADOW.
+Dialogue: 0,0:00:51.78,0:00:52.64,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}HIS MOURNERS' TEARS
+Dialogue: 0,0:00:52.64,0:00:54.17,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BECAME A RIVER.
+Dialogue: 0,0:00:54.17,0:00:55.14,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}AT DAWN, IT
+Dialogue: 0,0:00:55.14,0:00:56.55,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}RUNS QUIET AND CLEAR.
+Dialogue: 0,0:00:56.55,0:00:57.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}BUT IN THE CAVE
+Dialogue: 0,0:00:57.54,0:00:58.59,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WHERE IT BEGINS,
+Dialogue: 0,0:00:58.59,0:00:59.77,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}A SKIN STILL HANGS.
+Dialogue: 0,0:00:59.77,0:01:00.54,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}IT SWAYS,
+Dialogue: 0,0:01:00.54,0:01:02.03,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WITH NO WIND.
+Dialogue: 0,0:01:03.59,0:01:04.39,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}PLAY IT
+Dialogue: 0,0:01:04.39,0:01:06.18,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}{\c&H00EBF2F5&}RIGHT SIDE UP.
+Dialogue: 0,0:01:06.18,0:01:06.60,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}WOULD YOU
+Dialogue: 0,0:01:06.60,0:01:07.96,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}TAKE THE BET?
+Dialogue: 0,0:01:07.97,0:01:09.22,Cap,,0,0,0,,{\pos(540,1344)\fscx78\fscy78\t(0,90,\fscx104\fscy104)\t(90,140,\fscx100\fscy100)}COMMENT.

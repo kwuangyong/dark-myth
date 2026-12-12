@@ -1,0 +1,327 @@
+{
+ "duration": 69.52,
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0.0,
+   "end": 2.088
+  },
+  {
+   "scene": 2,
+   "start": 2.088,
+   "end": 4.062
+  },
+  {
+   "scene": 3,
+   "start": 4.062,
+   "end": 7.753
+  },
+  {
+   "scene": 4,
+   "start": 7.753,
+   "end": 10.065
+  },
+  {
+   "scene": 5,
+   "start": 10.065,
+   "end": 11.436
+  },
+  {
+   "scene": 6,
+   "start": 11.436,
+   "end": 13.236
+  },
+  {
+   "scene": 7,
+   "start": 13.236,
+   "end": 14.663
+  },
+  {
+   "scene": 8,
+   "start": 14.663,
+   "end": 17.254
+  },
+  {
+   "scene": 9,
+   "start": 17.254,
+   "end": 18.537
+  },
+  {
+   "scene": 10,
+   "start": 18.537,
+   "end": 21.28
+  },
+  {
+   "scene": 11,
+   "start": 21.28,
+   "end": 24.622
+  },
+  {
+   "scene": 12,
+   "start": 24.622,
+   "end": 25.722
+  },
+  {
+   "scene": 13,
+   "start": 25.722,
+   "end": 26.822
+  },
+  {
+   "scene": 14,
+   "start": 26.822,
+   "end": 28.102
+  },
+  {
+   "scene": 15,
+   "start": 28.102,
+   "end": 30.569
+  },
+  {
+   "scene": 16,
+   "start": 30.569,
+   "end": 32.02
+  },
+  {
+   "scene": 17,
+   "start": 32.02,
+   "end": 33.849
+  },
+  {
+   "scene": 18,
+   "start": 33.849,
+   "end": 34.976
+  },
+  {
+   "scene": 19,
+   "start": 34.976,
+   "end": 36.635
+  },
+  {
+   "scene": 20,
+   "start": 36.635,
+   "end": 38.386
+  },
+  {
+   "scene": 21,
+   "start": 38.386,
+   "end": 40.554
+  },
+  {
+   "scene": 22,
+   "start": 40.554,
+   "end": 42.95
+  },
+  {
+   "scene": 23,
+   "start": 42.95,
+   "end": 45.241
+  },
+  {
+   "scene": 24,
+   "start": 45.241,
+   "end": 47.323
+  },
+  {
+   "scene": 25,
+   "start": 47.323,
+   "end": 49.465
+  },
+  {
+   "scene": 26,
+   "start": 49.465,
+   "end": 51.697
+  },
+  {
+   "scene": 27,
+   "start": 51.697,
+   "end": 52.604
+  },
+  {
+   "scene": 28,
+   "start": 52.604,
+   "end": 54.086
+  },
+  {
+   "scene": 29,
+   "start": 54.086,
+   "end": 55.098
+  },
+  {
+   "scene": 30,
+   "start": 55.098,
+   "end": 56.474
+  },
+  {
+   "scene": 31,
+   "start": 56.474,
+   "end": 59.685
+  },
+  {
+   "scene": 32,
+   "start": 59.685,
+   "end": 60.793
+  },
+  {
+   "scene": 33,
+   "start": 60.793,
+   "end": 61.627
+  },
+  {
+   "scene": 34,
+   "start": 61.627,
+   "end": 63.511
+  },
+  {
+   "scene": 35,
+   "start": 63.511,
+   "end": 66.1
+  },
+  {
+   "scene": 36,
+   "start": 66.1,
+   "end": 69.52
+  }
+ ],
+ "sentences": [
+  {
+   "text": "He lost a music contest.",
+   "kind": "n",
+   "start": 0.315,
+   "end": 1.828
+  },
+  {
+   "text": "The prize was his skin.",
+   "kind": "n",
+   "start": 2.168,
+   "end": 3.807
+  },
+  {
+   "text": "Marsyas was a satyr who found the flute Athena threw away.",
+   "kind": "n",
+   "start": 4.142,
+   "end": 7.492
+  },
+  {
+   "text": "She hated how it twisted her face.",
+   "kind": "n",
+   "start": 7.833,
+   "end": 9.806
+  },
+  {
+   "text": "So he grew proud, and challenged Apollo himself.",
+   "kind": "n",
+   "start": 10.145,
+   "end": 12.981
+  },
+  {
+   "text": "But first, they made a deal: the winner may do anything he likes to the loser.",
+   "kind": "n",
+   "start": 13.316,
+   "end": 17.054
+  },
+  {
+   "text": "Marsyas nodded, without a second thought.",
+   "kind": "n",
+   "start": 18.617,
+   "end": 21.021
+  },
+  {
+   "text": "The Muses judged. Neither could win.",
+   "kind": "n",
+   "start": 21.36,
+   "end": 24.422
+  },
+  {
+   "text": "But Apollo turned his lyre upside down, played the same tune, and told Marsyas to do the same.",
+   "kind": "n",
+   "start": 28.182,
+   "end": 33.595
+  },
+  {
+   "text": "Marsyas tried, but a flute cannot turn.",
+   "kind": "n",
+   "start": 33.929,
+   "end": 36.375
+  },
+  {
+   "text": "No note came out.",
+   "kind": "n",
+   "start": 36.715,
+   "end": 38.131
+  },
+  {
+   "text": "Apollo did not even blink.",
+   "kind": "n",
+   "start": 38.466,
+   "end": 40.297
+  },
+  {
+   "text": "The Muses named Apollo the winner.",
+   "kind": "n",
+   "start": 40.634,
+   "end": 42.692
+  },
+  {
+   "text": "So Apollo collected on the deal.",
+   "kind": "n",
+   "start": 43.03,
+   "end": 45.041
+  },
+  {
+   "text": "They hung him from a pine tree.",
+   "kind": "n",
+   "start": 47.403,
+   "end": 49.206
+  },
+  {
+   "text": "The wall kept only a shadow.",
+   "kind": "n",
+   "start": 49.545,
+   "end": 51.441
+  },
+  {
+   "text": "His mourners' tears became a river.",
+   "kind": "n",
+   "start": 51.777,
+   "end": 53.826
+  },
+  {
+   "text": "At dawn, it runs quiet and clear.",
+   "kind": "n",
+   "start": 54.166,
+   "end": 56.218
+  },
+  {
+   "text": "But in the cave where it begins, a skin still hangs.",
+   "kind": "n",
+   "start": 56.554,
+   "end": 59.432
+  },
+  {
+   "text": "It sways, with no wind.",
+   "kind": "n",
+   "start": 59.765,
+   "end": 61.427
+  },
+  {
+   "text": "Play it right side up.",
+   "kind": "w",
+   "start": 63.591,
+   "end": 65.845
+  },
+  {
+   "text": "Would you take the bet? Comment.",
+   "kind": "n",
+   "start": 66.18,
+   "end": 68.722
+  }
+ ],
+ "whisper_start": 63.591,
+ "cues": {
+  "hook_stinger": 0.0,
+  "rule_stinger": 14.663,
+  "turn_stinger": 45.241,
+  "reveal_stinger": 61.627
+ },
+ "note": "word times are syllable-weighted inside each TTS clip (no ASR offline); scene starts anchor on clip/word starts, error ~+-0.1 s"
+}
