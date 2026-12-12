@@ -6,3 +6,4 @@ __pycache__/
 *.onnx.json
 voices-*.bin
 
+episodes/*/anim/*.mp4

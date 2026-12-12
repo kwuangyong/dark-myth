@@ -50,7 +50,8 @@ def marsyas(c, t, **kw):
     # --- thân trên (crouch kéo xuống; bend xoay quanh hông) ---
     c.save(); c.translate(0, crouch)
     dirn = 1 if yaw >= 0 else -1
-    c.translate(0, 1125); c.rotate(bend * (1 if P.get('bdir', 1) > 0 else -1)); c.translate(0, -1125)
+    bsg = (1 if P.get('bdir', 1) > 0 else -1)
+    c.save(); c.translate(0, 1125); c.rotate(bend * bsg * .3); c.translate(0, -1125)   # váy chỉ xoay nhẹ theo hông
     sw = wind * 10
     def cloth(cc):
         cc.move_to(-92, 1110); cc.line_to(92, 1110); cc.curve_to(110 + sw * .4, 1190, 120 + sw, 1250, 100 + sw * 1.4, 1300)
@@ -64,6 +65,8 @@ def marsyas(c, t, **kw):
     c.restore()
     cel(c, capsule(1, (-96, 1118), (96, 1118), 14), hexc("#e0a63c"), 0.7, sd=(0, 6), rimw=6)
     pline(c, [(-70, 1112), (70, 1112)], 2.4, hexc("#fff0b0", .6))
+    c.restore()
+    c.translate(0, 1125); c.rotate(bend * bsg); c.translate(0, -1125)
     top = 960 - bob * 0.6
     def torso(cc):
         cc.move_to(-92, top); cc.curve_to(-70, top - 18, 70, top - 18, 92, top); cc.curve_to(100, 1030, 82, 1090, 76, 1125); cc.line_to(-76, 1125); cc.curve_to(-82, 1090, -100, 1030, -92, top); cc.close_path()
@@ -207,7 +210,9 @@ def marsyas(c, t, **kw):
         c.new_path(); c.arc(8, my, 9, 0, 6.3); c.set_source_rgba(*hexc("#3a0e10")); c.fill_preserve(); c.set_line_width(LW()); c.set_source_rgba(*hexc(OUT)); c.stroke()
     else:
         sm_ = P['smile']
-        c.move_to(-28, my + 4 * P['sad']); c.curve_to(-10, my + 8 + 10 * sm_ - 10 * P['sad'], 14, my + 4 + 8 * sm_ - 10 * P['sad'], 34, my - 6 - 10 * sm_ + 6 * P['sad'] + 8 * P['sad']); c.set_line_width(7); c.set_source_rgba(*hexc(OUT)); c.stroke()
+        mp = ((-28, my + 4 * P['sad']), (-10, my + 8 + 10 * sm_ - 10 * P['sad']), (14, my + 4 + 8 * sm_ - 10 * P['sad']), (34, my - 6 - 10 * sm_ + 6 * P['sad'] + 8 * P['sad']))
+        c.move_to(*mp[0]); c.curve_to(*mp[1], *mp[2], *mp[3]); c.set_line_width(15); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*hexc("#c98468", .85)); c.stroke()
+        c.move_to(*mp[0]); c.curve_to(*mp[1], *mp[2], *mp[3]); c.set_line_width(6); c.set_source_rgba(*hexc(OUT)); c.stroke()
     c.restore()
     if P['sweat'] > 0.1:
         c.new_path(); c.save(); c.translate(100, -60 + ((t * 1.0) * 40) % 90); c.move_to(0, -14); c.curve_to(10, 2, 9, 12, 0, 12); c.curve_to(-9, 12, -10, 2, 0, -14); c.restore()

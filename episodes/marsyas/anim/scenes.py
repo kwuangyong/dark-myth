@@ -80,7 +80,7 @@ def s03(c, t, d):
     mx, g, s = 700, 1560, .95
     fx_ = 520
     k_dn = E(u, 0, .4); k_up = E(u, .45, .95)
-    crouch = 190 * k_dn * (1 - k_up); bend = .55 * k_dn * (1 - k_up)
+    crouch = 175 * k_dn * (1 - k_up); bend = .42 * k_dn * (1 - k_up)
     hold = k_up
     # mục tiêu tay: sáo nằm trên cỏ, ở bên trái Marsyas (giữa 520) -> toạ độ cục bộ
     flx = (fx_ - mx) / s; flw = (flx, MG - 40)
@@ -96,6 +96,14 @@ def s03(c, t, d):
     pollen(c, t); grade(c, t, wash_col=(1, .7, .3), wash_a=.16, side='left')
 
 # ============================ 4 ============================
+def athena_masked(drop, t):
+    def f(cc):
+        cc.save(); cc.translate(-60, 0); cc.scale(1.0, 1.0)
+        cc.push_group(); athena_bust(cc, t, drop=drop, puff=1.0, col=(.16, .13, .26), part='body'); cc.pop_group_to_source()
+        g = cairo.LinearGradient(0, -140, 0, 20); g.add_color_stop_rgba(0, 0, 0, 0, 1); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+        cc.mask(g); cc.restore()
+    return f
+
 def s04(c, t, d):
     u = t / d; cam = mk(u, t, [(0, 1.0, 540, 1150, 0), (1, 1.5, 540, 1380, 0)])
     drop = E(u, .3, .85)
@@ -104,15 +112,20 @@ def s04(c, t, d):
         water_plane(c, t, 1330, 2100, [(0, "#2a3a5a"), (.4, "#7a4a5a"), (1, "#14202e")], flow=.0, lines=24, seed=5)
         for i in range(3):
             k = ((t * .5 + i / 3) % 1); ring(c, 540 + 30 * (i - 1), 1640, 30 + 380 * k, .55 * (1 - k) * (.3 + drop), col=(.85, .9, 1), lw=4)
-        c.save(); c.translate(540, 1640); c.scale(1, 1)
-        ripple_group(c, lambda cc: (cc.save(), cc.scale(.78, .78), athena_bust(cc, t, drop=drop, puff=1.0, col=(.16, .13, .26)), cc.restore()), t, amp=7 + 7 * drop, freq=.05, strip=5, speed=2.6, y0=-620, y1=100)
+        c.save(); c.translate(540, 1950); c.scale(1, 1)
+        ripple_group(c, athena_masked(drop, t), t, amp=5 + 6 * drop, freq=.05, strip=4, speed=2.6, x0=-800, x1=800, y0=-780, y1=420)
+        c.restore()
+        c.save(); c.translate(540, 1950)
+        def fl(cc):
+            cc.save(); cc.translate(-60, 0); cc.push_group(); athena_bust(cc, t, drop=drop, part='flute'); cc.pop_group_to_source(); cc.paint_with_alpha(1 - E(drop, .8, 1)); cc.restore()
+        ripple_group(c, fl, t, amp=4, freq=.05, strip=4, speed=2.6, x0=-800, x1=800, y0=-780, y1=420)
         c.restore()
         # ánh bạc lên bóng
         c.save(); c.new_path(); c.rectangle(0, 1330, 1080, 800); c.clip(); light_shaft(c, 300, 1330, 360, 2100, 40, (.8, .9, 1), .15); c.restore()
         if drop > .55:
             k = (drop - .55) / .45
-            ring(c, 540, 1735, 20 + 200 * k, .8 * (1 - k), col=(.9, .95, 1), lw=4); ring(c, 540, 1735, 10 + 120 * k, .8 * (1 - k), col=(.9, .95, 1), lw=3)
-    with Stage(c, t, cam, 'spring', live=live, fore=lambda c, t: reeds(c, t, 16, 5, 1900, 1990, 200, 420, ["#12261e", "#0e2018"], head=True)):
+            ring(c, 700, 1940, 20 + 200 * k, .8 * (1 - k), col=(.9, .95, 1), lw=4); ring(c, 700, 1940, 10 + 120 * k, .8 * (1 - k), col=(.9, .95, 1), lw=3)
+    with Stage(c, t, cam, 'spring', live=live, fore=lambda c, t: reeds(c, t, 9, 5, 1930, 1990, 140, 280, ["#12261e", "#0e2018"], head=True, x0=-100, x1=1180)):
         pass
     grade(c, t, vig=1.1, wash_col=(.7, .85, 1), wash_a=.08, side='top')
 
@@ -189,15 +202,43 @@ def shadow_fig(c, kind, x, y, length, ang, col=(.01, .005, .03), a=.82, t=0.0, w
         c.new_path(); c.move_to(length * .6, 20); c.curve_to(length * .6 + 40, 60, length * .6 + 120, 60, length * .6 + 150, 20); c.set_line_width(14); c.stroke()
     c.restore()
 
+def shadow_person(c, kind, x0, y0, L, ang, t=0.0, a=.7, wob=0.0):
+    """bóng một NGƯỜI nằm trên cỏ, kéo dài về phía camera (+y): chân ở (x0,y0) -> đầu ở cuối; rộng dần (phối cảnh)."""
+    col = (.01, .005, .03)
+    c.save(); c.translate(x0, y0); c.rotate(ang); c.push_group()
+    c.set_source_rgba(*col, 1)
+    # hai chân (hai dải tách ở gốc), thân, vai, cổ, đầu
+    for sd in (-1, 1):
+        c.new_path(); c.move_to(sd * 6, 0); c.curve_to(sd * 20, L * .14, sd * 34, L * .3, sd * 30, L * .46)
+        c.line_to(sd * 4, L * .46); c.curve_to(sd * 6, L * .3, sd * 2, L * .14, sd * 0, 0); c.close_path()
+        c.set_line_width(28); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.fill_preserve(); c.stroke()
+    c.new_path(); c.move_to(-34, L * .44); c.curve_to(-44, L * .58, -58, L * .64, -84, L * .68); c.line_to(-80, L * .74); c.curve_to(-40, L * .76, -20, L * .78, -16, L * .8)
+    c.line_to(16, L * .8); c.curve_to(20, L * .78, 40, L * .76, 80, L * .74); c.line_to(84, L * .68); c.curve_to(58, L * .64, 44, L * .58, 34, L * .44); c.close_path(); c.fill()
+    # cánh tay buông hai bên
+    for sd in (-1, 1):
+        c.new_path(); c.move_to(sd * 82, L * .7); c.curve_to(sd * 98, L * .8, sd * 96, L * .92, sd * 84, L * .98); c.set_line_width(24); c.stroke()
+    c.new_path(); c.rectangle(-14, L * .78, 28, L * .08); c.fill()
+    hr = 58; hy = L * .96
+    c.new_path(); c.save(); c.translate(0, hy); c.scale(.92, 1.0); c.arc(0, 0, hr, 0, 6.3); c.restore(); c.fill()
+    if kind == 'marsyas':
+        for sd in (-1, 1):
+            c.new_path(); c.move_to(sd * 40, hy - 10); c.curve_to(sd * 90, hy - 20, sd * 130, hy - 40 + wob, sd * 160, hy - 80 + wob); c.line_to(sd * 110, hy + 14); c.close_path(); c.fill()   # tai nhọn
+            c.new_path(); c.move_to(sd * 22, hy + 40); c.curve_to(sd * 50, hy + 70, sd * 74, hy + 90, sd * 90, hy + 130); c.line_to(sd * 54, hy + 80); c.close_path(); c.fill() # sừng
+    else:
+        for k in range(9):
+            an = k * .35 - 1.4 + 1.57; c.new_path(); c.move_to(math.cos(an) * 56, hy + math.sin(an) * 56); c.line_to(math.cos(an) * 120, hy + math.sin(an) * 120)
+            c.set_line_width(9); c.stroke()
+        c.new_path(); c.arc(-130, L * .86, 52, 1.2, 5.2); c.set_line_width(14); c.stroke()      # đàn lia
+        c.new_path(); c.move_to(-92, L * .74); c.line_to(-110, L * .84); c.set_line_width(18); c.stroke()
+    c.pop_group_to_source(); c.paint_with_alpha(a); c.restore()
+
 def s08(c, t, d):
-    u = t / d; cam = mk(u, t, [(0, 1.5, 540, 1330, 0), (1, 1.7, 540, 1620, 0)])
-    k = E(u, .05, .8)
+    u = t / d; cam = mk(u, t, [(0, 1.35, 540, 1380, 0), (1, 1.5, 540, 1560, 0)])
+    k = E(u, .05, .85)
     def live(c, t):
-        # hai bóng: tách (A) -> chồng lên nhau (B)
-        la = lerp(520, 640, k)
-        shadow_fig(c, 'marsyas', lerp(60, 190, k), 1640, la * .8, .0, t=t, wob=math.sin(t * 8) * 3)
-        shadow_fig(c, 'apollo', lerp(1020, 900, k), 1700, la * .8, math.pi, t=t)
-        for i in range(2): ell(c, 540, 1665, 60 + 40 * math.sin(t * 2 + i), 14, (1, .8, .4, .08)); c.fill()
+        # hai bóng NGƯỜI: tách (A) -> chồng lên nhau (B); chân ở xa, đầu về phía camera
+        shadow_person(c, 'marsyas', lerp(340, 480, k), 1510, 560, lerp(.1, -.05, k), t=t, a=.7, wob=math.sin(t * 8) * 4)
+        shadow_person(c, 'apollo', lerp(760, 610, k), 1510, 560, lerp(-.1, .05, k), t=t, a=.7)
     with Stage(c, t, cam, 'meadow_dusk', live=live, fore=None):
         pass
     dust(c, t, 36, (1, .8, .4), (.2, .5), seed=11, drift=(8, -10))
@@ -206,9 +247,9 @@ def s08(c, t, d):
     lines = ["THE WINNER MAY DO", "ANYTHING HE LIKES", "TO THE LOSER"]
     c.save(); c.push_group()
     for i, s_ in enumerate(lines):
-        text_serif(c, s_, 540, 430 + i * 104 + (1 - a) * 28, 82, col=(.62, .06, .12, 1), spacing=2, edge=(1, .9, .75, .95))
+        text_serif(c, s_, 540, 300 + i * 104 + (1 - a) * 28, 82, col=(.62, .06, .12, 1), spacing=2, edge=(1, .9, .75, .95))
     c.pop_group_to_source(); c.paint_with_alpha(a); c.restore()
-    c.save(); c.push_group(); text_serif(c, "Apollodorus, Bibliotheca 1.4.2", 540, 790, 34, col=(1, .92, .75, 1), bold=False, italic=True); c.pop_group_to_source(); c.paint_with_alpha(E(u, .3, .6) * .9); c.restore()
+    c.save(); c.push_group(); text_serif(c, "Apollodorus, Bibliotheca 1.4.2", 540, 640, 34, col=(1, .92, .75, 1), bold=False, italic=True); c.pop_group_to_source(); c.paint_with_alpha(E(u, .3, .6) * .9); c.restore()
 
 # ============================ 9, 10 ============================
 def face_scene(c, t, d, who, bg='meadow', keys=None, kw=None, glint=False, wash_c=None, fore=None, g=1540, s=1.0, x=540, shake=0, rim=None, tint=None, vig=1.0):
@@ -317,24 +358,21 @@ def s18(c, t, d):
 # ============================ 19 ============================
 def s19(c, t, d):
     u = t / d; twist = E(u, .12, .55); stuck = E(u, .55, .62)
-    rot = lerp(0, 1.8, twist) - stuck * .25 + math.sin(t * 30) * .018 * stuck + math.sin(t * 22) * .012 * E(u, .12, .9)
-    cam = mk(u, t, [(0, 2.7, 640, 1080, 0), (1, 2.9, 650, 1090, 0)], shake=2.5)
+    rot = lerp(0, 1.8, twist) - stuck * .25
+    cam = mk(u, t, [(0, 1.95, 570, 960, 0), (1, 2.1, 580, 975, 0)], shake=0)
     with Stage(c, t, cam, 'meadow_dusk', fore=None):
         with place(c, 540, 1540, 1, 1, shadow=False):
-            marsyas(c, t, up=0, frot=rot, fapex=(10, 1060), yaw=.2, fear=.5, mopen=.3, grip=1, lean=0, shake=stuck + .3)
+            marsyas(c, t, up=0, frot=rot, fapex=(10, 1060), yaw=.2, fear=.5, mopen=.3, grip=1, lean=0, shake=0)
         dust(c, t, 26, (1, .7, .4), (.2, .55), seed=23, drift=(8, -8))
     post(c, t, vig=1.2)
 
 # ============================ 20 ============================
 def s20(c, t, d):
-    u = t / d; cam = mk(u, t, [(0, 2.6, 560, 900, 0), (1, 3.2, 560, 900, 0)])
+    u = t / d; cam = mk(u, t, [(0, 2.3, 560, 930, 0), (1, 2.9, 560, 900, 0)])
     with Stage(c, t, cam, 'meadow_dusk', fore=None):
         with place(c, 540, 1540, 1, 1, shadow=False):
-            marsyas(c, t, up=1, frot=math.pi, fapex=(60, 1050), front=1, puff=.8, yaw=.1, fear=.55, shake=.8, lean=0, sweat=.5)
-        # hơi thở thoát ra không thành tiếng
-        for i in range(5):
-            k = ((t * .8 + i / 5) % 1); x = 592 + 40 * k + math.sin(t * 3 + i) * 10; y = 940 - 20 * k + 130 * k
-            c.new_path(); c.arc(x, y, 8 + 50 * k, 0, 6.3); c.set_source_rgba(.85, .8, .75, .35 * (1 - k)); c.fill()
+            # tay hạ xuống ôm sáo trước bụng, miệng khép im lặng (môi mím, run nhẹ)
+            marsyas(c, t, up=0, frot=.25, fapex=(30, 1070), grip=1, yaw=.1, fear=.55, mopen=0, smile=0, sad=.5, shake=0, lean=0, sweat=.5, pupil=.9)
         dust(c, t, 24, (1, .8, .5), (.15, .4), seed=24, drift=(6, -8))
     post(c, t, vig=1.3, tint=(0, 0, .02, .08))
 
@@ -451,40 +489,47 @@ def s27(c, t, d):
 
 # ============================ 28 ============================
 def river_water(c, t, x_src, x_end, y, wmax, k, flow=-1):
-    """dòng nước từ mạch (x_src) mở rộng về x_end; k = độ rộng 0..1."""
-    n = 24; top = []; bot = []
+    """sông mở rộng từ mạch (x_src) về x_end; phản chiếu trời hoàng hôn + vệt nắng + sương."""
+    n = 36; top = []; bot = []
     for i in range(n + 1):
-        f = i / n; x = lerp(x_src, x_end, f); w = (6 + wmax * k) * (f ** .8) + 4
-        yy = y + 18 * math.sin(f * 4 + 1) + f * 80
-        top.append((x, yy - w)); bot.append((x, yy + w))
+        f = i / n; x = lerp(x_src, x_end, f); hw = (14 + wmax * (.35 + .65 * k)) * (f ** .75) + 6
+        yc = y + 26 * math.sin(f * 3 + 1) + f * 30
+        top.append((x, max(yc - hw * .55, 1490 + 7 * math.sin(x / 90.0)))); bot.append((x, yc + hw * 1.1))
     pts = top + bot[::-1]
-    c.save(); poly(c, pts, hexc("#3a6a7a"), 0); c.new_path(); c.move_to(*pts[0])
+    y_top = min(p[1] for p in top); y_bot = max(p[1] for p in bot)
+    c.save(); c.new_path(); c.move_to(*pts[0])
     for p in pts[1:]: c.line_to(*p)
     c.close_path(); c.clip()
-    g = cairo.LinearGradient(0, y - wmax, 0, y + wmax + 80); g.add_color_stop_rgba(0, *hexc("#a8dce8", .8)); g.add_color_stop_rgba(1, *hexc("#1e4a5c", .9)); c.set_source(g); c.paint()
+    g = cairo.LinearGradient(0, y_top, 0, y_bot)
+    for o, h in ((0, "#ffe2b0"), (.2, "#f2a878"), (.45, "#b0607a"), (.75, "#3a4a72"), (1, "#14223c")): g.add_color_stop_rgba(o, *hexc(h))
+    c.set_source(g); c.paint()
     r = random.Random(3)
-    for i in range(18):
-        xx = (r.uniform(x_end, x_src) + flow * t * (50 + r.random() * 60)) % abs(x_src - x_end) + min(x_src, x_end); yy = y + r.uniform(-wmax, wmax) * .8 + 40
-        pline(c, [(xx - 70, yy), (xx, yy + 3), (xx + 40, yy)], 3, (1, 1, 1, .3))
+    # phản chiếu mây + mặt trời
+    for i in range(7):
+        xx = r.uniform(x_end, x_src); yy = lerp(y_top, y_bot, r.uniform(.08, .5))
+        ell(c, xx + math.sin(t * .8 + i) * 18, yy, r.uniform(90, 190), r.uniform(10, 20), (1, .72, .45, .35)); c.fill()
+    for i in range(12):
+        yy = lerp(y_top, y_bot, i / 12 + .02); w = 60 + 12 * i + 14 * math.sin(t * 2 + i)
+        pline(c, [(300 - w, yy), (300 + w, yy)], 3 + i * .5, (1, .95, .7, .5 - .03 * i))
+    for i in range(26):   # vệt nước chạy
+        xx = (r.uniform(x_end, x_src) + flow * t * (30 + r.random() * 60)) % abs(x_src - x_end) + min(x_src, x_end); yy = lerp(y_top, y_bot, r.uniform(.05, .95))
+        pline(c, [(xx - 90, yy), (xx, yy + 3), (xx + 50, yy)], 3, (1, .95, .85, .32))
     c.restore()
     c.new_path(); c.move_to(*top[0])
     for p in top[1:]: c.line_to(*p)
-    c.set_line_width(5); c.set_source_rgba(*hexc(OUT)); c.stroke()
-    c.new_path(); c.move_to(*bot[0])
-    for p in bot[1:]: c.line_to(*p)
-    c.stroke()
+    c.set_line_width(5); c.set_source_rgba(*hexc(OUT, .8)); c.stroke()
 
 def s28(c, t, d):
-    u = t / d; cam = mk(u, t, [(0, 1.3, 780, 1500, 0), (1, 1.3, 320, 1540, 0)]); k = E(u, 0, 1)
+    u = t / d; cam = mk(u, t, [(0, 1.3, 780, 1500, 0), (1, 1.2, 330, 1560, 0)]); k = E(u, 0, 1)
     def live(c, t):
-        # nguồn: khe đá + mạch nước nhỏ
         poly(c, [(850, 1500), (960, 1440), (1040, 1520), (1000, 1640), (880, 1620)], hexc("#2a2430"), 6)
-        river_water(c, t, 930, -250, 1560, 190, k, flow=-1)
-        for i in range(6): drip(c, t + i * .2, 930 + i * 4, 1380, 1560, 1.0, seed=i, size=.8)
-    with Stage(c, t, cam, 'bank', live=live, fore=lambda c, t: reeds(c, t, 10, 9, 1880, 1960, 150, 320, ["#10241c", "#0c1c16"], head=False)):
+        river_water(c, t, 930, -420, 1580, 560, k, flow=-1)
+        mist(c, t, 1420, 1900, .22 + .12 * k, col=(1, .85, .75), n=10, seed=8)
+        for i in range(6): drip(c, t + i * .2, 930 + i * 4, 1380, 1580, 1.0, seed=i, size=.8)
+    with Stage(c, t, cam, 'bank', live=live, fore=lambda c, t: reeds(c, t, 10, 9, 1900, 1980, 150, 320, ["#10241c", "#0c1c16"], head=False)):
         pass
     mist(c, t, 1380, 1700, .2 + .12 * k, n=10)
-    post(c, t, vig=1.15, tint=(.1, .25, .3, .06))
+    post(c, t, vig=1.1, tint=(.1, .25, .3, .05))
 
 # ============================ 29 ============================
 def river_live(c, t, y0=1480, k=1.0):
@@ -527,31 +572,54 @@ def s30(c, t, d):
     post(c, t, vig=.9, tint=(1, .85, .55, .03))
 
 # ============================ 31 ============================
+def cave_column(c, x, y0, y1, w, tone=1.0):
+    """cột đá/nhũ lớn: thân thon + rim sáng lạnh bên trái + vân."""
+    def body(cc):
+        cc.move_to(x - w * .55, y0); cc.curve_to(x - w * .3, (y0 + y1) * .4, x - w * .5, (y0 + y1) * .6, x - w * .6, y1); cc.line_to(x + w * .6, y1)
+        cc.curve_to(x + w * .5, (y0 + y1) * .6, x + w * .3, (y0 + y1) * .4, x + w * .55, y0); cc.close_path()
+    cel(c, body, shade(hexc("#1a4250"), tone), .55, sd=(26, 0), sh2=.4, rimw=10, rim=(.5, .85, 1, .5))
+    c.save(); c.new_path(); body(c); c.clip()
+    for i in range(7):
+        xx = x - w * .45 + i * w * .15
+        fold_lines(c, [((xx, y0), (xx + 10, (y0 + y1) * .4), (xx - 8, (y0 + y1) * .7), (xx + 4, y1))], (.03, .1, .14, .5), 4)
+    c.restore()
+
 def s31(c, t, d):
-    u = t / d; cam = mk(u, t, [(0, 1.0, 540, 1000, 0), (1, 2.3, 540, 1030, 0)])
+    u = t / d; cam = mk(u, t, [(0, 1.0, 540, 1000, 0), (1, 2.1, 540, 1060, 0)])
     def live(c, t):
-        # ánh nước xanh gợn trên vách
         r = random.Random(7)
-        for i in range(14):
+        for i in range(14):   # ánh nước xanh gợn trên vách
             x = r.uniform(-200, 1300); y = r.uniform(300, 1500); ph = r.uniform(0, 6)
-            ell(c, x + 20 * math.sin(t * .9 + ph), y, 90 + 30 * math.sin(t * 1.3 + ph), 22, (.4, .8, .95, .1 + .05 * math.sin(t * 2 + ph)), rot=.2); c.fill() if False else None
-        # sàn nước trong cửa hang
-        water_plane(c, t, 1500, 1720, [(0, "#2a6a80"), (1, "#0a2430")], x0=130, x1=950, lines=10, seed=9)
+            ell(c, x + 20 * math.sin(t * .9 + ph), y, 90 + 30 * math.sin(t * 1.3 + ph), 22, (.4, .8, .95, .12 + .05 * math.sin(t * 2 + ph)), rot=.2); c.fill()
+        # cột đá xa (mờ) và gần (tối) cho chiều sâu
+        c.save(); c.push_group()
+        for x, w in ((300, 110), (780, 120)): cave_column(c, x, 380, 1520, w, .8)
+        c.pop_group_to_source(); c.paint_with_alpha(.55); c.restore()
+        # sàn nước lớn + phản chiếu cột sáng
+        water_plane(c, t, 1480, 2050, [(0, "#3a8aa0"), (.3, "#1e5468"), (1, "#06202c")], x0=-200, x1=1300, lines=16, seed=9)
+        for i in range(9):
+            yy = 1500 + i * 52; w = 110 + 22 * i + 18 * math.sin(t * 2 + i)
+            pline(c, [(540 - w, yy), (540 + w, yy)], 4 + i * .8, (.7, .95, 1, .34 - .025 * i))
         rr = random.Random(5)
-        for i in range(9):   # thạch nhũ treo trên vòm
-            x = 190 + i * 88 + rr.uniform(-20, 20); y0 = 560 + 150 * math.sin(math.pi * i / 8) * -1 + 130; hh = rr.uniform(70, 170)
-            poly(c, [(x - 22, y0 - 20), (x + 22, y0 - 20), (x + 3, y0 + hh)], hexc("#10303c"), 5)
-            pline(c, [(x - 14, y0 - 10), (x - 1, y0 + hh - 14)], 3, (.5, .85, 1, .5))
-        for i in range(7):   # đá nhô trong nước
-            x = 200 + i * 120 + rr.uniform(-30, 30); ell(c, x, 1560 + rr.uniform(0, 100), rr.uniform(50, 90), rr.uniform(16, 28), hexc("#18343e")); c.fill_preserve(); c.set_line_width(5); c.set_source_rgba(*hexc(OUT)); c.stroke()
-        light_shaft(c, 540, 700, 540, 1600, 300, (.55, .9, 1), .16)
-        mist(c, t, 1250, 1600, .26, n=7)
-    with Stage(c, t, cam, 'cave_mouth', live=live, fore=None):
+        for i in range(11):   # nhũ đá treo trên vòm, có rim sáng
+            x = 40 + i * 100 + rr.uniform(-24, 24); y0 = 300 + 170 * math.sin(math.pi * i / 10) * -1 + 200; hh = rr.uniform(120, 330)
+            poly(c, [(x - 34, y0 - 40), (x + 34, y0 - 40), (x + 4, y0 + hh)], hexc("#103a48"), 5)
+            pline(c, [(x - 20, y0 - 30), (x - 2, y0 + hh - 20)], 4, (.55, .9, 1, .6))
+        for i in range(8):   # măng đá trong nước
+            x = 100 + i * 120 + rr.uniform(-30, 30); yb = 1560 + rr.uniform(0, 160); hh = rr.uniform(90, 230)
+            poly(c, [(x - 40, yb), (x + 40, yb), (x + 4, yb - hh)], hexc("#143e4c"), 5)
+            pline(c, [(x - 24, yb - 6), (x - 2, yb - hh + 18)], 4, (.55, .9, 1, .5))
+            ring(c, x, yb + 6, 40 + 14 * math.sin(t * 1.3 + i), .35, col=(.6, .9, 1), lw=3)
+        light_shaft(c, 540, 380, 540, 1600, 360, (.6, .95, 1), .30)
+        light_shaft(c, 240, 420, 300, 1600, 150, (.6, .95, 1), .14)
+        for i in range(3): drip(c, t, 250 + i * 270, 700, 1560, 2.0 + .3 * i, seed=i, size=1.0)
+        mist(c, t, 1250, 1650, .28, n=8)
+    with Stage(c, t, cam, 'cave_mouth', live=live, fore=lambda c, t: (cave_column(c, -20, 0, 2000, 260, .6), cave_column(c, 1100, 0, 2000, 260, .6))):
         pass
-    dark = E(u, .25, 1.0)
-    rg = cairo.RadialGradient(540, 1000, 80, 540, 1000, 1100); rg.add_color_stop_rgba(0, 0, .02, .04, 0); rg.add_color_stop_rgba(1, 0, .02, .04, .4 + .4 * dark)
+    dark = E(u, .45, 1.0)
+    rg = cairo.RadialGradient(540, 1000, 140, 540, 1000, 1100); rg.add_color_stop_rgba(0, 0, .02, .04, 0); rg.add_color_stop_rgba(1, 0, .02, .04, .3 + .35 * dark)
     c.set_source(rg); c.paint()
-    post(c, t, vig=1.2, tint=(.05, .15, .22, .08))
+    post(c, t, vig=1.1, tint=(.05, .15, .22, .08))
     c.save(); c.push_group()
     text_serif(c, "Herodotus 7.26  ·  Xenophon, Anabasis 1.2.8", 540, 330, 34, col=(.82, .93, 1, 1), bold=False, italic=True)
     c.pop_group_to_source(); c.paint_with_alpha(.9 * E(u, .05, .25) * (1 - E(u, .85, 1))); c.restore()
