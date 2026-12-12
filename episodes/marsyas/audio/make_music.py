@@ -41,8 +41,8 @@ def wind(d, g=1.0, lo=250, hi=900):
     n = noise(d); t = T(d); sweep = lp(noise(d), 0.35, 2)*60; x = lp(n, lo, 2)*0+0
     seg = lp(n, 700, 2)-lp(n, 120, 2); m = 0.6+0.4*np.sin(2*np.pi*(0.13*t+np.cumsum(sweep)/SR*0))*np.sin(2*np.pi*0.31*t+1)
     return seg*m*np.minimum(t/1.0, 1)*np.minimum((d-t)/1.0, 1)*g*6
-def whoosh_rev(d=1.0): t = T(d); n = noise(d); x = (lp(n, 3500, 2)-lp(n, 400, 2))*(t/d)**2.2; return x*4
-def impact(d=2.4, g=1.0): t = T(d); return np.tanh((boom(d, 80, 28, 6, .6)+.6*lp(noise(d), 1500, 2)*np.exp(-t/.25))*1.5)*.8*g
+def whoosh_rev(d=1.0): t = T(d); n = noise(d); x = (lp(n, 1400, 2)-lp(n, 300, 2))*(t/d)**2.2; return x*5   # v2: darker
+def impact(d=2.4, g=1.0): t = T(d); return (boom(d, 70, 30, 5, .7)+.4*lp(noise(d), 600, 2)*np.exp(-t/.3))*.6*g   # v2: soft, no tanh, no bright noise
 def drip(g=1.0, f=1800):
     d = .25; t = T(d); fr = f*(1+1.3*np.exp(-t*30)); return np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-t/.05)*(1-np.exp(-t/.002))*.4*g
 def ripple(d=1.5, g=1.0): t = T(d); n = lp(noise(d), 2200, 1)-lp(noise(d), 500, 1); return n*(0.5+0.5*np.sin(2*np.pi*7*t))*np.exp(-t/.5)*0.5*g
@@ -54,7 +54,7 @@ def stinger(t0, kind="hook"):
     if kind == "hook": put(impact(2.6, 1.0), t0); put(whoosh_rev(.8), max(t0-.0, 0), .0); put(aulos(220*0+ 233.08, 1.4, .5)*np.exp(-T(1.4)/.6), t0, .0)
     if kind == "rule":
         t = T(3.2); x = (np.sin(2*np.pi*55*t)+.5*np.sin(2*np.pi*82.4*t)+.3*np.sin(2*np.pi*110*t))*np.minimum(t/.3, 1)*np.exp(-t/1.8); put(x, t0, .9); put(impact(2.0, .5), t0, 1)
-    if kind == "turn": put(whoosh_rev(.9), t0-.9+.3, .7); put(impact(3.0, 1.2), t0+.3); put(boom(2.5, 55, 26, 3, 1.5), t0+.3, .9)
+    if kind == "turn": put(whoosh_rev(.9), t0-.9+.3, .5); put(impact(3.0, .9), t0+.3); put(boom(2.5, 55, 26, 3, 1.5), t0+.3, .6); padchord([D/2, A/2, F, A], t0+.3, 5.0, 3.0)
     if kind == "reveal": put(impact(2.8, 1.0), t0); put(boom(3, 48, 24, 2.5, 1.8), t0, .8); put(pluck(207.65, 3.0, .3), t0+.05, .4)
 # ---------- bed: drone ----------
 tt = np.arange(N)/SR
@@ -82,6 +82,40 @@ beats(sc[23]+.4, sc[24]+.1, 50, .35, True)               # building to the turn
 beats(sc[24]+.4, sc[25]+1.0, 54, .6)                     # turn: heart
 beats(sc[31]+.1, sc[32]-.4, 40, .0)                     # (none)
 beats(sc[33], sc[34]-.1, 44, .35)                        # slow heart in the cave
+base_before = buf.copy()
+
+# ---------- v2 gentle bed: warm pad + lyre/harp (D Dorian, no drums), synthesised ----------
+def harp(f, d=2.2, g=1.0):
+    t = T(d); x = (np.sin(2*np.pi*f*t)+.35*np.sin(4*np.pi*f*t)*np.exp(-t/.5)+.12*np.sin(6*np.pi*f*t)*np.exp(-t/.25))
+    return lp(x*np.exp(-t/0.9)*np.minimum(t/.006, 1), 3200, 1)*g*.5
+def padchord(freqs, t0, d, g=1.0):
+    t = T(d); x = np.zeros(len(t))
+    for i, f in enumerate(freqs):
+        for det in (-.15, .0, .15):
+            x += np.sin(2*np.pi*(f+det)*t+i+det*7)*(1.0 if det == 0 else .6)
+    x = lp(x, 900, 2)*(1+.12*np.sin(2*np.pi*.17*t))*np.minimum(t/2.0, 1)*np.minimum((d-t)/2.5, 1)*.05*g
+    put(x, t0)
+D, E_, F, G, A, B, C = 146.83, 164.81, 174.61, 196.0, 220.0, 246.94, 261.63
+chords = [[D, A, F*2], [G/1.0, D*2, B], [C, G, E_*2], [D, A, F*2]]
+c0 = sc[2]; k = 0
+while c0 < sc[31]-.1:
+    padchord(chords[k % 4], c0, 8.5, 1.0); c0 += 7.5; k += 1
+padchord([D, A, F*2], sc[34], 7, .7)
+# lyre/harp phrase (D Dorian) every ~2.4 s, slow, descending-leaning
+PH = [[2, 4, 3, 1], [3, 1, 0, 1], [4, 3, 2, 0], [1, 2, 0, 0]]
+SC = [293.66, 329.63, 349.23, 392.0, 440.0, 493.88, 523.25, 587.33]
+t0 = sc[3]+.3; n = 0
+while t0 < sc[31]-.3:
+    ph = PH[n % 4]
+    for j, ix in enumerate(ph): put(harp(SC[ix], 2.4, 1.0), t0+j*.62)
+    t0 += 4.3 if n % 2 == 0 else 5.2; n += 1
+# bright short melody at dawn (scene 29-30): D major lift, then cut at 31
+for j, f in enumerate([293.66, 369.99, 440.0, 587.33, 740.0, 587.33]): put(harp(f, 1.8, 1.2), sc[29]+.1+j*.38)
+# gentle gain automation for the whole new layer is applied through a separate buffer
+
+layer = buf-base_before; buf[:] = base_before
+lpts = [(0, .0), (.5, .35), (sc[3]-.5, .35), (sc[3]+1.5, 1.0), (sc[9], .9), (sc[14]-.3, .9), (sc[14]+.5, .35), (sc[19], .25), (sc[20]-.3, .0), (sc[21]+.5, .0), (sc[22], .3), (sc[23]+1, .3), (sc[24]-.1, .0), (sc[24]+.2, .0), (sc[24]+1.5, .55), (sc[28], .45), (sc[29]-.1, 1.0), (sc[31]-.12, 1.0), (sc[31]-.02, .0), (sc[34]-.1, .0), (sc[34]+.5, .5), (sc[34]+3, .3), (CUT-.3, .0)]
+buf += layer*env_pts(sorted(lpts))*1.6
 # ---------- stingers ----------
 stinger(sc[1]+0.0, "hook"); stinger(sc[8], "rule"); stinger(sc[24], "turn"); stinger(sc[34], "reveal")
 # ---------- melody (same tune for flute and lyre) ----------
@@ -133,7 +167,7 @@ put_post(ripple(1.2, 1), sc[36]+.8, .5); put_post(drip(1.0, 1000), sc[36]+1.6, .
 # whisper bed: only soft water drip under the whisper (no music)
 put_post(drip(.6, 1500), WH+1.3, .4)
 y = music+post
-y = np.tanh(y*1.1)*0.9
+y = np.tanh(y*0.9)*0.9
 pcm = (np.clip(y, -1, 1)*32767).astype(np.int16)
 with wave.open(str(H/"music.wav"), "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 print("music", round(N/SR, 2), "cut at", round(CUT, 2), "whisper", round(WH, 2))

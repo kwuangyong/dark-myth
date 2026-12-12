@@ -1,327 +1,327 @@
 {
- "duration": 69.52,
+ "duration": 69.26,
  "scenes": [
   {
    "scene": 1,
    "start": 0.0,
-   "end": 2.088
+   "end": 2.186
   },
   {
    "scene": 2,
-   "start": 2.088,
-   "end": 4.062
+   "start": 2.186,
+   "end": 3.895
   },
   {
    "scene": 3,
-   "start": 4.062,
-   "end": 7.753
+   "start": 3.895,
+   "end": 7.707
   },
   {
    "scene": 4,
-   "start": 7.753,
-   "end": 10.065
+   "start": 7.707,
+   "end": 9.93
   },
   {
    "scene": 5,
-   "start": 10.065,
-   "end": 11.436
+   "start": 9.93,
+   "end": 11.336
   },
   {
    "scene": 6,
-   "start": 11.436,
-   "end": 13.236
+   "start": 11.336,
+   "end": 13.176
   },
   {
    "scene": 7,
-   "start": 13.236,
-   "end": 14.663
+   "start": 13.176,
+   "end": 14.843
   },
   {
    "scene": 8,
-   "start": 14.663,
-   "end": 17.254
+   "start": 14.843,
+   "end": 17.841
   },
   {
    "scene": 9,
-   "start": 17.254,
-   "end": 18.537
+   "start": 17.841,
+   "end": 19.13
   },
   {
    "scene": 10,
-   "start": 18.537,
-   "end": 21.28
+   "start": 19.13,
+   "end": 21.951
   },
   {
    "scene": 11,
-   "start": 21.28,
-   "end": 24.622
+   "start": 21.951,
+   "end": 24.866
   },
   {
    "scene": 12,
-   "start": 24.622,
-   "end": 25.722
+   "start": 24.866,
+   "end": 25.966
   },
   {
    "scene": 13,
-   "start": 25.722,
-   "end": 26.822
+   "start": 25.966,
+   "end": 27.066
   },
   {
    "scene": 14,
-   "start": 26.822,
-   "end": 28.102
+   "start": 27.066,
+   "end": 28.356
   },
   {
    "scene": 15,
-   "start": 28.102,
-   "end": 30.569
+   "start": 28.356,
+   "end": 30.957
   },
   {
    "scene": 16,
-   "start": 30.569,
-   "end": 32.02
+   "start": 30.957,
+   "end": 32.487
   },
   {
    "scene": 17,
-   "start": 32.02,
-   "end": 33.849
+   "start": 32.487,
+   "end": 34.407
   },
   {
    "scene": 18,
-   "start": 33.849,
-   "end": 34.976
+   "start": 34.407,
+   "end": 35.639
   },
   {
    "scene": 19,
-   "start": 34.976,
-   "end": 36.635
+   "start": 35.639,
+   "end": 37.424
   },
   {
    "scene": 20,
-   "start": 36.635,
-   "end": 38.386
+   "start": 37.424,
+   "end": 38.783
   },
   {
    "scene": 21,
-   "start": 38.386,
-   "end": 40.554
+   "start": 38.783,
+   "end": 40.843
   },
   {
    "scene": 22,
-   "start": 40.554,
-   "end": 42.95
+   "start": 40.843,
+   "end": 43.325
   },
   {
    "scene": 23,
-   "start": 42.95,
-   "end": 45.241
+   "start": 43.325,
+   "end": 45.452
   },
   {
    "scene": 24,
-   "start": 45.241,
-   "end": 47.323
+   "start": 45.452,
+   "end": 47.537
   },
   {
    "scene": 25,
-   "start": 47.323,
-   "end": 49.465
+   "start": 47.537,
+   "end": 49.534
   },
   {
    "scene": 26,
-   "start": 49.465,
-   "end": 51.697
+   "start": 49.534,
+   "end": 51.538
   },
   {
    "scene": 27,
-   "start": 51.697,
-   "end": 52.604
+   "start": 51.538,
+   "end": 52.451
   },
   {
    "scene": 28,
-   "start": 52.604,
-   "end": 54.086
+   "start": 52.451,
+   "end": 53.934
   },
   {
    "scene": 29,
-   "start": 54.086,
-   "end": 55.098
+   "start": 53.934,
+   "end": 55.197
   },
   {
    "scene": 30,
-   "start": 55.098,
-   "end": 56.474
+   "start": 55.197,
+   "end": 56.858
   },
   {
    "scene": 31,
-   "start": 56.474,
-   "end": 59.685
+   "start": 56.858,
+   "end": 60.151
   },
   {
    "scene": 32,
-   "start": 59.685,
-   "end": 60.793
+   "start": 60.151,
+   "end": 61.36
   },
   {
    "scene": 33,
-   "start": 60.793,
-   "end": 61.627
+   "start": 61.36,
+   "end": 62.25
   },
   {
    "scene": 34,
-   "start": 61.627,
-   "end": 63.511
+   "start": 62.25,
+   "end": 64.138
   },
   {
    "scene": 35,
-   "start": 63.511,
-   "end": 66.1
+   "start": 64.138,
+   "end": 66.28
   },
   {
    "scene": 36,
-   "start": 66.1,
-   "end": 69.52
+   "start": 66.28,
+   "end": 69.26
   }
  ],
  "sentences": [
   {
    "text": "He lost a music contest.",
    "kind": "n",
-   "start": 0.315,
-   "end": 1.828
+   "start": 0.317,
+   "end": 1.932
   },
   {
    "text": "The prize was his skin.",
    "kind": "n",
-   "start": 2.168,
-   "end": 3.807
+   "start": 2.266,
+   "end": 3.639
   },
   {
    "text": "Marsyas was a satyr who found the flute Athena threw away.",
    "kind": "n",
-   "start": 4.142,
-   "end": 7.492
+   "start": 3.975,
+   "end": 7.441
   },
   {
    "text": "She hated how it twisted her face.",
    "kind": "n",
-   "start": 7.833,
-   "end": 9.806
+   "start": 7.787,
+   "end": 9.668
   },
   {
    "text": "So he grew proud, and challenged Apollo himself.",
    "kind": "n",
-   "start": 10.145,
-   "end": 12.981
+   "start": 10.01,
+   "end": 12.921
   },
   {
    "text": "But first, they made a deal: the winner may do anything he likes to the loser.",
    "kind": "n",
-   "start": 13.316,
-   "end": 17.054
+   "start": 13.256,
+   "end": 17.641
   },
   {
    "text": "Marsyas nodded, without a second thought.",
    "kind": "n",
-   "start": 18.617,
-   "end": 21.021
+   "start": 19.21,
+   "end": 21.693
   },
   {
    "text": "The Muses judged. Neither could win.",
    "kind": "n",
-   "start": 21.36,
-   "end": 24.422
+   "start": 22.031,
+   "end": 24.666
   },
   {
    "text": "But Apollo turned his lyre upside down, played the same tune, and told Marsyas to do the same.",
    "kind": "n",
-   "start": 28.182,
-   "end": 33.595
+   "start": 28.436,
+   "end": 34.146
   },
   {
    "text": "Marsyas tried, but a flute cannot turn.",
    "kind": "n",
-   "start": 33.929,
-   "end": 36.375
+   "start": 34.487,
+   "end": 37.17
   },
   {
    "text": "No note came out.",
    "kind": "n",
-   "start": 36.715,
-   "end": 38.131
+   "start": 37.504,
+   "end": 38.519
   },
   {
    "text": "Apollo did not even blink.",
    "kind": "n",
-   "start": 38.466,
-   "end": 40.297
+   "start": 38.863,
+   "end": 40.587
   },
   {
    "text": "The Muses named Apollo the winner.",
    "kind": "n",
-   "start": 40.634,
-   "end": 42.692
+   "start": 40.923,
+   "end": 43.06
   },
   {
    "text": "So Apollo collected on the deal.",
    "kind": "n",
-   "start": 43.03,
-   "end": 45.041
+   "start": 43.405,
+   "end": 45.252
   },
   {
    "text": "They hung him from a pine tree.",
    "kind": "n",
-   "start": 47.403,
-   "end": 49.206
+   "start": 47.617,
+   "end": 49.276
   },
   {
    "text": "The wall kept only a shadow.",
    "kind": "n",
-   "start": 49.545,
-   "end": 51.441
+   "start": 49.614,
+   "end": 51.28
   },
   {
    "text": "His mourners' tears became a river.",
    "kind": "n",
-   "start": 51.777,
-   "end": 53.826
+   "start": 51.618,
+   "end": 53.681
   },
   {
    "text": "At dawn, it runs quiet and clear.",
    "kind": "n",
-   "start": 54.166,
-   "end": 56.218
+   "start": 54.014,
+   "end": 56.597
   },
   {
    "text": "But in the cave where it begins, a skin still hangs.",
    "kind": "n",
-   "start": 56.554,
-   "end": 59.432
+   "start": 56.938,
+   "end": 59.894
   },
   {
    "text": "It sways, with no wind.",
    "kind": "n",
-   "start": 59.765,
-   "end": 61.427
+   "start": 60.231,
+   "end": 62.05
   },
   {
    "text": "Play it right side up.",
    "kind": "w",
-   "start": 63.591,
-   "end": 65.845
+   "start": 64.218,
+   "end": 66.021
   },
   {
    "text": "Would you take the bet? Comment.",
    "kind": "n",
-   "start": 66.18,
-   "end": 68.722
+   "start": 66.36,
+   "end": 68.458
   }
  ],
- "whisper_start": 63.591,
+ "whisper_start": 64.218,
  "cues": {
   "hook_stinger": 0.0,
-  "rule_stinger": 14.663,
-  "turn_stinger": 45.241,
-  "reveal_stinger": 61.627
+  "rule_stinger": 14.843,
+  "turn_stinger": 45.452,
+  "reveal_stinger": 62.25
  },
  "note": "word times are syllable-weighted inside each TTS clip (no ASR offline); scene starts anchor on clip/word starts, error ~+-0.1 s"
 }

@@ -1,980 +1,980 @@
 [
  {
   "word": "He",
-  "start": 0.315,
-  "end": 0.553,
+  "start": 0.317,
+  "end": 0.572,
   "speaker": "narrator"
  },
  {
   "word": "lost",
-  "start": 0.553,
-  "end": 0.792,
+  "start": 0.572,
+  "end": 0.827,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 0.792,
-  "end": 1.031,
+  "start": 0.827,
+  "end": 1.082,
   "speaker": "narrator"
  },
  {
   "word": "music",
-  "start": 1.031,
-  "end": 1.43,
+  "start": 1.082,
+  "end": 1.507,
   "speaker": "narrator"
  },
  {
   "word": "contest.",
-  "start": 1.43,
-  "end": 1.828,
+  "start": 1.507,
+  "end": 1.932,
   "speaker": "narrator"
  },
  {
   "word": "The",
-  "start": 2.168,
-  "end": 2.458,
+  "start": 2.266,
+  "end": 2.508,
   "speaker": "narrator"
  },
  {
   "word": "prize",
-  "start": 2.458,
-  "end": 2.939,
+  "start": 2.508,
+  "end": 2.912,
   "speaker": "narrator"
  },
  {
   "word": "was",
-  "start": 2.939,
-  "end": 3.229,
+  "start": 2.912,
+  "end": 3.154,
   "speaker": "narrator"
  },
  {
   "word": "his",
-  "start": 3.229,
-  "end": 3.518,
+  "start": 3.154,
+  "end": 3.397,
   "speaker": "narrator"
  },
  {
   "word": "skin.",
-  "start": 3.518,
-  "end": 3.807,
+  "start": 3.397,
+  "end": 3.639,
   "speaker": "narrator"
  },
  {
   "word": "Marsyas",
-  "start": 4.142,
-  "end": 4.514,
+  "start": 3.975,
+  "end": 4.36,
   "speaker": "narrator"
  },
  {
   "word": "was",
-  "start": 4.514,
-  "end": 4.738,
+  "start": 4.36,
+  "end": 4.591,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 4.738,
-  "end": 4.961,
+  "start": 4.591,
+  "end": 4.822,
   "speaker": "narrator"
  },
  {
   "word": "satyr",
-  "start": 4.961,
-  "end": 5.333,
+  "start": 4.822,
+  "end": 5.208,
   "speaker": "narrator"
  },
  {
   "word": "who",
-  "start": 5.333,
-  "end": 5.557,
+  "start": 5.208,
+  "end": 5.439,
   "speaker": "narrator"
  },
  {
   "word": "found",
-  "start": 5.557,
-  "end": 5.78,
+  "start": 5.439,
+  "end": 5.67,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 5.78,
-  "end": 6.003,
+  "start": 5.67,
+  "end": 5.901,
   "speaker": "narrator"
  },
  {
   "word": "flute",
-  "start": 6.003,
-  "end": 6.375,
+  "start": 5.901,
+  "end": 6.286,
   "speaker": "narrator"
  },
  {
   "word": "Athena",
-  "start": 6.375,
-  "end": 6.897,
+  "start": 6.286,
+  "end": 6.825,
   "speaker": "narrator"
  },
  {
   "word": "threw",
-  "start": 6.897,
-  "end": 7.12,
+  "start": 6.825,
+  "end": 7.056,
   "speaker": "narrator"
  },
  {
   "word": "away.",
-  "start": 7.12,
-  "end": 7.492,
+  "start": 7.056,
+  "end": 7.441,
   "speaker": "narrator"
  },
  {
   "word": "She",
-  "start": 7.833,
-  "end": 8.052,
+  "start": 7.787,
+  "end": 7.996,
   "speaker": "narrator"
  },
  {
   "word": "hated",
-  "start": 8.052,
-  "end": 8.417,
+  "start": 7.996,
+  "end": 8.344,
   "speaker": "narrator"
  },
  {
   "word": "how",
-  "start": 8.417,
-  "end": 8.637,
+  "start": 8.344,
+  "end": 8.553,
   "speaker": "narrator"
  },
  {
   "word": "it",
-  "start": 8.637,
-  "end": 8.856,
+  "start": 8.553,
+  "end": 8.762,
   "speaker": "narrator"
  },
  {
   "word": "twisted",
-  "start": 8.856,
-  "end": 9.221,
+  "start": 8.762,
+  "end": 9.111,
   "speaker": "narrator"
  },
  {
   "word": "her",
-  "start": 9.221,
-  "end": 9.441,
+  "start": 9.111,
+  "end": 9.32,
   "speaker": "narrator"
  },
  {
   "word": "face.",
-  "start": 9.441,
-  "end": 9.806,
+  "start": 9.32,
+  "end": 9.668,
   "speaker": "narrator"
  },
  {
   "word": "So",
-  "start": 10.145,
-  "end": 10.382,
+  "start": 10.01,
+  "end": 10.254,
   "speaker": "narrator"
  },
  {
   "word": "he",
-  "start": 10.382,
-  "end": 10.62,
+  "start": 10.254,
+  "end": 10.498,
   "speaker": "narrator"
  },
  {
   "word": "grew",
-  "start": 10.62,
-  "end": 10.858,
+  "start": 10.498,
+  "end": 10.742,
   "speaker": "narrator"
  },
  {
   "word": "proud,",
-  "start": 10.858,
-  "end": 11.238,
+  "start": 10.742,
+  "end": 11.132,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 11.238,
-  "end": 11.476,
+  "start": 11.132,
+  "end": 11.376,
   "speaker": "narrator"
  },
  {
   "word": "challenged",
-  "start": 11.476,
-  "end": 12.03,
+  "start": 11.376,
+  "end": 11.945,
   "speaker": "narrator"
  },
  {
   "word": "Apollo",
-  "start": 12.03,
-  "end": 12.585,
+  "start": 11.945,
+  "end": 12.514,
   "speaker": "narrator"
  },
  {
   "word": "himself.",
-  "start": 12.585,
-  "end": 12.981,
+  "start": 12.514,
+  "end": 12.921,
   "speaker": "narrator"
  },
  {
   "word": "But",
-  "start": 13.316,
-  "end": 13.492,
+  "start": 13.256,
+  "end": 13.463,
   "speaker": "narrator"
  },
  {
   "word": "first,",
-  "start": 13.492,
-  "end": 13.774,
+  "start": 13.463,
+  "end": 13.794,
   "speaker": "narrator"
  },
  {
   "word": "they",
-  "start": 13.774,
-  "end": 13.951,
+  "start": 13.794,
+  "end": 14.001,
   "speaker": "narrator"
  },
  {
   "word": "made",
-  "start": 13.951,
-  "end": 14.244,
+  "start": 14.001,
+  "end": 14.346,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 14.244,
-  "end": 14.421,
+  "start": 14.346,
+  "end": 14.552,
   "speaker": "narrator"
  },
  {
   "word": "deal:",
-  "start": 14.421,
-  "end": 14.703,
+  "start": 14.552,
+  "end": 14.883,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 14.703,
-  "end": 14.879,
+  "start": 14.883,
+  "end": 15.09,
   "speaker": "narrator"
  },
  {
   "word": "winner",
-  "start": 14.879,
-  "end": 15.173,
+  "start": 15.09,
+  "end": 15.435,
   "speaker": "narrator"
  },
  {
   "word": "may",
-  "start": 15.173,
-  "end": 15.35,
+  "start": 15.435,
+  "end": 15.642,
   "speaker": "narrator"
  },
  {
   "word": "do",
-  "start": 15.35,
-  "end": 15.526,
+  "start": 15.642,
+  "end": 15.849,
   "speaker": "narrator"
  },
  {
   "word": "anything",
-  "start": 15.526,
-  "end": 15.938,
+  "start": 15.849,
+  "end": 16.331,
   "speaker": "narrator"
  },
  {
   "word": "he",
-  "start": 15.938,
-  "end": 16.114,
+  "start": 16.331,
+  "end": 16.538,
   "speaker": "narrator"
  },
  {
   "word": "likes",
-  "start": 16.114,
-  "end": 16.408,
+  "start": 16.538,
+  "end": 16.883,
   "speaker": "narrator"
  },
  {
   "word": "to",
-  "start": 16.408,
-  "end": 16.584,
+  "start": 16.883,
+  "end": 17.09,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 16.584,
-  "end": 16.761,
+  "start": 17.09,
+  "end": 17.297,
   "speaker": "narrator"
  },
  {
   "word": "loser.",
-  "start": 16.761,
-  "end": 17.054,
+  "start": 17.297,
+  "end": 17.641,
   "speaker": "narrator"
  },
  {
   "word": "Marsyas",
-  "start": 18.617,
-  "end": 19.05,
+  "start": 19.21,
+  "end": 19.656,
   "speaker": "narrator"
  },
  {
   "word": "nodded,",
-  "start": 19.05,
-  "end": 19.638,
+  "start": 19.656,
+  "end": 20.264,
   "speaker": "narrator"
  },
  {
   "word": "without",
-  "start": 19.638,
-  "end": 20.07,
+  "start": 20.264,
+  "end": 20.71,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 20.07,
-  "end": 20.329,
+  "start": 20.71,
+  "end": 20.978,
   "speaker": "narrator"
  },
  {
   "word": "second",
-  "start": 20.329,
-  "end": 20.762,
+  "start": 20.978,
+  "end": 21.425,
   "speaker": "narrator"
  },
  {
   "word": "thought.",
-  "start": 20.762,
-  "end": 21.021,
+  "start": 21.425,
+  "end": 21.693,
   "speaker": "narrator"
  },
  {
   "word": "The",
-  "start": 21.36,
-  "end": 21.651,
+  "start": 22.031,
+  "end": 22.293,
   "speaker": "narrator"
  },
  {
   "word": "Muses",
-  "start": 21.651,
-  "end": 22.135,
+  "start": 22.293,
+  "end": 22.729,
   "speaker": "narrator"
  },
  {
   "word": "judged.",
-  "start": 22.135,
-  "end": 22.62,
+  "start": 22.729,
+  "end": 23.166,
   "speaker": "narrator"
  },
  {
   "word": "Neither",
-  "start": 23.293,
-  "end": 23.806,
+  "start": 23.649,
+  "end": 24.112,
   "speaker": "narrator"
  },
  {
   "word": "could",
-  "start": 23.806,
-  "end": 24.114,
+  "start": 24.112,
+  "end": 24.389,
   "speaker": "narrator"
  },
  {
   "word": "win.",
-  "start": 24.114,
-  "end": 24.422,
+  "start": 24.389,
+  "end": 24.666,
   "speaker": "narrator"
  },
  {
   "word": "But",
-  "start": 28.182,
-  "end": 28.391,
+  "start": 28.436,
+  "end": 28.657,
   "speaker": "narrator"
  },
  {
   "word": "Apollo",
-  "start": 28.391,
-  "end": 28.879,
+  "start": 28.657,
+  "end": 29.172,
   "speaker": "narrator"
  },
  {
   "word": "turned",
-  "start": 28.879,
-  "end": 29.228,
+  "start": 29.172,
+  "end": 29.54,
   "speaker": "narrator"
  },
  {
   "word": "his",
-  "start": 29.228,
-  "end": 29.437,
+  "start": 29.54,
+  "end": 29.761,
   "speaker": "narrator"
  },
  {
   "word": "lyre",
-  "start": 29.437,
-  "end": 29.786,
+  "start": 29.761,
+  "end": 30.129,
   "speaker": "narrator"
  },
  {
   "word": "upside",
-  "start": 29.786,
-  "end": 30.274,
+  "start": 30.129,
+  "end": 30.644,
   "speaker": "narrator"
  },
  {
   "word": "down,",
-  "start": 30.274,
-  "end": 30.609,
+  "start": 30.644,
+  "end": 30.997,
   "speaker": "narrator"
  },
  {
   "word": "played",
-  "start": 30.609,
-  "end": 30.819,
+  "start": 30.997,
+  "end": 31.218,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 30.819,
-  "end": 31.028,
+  "start": 31.218,
+  "end": 31.438,
   "speaker": "narrator"
  },
  {
   "word": "same",
-  "start": 31.028,
-  "end": 31.377,
+  "start": 31.438,
+  "end": 31.806,
   "speaker": "narrator"
  },
  {
   "word": "tune,",
-  "start": 31.377,
-  "end": 31.851,
+  "start": 31.806,
+  "end": 32.307,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 31.851,
-  "end": 32.06,
+  "start": 32.307,
+  "end": 32.527,
   "speaker": "narrator"
  },
  {
   "word": "told",
-  "start": 32.06,
-  "end": 32.269,
+  "start": 32.527,
+  "end": 32.748,
   "speaker": "narrator"
  },
  {
   "word": "Marsyas",
-  "start": 32.269,
-  "end": 32.618,
+  "start": 32.748,
+  "end": 33.116,
   "speaker": "narrator"
  },
  {
   "word": "to",
-  "start": 32.618,
-  "end": 32.828,
+  "start": 33.116,
+  "end": 33.337,
   "speaker": "narrator"
  },
  {
   "word": "do",
-  "start": 32.828,
-  "end": 33.037,
+  "start": 33.337,
+  "end": 33.557,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 33.037,
-  "end": 33.246,
+  "start": 33.557,
+  "end": 33.778,
   "speaker": "narrator"
  },
  {
   "word": "same.",
-  "start": 33.246,
-  "end": 33.595,
+  "start": 33.778,
+  "end": 34.146,
   "speaker": "narrator"
  },
  {
   "word": "Marsyas",
-  "start": 33.929,
-  "end": 34.353,
+  "start": 34.487,
+  "end": 34.953,
   "speaker": "narrator"
  },
  {
   "word": "tried,",
-  "start": 34.353,
-  "end": 34.761,
+  "start": 34.953,
+  "end": 35.4,
   "speaker": "narrator"
  },
  {
   "word": "but",
-  "start": 34.761,
-  "end": 35.016,
+  "start": 35.4,
+  "end": 35.679,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 35.016,
-  "end": 35.271,
+  "start": 35.679,
+  "end": 35.959,
   "speaker": "narrator"
  },
  {
   "word": "flute",
-  "start": 35.271,
-  "end": 35.696,
+  "start": 35.959,
+  "end": 36.425,
   "speaker": "narrator"
  },
  {
   "word": "cannot",
-  "start": 35.696,
-  "end": 36.12,
+  "start": 36.425,
+  "end": 36.89,
   "speaker": "narrator"
  },
  {
   "word": "turn.",
-  "start": 36.12,
-  "end": 36.375,
+  "start": 36.89,
+  "end": 37.17,
   "speaker": "narrator"
  },
  {
   "word": "No",
-  "start": 36.715,
-  "end": 36.981,
+  "start": 37.504,
+  "end": 37.694,
   "speaker": "narrator"
  },
  {
   "word": "note",
-  "start": 36.981,
-  "end": 37.423,
+  "start": 37.694,
+  "end": 38.011,
   "speaker": "narrator"
  },
  {
   "word": "came",
-  "start": 37.423,
-  "end": 37.865,
+  "start": 38.011,
+  "end": 38.328,
   "speaker": "narrator"
  },
  {
   "word": "out.",
-  "start": 37.865,
-  "end": 38.131,
+  "start": 38.328,
+  "end": 38.519,
   "speaker": "narrator"
  },
  {
   "word": "Apollo",
-  "start": 38.466,
-  "end": 39.077,
+  "start": 38.863,
+  "end": 39.438,
   "speaker": "narrator"
  },
  {
   "word": "did",
-  "start": 39.077,
-  "end": 39.338,
+  "start": 39.438,
+  "end": 39.684,
   "speaker": "narrator"
  },
  {
   "word": "not",
-  "start": 39.338,
-  "end": 39.6,
+  "start": 39.684,
+  "end": 39.93,
   "speaker": "narrator"
  },
  {
   "word": "even",
-  "start": 39.6,
-  "end": 40.036,
+  "start": 39.93,
+  "end": 40.341,
   "speaker": "narrator"
  },
  {
   "word": "blink.",
-  "start": 40.036,
-  "end": 40.297,
+  "start": 40.341,
+  "end": 40.587,
   "speaker": "narrator"
  },
  {
   "word": "The",
-  "start": 40.634,
-  "end": 40.854,
+  "start": 40.923,
+  "end": 41.152,
   "speaker": "narrator"
  },
  {
   "word": "Muses",
-  "start": 40.854,
-  "end": 41.222,
+  "start": 41.152,
+  "end": 41.533,
   "speaker": "narrator"
  },
  {
   "word": "named",
-  "start": 41.222,
-  "end": 41.589,
+  "start": 41.533,
+  "end": 41.915,
   "speaker": "narrator"
  },
  {
   "word": "Apollo",
-  "start": 41.589,
-  "end": 42.104,
+  "start": 41.915,
+  "end": 42.449,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 42.104,
-  "end": 42.324,
+  "start": 42.449,
+  "end": 42.678,
   "speaker": "narrator"
  },
  {
   "word": "winner.",
-  "start": 42.324,
-  "end": 42.692,
+  "start": 42.678,
+  "end": 43.06,
   "speaker": "narrator"
  },
  {
   "word": "So",
-  "start": 43.03,
-  "end": 43.262,
+  "start": 43.405,
+  "end": 43.618,
   "speaker": "narrator"
  },
  {
   "word": "Apollo",
-  "start": 43.262,
-  "end": 43.804,
+  "start": 43.618,
+  "end": 44.115,
   "speaker": "narrator"
  },
  {
   "word": "collected",
-  "start": 43.804,
-  "end": 44.345,
+  "start": 44.115,
+  "end": 44.613,
   "speaker": "narrator"
  },
  {
   "word": "on",
-  "start": 44.345,
-  "end": 44.577,
+  "start": 44.613,
+  "end": 44.826,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 44.577,
-  "end": 44.809,
+  "start": 44.826,
+  "end": 45.039,
   "speaker": "narrator"
  },
  {
   "word": "deal.",
-  "start": 44.809,
-  "end": 45.041,
+  "start": 45.039,
+  "end": 45.252,
   "speaker": "narrator"
  },
  {
   "word": "They",
-  "start": 47.403,
-  "end": 47.638,
+  "start": 47.617,
+  "end": 47.833,
   "speaker": "narrator"
  },
  {
   "word": "hung",
-  "start": 47.638,
-  "end": 47.873,
+  "start": 47.833,
+  "end": 48.049,
   "speaker": "narrator"
  },
  {
   "word": "him",
-  "start": 47.873,
-  "end": 48.108,
+  "start": 48.049,
+  "end": 48.266,
   "speaker": "narrator"
  },
  {
   "word": "from",
-  "start": 48.108,
-  "end": 48.344,
+  "start": 48.266,
+  "end": 48.482,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 48.344,
-  "end": 48.579,
+  "start": 48.482,
+  "end": 48.699,
   "speaker": "narrator"
  },
  {
   "word": "pine",
-  "start": 48.579,
-  "end": 48.971,
+  "start": 48.699,
+  "end": 49.059,
   "speaker": "narrator"
  },
  {
   "word": "tree.",
-  "start": 48.971,
-  "end": 49.206,
+  "start": 49.059,
+  "end": 49.276,
   "speaker": "narrator"
  },
  {
   "word": "The",
-  "start": 49.545,
-  "end": 49.804,
+  "start": 49.614,
+  "end": 49.841,
   "speaker": "narrator"
  },
  {
   "word": "wall",
-  "start": 49.804,
-  "end": 50.062,
+  "start": 49.841,
+  "end": 50.069,
   "speaker": "narrator"
  },
  {
   "word": "kept",
-  "start": 50.062,
-  "end": 50.321,
+  "start": 50.069,
+  "end": 50.296,
   "speaker": "narrator"
  },
  {
   "word": "only",
-  "start": 50.321,
-  "end": 50.752,
+  "start": 50.296,
+  "end": 50.674,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 50.752,
-  "end": 51.011,
+  "start": 50.674,
+  "end": 50.901,
   "speaker": "narrator"
  },
  {
   "word": "shadow.",
-  "start": 51.011,
-  "end": 51.441,
+  "start": 50.901,
+  "end": 51.28,
   "speaker": "narrator"
  },
  {
   "word": "His",
-  "start": 51.777,
-  "end": 52.013,
+  "start": 51.618,
+  "end": 51.856,
   "speaker": "narrator"
  },
  {
   "word": "mourners'",
-  "start": 52.013,
-  "end": 52.407,
+  "start": 51.856,
+  "end": 52.253,
   "speaker": "narrator"
  },
  {
   "word": "tears",
-  "start": 52.407,
-  "end": 52.644,
+  "start": 52.253,
+  "end": 52.491,
   "speaker": "narrator"
  },
  {
   "word": "became",
-  "start": 52.644,
-  "end": 53.195,
+  "start": 52.491,
+  "end": 53.046,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 53.195,
-  "end": 53.432,
+  "start": 53.046,
+  "end": 53.284,
   "speaker": "narrator"
  },
  {
   "word": "river.",
-  "start": 53.432,
-  "end": 53.826,
+  "start": 53.284,
+  "end": 53.681,
   "speaker": "narrator"
  },
  {
   "word": "At",
-  "start": 54.166,
-  "end": 54.436,
+  "start": 54.014,
+  "end": 54.354,
   "speaker": "narrator"
  },
  {
   "word": "dawn,",
-  "start": 54.436,
-  "end": 54.868,
+  "start": 54.354,
+  "end": 54.897,
   "speaker": "narrator"
  },
  {
   "word": "it",
-  "start": 54.868,
-  "end": 55.138,
+  "start": 54.897,
+  "end": 55.237,
   "speaker": "narrator"
  },
  {
   "word": "runs",
-  "start": 55.138,
-  "end": 55.408,
+  "start": 55.237,
+  "end": 55.577,
   "speaker": "narrator"
  },
  {
   "word": "quiet",
-  "start": 55.408,
-  "end": 55.678,
+  "start": 55.577,
+  "end": 55.917,
   "speaker": "narrator"
  },
  {
   "word": "and",
-  "start": 55.678,
-  "end": 55.948,
+  "start": 55.917,
+  "end": 56.257,
   "speaker": "narrator"
  },
  {
   "word": "clear.",
-  "start": 55.948,
-  "end": 56.218,
+  "start": 56.257,
+  "end": 56.597,
   "speaker": "narrator"
  },
  {
   "word": "But",
-  "start": 56.554,
-  "end": 56.765,
+  "start": 56.938,
+  "end": 57.155,
   "speaker": "narrator"
  },
  {
   "word": "in",
-  "start": 56.765,
-  "end": 56.977,
+  "start": 57.155,
+  "end": 57.372,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 56.977,
-  "end": 57.189,
+  "start": 57.372,
+  "end": 57.59,
   "speaker": "narrator"
  },
  {
   "word": "cave",
-  "start": 57.189,
-  "end": 57.541,
+  "start": 57.59,
+  "end": 57.952,
   "speaker": "narrator"
  },
  {
   "word": "where",
-  "start": 57.541,
-  "end": 57.894,
+  "start": 57.952,
+  "end": 58.315,
   "speaker": "narrator"
  },
  {
   "word": "it",
-  "start": 57.894,
-  "end": 58.106,
+  "start": 58.315,
+  "end": 58.532,
   "speaker": "narrator"
  },
  {
   "word": "begins,",
-  "start": 58.106,
-  "end": 58.585,
+  "start": 58.532,
+  "end": 59.025,
   "speaker": "narrator"
  },
  {
   "word": "a",
-  "start": 58.585,
-  "end": 58.797,
+  "start": 59.025,
+  "end": 59.242,
   "speaker": "narrator"
  },
  {
   "word": "skin",
-  "start": 58.797,
-  "end": 59.008,
+  "start": 59.242,
+  "end": 59.459,
   "speaker": "narrator"
  },
  {
   "word": "still",
-  "start": 59.008,
-  "end": 59.22,
+  "start": 59.459,
+  "end": 59.677,
   "speaker": "narrator"
  },
  {
   "word": "hangs.",
-  "start": 59.22,
-  "end": 59.432,
+  "start": 59.677,
+  "end": 59.894,
   "speaker": "narrator"
  },
  {
   "word": "It",
-  "start": 59.765,
-  "end": 60.062,
+  "start": 60.231,
+  "end": 60.556,
   "speaker": "narrator"
  },
  {
   "word": "sways,",
-  "start": 60.062,
-  "end": 60.536,
+  "start": 60.556,
+  "end": 61.075,
   "speaker": "narrator"
  },
  {
   "word": "with",
-  "start": 60.536,
-  "end": 60.833,
+  "start": 61.075,
+  "end": 61.4,
   "speaker": "narrator"
  },
  {
   "word": "no",
-  "start": 60.833,
-  "end": 61.13,
+  "start": 61.4,
+  "end": 61.725,
   "speaker": "narrator"
  },
  {
   "word": "wind.",
-  "start": 61.13,
-  "end": 61.427,
+  "start": 61.725,
+  "end": 62.05,
   "speaker": "narrator"
  },
  {
   "word": "Play",
-  "start": 63.591,
-  "end": 63.988,
+  "start": 64.218,
+  "end": 64.536,
   "speaker": "whisper"
  },
  {
   "word": "it",
-  "start": 63.988,
-  "end": 64.386,
+  "start": 64.536,
+  "end": 64.854,
   "speaker": "whisper"
  },
  {
   "word": "right",
-  "start": 64.386,
-  "end": 64.784,
+  "start": 64.854,
+  "end": 65.172,
   "speaker": "whisper"
  },
  {
   "word": "side",
-  "start": 64.784,
-  "end": 65.447,
+  "start": 65.172,
+  "end": 65.702,
   "speaker": "whisper"
  },
  {
   "word": "up.",
-  "start": 65.447,
-  "end": 65.845,
+  "start": 65.702,
+  "end": 66.021,
   "speaker": "whisper"
  },
  {
   "word": "Would",
-  "start": 66.18,
-  "end": 66.388,
+  "start": 66.36,
+  "end": 66.533,
   "speaker": "narrator"
  },
  {
   "word": "you",
-  "start": 66.388,
-  "end": 66.597,
+  "start": 66.533,
+  "end": 66.706,
   "speaker": "narrator"
  },
  {
   "word": "take",
-  "start": 66.597,
-  "end": 66.944,
+  "start": 66.706,
+  "end": 66.995,
   "speaker": "narrator"
  },
  {
   "word": "the",
-  "start": 66.944,
-  "end": 67.152,
+  "start": 66.995,
+  "end": 67.168,
   "speaker": "narrator"
  },
  {
   "word": "bet?",
-  "start": 67.152,
-  "end": 67.36,
+  "start": 67.168,
+  "end": 67.341,
   "speaker": "narrator"
  },
  {
   "word": "Comment.",
-  "start": 67.968,
-  "end": 68.722,
+  "start": 67.788,
+  "end": 68.458,
   "speaker": "narrator"
  }
 ]

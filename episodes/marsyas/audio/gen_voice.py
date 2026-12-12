@@ -4,7 +4,7 @@ Usage: python3 gen_voice.py [--speed 1.0]"""
 import json, os, subprocess, argparse, sys
 import numpy as np, soundfile as sf
 from pathlib import Path
-ap = argparse.ArgumentParser(); ap.add_argument("--speed", type=float, default=1.0); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--speed", type=float, default=1.0); ap.add_argument("--sent", type=float, default=0.30); ap.add_argument("--comma", type=float, default=0.12); a = ap.parse_args(); SENT=a.sent; COMMA=a.comma
 H = Path(__file__).resolve().parent; ROOT = H.parents[2]; CL = H/"clips"
 sys.path.insert(0, str(ROOT/"tools"))
 from tts_kokoro import resolve_voice, DEFAULT_CACHE
@@ -34,17 +34,25 @@ U = [
  ("Play it right side up.", [(35,0)], [], "w"),
  ("Would you take the bet? Comment.", [(36,0)], [], "n"),
 ]
+# v2 FX: no pitch shift, no saturation. gentle EQ, de-ess, 2:1 comp, tiny room.
+FX_N = "aresample=48000,highpass=f=70,equalizer=f=200:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1:g=-2,deesser=i=0.4:f=0.5,acompressor=threshold=-20dB:ratio=2:attack=15:release=150:makeup=2,aecho=0.9:0.5:28:0.10,lowpass=f=9500,alimiter=limit=0.89"
+# whisper: cold = slight pitch down (formant kept), thin low end, softer top, short echo; no 6 kHz boost
+FX_W = "aresample=48000,rubberband=pitch=0.944:formant=preserved,highpass=f=130,equalizer=f=3500:t=q:w=1:g=-3,deesser=i=0.4:f=0.5,acompressor=threshold=-22dB:ratio=2:attack=15:release=150:makeup=3,aecho=0.8:0.6:70|140:0.22|0.12,lowpass=f=8500,alimiter=limit=0.89"
 k = Kokoro(str(DEFAULT_CACHE/"kokoro-v1.0.onnx"), str(DEFAULT_CACHE/"voices-v1.0.bin"))
-vn = resolve_voice(k, "am_onyx:0.6,bm_george:0.4"); vw = resolve_voice(k, "bm_george")
+vn = resolve_voice(k, "bm_lewis"); vw = resolve_voice(k, "bm_george")
 for i,(t,sc,sil,kind) in enumerate(U):
-    voice, sp = (vn, a.speed) if kind=="n" else (vw, 0.80)
+    voice, sp = (vn, a.speed) if kind=="n" else (vw, 0.85)
     # edge-tts pause logic: split on sentence ends so inner gap is ~0.3 s
     parts = [p for p in __import__("re").split(r"(?<=[.?!])\s+", t) if p]; segs=[]
     for j,p in enumerate(parts):
-        x,sr = k.create(p, voice=voice, speed=sp, lang="en-us"); segs.append(x)
-        if j<len(parts)-1: segs.append(np.zeros(int(sr*0.30),np.float32))
+        # v2: short natural pause at commas/colons by synthesising phrase by phrase
+        ph = [q for q in __import__("re").split(r"(?<=[,:])\s+", p) if q]
+        for m,q in enumerate(ph):
+            x,sr = k.create(q, voice=voice, speed=sp, lang="en-us"); segs.append(x)
+            if m<len(ph)-1: segs.append(np.zeros(int(sr*COMMA),np.float32))
+        if j<len(parts)-1: segs.append(np.zeros(int(sr*SENT),np.float32))
     x = np.concatenate(segs); raw = CL/f"u_{i:02d}_raw.wav"; sf.write(raw, x, sr)
     out = CL/f"u_{i:02d}.wav"
-    subprocess.run(["bash", str(ROOT/"tools/voice_fx.sh"), str(raw), str(out), "deep" if kind=="n" else "whisper"], check=True, capture_output=True)
+    subprocess.run(["ffmpeg","-v","error","-y","-i",str(raw),"-af", FX_N if kind=="n" else FX_W, "-ar","48000",str(out)], check=True)
     print(i, kind, t[:40], round(len(x)/sr,2), flush=True)
 json.dump([dict(text=t,scenes=sc,silent=sil,kind=kind,file=f"clips/u_{i:02d}.wav") for i,(t,sc,sil,kind) in enumerate(U)], open(H/"units.json","w"), indent=1)

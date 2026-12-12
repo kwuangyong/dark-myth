@@ -1,2 +1,2 @@
     I:         -14.2 LUFS
-    LRA:         3.4 LU
+    LRA:         2.8 LU
