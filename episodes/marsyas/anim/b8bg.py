@@ -3,10 +3,13 @@ Mỗi nền = bộ lớp parallax (far/mid/ground đã bake, live/fore vẽ mỗ
 import math, random, cairo
 from b8core import *
 
-def grad(c, stops, x0=0, y0=-250, x1=0, y1=1300):
+def grad(c, stops, x0=0, y0=-250, x1=0, y1=1300, ground=False):
     g = cairo.LinearGradient(x0, y0, x1, y1)
     for o, h in stops: g.add_color_stop_rgba(o, *(hexc(h) if isinstance(h, str) else h))
-    c.set_source(g); c.rectangle(-300, -250, SW, SH_); c.fill()
+    c.set_source(g)
+    if ground: c.rectangle(-300, y0, SW, OY + SH_ - y0)
+    else: c.rectangle(-300, -250, SW, SH_)
+    c.fill()
 
 def hills(c, y0, amp, col, seed, lw=0, x0=-300, x1=1400, step=50, bottom=2200):
     r = random.Random(seed); pts = [(x0, bottom)]; ph = [r.random() * 6 for _ in range(3)]; x = x0
@@ -137,11 +140,11 @@ def bake_meadow(kind='gold'):
         poly(c, [(x - 10, y), (x - 6, y - h * .45), (x + 6, y - h * .45), (x + 10, y)], hexc("#1a1c1c"), 5)
         for k in range(4):
             cx = x + r.uniform(-45, 45); cy = y - h * .45 - k * 40 * r.random() - 30; rr = r.uniform(50, 85)
-            blob(c, cx, cy, rr, int(cx), 7, .08); c.set_source_rgba(*hexc("#27474a" if kind == 'gold' else "#203840")); c.fill_preserve(); c.set_line_width(6); c.set_source_rgba(*hexc(OUT)); c.stroke()
+            c.new_path(); blob(c, cx, cy, rr, int(cx), 7, .08); c.set_source_rgba(*hexc("#27474a" if kind == 'gold' else "#203840")); c.fill_preserve(); c.set_line_width(6); c.set_source_rgba(*hexc(OUT)); c.stroke()
     hills(c, 1500, 30, hexc("#2a4a3c" if kind == 'gold' else "#22382e"), 6, 7)
     gnd, c = newlayer(); r = random.Random(12)
     # đồng cỏ: nền + dải sáng xiên + hoa + đá nhỏ
-    grad(c, [(0, "#4a6a3a" if kind == 'gold' else "#3a4a30"), (.25, "#2e4a30"), (1, "#101c18")], 0, 1480, 0, 2150)
+    grad(c, [(0, "#4a6a3a" if kind == 'gold' else "#3a4a30"), (.25, "#2e4a30"), (1, "#101c18")], 0, 1480, 0, 2150, ground=True)
     c.save(); c.rectangle(-300, 1480, SW, 700); c.clip()
     c.new_path(); c.move_to(-300, 1480)
     for x in range(-300, 1400, 50): c.line_to(x, 1480 + 8 * math.sin(x / 40))
@@ -169,7 +172,7 @@ def bake_pine():
         poly(c, [(x - 8, y), (x - 5, y - h * .6), (x + 5, y - h * .6), (x + 8, y)], hexc("#140a14"), 4)
         for k in range(3): ell(c, x + r.uniform(-18, 18), y - h * .6 - k * 24, r.uniform(50, 80), r.uniform(16, 24), hexc("#1a1424")); c.fill_preserve() if False else None
     gnd, c = newlayer(); r = random.Random(14)
-    grad(c, [(0, "#3a1a24"), (.2, "#241018"), (1, "#0a0608")], 0, 1480, 0, 2150)
+    grad(c, [(0, "#3a1a24"), (.2, "#241018"), (1, "#0a0608")], 0, 1480, 0, 2150, ground=True)
     c.new_path(); c.move_to(-300, 1480)
     for x in range(-300, 1400, 40): c.line_to(x, 1480 + 10 * math.sin(x / 50))
     c.set_line_width(7); c.set_source_rgba(*hexc(OUT)); c.stroke()
@@ -206,10 +209,13 @@ def cluster(c, t, x, y, k, seed):
     r = random.Random(seed); sw = math.sin(t * 1.5 + seed) * 6
     for i in range(4):
         cx = x + (i - 1.5) * 70 * k + sw * (i % 2); cy = y - abs(i - 1.5) * 18 * k + r.uniform(-8, 8)
-        cel(c, lambda cc, cx=cx, cy=cy, i=i: blob(cc, cx, cy, 84 * k, seed * 10 + i, 16, .2), hexc("#14201c"), .6, sd=(10, 14), rimw=8, rim=(1, .55, .22, .5))
-        for _ in range(8):
-            a = r.uniform(3.3, 6.0); px = cx + math.cos(a) * 70 * k; py = cy + math.sin(a) * 50 * k
-            pline(c, [(px, py), (px + math.cos(a) * 18 + sw * .4, py + math.sin(a) * 14)], 3, hexc("#27403a", .9))
+        cel(c, lambda cc, cx=cx, cy=cy, i=i: blob(cc, cx, cy, 84 * k, seed * 10 + i, 9, .07), hexc("#14201c"), .6, sd=(10, 14), rimw=8, rim=(1, .55, .22, .5))
+        for j in range(26):
+            a = j / 26 * 6.2832 + r.uniform(-.1, .1); px = cx + math.cos(a) * 80 * k; py = cy + math.sin(a) * 76 * k
+            pline(c, [(px, py), (px + math.cos(a) * 24 * k + sw * .4, py + math.sin(a) * 24 * k)], 3.2, hexc("#14201c", 1))
+        for _ in range(10):
+            a = r.uniform(3.6, 6.0); px = cx + math.cos(a) * 52 * k; py = cy + math.sin(a) * 40 * k
+            pline(c, [(px, py), (px + 22 * k, py + 8 * k)], 3, hexc("#2c4a42", .8))
 
 def bake_cliff():
     far, c = newlayer(); _sky(c, 'red')
@@ -225,9 +231,9 @@ def bake_spring():
     mid, c = newlayer(); r = random.Random(33); hills(c, 1300, 30, hexc("#1f3a3a"), 34, 6)
     for x in range(-250, 1400, 170):
         h = r.uniform(240, 400); y = 1320; poly(c, [(x - 10, y), (x - 6, y - h * .45), (x + 6, y - h * .45), (x + 10, y)], hexc("#1a1c1c"), 5)
-        for k in range(3): cx = x + r.uniform(-45, 45); cy = y - h * .45 - k * 40 * r.random() - 30; blob(c, cx, cy, r.uniform(55, 88), int(cx), 7, .08); c.set_source_rgba(*hexc("#27474a")); c.fill_preserve(); c.set_line_width(6); c.set_source_rgba(*hexc(OUT)); c.stroke()
+        for k in range(3): cx = x + r.uniform(-45, 45); cy = y - h * .45 - k * 40 * r.random() - 30; c.new_path(); blob(c, cx, cy, r.uniform(55, 88), int(cx), 7, .08); c.set_source_rgba(*hexc("#27474a")); c.fill_preserve(); c.set_line_width(6); c.set_source_rgba(*hexc(OUT)); c.stroke()
     gnd, c = newlayer(); r = random.Random(35)
-    grad(c, [(0, "#4a6a3a"), (.3, "#2a4a30"), (1, "#101c18")], 0, 1320, 0, 1700)
+    grad(c, [(0, "#4a6a3a"), (.3, "#2a4a30"), (1, "#101c18")], 0, 1320, 0, 1700, ground=True)
     # bờ đá quanh hồ nước (nước vẽ live)
     for i in range(26):
         x = -280 + i * 62 + r.uniform(-8, 8); ell(c, x, 1400 + r.uniform(-10, 14), r.uniform(40, 70), r.uniform(18, 30), hexc("#5a5058")); c.fill_preserve(); c.set_line_width(5); c.set_source_rgba(*hexc(OUT)); c.stroke()
@@ -239,9 +245,9 @@ def bake_bank():
     mid, c = newlayer(); r = random.Random(43); hills(c, 1400, 30, hexc("#162a30"), 44, 6)
     for x in range(-250, 1400, 160):
         h = r.uniform(200, 340); y = 1420; poly(c, [(x - 8, y), (x - 5, y - h * .5), (x + 5, y - h * .5), (x + 8, y)], hexc("#10181c"), 5)
-        for k in range(3): cx = x + r.uniform(-40, 40); cy = y - h * .5 - k * 36 * r.random() - 24; blob(c, cx, cy, r.uniform(48, 76), int(cx), 7, .08); c.set_source_rgba(*hexc("#1a3036")); c.fill_preserve(); c.set_line_width(6); c.set_source_rgba(*hexc(OUT)); c.stroke()
+        for k in range(3): cx = x + r.uniform(-40, 40); cy = y - h * .5 - k * 36 * r.random() - 24; c.new_path(); blob(c, cx, cy, r.uniform(48, 76), int(cx), 7, .08); c.set_source_rgba(*hexc("#1a3036")); c.fill_preserve(); c.set_line_width(6); c.set_source_rgba(*hexc(OUT)); c.stroke()
     gnd, c = newlayer(); r = random.Random(45)
-    grad(c, [(0, "#3a3a44"), (.2, "#26242e"), (1, "#0a0a10")], 0, 1480, 0, 2150)
+    grad(c, [(0, "#3a3a44"), (.2, "#26242e"), (1, "#0a0a10")], 0, 1480, 0, 2150, ground=True)
     c.new_path(); c.move_to(-300, 1480)
     for x in range(-300, 1400, 40): c.line_to(x, 1480 + 8 * math.sin(x / 50))
     c.set_line_width(7); c.set_source_rgba(*hexc(OUT)); c.stroke()
@@ -255,23 +261,23 @@ def bake_river():
     mid, c = newlayer(); r = random.Random(53); hills(c, 1290, 32, hexc("#3a4a52"), 54, 5)
     for x in range(-250, 1400, 150):
         h = r.uniform(180, 300); y = 1310; poly(c, [(x - 8, y), (x - 5, y - h * .5), (x + 5, y - h * .5), (x + 8, y)], hexc("#2a2c32"), 5)
-        for k in range(3): cx = x + r.uniform(-40, 40); cy = y - h * .5 - k * 34 * r.random() - 24; blob(c, cx, cy, r.uniform(46, 74), int(cx), 7, .08); c.set_source_rgba(*hexc("#3a5a52")); c.fill_preserve(); c.set_line_width(5); c.set_source_rgba(*hexc(OUT)); c.stroke()
+        for k in range(3): cx = x + r.uniform(-40, 40); cy = y - h * .5 - k * 34 * r.random() - 24; c.new_path(); blob(c, cx, cy, r.uniform(46, 74), int(cx), 7, .08); c.set_source_rgba(*hexc("#3a5a52")); c.fill_preserve(); c.set_line_width(5); c.set_source_rgba(*hexc(OUT)); c.stroke()
     gnd, c = newlayer(); r = random.Random(55)
-    grad(c, [(0, "#6a7a4a"), (.15, "#3a5a3a"), (1, "#101c18")], 0, 1360, 0, 2150)
+    grad(c, [(0, "#6a7a4a"), (.15, "#3a5a3a"), (1, "#101c18")], 0, 1360, 0, 2150, ground=True)
     return dict(far=far, mid=mid, ground=gnd)
 
 def bake_cave_mouth():
     far, c = newlayer(); _sky(c, 'dawn'); hills(c, 1150, 60, hexc("#6a5a70"), 61); hills(c, 1260, 50, hexc("#3a4a58"), 62)
     mid, c = newlayer(); hills(c, 1300, 40, hexc("#2a4a4a"), 63, 5)
     gnd, c = newlayer()
-    rock_wall(c, -300, -250, 1380, 2150, (.14, .22, .26), (.7, .9, 1.0), 64, 1, rowh=(140, 220), cw=(180, 340), crack=.5)
+    rock_wall(c, -300, -250, 1380, 2150, (.22, .34, .40), (.7, .9, 1.0), 64, 1, rowh=(140, 220), cw=(180, 340), crack=.5)
     c.save(); c.set_operator(cairo.OPERATOR_CLEAR); c.new_path(); c.move_to(110, 1700); c.line_to(110, 1020); c.curve_to(110, 640, 330, 520, 540, 520); c.curve_to(750, 520, 970, 640, 970, 1020); c.line_to(970, 1700); c.close_path(); c.fill(); c.restore()
     c.new_path(); c.move_to(110, 1700); c.line_to(110, 1020); c.curve_to(110, 640, 330, 520, 540, 520); c.curve_to(750, 520, 970, 640, 970, 1020); c.line_to(970, 1700)
     c.set_line_width(14); c.set_source_rgba(*hexc(OUT)); c.stroke()
     # trong hang: tối xanh (lớp riêng phía sau đá = chèn vào mid)
     inner, ci = newlayer()
     grad(ci, [(0, "#06121a"), (1, "#0a2430")], 0, 500, 0, 1700)
-    rg = cairo.RadialGradient(540, 1500, 40, 540, 1400, 700); rg.add_color_stop_rgba(0, *hexc("#2a6a80", .55)); rg.add_color_stop_rgba(1, *hexc("#0a2430", 0)); ci.set_source(rg); ci.paint()
+    rg = cairo.RadialGradient(540, 1500, 40, 540, 1400, 700); rg.add_color_stop_rgba(0, *hexc("#3a8aa0", .9)); rg.add_color_stop_rgba(1, *hexc("#0a2430", 0)); ci.set_source(rg); ci.paint()
     return dict(far=far, mid=mid, inner=inner, ground=gnd)
 
 def bake_cave_in():

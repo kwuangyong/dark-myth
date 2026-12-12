@@ -15,7 +15,7 @@ def lerp(a, b, u): return a + (b - a) * u
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def hexc(h, a=1):
     h = h.lstrip('#'); return (int(h[0:2], 16) / 255, int(h[2:4], 16) / 255, int(h[4:6], 16) / 255, a)
-def shade(c, k): return (c[0] * k, c[1] * k, c[2] * k, c[3])
+def shade(c, k): return (c[0] * k, c[1] * k, c[2] * k, c[3] if len(c) > 3 else 1.0)
 def mixc(a, b, u): return tuple(lerp(a[i], b[i], u) for i in range(4))
 
 def mixp(A, B, u):
@@ -86,11 +86,11 @@ def ell(c, x, y, rx, ry, col=None, rot=0):
 def blob(c, cx, cy, r, seed, n=7, jit=0.14, rot=0.0):
     """hình tròn lượn sóng (dùng cho cuộn tóc để khỏi như bóng tròn)."""
     rr = random.Random(seed); ph = rr.random() * 6; pts = []
-    for i in range(n * 4):
-        a = i / (n * 4) * 6.2832
+    for i in range(n * 12):
+        a = i / (n * 12) * 6.2832
         k = 1 + jit * math.sin(a * n + ph) + 0.05 * math.sin(a * 3 + ph * 2)
         pts.append((cx + math.cos(a + rot) * r * k, cy + math.sin(a + rot) * r * k * 0.94))
-    c.new_path(); c.move_to(*pts[0])
+    c.move_to(*pts[0])
     for p in pts[1:]: c.line_to(*p)
     c.close_path()
 
@@ -170,7 +170,7 @@ def draw_surf(c, surf, cam, p, zk):
 
 
 # ---------- chữ (font có chân như mẫu Midas) ----------
-def text_serif(c, s, x, y, size, col=(1, .94, .8, 1), bold=True, italic=False, align='center', shadow=True, spacing=0):
+def text_serif(c, s, x, y, size, col=(1, .94, .8, 1), bold=True, italic=False, align='center', shadow=True, spacing=0, edge=None):
     c.save(); c.select_font_face("DejaVu Serif" if not italic else "Liberation Serif", cairo.FONT_SLANT_ITALIC if italic else cairo.FONT_SLANT_NORMAL,
                                  cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     c.set_font_size(size)
@@ -178,6 +178,8 @@ def text_serif(c, s, x, y, size, col=(1, .94, .8, 1), bold=True, italic=False, a
     x0 = x - wd / 2 if align == 'center' else x
     if shadow:
         c.move_to(x0 + 3, y + 4); c.text_path(s); c.set_source_rgba(0.03, .01, .02, .8); c.set_line_width(7); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
+    if edge:
+        c.move_to(x0, y); c.text_path(s); c.set_source_rgba(*edge); c.set_line_width(5); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
     c.move_to(x0, y); c.set_source_rgba(*col); c.show_text(s); c.restore()
 
 def wrap_text(c, s, size, maxw, bold=True):

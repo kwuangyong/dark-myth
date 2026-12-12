@@ -4,7 +4,7 @@ from b8core import *
 
 # ============================ Smooth path helper ============================
 def smooth_path(c, pts, closed=True):
-    n = len(pts); c.new_path(); c.move_to(*pts[0])
+    n = len(pts); c.move_to(*pts[0])
     for i in range(n if closed else n - 1):
         p0 = pts[(i - 1) % n]; p1 = pts[i]; p2 = pts[(i + 1) % n]; p3 = pts[(i + 2) % n]
         c.curve_to(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1])
@@ -13,7 +13,7 @@ def smooth_path(c, pts, closed=True):
 # ============================ APOLLO ============================
 A_SKIN = hexc("#edc08e"); A_HAIR = hexc("#e8b84a"); A_HAIR_D = hexc("#a8701e"); A_CHI = hexc("#efe2c4"); A_CLOAK = hexc("#d98a2a"); A_GOLD = hexc("#ffd060")
 A_DEF = dict(lyre=0.0, flip=0.0, pl=0.0, point=0.0, pdir=-1, finger=0.0, smirk=0.0, yaw=0.0, gaze=0.0, noblink=0.0, lean=0.0,
-             hold_side=-1, tilt=0.0, lyre_vis=1.0, aura=1.0, down=0.0, lyre_low=0.0)
+             hold_side=-1, pdy=10.0, tilt=0.0, lyre_vis=1.0, aura=1.0, down=0.0, lyre_low=0.0)
 
 def lyre_draw(c, scale=1.0, glow=0.0, t=0.0):
     c.save(); c.scale(scale, scale)
@@ -101,7 +101,7 @@ def apollo(c, t, **kw):
     pl_t = lyre_pt(-hs * 10 + 8 * math.sin(t * 6) * P['pl'], -20 + 40 * (math.sin(t * 6) * .5 + .5) * P['pl'] + (1 - P['pl']) * 0)
     rest = lambda i: (shs[i][0] + (-1 if i == 0 else 1) * 40 + lean * .3, shs[i][1] + 250 + P['down'] * 0)
     pt_dir = P['pdir']; pi_ = 0 if pt_dir < 0 else 1
-    pt_t = (shs[pi_][0] + pt_dir * 270, shs[pi_][1] + 10 + 8 * math.sin(t * 2.2))
+    pt_t = (shs[pi_][0] + pt_dir * 270, shs[pi_][1] + P['pdy'] + 8 * math.sin(t * 2.2))
     fing_t = (shs[0 if P['pdir'] < 0 else 1][0] + (-1 if P['pdir'] < 0 else 1) * 26, shs[0 if P['pdir'] < 0 else 1][1] - 260 + P['finger'] * -0)
     T = [None, None]
     use_lyre = lyre_up > 0.02 or lowv > 0.02 or P['lyre_vis'] > 0.5
@@ -154,7 +154,7 @@ def apollo(c, t, **kw):
     for sd_ in (-1, 1):
         for j in range(3):
             o = math.sin(t * 1.7 + j + sd_) * 4 + wind * 2
-            cel(c, lambda cc, sd=sd_, j=j, o=o: blob(cc, sd * (104 + j * 6) + o, 20 + j * 46, 26 - j * 3, 12 + j + (sd > 0) * 5, 5, .15), A_HAIR, .66, sd=(8, 8), rimw=5, rim=(1, .95, .7, .5))
+            cel(c, lambda cc, sd=sd_, j=j, o=o: blob(cc, sd * (104 + j * 6) + o, 20 + j * 46, 26 - j * 3, 12 + j + (sd > 0) * 5, 8, .06), A_HAIR, .66, sd=(8, 8), rimw=5, rim=(1, .95, .7, .5))
     # vòng nguyệt quế
     for k in range(9):
         a = math.pi + (k / 8) * math.pi; x = math.cos(a) * 98; y = -92 + math.sin(a) * 60 - 28
@@ -307,19 +307,19 @@ def mourner(c, t, idx=0, bow=0.0, col=(0.05, 0.05, 0.1), seed=0):
     hgt = 720 + r.uniform(-40, 40); bow = sm(bow)
     c.save()
     def body(cc):
-        cc.move_to(-92, 0); cc.curve_to(-80, -hgt * .35, -70, -hgt * .6, -44 + sway, -hgt * .78 + bow * 60)
-        cc.curve_to(-34, -hgt * .85 + bow * 60, 34, -hgt * .85 + bow * 60, 44 + sway, -hgt * .78 + bow * 60)
+        cc.move_to(-92, 0); cc.curve_to(-80, -hgt * .35, -70, -hgt * .6, -44 + sway, -hgt * .78 + bow * 90)
+        cc.curve_to(-34, -hgt * .85 + bow * 90, 34, -hgt * .85 + bow * 90, 44 + sway, -hgt * .78 + bow * 90)
         cc.curve_to(70, -hgt * .6, 80, -hgt * .35, 92, 0)
         for i in range(4): cc.line_to(92 - (i + 1) * 46, (8 if i % 2 else -4))
         cc.close_path()
     c.new_path(); body(c); c.set_source_rgba(*col, 1); c.fill()
     # đầu cúi (lệch về trước theo bow)
-    hxx = bow * 34 + sway; hyy = -hgt * .86 + bow * 78
-    c.save(); c.translate(hxx, hyy); c.rotate(bow * 0.55)
+    hxx = bow * 70 + sway; hyy = -hgt * .86 + bow * 112
+    c.save(); c.translate(hxx, hyy); c.rotate(bow * 0.85)
     c.new_path(); c.move_to(-46, 34); c.curve_to(-60, -40, -36, -84, 0, -84); c.curve_to(36, -84, 60, -40, 46, 34); c.curve_to(30, 52, -30, 52, -46, 34); c.close_path()
     c.set_source_rgba(*col, 1); c.fill(); c.restore()
     # tay đưa lên mặt (cúi đầu khóc)
-    c.new_path(); c.move_to(-50, -hgt * .62); c.curve_to(-20 + bow * 40, -hgt * .66 + bow * 30, 10 + bow * 50, -hgt * .78 + bow * 60, 20 + bow * 44, -hgt * .84 + bow * 78)
+    c.new_path(); c.move_to(-50, -hgt * .62); c.curve_to(-20 + bow * 40, -hgt * .66 + bow * 30, 10 + bow * 50, -hgt * .78 + bow * 90, 20 + bow * 44, -hgt * .84 + bow * 78)
     c.set_line_width(26); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*col, 1); c.stroke()
     # rim lạnh
     c.new_path(); body(c); c.set_line_width(4); c.set_source_rgba(.45, .62, .75, .35); c.stroke()
@@ -327,23 +327,31 @@ def mourner(c, t, idx=0, bow=0.0, col=(0.05, 0.05, 0.1), seed=0):
 
 # ============================ BỘ DA (vải/da thuộc phẳng) ============================
 def skin_outline(t, puff=0.0, sway=0.0, flutter=1.0, stretch=1.0, ph=0.0):
-    """toạ độ cục bộ: (0,0) = điểm treo (đỉnh đầu bao). Chiều cao ~ 900*stretch."""
-    L = [(0, 0), (-62, 24), (-92, 100), (-82, 182), (-44, 236), (-132, 262), (-214, 318), (-244, 470), (-232, 640), (-204, 724), (-176, 704), (-168, 560), (-146, 430),
-         (-128, 470), (-120, 620), (-134, 760), (-136, 900), (-112, 962), (-82, 940), (-72, 800), (-34, 700)]
+    """toạ độ cục bộ: (0,0) = điểm treo (đỉnh đầu bao). Tấm da phẳng, mép rách/cuộn, đầu bao gục nghiêng."""
+    HEAD = [(0, 0), (-56, 18), (-88, 84), (-82, 166), (-52, 224), (-40, 250)]
+    BODY = [(-118, 266), (-200, 304), (-250, 404), (-264, 560), (-252, 700), (-266, 770), (-246, 812), (-226, 772), (-206, 808), (-188, 744),
+            (-168, 600), (-150, 470), (-138, 430), (-126, 520), (-124, 650), (-138, 770), (-152, 860), (-154, 960), (-150, 1010), (-128, 982), (-112, 1022), (-92, 972),
+            (-72, 880), (-42, 780), (-16, 724)]
+    slump = .16 + sway * .05
     pts = []
-    for (x, y) in L: pts.append((x, y))
-    right = [(-x, y) for (x, y) in reversed(L[1:])]
-    pts = L + [(0, 690)] + right   # vòng quanh: trái xuống, đáy giữa, phải lên
-    pts = L[:-1] + [(-34, 700), (0, 676), (34, 700)] + [(-x, y) for (x, y) in reversed(L[1:-1])]
+    for (x, y) in HEAD:   # đầu bao gục về một phía
+        dx, dy = x, y - 250; a = slump; pts.append((dx * math.cos(a) - dy * math.sin(a), 250 + dx * math.sin(a) + dy * math.cos(a)))
+    pts += BODY + [(0, 700)]
+    mir = [(-x * (.94 + .06 * math.sin(y / 90.0)), y + 6 * math.sin(y / 60.0)) for (x, y) in reversed(BODY)]
+    hm = []
+    for (x, y) in reversed(HEAD[1:]):
+        dx, dy = -x * .96, y - 250; a = slump; hm.append((dx * math.cos(a) - dy * math.sin(a), 250 + dx * math.sin(a) + dy * math.cos(a)))
+    pts += mir + hm
     out = []
     for (x, y) in pts:
-        u = y / 960.0
-        px = x * (1 + (0.20 * puff if 230 < y < 720 else 0.07 * puff) * (1 if y > 20 else 0.5))
+        u = clamp(y / 1000.0)
+        px = x * (1 + (0.18 * puff if 250 < y < 760 else 0.06 * puff))
+        wv = 4 * math.sin(y / 31.0 + x / 50.0 + ph)
         fx = math.sin(t * 2.1 + y / 130.0 + ph) * 16 * u * flutter + math.sin(t * 3.7 + y / 70.0 + ph * 2) * 5 * u * flutter
-        out.append((px + fx + sway * u * 40, y * stretch))
+        out.append((px + fx + wv + sway * u * 40, y * stretch))
     return out
 
-def skin_hide(c, t, puff=0.0, sway=0.0, flutter=1.0, eyes=False, shadow=False, alpha=1.0, stretch=1.0, cord=True, ph=0.0, col_shadow=(.02, .02, .05), hollow_tilt=0.0):
+def skin_hide(c, t, puff=0.0, sway=0.0, flutter=1.0, eyes=False, shadow=False, alpha=1.0, stretch=1.0, cord=True, ph=0.0, col_shadow=(.02, .02, .05), hollow_tilt=0.0, tone=1.0, rimc=(1, .62, .3, .55)):
     """bộ da: một tấm vải mềm phẳng (đầu bao + hai tay áo + hai ống), KHÔNG cơ, KHÔNG máu."""
     pts = skin_outline(t, puff, sway, flutter, stretch, ph)
     c.save()
@@ -351,22 +359,27 @@ def skin_hide(c, t, puff=0.0, sway=0.0, flutter=1.0, eyes=False, shadow=False, a
     if cord:
         pline(c, [(0, -260), (0, 0)], 7, hexc("#3a2a1c") if not shadow else (*col_shadow, alpha))
     if shadow:
-        smooth_path(c, pts); c.set_source_rgba(*col_shadow, alpha); c.fill()
+        c.new_path(); smooth_path(c, pts); c.set_source_rgba(*col_shadow, alpha); c.fill()
         if eyes:
             for sd in (-1, 1):
                 x = sd * 32 + hollow_tilt * 8; y = 106
                 ell(c, x, y, 16, 22 + 4 * puff, (.62, .85, .95, .85 * alpha))
         c.restore(); return
-    base = hexc("#a98458"); edge = hexc("#6e4e30")
+    base = shade(hexc("#8a6a48"), tone); edge = shade(hexc("#4a3220"), tone)
     path = lambda cc: smooth_path(cc, pts)
-    cel(c, path, base, .66, sd=(14, 8), sh2=.5, rimw=8, rim=(1, .62, .3, .55))
+    cel(c, path, base, .66, sd=(14, 8), sh2=.5, rimw=8, rim=rimc)
     c.save(); c.new_path(); path(c); c.clip()
+    r_ = random.Random(5)
+    for _ in range(26):
+        ell(c, r_.uniform(-220, 220), r_.uniform(60, 980), r_.uniform(18, 60), r_.uniform(10, 36), (*(shade(hexc('#4a3220'), tone)[:3]), .22), rot=r_.uniform(0, 3))
+        c.fill() if False else None
+    c.new_path()
     # mép dày hơn (viền da cuộn)
-    smooth_path(c, pts); c.set_line_width(20); c.set_source_rgba(*edge, .55); c.stroke()
+    c.new_path(); smooth_path(c, pts); c.set_line_width(20); c.set_source_rgba(edge[0], edge[1], edge[2], .55); c.stroke()
     # nếp phẳng, đường khâu dọc, vệt sáng (puff -> căng hơn)
     fold_lines(c, [((0, 250), (6, 420), (-6, 580), (0, 690))], hexc("#3a2414", .55), 3.6)
-    for k in range(9):
-        y = 270 + k * 46; pline(c, [(-3, y), (3, y + 6)], 3, hexc("#2a1a0c", .55))
+    for yy, ww in ((300, 190), (470, 150), (640, 130), (800, 100)):
+        fold_lines(c, [((-ww, yy), (-ww * .4, yy + 22), (ww * .4, yy - 8), (ww, yy + 14))], hexc("#2a1a0c", .4), 3.4)
     for sd in (-1, 1):
         fold_lines(c, [((sd * 160, 340), (sd * 190, 480), (sd * 180, 600), (sd * 188, 700))], hexc("#3a2414", .45), 3.2)
         fold_lines(c, [((sd * 80, 760), (sd * 100, 820), (sd * 106, 880), (sd * 100, 950))], hexc("#3a2414", .45), 3.2)

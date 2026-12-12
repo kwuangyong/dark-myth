@@ -5,7 +5,7 @@ from b8core import *
 GROUND = 1540
 DEF = dict(up=0.0, fear=0.0, conf=0.0, lean=0.0, yaw=0.0, nod=0.0, smile=0.0, mopen=0.0, puff=0.0, bend=0.0, crouch=0.0,
            frot=0.0, tap=0.0, look=0.0, sweat=0.0, tilt=0.0, flute=1.0, shake=0.0, earflick=0.0, lowhold=1.0, fapex=None,
-           sad=0.0, pupil=1.0, fx=0.0, fy=0.0, hide_legs=0.0, grip=0.0)
+           sad=0.0, front=0.0, pupil=1.0, fx=0.0, fy=0.0, hide_legs=0.0, grip=0.0)
 
 def to_local(pt, bend, crouch, dirn=1):
     """điểm thế giới (toạ độ tuyệt đối v2) -> toạ độ cục bộ của thân trên (đã bị crouch + bend)."""
@@ -99,21 +99,25 @@ def marsyas(c, t, **kw):
     hx = lean * 0.9 + math.sin(t * 1.3) * 2 + yaw * 6; hy = 790 - bob * 0.8 + nod * 40
     tilt = lerp(0, 0.02, breath) + P['tilt'] + nod * 0.1 + lean * 0.002
     cel(c, capsule(1, (lean * 0.6, top - 30), (hx * 0.9, hy + 70), 34), SKIN_D, 0.8, sd=(10, 0))
-    e0, h0 = ik(shs[0], handpts[0], 125, 125, 1)
-    e1, h1 = ik(shs[1], handpts[1], 125, 120, -1)
-    thin_arm(c, shs[0], e0, h0)
-    if P['flute'] > 0.01:
-        for i, (a, b) in enumerate(tubes):
-            cel(c, capsule(1, a, b, 13), WOOD, 0.65, sd=(5, 0), sh2=0.5, rimw=4)
-            for f in (0.35, 0.6, 0.85):
-                p = (lerp(a[0], b[0], f), lerp(a[1], b[1], f)); c.new_path(); c.arc(p[0], p[1], 3.5, 0, 6.3); c.set_source_rgba(*hexc(OUT)); c.fill()
-            for f in (0.2, 0.5, 0.78):
-                p = (lerp(a[0], b[0], f), lerp(a[1], b[1], f)); an = math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi / 2
-                pline(c, [(p[0] - 13 * math.cos(an), p[1] - 13 * math.sin(an)), (p[0] + 13 * math.cos(an), p[1] + 13 * math.sin(an))], 3, hexc("#6a4420", .8))
-            c.new_path(); c.arc(b[0], b[1], 17, 0, 6.3); c.set_source_rgba(*hexc("#8a5a2a")); c.fill(); c.set_source_rgba(*hexc(OUT)); c.set_line_width(LW()); c.arc(b[0], b[1], 17, 0, 6.3); c.stroke()
-    thin_arm(c, shs[1], e1, h1)
-    hand(c, h0, math.atan2(h0[1] - e0[1], h0[0] - e0[0]) + 0.5 * up, mode='fist' if P['grip'] > .5 else 'open')
-    hand(c, h1, math.atan2(h1[1] - e1[1], h1[0] - e1[0]) + 0.4 * up, mode='fist' if P['grip'] > .5 else 'open')
+    def draw_arms_flute():
+        e0, h0 = ik(shs[0], handpts[0], 125, 125, 1)
+        e1, h1 = ik(shs[1], handpts[1], 125, 120, -1)
+        thin_arm(c, shs[0], e0, h0)
+        if P['flute'] > 0.01:
+            c.push_group()
+            for i, (a, b) in enumerate(tubes):
+                cel(c, capsule(1, a, b, 13), WOOD, 0.65, sd=(5, 0), sh2=0.5, rimw=4)
+                for f in (0.35, 0.6, 0.85):
+                    p = (lerp(a[0], b[0], f), lerp(a[1], b[1], f)); c.new_path(); c.arc(p[0], p[1], 3.5, 0, 6.3); c.set_source_rgba(*hexc(OUT)); c.fill()
+                for f in (0.2, 0.5, 0.78):
+                    p = (lerp(a[0], b[0], f), lerp(a[1], b[1], f)); an = math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi / 2
+                    pline(c, [(p[0] - 13 * math.cos(an), p[1] - 13 * math.sin(an)), (p[0] + 13 * math.cos(an), p[1] + 13 * math.sin(an))], 3, hexc("#6a4420", .8))
+                c.new_path(); c.arc(b[0], b[1], 17, 0, 6.3); c.set_source_rgba(*hexc("#8a5a2a")); c.fill(); c.set_source_rgba(*hexc(OUT)); c.set_line_width(LW()); c.arc(b[0], b[1], 17, 0, 6.3); c.stroke()
+            c.pop_group_to_source(); c.paint_with_alpha(min(1.0, P['flute']))
+        thin_arm(c, shs[1], e1, h1)
+        hand(c, h0, math.atan2(h0[1] - e0[1], h0[0] - e0[0]) + 0.5 * up, mode='fist' if P['grip'] > .5 else 'open')
+        hand(c, h1, math.atan2(h1[1] - e1[1], h1[0] - e1[0]) + 0.4 * up, mode='fist' if P['grip'] > .5 else 'open')
+    if not P['front']: draw_arms_flute()
     # --- đầu ---
     c.save(); c.translate(hx, hy); c.rotate(tilt)
     Y = yaw
@@ -209,5 +213,6 @@ def marsyas(c, t, **kw):
         c.new_path(); c.save(); c.translate(100, -60 + ((t * 1.0) * 40) % 90); c.move_to(0, -14); c.curve_to(10, 2, 9, 12, 0, 12); c.curve_to(-9, 12, -10, 2, 0, -14); c.restore()
         c.set_source_rgba(*hexc("#bfe3f0", .85 * P['sweat'])); c.fill()
     c.restore()   # đầu
+    if P['front']: draw_arms_flute()
     c.restore()   # thân trên
     c.restore()   # tuyệt đối
