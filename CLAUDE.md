@@ -8,6 +8,7 @@ Phiên chính chạy **Opus** và đóng vai **Boss**: lập kế hoạch, giao 
 - [`docs/09-kho-nhan-vat.md`](docs/09-kho-nhan-vat.md): kho nhân vật Public Domain.
 - [`docs/11-luat-playbook.md`](docs/11-luat-playbook.md): luật hook, giữ chân, máy, chuyển cảnh rút từ nghiên cứu (`docs/research/playbook-*`). Cổng 2 chấm thêm theo mục cuối.
 - [`docs/05-giong-doc-tram.md`](docs/05-giong-doc-tram.md): giọng đọc.
+- [`docs/12-style-b8-greek.md`](docs/12-style-b8-greek.md): phong cách B8 Greek Mythology (stickman mặt oval + tunic, dàn lớp, nhân quả theo thông tin, sổ từng cảnh, kiểm duyệt hình). Áp cho tập thần thoại Hy Lạp và bản YouTube long; bổ sung cho docs/01–02, không thay.
 - Engine: [`tools/anim/README.md`](tools/anim/README.md). Phong cách vẽ giữ nguyên từ repo `horror-short`. Lưu ý: `sakuga.js`, `episode_kit.js`, `validate.js` mang luật Battle Spin (180°, beam, Split-Roll); khi dùng cho format này, bỏ qua các kiểm tra đó hoặc giao `producer` viết bản kiểm tra riêng.
 
 Dàn nhạc + bảng cổng: [`docs/03-dan-nhac.md`](docs/03-dan-nhac.md) (Haiku tìm, Sonnet làm, Opus duyệt).
