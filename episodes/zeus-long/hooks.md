@@ -25,12 +25,12 @@ This is the story of Cronus, who swallowed his children, the stone that saved Ze
 
 Chapters:
 0:00 He swallowed his own wife
-0:40 Cronus and the cave in Crete
-2:30 The war and the thunderbolt
-4:30 The prophecy about Metis
-6:00 The plan
-7:00 The axe, and Athena
-8:15 What a king swallows
+0:32 Cronus and the cave in Crete
+2:04 The war and the thunderbolt
+3:43 The prophecy about Metis
+4:58 The plan
+5:50 The axe, and Athena
+6:57 What a king swallows
 
 Ancient sources (all public domain):
 - Hesiod, Theogony (Evelyn-White): https://www.gutenberg.org/files/348/348.txt
@@ -47,3 +47,9 @@ Would you have swallowed her? Tell me in the comments.
 - Trước khi đăng: kiểm khai báo nội dung tổng hợp (giọng TTS) theo docs/11 mục 24.
 - Gắn Related Video trỏ tới tập Short liên quan (docs/11 mục 14).
 - Câu "Hesiod, writing around seven hundred BC", "Pindar around 464 BC" lấy từ ước lượng trong 01-research.md; kiểm nếu muốn ghi chính xác hơn.
+
+## Mốc chương (cập nhật cho bản v4: tổng 7:34)
+Tính từ timeline.json (cảnh #1, #13, #40, #70, #92, #107, #126). Chạy lại `anim/build_timeline.py` thì phải cập nhật lại các mốc này; YouTube cần mốc đầu 0:00, ≥ 3 mốc, mỗi chương ≥ 10 s.
+
+## Thumbnail
+`thumbnail/thumb-A.jpg` ("HE SWALLOWED HIS OWN WIFE" + Zeus giận) và `thumb-B.jpg` ("WHAT CAME OUT OF HIS HEAD?"). Khuyến nghị A cho tiêu đề số 1; B để thử A/B (docs/11).
