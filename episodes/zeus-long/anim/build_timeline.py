@@ -226,6 +226,48 @@ for r in rows:
         timeline['text'].append(T)
     timeline['shots'].append(S)
 
+
+# ---------------- 3b. đợt 4: tranh nguyên cảnh + nền/biểu cảm mới (áp sau khi sinh cảnh)
+# n: (scene, cam_from(cx,cy,z) | None, cam_to | None)
+SCENES = {
+    16: ('scene-02-rhea-hands-stone', None, None), 17: ('scene-01-cronus-swallows', None, None), 24: ('scene-03-rhea-flees', None, None),
+    28: ('scene-04-crete-cave', None, None), 29: ('scene-04-crete-cave', (1100, 500, 1.2), (1500, 470, 2.1)), 30: ('scene-02-rhea-hands-stone', (700, 540, 1.0), (900, 540, 1.1)),
+    32: ('scene-02-rhea-hands-stone', (960, 600, 1.1), (1000, 620, 1.6)), 33: ('scene-01-cronus-swallows', (960, 540, 1.0), (1100, 560, 1.4)),
+    37: ('scene-05-metis-potion', None, None), 39: ('scene-06-siblings-emerge', (960, 540, 1.0), (960, 560, 1.18)),
+    40: ('scene-07-titanomachy-wide', (960, 540, 1.0), (960, 540, 1.15)), 41: ('scene-07-titanomachy-wide', (900, 560, 1.2), (480, 560, 1.7)), 42: ('scene-07-titanomachy-wide', (1100, 560, 1.2), (1450, 600, 1.7)),
+    44: ('scene-07-titanomachy-wide', (960, 400, 1.3), (960, 540, 1.0)), 45: ('scene-08-tartarus-freed', None, None), 46: ('scene-08-tartarus-freed', (1000, 560, 1.2), (1400, 580, 1.7)),
+    47: ('scene-09-forge-bolt', None, None), 49: ('scene-09-forge-bolt', (1100, 600, 1.2), (780, 790, 1.8)), 50: ('scene-10-bolt-gift', None, None),
+    54: ('scene-11-zeus-hurls', (800, 430, 1.05), (1100, 560, 1.2)), 56: ('scene-12-titans-chained', (960, 300, 1.2), (960, 700, 1.15)), 57: ('scene-12-titans-chained', (960, 760, 1.0), (960, 700, 1.3)),
+    60: ('scene-13-zeus-crowned', (960, 400, 1.0), (960, 440, 1.25)), 65: ('scene-14-night-watch', None, None), 76: ('scene-15-gaia-uranus-whisper', None, None),
+    94: ('scene-16-cunning-words', None, None), 95: ('scene-16-cunning-words', (960, 540, 1.05), (700, 560, 1.5)),
+    96: ('scene-17-metis-shapes', None, None), 97: ('scene-17-metis-shapes', (1000, 540, 1.2), (1300, 460, 1.6)),
+    99: ('scene-18-swallow-light', None, None), 100: ('scene-18-swallow-light', (960, 540, 1.0), (900, 480, 1.3)),
+    106: ('scene-19-headache-throne', None, None), 107: ('scene-20-axe-raised', None, None), 114: ('scene-20-axe-raised', (960, 540, 1.0), (700, 350, 1.8)),
+    115: ('scene-21-light-bursts', (960, 540, 1.05), (960, 500, 1.3)), 116: ('scene-22-athena-emerges', None, None), 123: ('scene-23-hera-angry', None, None),
+    125: ('scene-24-final-tableau', (960, 540, 1.15), (960, 540, 1.0)), 127: ('scene-24-final-tableau', (1100, 600, 1.2), (1100, 600, 1.05)), 129: ('scene-24-final-tableau', (960, 540, 1.0), (700, 420, 1.7)),
+}
+BGSWAP = {10: 'bg-20-dark-cave', 12: 'bg-23-stone-gate', 14: 'bg-19-titan-hall', 21: 'bg-19-titan-hall', 25: 'bg-18-sea-open', 36: 'bg-21-olive-hills', 59: 'bg-22-temple-day', 62: 'bg-22-temple-day',
+          66: 'bg-17-night-stars', 70: 'bg-16-garden', 71: 'bg-16-garden', 72: 'bg-16-garden', 73: 'bg-16-garden', 75: 'bg-17-night-stars', 92: 'bg-16-garden', 93: 'bg-16-garden', 102: 'bg-20-dark-cave', 103: 'bg-20-dark-cave', 104: 'bg-22-temple-day', 105: 'bg-22-temple-day', 120: 'bg-22-temple-day', 123: 'bg-16-garden'}
+LAYSWAP = {14: ('cronus-01', 'cronus-03-suspicious'), 21: ('cronus-01', 'cronus-03-suspicious'), 57: ('cronus-01', 'cronus-04-defeated'), 90: ('zeus-03-calm', 'zeus-15-smirk'), 89: ('zeus-03-calm', 'zeus-16-sidelong'),
+           92: ('metis-01', 'metis-04-trusting'), 103: ('metis-03-sad', 'metis-05-alarmed'), 80: ('prop-01-bolt', 'prop-10-hand-on-bolt'), 120: ('athena-01', 'athena-03-calm'), 32: ('prop-05-hand-reaching', 'prop-12-cronus-hand'), 104: ('zeus-03-calm', 'zeus-19-relieved')}
+for S in timeline['shots']:
+    n = S['n']
+    if n in SCENES:
+        sc, cf, ct = SCENES[n]
+        S['bg'] = dict(img='assets/%s.png' % sc, par=1.0, **{'from': dict(s=1.02), 'to': dict(s=1.02)}); S.pop('bgcolor', None)
+        S['layers'] = [l for l in S['layers'] if 'prop-07' in l['img']]
+        if cf: S['cam'].update({'from': dict(cx=cf[0], cy=cf[1], z=cf[2], rot=0), 'to': dict(cx=ct[0], cy=ct[1], z=ct[2], rot=0)})
+        else: S['cam'].update({'from': dict(cx=960, cy=540, z=1.0, rot=0), 'to': dict(cx=960, cy=540, z=1.1, rot=0)})
+        S['cam']['hand'] = 2
+        continue
+    if n in BGSWAP and 'bg' in S: S['bg']['img'] = 'assets/%s.png' % BGSWAP[n]
+    if n in LAYSWAP:
+        o, nw = LAYSWAP[n]
+        for l in S['layers']:
+            if l['img'].endswith('/%s.png' % o): l['img'] = 'cut/%s.png' % nw
+    if n == 57:
+        S['layers'].append(dict(img='cut/prop-15-chain-links.png', w=900, anchor='center', x=960, y=900, z=40, from_=dict(y=1000), to_=dict(y=840), ease='out'))
+
 # ---------------- 4. phụ đề (theo từng cụm, chia theo độ dài ký tự)
 for v in voice_track:
     words = v['text'].split(); chunks, cur_c = [], []
