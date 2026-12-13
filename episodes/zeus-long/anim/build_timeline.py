@@ -69,6 +69,18 @@ def side_of(base, text):
     m = re.search(base + r'[a-z0-9\-]*[^,;|¦]{0,24}?\b(TRÁI|PHẢI)\b', text, re.I) if base else None
     return {'TRÁI': 'L', 'PHẢI': 'R'}.get(m.group(1)) if m else None
 
+GREEK = {  # chữ trên cuộn giấy: văn tự Hy Lạp cổ (hoa) + bản dịch tiếng Anh nhỏ bên dưới
+    'HESIOD · THEOGONY (c. 700 BC)': ('ΗΣΙΟΔΟΣ\nΘΕΟΓΟΝΙΑ', 'Hesiod · Theogony (c. 700 BC)'),
+    'FIRST: A DAUGHTER': ('ΠΡΩΤΟΝ ΘΥΓΑΤΗΡ', 'First: a daughter'),
+    'THEN: A SON': ('ΕΠΕΙΤΑ ΥΙΟΣ', 'Then: a son'),
+    'APOLLODORUS 1.3.6 · FROM FEAR OF THAT': ('ΑΠΟΛΛΟΔΩΡΟΣ 1.3.6\nΦΟΒΗΘΕΙΣ', 'Apollodorus 1.3.6 · "from fear of that"'),
+    'FEAR': ('ΦΟΒΟΣ', 'Fear'),
+    'APOLLODORUS: WITH CHILD': ('ΑΠΟΛΛΟΔΩΡΟΣ\nΕΓΚΥΟΣ', 'Apollodorus: with child'),
+    'PINDAR · OLYMPIAN 7 (c. 464 BC)': ('ΠΙΝΔΑΡΟΣ\nΟΛΥΜΠΙΟΝΙΚΑΙ Ζ', 'Pindar · Olympian 7 (c. 464 BC)'),
+    'HESIOD: NO ONE': ('ΗΣΙΟΔΟΣ\nΟΥΔΕΙΣ', 'Hesiod: no one'),
+    'EQUAL TO HER FATHER': ('ΙΣΗ ΠΑΤΡΙ', 'Equal to her father'),
+    'THE SON?': ('Ο ΥΙΟΣ;', 'The son?'),
+}
 random.seed(7)
 timeline = dict(fps=30, base='../', vignette=0.38, letterbox=0.05, shots=[], text=[])
 sfx = []
@@ -133,6 +145,7 @@ for r in rows:
         if re.search(r'\bvào\b|bước vào', img_t.lower()) and i == 0 and x < 1000: L['from_'] = dict(x=x - 500, a=0.0); L['to'] = dict(x=x, a=1.0); L['ease'] = 'outCubic'
         elif nchar == 1 and 'close' not in qq: L['from_'] = dict(s=1.0); L['to'] = dict(s=1.045)
         layers.append(L)
+    has_scroll = any(t[1] == 'prop-07-scroll-prophecy' for t in props)
     for i, t in enumerate(props):
         nm = t[1]; qq = q(t); px = 960; py = 560
         if chars and nm != 'prop-07-scroll-prophecy': px = xs[chars[0][1]][0] + (0 if nchar == 1 else 0); py = 330
@@ -141,11 +154,14 @@ for r in rows:
         elif nm == 'prop-05-hand-reaching': L = dict(img='cut/%s.png' % nm, h=900, anchor='foot', x=px, y=760, z=32, from_=dict(y=-100), to=dict(y=760), ease='out', par=1.1)
         elif nm == 'prop-06-eye-close': L = dict(img='cut/%s.png' % nm, w=1500, anchor='center', x=960, y=560, z=30, from_=dict(s=1.0), to=dict(s=1.1))
         elif nm == 'prop-03-axe': L = dict(img='cut/%s.png' % nm, w=900, anchor='center', x=1400 if chars else 960, y=480, z=32, rot=-25, from_=dict(rot=-60), to=dict(rot=15), ease='in')
-        elif nm == 'prop-04-crown': L = dict(img='cut/%s.png' % nm, h=420 if chars else 560, anchor='center', x=px, y=330 if chars else 540, z=32, glow=dict(color='#ffd25a', r=18), bob=dict(amp=8, f=.5))
+        elif nm == 'prop-04-crown': L = dict(img='cut/%s.png' % nm, h=230 if chars else 560, anchor='center', x=px, y=165 if chars else 540, z=32, glow=dict(color='#ffd25a', r=18), bob=dict(amp=8, f=.5))
         elif nm == 'prop-08-egg-light': L = dict(img='cut/%s.png' % nm, h=520 if not chars else 380, anchor='center', x=px if not chars else px, y=540 if not chars else 640, z=32, pulse=dict(s=.05, f=1.2, a=0.0), glow=dict(color='#ffd25a', r=40, pulse=.5, f=1.2))
         elif nm == 'prop-02-stone-swaddled': L = dict(img='cut/%s.png' % nm, h=520, anchor='center', x=960 if not chars else 1300, y=560, z=32, rot=-6, from_=dict(rot=-12), to=dict(rot=4))
         elif nm == 'prop-09-potion-cup': L = dict(img='cut/%s.png' % nm, h=420, anchor='center', x=1040 if chars else 960, y=620, z=32, glow=dict(color='#7dff8a', r=22))
         else: L = dict(img='cut/%s.png' % nm, h=500, anchor='center', x=px, y=py, z=32)
+        if has_scroll and nm != 'prop-07-scroll-prophecy':
+            side = 1640 if i % 2 else 280
+            L.update(h=300, x=side, y=720, anchor='center'); L.pop('w', None); L.pop('from', None); L.pop('to', None); L.pop('from_', None); L.pop('to_', None); L.pop('rot', None)
         layers.append(L)
     # hecatoncheires -> nhân bản bàn tay
     if any(t[0].startswith('hecatoncheires') for t in tk) or n == 56:
@@ -198,6 +214,11 @@ for r in rows:
         a0 = S['t0'] + 0.25 + i * (dur * 0.35); a1 = S['t1'] - (0.15 if i == len(qts[:3]) - 1 else dur * (0.65 - 0.35 * i) - 0.1)
         if a1 <= a0 + 0.4: a1 = min(S['t1'], a0 + max(1.2, dur * 0.6))
         T = dict(t0=round(a0, 3), t1=round(a1, 3), text=tx, anim='slam' if red or n in (4, 11, 14, 23, 42, 69, 91, 125, 132) else 'fade', size=84 if len(tx) < 26 else 62)
+        if on_scroll and tx in GREEK:
+            grk, eng = GREEK[tx]; nl = grk.count('\n') + 1; ink = '#8c1420' if tx == 'FEAR' else '#3b2710'
+            timeline['text'].append(dict(t0=T['t0'], t1=T['t1'], text=grk, x=960, y=470 if nl > 1 else 500, size=66 if nl > 1 else 88, color=ink, shadow='#e9d6a8', font='FreeSerif, serif', anim='fade'))
+            timeline['text'].append(dict(t0=T['t0'], t1=T['t1'], text=eng, x=960, y=650, size=32, color='#5a3b1a', shadow='#e9d6a8', font='FreeSerif, serif', anim='fade'))
+            continue
         if on_scroll: T.update(x=960, y=540, size=min(T['size'], 54), color='#3b2710', shadow='#e9d6a8')
         else: T.update(x=960, y=250 if not chars else 190, color='#e2202e' if red else '#f4f1ea', shadow='#000')
         if tx.startswith('?'): T.update(size=240, y=540, color='#e2202e')

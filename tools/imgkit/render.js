@@ -13,7 +13,8 @@ const A = process.argv.slice(2); const arg = (k, d) => { const i = A.indexOf('--
   const fps = tl.fps || 30, dur = tl.duration || Math.max(...tl.shots.map((s) => s.t1)), scale = +arg('scale', 1), workers = +arg('workers', 4);
   const W = 2 * Math.round(1920 * scale / 2), H = 2 * Math.round(1080 * scale / 2);
   const dump = arg('dump', null), dumpDir = arg('dump-dir', null);
-  const times = dump ? String(dump).split(',').map(Number) : Array.from({ length: Math.round(dur * fps) }, (_, i) => i / fps);
+  const range = arg('range', null);   // --range t0,t1: chỉ render đoạn [t0,t1) (video không tiếng), khung đánh số lại từ 0
+  const times = dump ? String(dump).split(',').map(Number) : (range ? (() => { const [r0, r1] = String(range).split(',').map(Number); const f0 = Math.round(r0 * fps), f1 = Math.round(r1 * fps); return Array.from({ length: f1 - f0 }, (_, i) => (f0 + i) / fps); })() : Array.from({ length: Math.round(dur * fps) }, (_, i) => i / fps));
   const tmp = dump ? path.resolve(dumpDir || 'dump') : fs.mkdtempSync(path.join(os.tmpdir(), 'imgkit-'));
   fs.mkdirSync(tmp, { recursive: true });
   const browser = await chromium.launch(); const t0 = Date.now();
