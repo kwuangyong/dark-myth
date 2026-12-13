@@ -17,3 +17,7 @@ metis-01 (đứng, tay đặt bụng) · metis-02-shrunk (bị thu nhỏ) · met
 prop-01-bolt (tia sét) · prop-02-stone-swaddled (đá bọc tã) · prop-03-axe (rìu/búa) · prop-04-crown (vương miện) · prop-05-hand-reaching (bàn tay to vươn xuống) · prop-06-eye-close (mắt Zeus cận, đồng tử đen có đốm sáng) · prop-07-scroll-prophecy (cuộn giấy/ký tự cổ) · prop-08-egg-light (quả cầu sáng, Athena trong đầu)
 
 Tổng cần thêm ≈ 50 ảnh. Làm theo đợt: đợt 2 = bg-02..05 + zeus-03..06 + metis-01 + athena-01 + hephaestus-01 + prop-01 (12 ảnh) → Boss duyệt rồi mới làm tiếp.
+
+## Bổ sung sau Cổng 2 (4 ảnh, nền trắng trơn)
+nymph-01 (nữ thần nước/nymph bế em bé cho bú sữa dê Amalthea; có thể kèm dê) · titans-01 (hàng 3-4 Titan khổng lồ, giáp thô, nhìn sang phải) · prometheus-01 (Titan trẻ, tay cầm rìu, mặt quyết tâm) · prop-09-potion-cup (chén thuốc vàng, hơi xanh bốc lên)
+KHÔNG tạo: curetes-01, hecatoncheires-01 (làm bằng code).

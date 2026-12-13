@@ -1,0 +1,3 @@
+# Codex đợt 3: tạo TẤT CẢ ảnh còn lại của episodes/zeus-long/assets-list.md (trừ 15 ảnh đã có và 2 ảnh KHÔNG tạo)
+Quy ước y hệt đợt 2 (xem codex-prompt-batch2.md): tham chiếu zeus-01-sheet/zeus-02-raise-bolt/bg-01-temple + các ảnh đợt 2; nhân vật/đạo cụ nền trắng #FFFFFF không bóng, không chạm mép; nền không người; PNG 1920x1080; tên file đúng; push nhánh claude/gifted-lamport-ngc56v. Làm theo từng nhóm và push sau mỗi nhóm (nền → Zeus → phụ → đạo cụ).
+Nhân vật phụ mới phải cùng "họ" vẽ với Zeus/Metis/Athena/Hephaestus đã có (viền nâu dày, cel-shaded). Cronus/Titan khổng lồ: da xám-nâu, râu bù, vương miện đá, KHÔNG máu me. Cảnh nuốt/nôn/bổ đầu: chỉ bóng + ánh sáng, không cận thể xác.
