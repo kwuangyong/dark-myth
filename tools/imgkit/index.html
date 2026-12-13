@@ -49,7 +49,7 @@ window.loadTimeline=async function(tl){
   const imgs=new Map(); const need=[];
   const getImg=(src)=>{ if(!imgs.has(src)){const im=new Image(); im.src=base+src; imgs.set(src,im); need.push(im.decode().catch(()=>{}));} return imgs.get(src); };
   tl.shots.forEach((S,i)=>{
-    S.dur=S.t1-S.t0; const d=document.createElement('div'); d.className='shot'; world.appendChild(d); S.el=d; const own=S.layers||[]; S.layers=[];
+    S.dur=S.t1-S.t0; const d=document.createElement('div'); d.className='shot'; world.appendChild(d); S.el=d; if(S.bgcolor)d.style.background=S.bgcolor; const own=S.layers||[]; S.layers=[];
     const list=(S.bg?[Object.assign({bg:true},typeof S.bg==='string'?{img:S.bg}:S.bg)]:[]).concat(own);
     list.forEach((L,j)=>{
       const el=document.createElement('div'); el.className='lyr'; const im=getImg(L.img).cloneNode(); el.appendChild(im); d.appendChild(el);
@@ -92,11 +92,11 @@ function fogLayer(F,lt){ // soft drifting blobs
 function textEl(T,t){
   let el=T.__el; if(!el){el=document.createElement('div');el.className='txt';ovl.appendChild(el);T.__el=el;
     el.style.left=(T.x===undefined?CX:T.x)+'px';el.style.top=(T.y===undefined?900:T.y)+'px';el.style.fontSize=(T.size||72)+'px';el.style.color=T.color||'#f4f1ea';
-    const sh=T.shadow||'#000';el.style.textShadow=`0 0 12px ${sh}, 4px 6px 0 ${sh}`; if(T.font)el.style.fontFamily=T.font;
+    if(T.bg){el.style.background='rgba(0,0,0,.6)';el.style.padding='6px 28px';el.style.borderRadius='6px';} const sh=T.shadow||'#000';el.style.textShadow=`0 0 12px ${sh}, 4px 6px 0 ${sh}`; if(T.font)el.style.fontFamily=T.font;
     T.__words=(T.text||'').split(/(\s+)/).map(w=>{const sp=document.createElement('span');const red=/^\*.*\*[.,!?]*$/.test(w);sp.textContent=red?w.replace(/\*/g,''):w;if(red)sp.className='r';el.appendChild(sp);return sp;});}
   const on=t>=T.t0&&t<T.t1; el.style.display=on?'block':'none'; if(!on)return;
   const lt=t-T.t0,dur=T.t1-T.t0,a=T.anim||'fade'; let op=1,sc=1;
-  const fi=Math.min(.25,dur*.25),fo=Math.min(.3,dur*.25); op=Math.min(clamp(lt/fi),clamp((dur-lt)/fo));
+  const sub=(a==='sub'); const fi=sub?.07:Math.min(.25,dur*.25),fo=sub?.07:Math.min(.3,dur*.25); op=Math.min(clamp(lt/fi),clamp((dur-lt)/fo));
   if(a==='slam'){const u=clamp(lt/.18);sc=lerp(1.9,1,E.outCubic(u));op=Math.min(op*1,clamp(lt/.06));}
   if(a==='words'){const ws=T.__words.filter(s=>s.textContent.trim());const rev=dur*(T.reveal||.6);let k=0;T.__words.forEach(s=>{if(!s.textContent.trim()){s.style.visibility='visible';return;}const at=rev*k/ws.length;s.style.visibility=lt>=at?'visible':'hidden';k++;});op=clamp((dur-lt)/fo);}
   el.style.opacity=op; el.style.transform=`translate(-50%,-50%) scale(${sc})`;
