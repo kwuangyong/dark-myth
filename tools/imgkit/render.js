@@ -11,7 +11,7 @@ const A = process.argv.slice(2); const arg = (k, d) => { const i = A.indexOf('--
   tl.base = tl.base ? (tl.base.startsWith('/') ? 'file://' + tl.base : 'file://' + path.resolve(path.dirname(tlPath), tl.base)) : 'file://' + path.dirname(tlPath);
   if (!tl.base.endsWith('/')) tl.base += '/';
   const fps = tl.fps || 30, dur = tl.duration || Math.max(...tl.shots.map((s) => s.t1)), scale = +arg('scale', 1), workers = +arg('workers', 4);
-  const W = Math.round(1920 * scale), H = Math.round(1080 * scale);
+  const W = 2 * Math.round(1920 * scale / 2), H = 2 * Math.round(1080 * scale / 2);
   const dump = arg('dump', null), dumpDir = arg('dump-dir', null);
   const times = dump ? String(dump).split(',').map(Number) : Array.from({ length: Math.round(dur * fps) }, (_, i) => i / fps);
   const tmp = dump ? path.resolve(dumpDir || 'dump') : fs.mkdtempSync(path.join(os.tmpdir(), 'imgkit-'));

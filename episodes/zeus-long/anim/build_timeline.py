@@ -158,6 +158,7 @@ for r in rows:
     if n == 54:
         layers.append(dict(img='cut/prop-01-bolt.png', w=1100, anchor='center', z=40, from_=dict(x=800, y=520, a=1, rot=-6), to=dict(x=2100, y=600, a=1, rot=-6), ease='in', glow=dict(color='#ffd25a', r=34)))
         layers = [l for l in layers if not (l['img'].endswith('prop-01-bolt.png') and 'from_' not in l)]
+    if n == 1: layers = [l for l in layers if 'prop-05' not in l['img']]   # tay khổng lồ che mặt Zeus ở hook
     S['layers'] = layers
     # camera
     c = cam_for(cam_t, fx_t, dur); S['cam'] = dict(**{'from': c['from_'], 'to': c['to']}, ease=c['ease'], hand=c['hand'])
