@@ -1352,7 +1352,69 @@
   };
   [SAMURAI, DOCTOR, STUDENT].forEach((T) => { T.fade = T.idle; });
 
-  const ACTIONS = { grim: GRIM, vry: VRY, kid: KID, cerberus: CERB, bec: BEC, apep: APEP, thor: THOR, kuchisake: KUCHI, wife: WIFE, mother: WIFE, kenji: KENJI, barkeep: BARKEEP, samurai: SAMURAI, doctor: DOCTOR, student: STUDENT };
-  const RIGS = { grim: buildGrim, vry: buildVry, kid: buildKid, cerberus: buildCerberus, bec: buildBec, apep: buildApep, thor: buildThor, kuchisake: buildKuchisake, wife: buildWife, mother: buildWife, kenji: buildKenji, barkeep: buildBarkeep, samurai: (v) => buildSil('samurai', v), doctor: (v) => buildSil('doctor', v), student: (v) => buildSil('student', v) };
+  // =============================================================== ZEUS (B8 Greek style, docs/12): oval white mask face, big white hair + beard, sleeveless chiton,
+  // thin black single-line stick arms/legs, small round fist (no fingers), solid black eye with one white highlight dot. Bolt in the near fist.
+  // Angles: 0 = down, 90 = forward, 180 = up.  Pose: bodyY bodyRot shakeX shakeY sx sy head headX aL aR [upper,fore] lF lB [thigh,shin] brow(-1..1) mouth smile eye look bolt glow cape
+  function buildZeus() {
+    const rig = newRig(), root = $('g'), lift = $('g', {}, root);
+    const INK = rgb(34, 22, 20), FACE = rgb(246, 242, 232), FACED = rgb(206, 198, 184), HAIR = rgb(236, 238, 244), HAIRD = rgb(150, 156, 176), TUN = rgb(232, 224, 204), TUND = rgb(150, 138, 120), GOLD = rgb(214, 170, 62), BOLT = rgb(255, 242, 170);
+    const ST = { stroke: INK, 'stroke-width': 3.5, 'stroke-linejoin': 'round' };
+    const line = (p, a, b, w) => reg($('path', { d: `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`, stroke: INK, 'stroke-width': w, 'stroke-linecap': 'round', fill: 'none' }, p), INK);
+    const body = joint(lift, 0, -270); rig.body = body; const B = body.c;
+    const leg = (hx) => { const th = joint(B, hx, -270); line(th.c, [hx, -270], [hx, -140], 7); const sh = joint(th.c, hx, -140); line(sh.c, [hx, -140], [hx, -22], 6); poly(sh.c, [[hx - 9, -20], [hx + 22, -20], [hx + 26, -6], [hx - 9, -6]], GOLD, ST); return { th, sh }; };
+    rig.lB = leg(-18); rig.lF = leg(18);
+    const arm = (sx, sy, parent) => { const up = joint(parent, sx, sy); line(up.c, [sx, sy], [sx, sy + 100], 6); const fo = joint(up.c, sx, sy + 100); line(fo.c, [sx, sy + 100], [sx, sy + 192], 5); ell(fo.c, sx, sy + 202, 11, 11, FACE, ST); return { up, fo, sx, sy }; };
+    rig.aL = arm(-46, -438, B);
+    // cape (behind torso) + chiton: sleeveless, above-knee, gold hem and sash
+    rig.cape = joint(B, 0, -440); poly(rig.cape.c, [[-40, -440], [40, -440], [78, -180], [20, -160], [-60, -190]], rgb(70, 62, 120), { opacity: 0.0 });
+    poly(B, [[-46, -444], [46, -444], [56, -258], [-56, -258]], TUN, ST); poly(B, [[-46, -444], [-12, -444], [-20, -258], [-56, -258]], TUND, { opacity: 0.45 });
+    poly(B, [[-56, -268], [56, -268], [58, -252], [-58, -252]], GOLD); poly(B, [[-46, -444], [46, -444], [46, -432], [-46, -432]], GOLD);
+    poly(B, [[-44, -440], [-30, -440], [48, -300], [34, -296]], GOLD, { opacity: 0.9 });
+    rig.aR = arm(46, -438, B);
+    // lightning bolt held in the near fist (fist centre = (46, -236))
+    const fx0 = 46, fy0 = -236; rig.boltJ = joint(rig.aR.fo.c, fx0, fy0); const BJ = rig.boltJ.c;
+    rig.boltGlow = ell(BJ, fx0 + 4, fy0 - 62, 34, 62, BOLT, { opacity: 0.0 });
+    poly(BJ, [[fx0 + 6, fy0 - 120], [fx0 - 14, fy0 - 52], [fx0 + 2, fy0 - 50], [fx0 - 12, fy0 + 14], [fx0 + 20, fy0 - 58], [fx0 + 4, fy0 - 60], [fx0 + 22, fy0 - 120]], BOLT, { stroke: rgb(255, 200, 60), 'stroke-width': 2.5 });
+    ell(rig.aR.fo.c, fx0, fy0 + 0, 11, 11, FACE, ST);
+    // head: big white hair mass behind, oval mask face, beard, solid black eyes with highlight dot
+    const hd = joint(B, 0, -452); rig.head = hd; const H = hd.c; const hy = -520;
+    ell(H, 0, hy - 6, 64, 70, HAIR, ST); poly(H, [[-62, hy], [-76, hy + 80], [-40, hy + 60]], HAIR, ST); poly(H, [[62, hy], [76, hy + 80], [40, hy + 60]], HAIR, ST);
+    const fj = joint(H, 0, hy); rig.fj = fj; const F = fj.c;
+    ell(F, 0, hy + 4, 40, 56, FACE, ST); poly(F, [[14, hy - 48], [38, hy], [30, hy + 40], [12, hy + 52]], FACED, { opacity: 0.3 });
+    poly(F, [[-38, hy + 36], [-14, hy + 30], [0, hy + 34], [14, hy + 30], [38, hy + 36], [50, hy + 84], [24, hy + 124], [0, hy + 136], [-24, hy + 124], [-50, hy + 84]], HAIR, ST);
+    poly(F, [[-30, hy + 50], [-10, hy + 64], [-26, hy + 84]], HAIRD, { opacity: 0.4 }); poly(F, [[30, hy + 50], [10, hy + 64], [26, hy + 84]], HAIRD, { opacity: 0.4 });
+    rig.eyes = [-1, 1].map((s) => { const cx = s * 16, cy = hy - 2; const j = joint(F, cx, cy); ell(j.c, cx, cy, 8, 12, INK); const hl = ell(j.c, cx + 2, cy - 4, 2.4, 2.4, '#fff'); return { j, cx, cy, hl, s }; });
+    rig.brows = [-1, 1].map((s) => { const j = joint(F, s * 17, hy - 20); poly(j.c, [[s * 32, hy - 16], [s * 4, hy - 24], [s * 4, hy - 17], [s * 32, hy - 10]], HAIRD, ST); return { j, s }; });
+    rig.mouth = poly(F, [[-14, hy + 34], [14, hy + 34], [10, hy + 40], [-10, hy + 40]], rgb(70, 24, 28), { display: 'none' });
+    rig.mk = {}; const mkr = (n, p, x, y) => { rig.mk[n] = $('circle', { cx: x, cy: y, r: 1, fill: 'none' }, p); };
+    mkr('head', H, 0, hy); mkr('eye', F, 16, hy - 2); mkr('mouth', F, 0, hy + 38); mkr('hand', rig.aR.fo.c, 46, -236); mkr('body', B, 0, -360);
+    rig.root = root;
+    rig.N = { bodyY: 0, bodyRot: 0, shakeX: 0, shakeY: 0, sx: 1, sy: 1, head: 0, headX: 0, aL: [-4, -2], aR: [6, 8], lF: [0, 0], lB: [0, 0], brow: 0, mouth: 0, smile: 0, eye: 1, look: 0, bolt: 1, glow: 0 };
+    rig.apply = (P, t) => {
+      body.set(P.bodyRot, P.sx, P.sy, P.shakeX, P.bodyY + P.shakeY);
+      for (const [L, a] of [[rig.lF, P.lF], [rig.lB, P.lB]]) { L.th.set(-a[0]); L.sh.set(-(a[1] - a[0])); }
+      for (const [A, a] of [[rig.aL, P.aL], [rig.aR, P.aR]]) { A.up.set(-a[0]); A.fo.set(-(a[1] - a[0])); }
+      hd.set(P.head + 0.5 * Math.sin(t * 1.1), 1, 1, P.headX, 0);
+      const blink = (t % 4.6) > 4.48 ? 0.1 : 1;
+      rig.eyes.forEach((E) => { E.j.set(0, 1, Math.max(0.1, P.eye * blink * (1 - 0.35 * Math.max(0, P.brow))), P.look * 3, 0); E.hl.setAttribute('cx', f2(E.cx + 2 + P.look * 3)); });
+      rig.brows.forEach((Bw) => Bw.j.set(Bw.s * P.brow * -14, 1, 1, 0, -P.brow * 4));
+      const op = clamp(P.mouth, 0, 1.2); rig.mouth.setAttribute('display', op > 0.05 ? 'inline' : 'none'); rig.mouth.setAttribute('points', fmtPts([[-12, -492], [12, -492], [9 + 3 * op, -488 + 13 * op], [-9 - 3 * op, -488 + 13 * op]]));
+      rig.boltJ.g.setAttribute('display', P.bolt > 0.5 ? 'inline' : 'none'); rig.boltGlow.setAttribute('opacity', f2(clamp(P.glow) * (0.55 + 0.25 * Math.sin(t * 40))));
+      rig.boltJ.set(P.aR[1] * 0);
+    };
+    return rig;
+  }
+  const fmtPts = (a) => a.map((q) => f2(q[0]) + ',' + f2(q[1])).join(' ');
+  const ZEUS = {
+    idle: (c) => ({ sy: 1 + 0.006 * Math.sin(c.t * 1.5), bodyY: 1.2 * Math.sin(c.t * 1.5), head: 1.2 * Math.sin(c.t * 0.8), aL: [-5, -2], aR: [10, 14], brow: 0.35, glow: 0.12 + 0.1 * Math.sin(c.t * 9) }),
+    stare: (c) => { const e = env(c.lt, 0.5); return { sy: 1 + 0.006 * Math.sin(c.t * 1.5), head: -2 * e, brow: 0.5 + 0.5 * e, look: 0, aL: [-4, -2], aR: [10, 14], glow: 0.15 + 0.2 * e, shakeX: 0.4 * Math.sin(c.t * 31) * e }; },
+    'raise-bolt': (c) => { const e = env(c.lt, 0.7); return { bodyRot: -4 * e, bodyY: -6 * e, head: -6 * e, brow: 0.7 + 0.5 * e, mouth: 0.5 * e, aR: [10 + 160 * e, 14 + 168 * e], aL: [-5 + 40 * e, -2 + 70 * e], lF: [-4 * e, 0], lB: [6 * e, 0], glow: 0.3 + 0.7 * e, shakeX: 0.8 * Math.sin(c.t * 33) * e }; },
+    hurl: (c) => { const k = clamp(c.lt / 0.22), e = EASE.outCubic(k); return { bodyRot: -4 + 20 * e, bodyY: 4 * e, head: -6 + 12 * e, brow: 1.2, mouth: 1, aR: [170 - 100 * e, 178 - 100 * e], aL: [35 - 70 * e, 68 - 60 * e], lF: [-4 + 26 * e, 6 * e], lB: [6 - 14 * e, 0], bolt: c.lt < 0.17 ? 1 : 0, glow: 1 - 0.5 * e, shakeX: 2 * Math.sin(c.t * 40) * (1 - e) }; },
+    'after-hurl': (c) => { const e = env(c.lt, 0.4); return { bodyRot: 16 - 4 * e, head: 6, brow: 0.6, mouth: 0.2, aR: [70 - 8 * e, 78 - 8 * e], aL: [-35, 8], lF: [22, 6], lB: [-8, 0], bolt: 0, glow: 0 }; },
+  };
+  ZEUS.fade = ZEUS.idle;
+
+  const ACTIONS = { grim: GRIM, vry: VRY, kid: KID, cerberus: CERB, bec: BEC, apep: APEP, thor: THOR, kuchisake: KUCHI, wife: WIFE, mother: WIFE, kenji: KENJI, barkeep: BARKEEP, samurai: SAMURAI, doctor: DOCTOR, student: STUDENT, zeus: ZEUS };
+  const RIGS = { grim: buildGrim, vry: buildVry, kid: buildKid, cerberus: buildCerberus, bec: buildBec, apep: buildApep, thor: buildThor, kuchisake: buildKuchisake, wife: buildWife, mother: buildWife, kenji: buildKenji, barkeep: buildBarkeep, samurai: (v) => buildSil('samurai', v), doctor: (v) => buildSil('doctor', v), student: (v) => buildSil('student', v), zeus: buildZeus };
   Object.assign(G, { ACTIONS, RIGS });
 })(window);
