@@ -6,3 +6,7 @@ __pycache__/
 *.onnx.json
 voices-*.bin
 
+
+# zeus-long: file âm thanh sinh lại được bằng make_voice.py / make_audio.py
+episodes/zeus-long/audio/lines/
+episodes/zeus-long/audio/mix.wav
