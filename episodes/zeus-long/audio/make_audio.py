@@ -57,10 +57,12 @@ env[a0:a0 + int(0.08 * SR)] *= np.linspace(1, 0, int(0.08 * SR)); env[a0 + int(0
 env[a1:a1 + int(1.5 * SR)] *= np.linspace(0, 0.6, int(1.5 * SR))
 # ducking theo giọng
 ve = lp(np.abs(voice), 3, 1); ve = ve / (ve.max() + 1e-9); duck = 1 - 0.55 * np.clip(ve * 4, 0, 1)
-mix = voice * 1.0 + sfxb * 1.0 + amb * env * duck
+music, msr = sf.read(str(A / 'music.wav')); assert msr == SR; music = np.pad(music, (0, max(0, N - len(music))))[:N]
+mduck = 1 - 0.45 * np.clip(ve * 4, 0, 1)
+mix = voice * 1.35 + sfxb * 0.95 + amb * env * duck * 0.5 + music * 0.34 * mduck
 # heartbeat dưới cú lửng
 for k in range(4): place(mix, S_heart()[: int(1.2 * SR)], t134 + 0.5 + k * 1.0, 0.30)
 mix = np.tanh(mix * 0.9) / np.tanh(0.9)
 raw = A / 'mix_raw.wav'; sf.write(str(raw), mix.astype(np.float32), SR)
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(raw), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', str(A / 'mix.wav')], check=True)
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(raw), '-af', 'loudnorm=I=-12:TP=-1.0:LRA=9', '-ar', '48000', str(A / 'mix.wav')], check=True)
 raw.unlink(); print('wrote', A / 'mix.wav', round(N / SR, 1), 's')

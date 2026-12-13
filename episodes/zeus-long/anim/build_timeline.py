@@ -26,22 +26,23 @@ rows.sort(key=lambda r: r['n'])
 assert len(rows) == 135, len(rows)
 
 # ---------------- 2. retime theo giọng đọc
-LEAD = {'L83': 0.7, 'L19': 0.5, 'L06': 0.4}
+TEMPO = 1.25
+LEAD = {'L83': 0.7, 'L19': 0.4, 'L06': 0.3}
 groups = []
 for r in rows:
     if groups and groups[-1]['L'] == r['L'] and r['L'] != '(im)': groups[-1]['rows'].append(r)
     else: groups.append(dict(L=r['L'], rows=[r]))
 cur = 0.0; voice_track = []
 for g in groups:
-    orig = g['rows'][-1]['t1'] - g['rows'][0]['t0']
+    orig = (g['rows'][-1]['t1'] - g['rows'][0]['t0']) / TEMPO
     lid = g['L']; d = voice.get(lid, {}).get('dur', 0) if lid.startswith('L') else 0
-    lead = LEAD.get(lid, 0.22)
-    need = (lead + d + 0.35) if d else orig
-    new = max(orig, need); k = new / orig
+    lead = LEAD.get(lid, 0.15)
+    need = (lead + d + 0.22) if d else orig
+    new = max(orig, need, 1.1 * len(g['rows'])); k = new / orig
     if d: voice_track.append(dict(id=lid, start=round(cur + lead, 3), dur=d, file=voice[lid]['file'], text=voice[lid]['text']))
     t = cur
     for r in g['rows']:
-        dd = (r['t1'] - r['t0']) * k; r['T0'] = t; r['T1'] = t + dd; t += dd
+        dd = (r['t1'] - r['t0']) / TEMPO * k; r['T0'] = t; r['T1'] = t + dd; t += dd
     cur = t
 total = cur
 print('tổng thời lượng sau canh giọng: %.1f s (%.1f phút); script gốc 540 s' % (total, total / 60))
