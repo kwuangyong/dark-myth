@@ -1,0 +1,16 @@
+
+2D flat-vector cartoon illustration, cinematic anime-sakuga lighting, bold simple shapes, NO black outlines, clean gradients, rim light, soft film grain, dark storm-night palette. Not photorealistic, not 3D render. No Marvel, God of War, Stargate or any film/game design. No text unless asked. No blood, no gore, no logos, no watermark. 16:9, 3840x2160.
+
+Exclude extra fingers, deformed hands, text artifacts, copyrighted characters, realistic gore, photo, 3D, outline strokes.
+- **APEP (luôn TRÁI)**: rắn hỗn mang Ai Cập khổng lồ, vảy đen-tím có vân băng, mũ trùm cobra mở rộng, đầu bất đối xứng, miệng xé rộng, mắt vàng-tím phát sáng đồng tử dọc, gai obsidian dọc sống lưng, aura tím độc, thân nhiều vòng cuộn như cầu đá.
+- **THOR (luôn PHẢI)**: râu và tóc ĐỎ rối (theo Edda), mắt xanh điện lóe sáng, áo len và da kiểu Viking, đai Megingjörð có rune phát sáng, găng sắt Járngreipr, búa Mjölnir cán ngắn đầu vuông, KHÔNG áo choàng đỏ, KHÔNG giáp Marvel. Mặt luôn thấy rõ. Aura xanh điện–trắng.
+- **KID (trung tính)**: tóc rối sẫm, mắt to, pyjama sọc rộng, khăn quàng đỏ, giày đỏ, đèn pin to quá khổ. Luôn nhỏ trong khung. KHÔNG máu.
+- **HÌNH NỘM SÁP**: rắn sáp cỡ bàn tay, quấn dây đỏ, đặt trên bàn thờ đá có ba ký hiệu phát sáng (dây, giáo, lửa).
+- **SCARAB**: bọ hung vàng phát sáng nhỏ.
+- Màu: Apep tím độc `#7B2CBF` + vàng mắt `#FFC400`. Thor xanh điện `#4CC9F0` + trắng, râu đỏ `#C1121F`. Nền đen xanh `#0B1020`.
+
+
+Only show subjects explicitly requested below. Ignore other cast. 
+Karnak bình minh (cho cú lửng): cùng bố cục C03, trời vàng, sông lặng, sương mỏng
+Empty establishing background, no people, no visible characters. Full bleed. LANDSCAPE 16:9 composition. Keep 6% safe margins. 
+References C03

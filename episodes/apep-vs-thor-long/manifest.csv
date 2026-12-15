@@ -1,0 +1,113 @@
+﻿ID,Nhóm,Nội dung,PNG,Rộng,Cao,SHA256
+A01,A. CHARACTER SHEET,"APEP turnaround 4 góc (trước, 3/4, bên, sau) toàn thân cuộn, nền xám, nhãn góc nhỏ",art/A01.png,3840,2160,bead22a7f5f14bb9c9ae4c66f421ddf46d4ffc896df192b3bfcc5aac26e0af0b
+A02,A. CHARACTER SHEET,"APEP đầu cận 3 biểu cảm: ngủ, thôi miên (xoáy mắt), gầm (hàm mở cực đại)",art/A02.png,3840,2160,ddf10e738fa27559a9fb199fb00a7d12578393da497a9fc003b6a8c485fae303
+A03,A. CHARACTER SHEET,"APEP pose hành động: phóng nanh (strike), mũ trùm mở rộng, nhìn từ hơi thấp",art/A03.png,3840,2160,dc3e162409709b0d2ace248dc76791db8e8c6e813368fd43ddac5b59d6eb04a8
+A04,A. CHARACTER SHEET,"APEP pose hành động: cuộn siết (coil-squeeze) quanh một cột đá, thấy rõ vảy",art/A04.png,3840,2160,ea0b03c2a0af4f836f5902d39cdaa80fb3ccd6965cac502d3d2d8562ad364261
+A05,A. CHARACTER SHEET,"THOR turnaround 4 góc, tư thế đứng, búa cầm tay phải, mặt thấy rõ",art/A05.png,3840,2160,dd21f55a5836e5b00572af15cf4ce656ad460e82bf6c5be1335869c88b4f1dd8
+A06,A. CHARACTER SHEET,"THOR 5 biểu cảm: bình thản, gầm, đau (nọc), kiệt sức, quyết tâm",art/A06.png,3840,2160,0aad055d8ba5d2ac9084a947bc90e4a3620660ed6cf2efefcc78bfb416aaa417
+A07,A. CHARACTER SHEET,"THOR pose ném búa (wind-up → release), hai khung liền nhau",art/A07.png,3840,2160,acc23db5644815de55a76828ba81e87fa5db0d24b698647ba67b172b81b34b45
+A08,A. CHARACTER SHEET,"THOR pose gọi sét (búa giơ cao, sét bò lên cán, râu đỏ bay)",art/A08.png,3840,2160,7936c89f37efe7cfe4c330d3594476af36248b1f69b0cc45fe608b8b87ede104
+A09,A. CHARACTER SHEET,"THOR pose siết đai Megingjörð, rune phát sáng, `pillar` xanh bùng lên",art/A09.png,3840,2160,3f47861e486d53ac5811d408ef0ac5ba4aed814ffc04cfd7de50553da66988e9
+A10,A. CHARACTER SHEET,"THOR mất một găng, bàn tay trần quấn dây đỏ quanh nắm đấm, cầm búa",art/A10.png,3840,2160,8d126562365acf95b28e345b8c31a389cde98131d38f1a1e7f1d79748b437974
+A11,A. CHARACTER SHEET,"KID turnaround 3 góc + biểu cảm sợ, tò mò, thì thầm",art/A11.png,3840,2160,c425c3c77134a76d5c7a92fb13cae326aa6b1a5c03da3c2190bd000f5f17ffaa
+A12,A. CHARACTER SHEET,"KID chạy (vút ra khỏi khung, quay lưng), và nấp sau tượng đá",art/A12.png,3840,2160,a83ebd39dac90c21b3c85d742d8e07594614cb378e2a894923038bcb682c7417
+A13,A. CHARACTER SHEET,"Xe dê của Thor: hai con dê Tanngrisnir và Tanngnjóstr kéo xe, tia sét sau bánh xe",art/A13.png,3840,2160,2c6781d7a0f450a7f5ad87670a28dd8450219554e136896f0d9898f93a73caad
+A14,A. CHARACTER SHEET,"Bảng so sánh tỉ lệ: Thor cao bằng 1/5 đầu Apep, KID bằng 1/3 chiều cao Thor",art/A14.png,3840,2160,223522c635206a383e9dff8544f177eb81ebf48085911be1e962a5d53ae3e7ad
+B01,B. PROP,"Hình nộm sáp rắn quấn dây đỏ trên bàn thờ đá, ba ký hiệu dây-giáo-lửa phát sáng vàng",art/B01.png,3840,2160,6ff8bd8657815935767111faea6924df840c8309e03eefb2c31c72009cf3cc91
+B02,B. PROP,"Mjölnir 3 tư thế: đứng, quay vòng khi bay, có sét quấn",art/B02.png,3840,2160,c02c9ce4f1132a2d24672cfadb7b128c27ceff55e55351364bd168bfd7cb4ef9
+B03,B. PROP,Găng sắt Járngreipr (cặp) + đai Megingjörð có rune,art/B03.png,3840,2160,f68d9a040be219568dd3ce00f76acdde297f256f5e5aa1a46b4d5b8530a379e4
+B04,B. PROP,"Đèn pin to quá khổ của bé: bật (chùm sáng), chớp, tắt, lăn trên cát",art/B04.png,3840,2160,a5244561f69cb2a92a264a3d574e7038fe7813f907d6d53a5b4ae5ae097eaa6b
+B05,B. PROP,"Scarab vàng phát sáng 3 góc, có vệt sáng bay",art/B05.png,3840,2160,fc8f1ad5a8f4891ff34a72d819cc7272997a72697dd22bc8817e49f56d9d0b81
+B06,B. PROP,"Thuyền mặt trời của Ra (vàng, nhỏ xíu, ở rất xa) trên dòng sông đêm",art/B06.png,3840,2160,08baac10b64ba3c6ee90fdc01f3d8d3f99433591ab62d76da5725fa47a263bec
+C01,C. PHÔNG NỀN TRỐNG,"**Duat**: sông đen dưới lòng đất, gai obsidian, ánh tím độc, sương, mái hang khổng lồ",art/C01.png,3840,2160,f0890a5fed7e9afbab46f9bfc2a2e0a458aa799cc735d92304c2721834edc718
+C02,C. PHÔNG NỀN TRỐNG,"**Thrudheim**: sảnh cột gỗ khổng lồ, mây giông qua mái, ánh xanh điện–trắng",art/C02.png,3840,2160,08b1186adb7cc634de9968577fa3e6af360e6b445d45311e621458f2024f2c11
+C03,C. PHÔNG NỀN TRỐNG,"**Karnak đêm bão (chiến trường chính)**: sông Nile đen TRÁI; bậc đền, cột đá đổ, bàn thờ hình nộm PHẢI tiền cảnh; tượng sphinx đổ xa bên phải; mưa, sét",art/C03.png,3840,2160,6f08e95c8296d91409bd83eefde1630ec223075d775cf22eff7be7f595d31582
+C04,C. PHÔNG NỀN TRỐNG,"Karnak bình minh (cho cú lửng): cùng bố cục C03, trời vàng, sông lặng, sương mỏng",art/C04.png,3840,2160,a685bfcd9c92187155d04dbd7aa06936f66148c5e3ec145cdafd7d6cf3cc2bc1
+C05,C. PHÔNG NỀN TRỐNG,"Sảnh ngập nước trong đền Karnak, đuốc, đá ướt, bàn thờ phía xa",art/C05.png,3840,2160,c71fb789a2d74169c4c1ece2bb6531f660b88a99e6b90beb0912faa3e61eaaff
+C06,C. PHÔNG NỀN TRỐNG,"Bầu trời bão 3 biến thể: sét dày, mây tối dần (Apep nuốt ánh sáng), bình minh",art/C06.png,3840,2160,039fca41245696bd0accd10939c9fabe34389f1442ff0381f630298f4c5c0506
+C07,C. PHÔNG NỀN TRỐNG,"Sông Nile cận cảnh: mặt nước đen gợn, một gợn nước ngược dòng (dấu hiệu cú lửng)",art/C07.png,3840,2160,10039c40e12c6d22126c786e02838112bca32f04043d749894bd235e118a7006
+C08,C. PHÔNG NỀN TRỐNG,"Cùng bố cục C03 nhưng sau trận: cột vỡ, vết cháy, sương khói, vết nứt đất",art/C08.png,3840,2160,c98ae4cad3fb22195ea0eb99fee266e589dd85fa74da975c63c7a704dc2f1613
+C09,C. PHÔNG NỀN TRỐNG,"Bãi đá nơi Apep trồi lên: gò cát và vòng thân ""cầu vảy"" rỗng (terrain trống)",art/C09.png,3840,2160,68cb352ae07bd2366b580ca102e206be93f1845199984d3a1a62312025109343
+C10,C. PHÔNG NỀN TRỐNG,Hang Duat dưới nước: bóng một con mắt khổng lồ nằm dưới mặt sông (rất mờ),art/C10.png,3840,2160,55fedd71456539d32eeaf14251e9f3857305938f154ae19c75e8ebbfbc82b89e
+D01,Chương 1 · Hook + hai màn giới thiệu (0–40 s),"Hook: Thor `pillar` xanh bùng quanh đai trong mưa, râu đỏ bay, góc cực thấp",art/D01.png,3840,2160,b71685cf54f300aa39c26bb04a4cdfa90c80463cbed7f931ee0bcc6d542ed5f1
+D02,Chương 1 · Hook + hai màn giới thiệu (0–40 s),"Mắt Apep cận cực đại, sét phản chiếu trong đồng tử",art/D02.png,3840,2160,62926db1974aa0ad586d0c66377bd4c0b6c38fee34bd289591d0c4b4c0712f6d
+D03,Chương 1 · Hook + hai màn giới thiệu (0–40 s),"Beam-clash: tia xanh điện gặp tia tím hỗn mang trên sông Nile, đá văng",art/D03.png,3840,2160,f9ab1aad8674dd34a81fb9ed1606697c9b936c229983478a1f4177e085b412cd
+D04,Chương 1 · Hook + hai màn giới thiệu (0–40 s),"Split-roll hai cột MONSTER | GUARDIAN, cột trái nhỏ giọt tím, cột phải hào quang vàng, đang khóa",art/D04.png,3840,2160,1be8f5d00070ee9c9604a4245e6090123c0ac9813fddbca6b9045b75c0a92f7e
+D05,Chương 1 · Hook + hai màn giới thiệu (0–40 s),"Intro Apep: trồi lên từ sông Duat, vòng thân lấp khung, quy mô áp đảo",art/D05.png,3840,2160,f7e926a20202c48df699a9ca286464a71f2461b9ff8d2420bf4f3c921374eace
+D06,Chương 1 · Hook + hai màn giới thiệu (0–40 s),"Intro Thor: đáp xuống sảnh Thrudheim, đá nứt dưới giày, búa giơ cao",art/D06.png,3840,2160,2132401377e9c743a67781626e6d392a55f60e6f6a67c6e1338e86370744a27d
+D07,Chương 1 · Hook + hai màn giới thiệu (0–40 s),"VS: hai bóng đen đối mặt, tia chớp ở giữa (chừa chỗ cho chữ ""VS"")",art/D07.png,3840,2160,637f8a2d9a6d0d1fffc4b9553cff45dc4e4ff5e20f8171bebd729e46a150aa18
+D08,Chương 2 · Mở truyện và bối cảnh (40–90 s),"Bé lạc khỏi đội khai quật, đi theo scarab giữa cột đổ, mưa",art/D08.png,3840,2160,aabca8fc13cae18d2b88286d70ea0f96515384652e7bf65071f109e7bfb081e6
+D09,Chương 2 · Mở truyện và bối cảnh (40–90 s),"Bé vào sảnh ngập, chùm đèn pin quét đá ướt",art/D09.png,3840,2160,1099aaaa85c863f4539bcfec232d29295b147cb14f0cfec810197fd0fa814317
+D10,Chương 2 · Mở truyện và bối cảnh (40–90 s),"Hình nộm sáp trên bàn thờ, dây đỏ phát nhiệt (cận)",art/D10.png,3840,2160,5617163fa4e18f332695fc2c9c0307d1906e171a83924183c3538e97b8355ce5
+D11,Chương 2 · Mở truyện và bối cảnh (40–90 s),Ba ký hiệu dây-giáo-lửa sáng lần lượt (cận cực đại),art/D11.png,3840,2160,aa1b4713138baa85fef18592e69431fffcbe8aedfbac2bc175d199c8a0f698fe
+D12,Chương 2 · Mở truyện và bối cảnh (40–90 s),"Bàn tay bé với tới dây, scarab đậu lên dây",art/D12.png,3840,2160,72a5db6c11f51086af6865aae8e949310f08ca7630ecb053ef3cf9b183edeb62
+D13,Chương 2 · Mở truyện và bối cảnh (40–90 s),"Dây đỏ đứt, tia lửa nhỏ, lóe sáng",art/D13.png,3840,2160,18e310951694801fbc0fef4e4b573d212991be1881060d30f514d73a553abc0d
+D14,Chương 2 · Mở truyện và bối cảnh (40–90 s),"Sông sôi lên, Apep trồi lên, vòng thân lấp khung (góc thấp, dutch)",art/D14.png,3840,2160,841c177a07995f15ca2370755a6203bba1d392c12eaa892ef649559bdee87c65
+D15,Chương 2 · Mở truyện và bối cảnh (40–90 s),"Cảnh rộng: thân Apep vắt qua sông như cầu vảy, bé tí xíu trên bậc đền",art/D15.png,3840,2160,589c34772c29372f3e161b2e0bc6c3544bd9c3055c6fcbfc492b7206eae18eda
+D16,"Chương 3 · Thor chắn đòn, bé chạy đi (90–130 s)","Apep phóng nanh về phía bé (thấy nanh, whip hướng phải)",art/D16.png,3840,2160,d711c55431ba261151cb5822c3ec2db92c536a27d398a6f31ce259479eb34bfb
+D17,"Chương 3 · Thor chắn đòn, bé chạy đi (90–130 s)","Thor đáp xuống bằng xe dê trong tia sét, đỡ nanh bằng Mjölnir",art/D17.png,3840,2160,1317572d0490290241a433b90adf0968dfe8a71297994005613e48d36fab7880
+D18,"Chương 3 · Thor chắn đòn, bé chạy đi (90–130 s)",Bé quay lưng chạy vút ra khỏi khung về phía tượng sphinx,art/D18.png,3840,2160,b51445d900ac5e978598486235cf22ce812befaeb8292b05ad8a4cdb4d46a862
+D19,"Chương 3 · Thor chắn đòn, bé chạy đi (90–130 s)","Bé nấp sau tượng sphinx đổ, đèn pin tắt (cận, an toàn)",art/D19.png,3840,2160,26d7c3a669d01e64468b2107afa2544a745a60897398f95f4ec8034d5e94c0b8
+D20,"Chương 3 · Thor chắn đòn, bé chạy đi (90–130 s)","Cảnh rộng định vị: Apep TRÁI, Thor PHẢI, bàn thờ tiền cảnh, sphinx xa",art/D20.png,3840,2160,e1ba6dfea91d1f26da4c4bf720e142c34165dd550ff7d702ad53ce24288cdf86
+D21,"Chương 3 · Thor chắn đòn, bé chạy đi (90–130 s)",OTS qua vai Thor nhìn lên đầu Apep khổng lồ,art/D21.png,3840,2160,baf448310db47f493fea34d1de79913987d3e26b258ea02d09eeb062ff3138a8
+D22,"Chương 4 · Nhịp 1, thăm dò (130–210 s)","Thor lấy đà ném búa (cận, găng sắt nắm cán, rune sáng)",art/D22.png,3840,2160,d8127c3a434488b0d4041af5b1dc6f460ea7fcadb936839f5ce1ff9d1220ba70
+D23,"Chương 4 · Nhịp 1, thăm dò (130–210 s)","Mjölnir bay, vệt `slash` cong, whip sang trái",art/D23.png,3840,2160,21efcaed14205740f55916692c1659d6557f479571ad15689b2f29c0d5be83ee
+D24,"Chương 4 · Nhịp 1, thăm dò (130–210 s)","Búa đập vảy Apep, vảy bắn tung, flash",art/D24.png,3840,2160,b5b5a64f44acd8161f81a148b297aae1abb411d1f19022f497bdcfcaf239f63a
+D25,"Chương 4 · Nhịp 1, thăm dò (130–210 s)","Búa bay về, găng sắt bắt lấy (glint)",art/D25.png,3840,2160,42db830c1657f98d0633195de9893967b9a499a26f087de6ae1ecaaae452a204
+D26,"Chương 4 · Nhịp 1, thăm dò (130–210 s)",Địa hình trồi: vòng thân và gò vảy nhô lên dưới chân Thor,art/D26.png,3840,2160,e30da4f22d2a977982b9b851051c5fadda61f94c182f7a613626ef70468d4da2
+D27,"Chương 4 · Nhịp 1, thăm dò (130–210 s)","OTS Thor nhảy từ vòng thân này sang vòng khác, đầu Apep ở xa",art/D27.png,3840,2160,c9a1f02ab82ab816baecaf6aca3f17836707dad01ba4ec7c437bc45a8ff75f27
+D28,"Chương 4 · Nhịp 1, thăm dò (130–210 s)","Xe dê phóng dọc cầu vảy, bánh xe tóe lửa, sét sau xe",art/D28.png,3840,2160,67069ef236762a3e3dbd4c71dce05ac98b719aef3aaae95d0d77ace65a7ade32
+D29,"Chương 4 · Nhịp 1, thăm dò (130–210 s)","Thor gọi sét: sét bò lên cán búa, râu đỏ sáng",art/D29.png,3840,2160,a70b0c2a56938d21690ff24f0fe65737ce141a40c08de36f0eb56f0e555e16db
+D30,"Chương 4 · Nhịp 1, thăm dò (130–210 s)","Tia sét xanh bắn trúng vòng thân Apep, vảy nổ, khói",art/D30.png,3840,2160,14e3f3c443e72bddeca8f5cca510af026f0319813d21f0cccba39c5d7afe4284
+D31,"Chương 4 · Nhịp 1, thăm dò (130–210 s)","Vết thương khép lại: vảy liền lại, ánh tím chạy dọc vết",art/D31.png,3840,2160,362f32af2f69626a9590bb1005a6fee2a1579f29335fab88dc2e164629914152
+D32,"Chương 5 · Nhịp 2, leo thang (210–290 s)","Apep gầm: góc cực thấp, hàm mở, đá rơi",art/D32.png,3840,2160,037c55d4d4deb42ac93cf881ceb904f41bf753748bb78de25d06dfd949b8f72f
+D33,"Chương 5 · Nhịp 2, leo thang (210–290 s)","Quả cầu bóng tối bay về phía Thor (orbs, whip phải)",art/D33.png,3840,2160,6fabe66280dbd6da79a5313f4d06b9162092053806ead7f1f437e956e84533cf
+D34,"Chương 5 · Nhịp 2, leo thang (210–290 s)","Thor bị hất lùi, giày cày đá ướt",art/D34.png,3840,2160,688180293e89fbfd1475d592118075194b5d13475e74875731cfac7fd99b9398
+D35,"Chương 5 · Nhịp 2, leo thang (210–290 s)","Apep uống ánh sáng bão: mây tối dần, lõi tím lớn trong miệng",art/D35.png,3840,2160,d8c0b9034f59eb468c00ec64ada1d8b222a767000851fae4babd494de694c57d
+D36,"Chương 5 · Nhịp 2, leo thang (210–290 s)",Match cut: mắt phát sáng → lõi tia tím,art/D36.png,3840,2160,dbb54098976614e74e6204fb05e24724d4d12589270d3818cdcec46a237986a2
+D37,"Chương 5 · Nhịp 2, leo thang (210–290 s)","Beam-clash lần 1: tím đụng xanh điện, hòa",art/D37.png,3840,2160,27a075a0f1384fbfdefafa01b8eb59f6b9f0fcc77393d3a72f4418f7480aef5b
+D38,"Chương 5 · Nhịp 2, leo thang (210–290 s)","Impact Frame: đen trắng đảo màu, sóng xung kích, mưa bị đè phẳng",art/D38.png,3840,2160,c613083458d54a967f4f19d272d08c94eedcf593bef4155e89af11c3323d8d08
+D39,"Chương 5 · Nhịp 2, leo thang (210–290 s)","Hai bên bị hất lùi, cột đá nứt toác",art/D39.png,3840,2160,3abbf24f98acd5bf72e67043451373a477416df10651a4ae1e54c61f39efd5b3
+D40,"Chương 5 · Nhịp 2, leo thang (210–290 s)","Thor quỳ một gối, thở dốc, hơi nước bốc từ búa",art/D40.png,3840,2160,7d97b1e0c4f1c9765d4755c01a286d37b6d4e9539b37de4826683ed37af24332
+D41,"Chương 5 · Nhịp 2, leo thang (210–290 s)",Apep liếc nhìn: mắt xoáy thôi miên cận cực đại,art/D41.png,3840,2160,c33ac88f8bbdb64bc1d5726910d38271dd72ea75c38007c4b8db80d777174105
+D42,"Chương 6 · Nhịp 3, lật kèo (290–370 s)","Thor đông cứng, vòng thân nâng lên quấn quanh (mặt vẫn thấy)",art/D42.png,3840,2160,c11dfa2db9c3c3cd65500107c4e70cca141cd05fb79054adaaa3eb999b204d21
+D43,"Chương 6 · Nhịp 3, lật kèo (290–370 s)","Nanh cắm vai Thor, nọc xanh lục lan theo gân (không máu)",art/D43.png,3840,2160,974c6e83f0498a5d21c280b2eb5f7d55601b4c8f0034d0235be6176d88fab6a3
+D44,"Chương 6 · Nhịp 3, lật kèo (290–370 s)","Thor xé thoát, găng sắt văng xuống sông",art/D44.png,3840,2160,a68ccb7b51e8fcf9ce2677046f488fa432f65ffda07505271913d5a11e8c7687
+D45,"Chương 6 · Nhịp 3, lật kèo (290–370 s)","Thor loạng choạng chín bước trên đá, búa bốc khói trong tay trần",art/D45.png,3840,2160,32e3da934d5be1628cfd8118dfdcff8abe5384f3cb85fc3aa45bda4b5e24f9fd
+D46,"Chương 6 · Nhịp 3, lật kèo (290–370 s)","Apep nhìn xuống Thor đang quỳ: ""The night is mine."" (góc cực thấp)",art/D46.png,3840,2160,33dd2f7fee2d2af5c6d329db4bacf2ba1d0bb782cae96c321690ab7b8406b8cf
+D47,"Chương 6 · Nhịp 3, lật kèo (290–370 s)",Quả cầu lạc bay về tượng sphinx (whip phải),art/D47.png,3840,2160,0911c8135edd464d77f6b82ad9e6dcbfa77dc5c5962aa6deb8ead037337cbb09
+D48,"Chương 6 · Nhịp 3, lật kèo (290–370 s)","Chỗ nấp: cát bắn, chùm đèn pin chớp trắng (không thấy bé)",art/D48.png,3840,2160,b11c09a7c8d5b1c97d39df6fbf3ced52c53ccc8d156a69e0234ad4c8cbc55e83
+D49,"Chương 6 · Nhịp 3, lật kèo (290–370 s)",Đèn pin lăn trên cát rồi tắt phụt (ẩn ý),art/D49.png,3840,2160,5eb56589d323b940bf2d4c7e0f0d0465c3f003df9cb4b4ecbc91dae9b7a454f3
+D50,"Chương 6 · Nhịp 3, lật kèo (290–370 s)","Match cut: ống kính tối → mắt Thor, bão trong đồng tử",art/D50.png,3840,2160,e3d1382991318e88d8e821285bc53e0d2be1da0c5ef0517ecc9b46cf05d98b43
+D51,"Chương 6 · Nhịp 3, lật kèo (290–370 s)","Bàn tay trần nắm chặt đai Megingjörð, rune bùng sáng",art/D51.png,3840,2160,4454d2328d96b9a4784252a298c85363ed8c8ed19e850d93adb60de36ac4eb0e
+D52,"Chương 7 · Nhịp 4, đòn quyết định (370–430 s)","Đai Megingjörð thức tỉnh: `pillar` lớn, sóng xung kích hất nước và đá",art/D52.png,3840,2160,5d44deb4bf0b0d2fd070575239d2180318fead732aca608a1642ee3895c8b46e
+D53,"Chương 7 · Nhịp 4, đòn quyết định (370–430 s)","Thor bước tới bàn thờ, dây đỏ cuối cùng còn âm ỉ",art/D53.png,3840,2160,92ad93d4e22f8ef51fe5993f9ad46c60ecbf28fc5e49221d4691e8606e77d8fc
+D54,"Chương 7 · Nhịp 4, đòn quyết định (370–430 s)","OTS: Apep nạp tia tím lớn nhất, hàm mở, mắt vàng",art/D54.png,3840,2160,7e672a00f8fbef8dff93806e6a0817d9fc64c64ad59829f689474493f14d3bf4
+D55,"Chương 7 · Nhịp 4, đòn quyết định (370–430 s)","Thor giật hình nộm, tháo dây đỏ quấn quanh nắm tay trần, nắm cán búa",art/D55.png,3840,2160,1e474acaabf6ff9fe15fb6862bececb99a2e2e90a51b2e25ff1facc382c4dfe9
+D56,"Chương 7 · Nhịp 4, đòn quyết định (370–430 s)","Beam-clash lần 2: Apep đẩy lùi Thor, sợi đỏ len trong sét",art/D56.png,3840,2160,904c1c83f329843b049a87f751ac056c97d805a600daf8d1afbccc4f627e3c66
+D57,"Chương 7 · Nhịp 4, đòn quyết định (370–430 s)","Cận miệng Thor nghiến răng, hình nộm giơ cao (""Bound by cord. Burned by fire."")",art/D57.png,3840,2160,426aa461f243543b19ef1bd5c3937b7c234977a12ce13721298330937ef35a25
+D58,"Chương 7 · Nhịp 4, đòn quyết định (370–430 s)","Hình nộm cháy chảy trong sét, đầu Apep co giật",art/D58.png,3840,2160,b4580687431afaad8d6e1d4bc9a3b3c7568eb523dc8468abc39442c88cd4f3a8
+D59,"Chương 7 · Nhịp 4, đòn quyết định (370–430 s)","Speed ramp: tia sét quấn dây đỏ xuyên thủng tia tím, slow-mo, Impact Frame đảo màu",art/D59.png,3840,2160,d28379eb62bb6e21b7e29baa3a736c1b77f0b3badd221144ecc0fbb5a6a13dc1
+D60,"Chương 7 · Nhịp 4, đòn quyết định (370–430 s)","Crash-zoom vào mắt Apep, dây đỏ cháy qua con ngươi",art/D60.png,3840,2160,f7fe86d2a421cbefeaec5ab4dda71d3e503e3d713295c77c94a46b21de47a75c
+D61,Chương 8 · Hậu trận và cú lửng (430–480 s),"Apep co giật, dây đỏ phát sáng quấn quanh thân, chìm xuống sông, bão thưa dần",art/D61.png,3840,2160,8eeb9a7cb1bc2d26ac037503b6db8d63b5e12f5cba81572e8097dbf1229ff5d9
+D62,Chương 8 · Hậu trận và cú lửng (430–480 s),"Bình minh xám, Thor khập khiễng tới sphinx, búa trên vai",art/D62.png,3840,2160,b471eb8901115489cb0a4a12e44eeaef907eb9a1eb9842843eb33b6544ab7581
+D63,Chương 8 · Hậu trận và cú lửng (430–480 s),"Chỗ nấp: đèn pin tắt, góc khăn đỏ, giày Thor bước vào khung",art/D63.png,3840,2160,c8718f569585b227077d2aa88f55fd633047e099a39aade79228f471b9b3eae8
+D64,Chương 8 · Hậu trận và cú lửng (430–480 s),"Thor giơ Mjölnir hạ xuống trên chỗ tối, `pillar` mềm xanh–trắng, sấm êm",art/D64.png,3840,2160,2653b66eae04c2a8ed714890bfc1e1b34b4d24e0307b07de3e743b15aba2b7bb
+D65,Chương 8 · Hậu trận và cú lửng (430–480 s),"Đèn pin sáng lại ấm, một bàn tay nhỏ nắm lấy (không máu)",art/D65.png,3840,2160,c30bfef40456457c00f1fc3c7c3b6d301bc619a34ea89ef6eb163325729e812a
+D66,Chương 8 · Hậu trận và cú lửng (430–480 s),"Thor quỳ bên bé, bàn tay trần bỏng, thì thầm lời dặn ""Never cut the cord.""",art/D66.png,3840,2160,a48e4037a84c9c79a0092c328994ec410d74c483eb3e80d2748711eb3fbbbd69
+D67,Chương 8 · Hậu trận và cú lửng (430–480 s),"Bình minh vàng ở Karnak, sông lặng, đội khai quật xa xa, Thor đã đi",art/D67.png,3840,2160,418aa7a43514beffb66b0b2668e933bdd29307fe06faec3beee260f934a85bcb
+D68,Chương 8 · Hậu trận và cú lửng (430–480 s),Cú lửng: dây đỏ trên hình nộm cháy dở tự thắt lại rồi đứt từng sợi (cận),art/D68.png,3840,2160,b8154e88c4c4bb7380bc512c7f48c4aab879b8700584d030696b11b4d5ea8afd
+D69,Chương 8 · Hậu trận và cú lửng (430–480 s),"Hình nộm nứt, sông gợn ngược dòng",art/D69.png,3840,2160,11f21d187d1408a05df120c562d05f025735143be4edcbb88be0b8bebd744f37
+D70,Chương 8 · Hậu trận và cú lửng (430–480 s),"Dưới mặt nước đen, một con mắt rắn khổng lồ mở ra, phát sáng tím (khung cuối giữ ~3 s)",art/D70.png,3840,2160,d697726431d8970c186a024197378d2726a53c1afb271df8f0e28eb90b7dd974
+E01,E. CHỮ TRÊN MÀN VÀ UI,"""WHO SURVIVES?"" font Bebas Neue, trắng viền đỏ đậm, hiệu ứng slam",art/E01.png,3840,2160,fc42065f46a4922b189e15f6246efa4145bdb39f2964228c8223981ef102b433
+E02,E. CHỮ TRÊN MÀN VÀ UI,"Bảng danh hiệu `APEP · EGYPTIAN SERPENT OF CHAOS` (khung tối, vạch tím)",art/E02.png,3840,2160,77c468c7541ecd5210a2a6a010f1f166c3062886d691948579489c2041c0b9f1
+E03,E. CHỮ TRÊN MÀN VÀ UI,"Bảng danh hiệu `THOR · NORSE GOD OF THUNDER` (khung tối, vạch xanh điện)",art/E03.png,3840,2160,d115ac5377ef514f8e0b38bc39196dbadd91aeea0856adb5aa7be20526eda4b2
+E04,E. CHỮ TRÊN MÀN VÀ UI,"""VS"" khổng lồ, nứt vỡ, nửa tím nửa xanh điện",art/E04.png,3840,2160,21f7361d760b6ea725ba17fcc42804fd385933f4e2f137850069948ebe91049a
+E05,E. CHỮ TRÊN MÀN VÀ UI,"""WHO WINS? COMMENT"" nhấp nháy",art/E05.png,3840,2160,a641db3a35bdb7fae198c017bac0151feb571c247861ec119772e7878276df73
+E06,E. CHỮ TRÊN MÀN VÀ UI,"""Is it really sealed?"" mờ ảo, viền tím nhấp nháy",art/E06.png,3840,2160,534f20d66ceafbf1a6b4bb3ea2a29ff20c58771520dbeaa61c35cdc97612b6d8
+F01,F. THUMBNAIL,"Dùng prompt đầy đủ trong `thumbnail-prompt-codex.md` (Apep TRÁI khổng lồ, Thor PHẢI nhỏ, beam-clash giữa, chữ ""WHO WINS?"")",art/F01.png,1280,720,b79e1b6004bb5351c8c1d0593f4f5dc8f354bb1afe97e350005ca7452d24d78d
+F01_vertical,F. THUMBNAIL,"Dùng prompt đầy đủ trong `thumbnail-prompt-codex.md` (Apep TRÁI khổng lồ, Thor PHẢI nhỏ, beam-clash giữa, chữ ""WHO WINS?"") · 9:16",art/F01_vertical.png,1080,1920,47bab545feb7eeeba4925611037f32224338a36281eb0e8325beb0925aceec84
+F02,F. THUMBNAIL,"Biến thể cận: mắt Apep chiếm nửa khung, bóng Thor nhỏ đối diện, tia chớp giữa, chữ ""SERPENT vs THUNDER""",art/F02.png,1280,720,5b95ce1fe454e2391a7b39df43e7dfa4c7b3c24d4cc621910b5fa5d20fc021a8
+F02_vertical,F. THUMBNAIL,"Biến thể cận: mắt Apep chiếm nửa khung, bóng Thor nhỏ đối diện, tia chớp giữa, chữ ""SERPENT vs THUNDER"" · 9:16",art/F02_vertical.png,1080,1920,29cbeb95f634fd87d3a75da88a5c9b2add111942559cf36737fe80dfbb00dd35
+F03,F. THUMBNAIL,"Biến thể bí ẩn: hình nộm sáp dây đỏ đứt ở tiền cảnh, Apep trồi sau lưng, chữ ""CAN IT BE SEALED?""",art/F03.png,1280,720,fb3803ca8468318d581ee88b2216884aaf5048573715424a38ed3111d5791ad3
+F03_vertical,F. THUMBNAIL,"Biến thể bí ẩn: hình nộm sáp dây đỏ đứt ở tiền cảnh, Apep trồi sau lưng, chữ ""CAN IT BE SEALED?"" · 9:16",art/F03_vertical.png,1080,1920,c650b1ce129b640df38e88f0dfc4e939103abe8d9f140382fbd366998b86507a

@@ -1,0 +1,11 @@
+
+2D flat-vector cartoon illustration, cinematic anime-sakuga lighting, bold simple shapes, NO black outlines, clean gradients, rim light, soft film grain, dark storm-night palette. Not photorealistic, not 3D render. No Marvel, God of War, Stargate or any film/game design. No text unless asked. No blood, no gore, no logos, no watermark. 16:9, 3840x2160.
+
+Exclude extra fingers, deformed hands, text artifacts, copyrighted characters, realistic gore, photo, 3D, outline strokes.
+- Màu: Apep tím độc `#7B2CBF` + vàng mắt `#FFC400`. Thor xanh điện `#4CC9F0` + trắng, râu đỏ `#C1121F`. Nền đen xanh `#0B1020`.
+
+
+Only show subjects explicitly requested below. Ignore other cast. 
+Sông Nile cận cảnh: mặt nước đen gợn, một gợn nước ngược dòng (dấu hiệu cú lửng)
+Empty establishing background, no people, no visible characters. Full bleed. LANDSCAPE 16:9 composition. Keep 6% safe margins. Only water texture at night and one countercurrent ripple, no shore or architecture
+References 
