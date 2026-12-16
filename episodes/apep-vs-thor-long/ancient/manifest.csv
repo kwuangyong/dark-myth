@@ -1,0 +1,56 @@
+﻿id,description,width,height,x,y,subject_width,subject_height,background,sha256
+AP1,"Đầu Apep lắc nhẹ: cùng pose P01, đầu nghiêng trái / thẳng / nghiêng phải (để engine nhấp nhô thân) · 1",3840,2160,293,108,1815,1944,#00FF00,618e5c4b36121591b3fdcad8167556ac9f927a402c30fd23a17f230397dcd43d
+AP2,"Đầu Apep lắc nhẹ: cùng pose P01, đầu nghiêng trái / thẳng / nghiêng phải (để engine nhấp nhô thân) · 2",3840,2160,289,108,1823,1944,#00FF00,e02a6a086f413992f4d9a439d39522df39b974483cdddb01c30acca4477bb8a8
+AP3,"Đầu Apep lắc nhẹ: cùng pose P01, đầu nghiêng trái / thẳng / nghiêng phải (để engine nhấp nhô thân) · 3",3840,2160,299,108,1802,1944,#00FF00,92dee04cfc86f981e9536cb0edd704830d902417c22cddc61b65150fc02bfbe5
+AP4,"Lưỡi thè: cùng pose P01, lưỡi rút / lưỡi thè ra · 1",3840,2160,286,108,1829,1944,#00FF00,a138706dd78fb66e3dc448915ff23b6d83fade4dafbdda486d694c1847592cd4
+AP5,"Lưỡi thè: cùng pose P01, lưỡi rút / lưỡi thè ra · 2",3840,2160,289,108,1823,1944,#00FF00,1d7606e64d19eb54700954138a87ab4d7ac741b4250261edb67738c82dceaf1f
+D08,"Karnak đêm bão: bé nhỏ cầm đuốc đi theo con bọ hung vàng phát sáng giữa các cột đổ",3840,2160,0,0,3840,2160,scene,ef009a551e98a1a6fcf803e9e5f2296d920f21d6c013d15f2d40e07177eee092
+D09,"Bé theo bọ hung vào sảnh ngập; ánh đuốc quét lên tường chữ tượng hình ướt",3840,2160,0,0,3840,2160,scene,1939086c1fa1b7bd0bf71ee1c1d204b2e4077315602ae11e8f17bb107ce7af0d
+D10,"Rắn sáp quấn dây đỏ trên bàn thờ",3840,2160,0,0,3840,2160,scene,5617163fa4e18f332695fc2c9c0307d1906e171a83924183c3538e97b8355ce5
+D11,"Ba ký hiệu dây, giáo và lửa",3840,2160,0,0,3840,2160,scene,aa1b4713138baa85fef18592e69431fffcbe8aedfbac2bc175d199c8a0f698fe
+D12,"Bàn tay bé và bọ hung trên dây đỏ",3840,2160,0,0,3840,2160,scene,72a5db6c11f51086af6865aae8e949310f08ca7630ecb053ef3cf9b183edeb62
+D13,"Dây đỏ đứt, tia lửa lóe",3840,2160,0,0,3840,2160,scene,18e310951694801fbc0fef4e4b573d212991be1881060d30f514d73a553abc0d
+D18,"Bé chạy VỀ PHÍA XA khung sang PHẢI (quay lưng), đuốc cháy ngược gió, về phía sphinx đổ",3840,2160,0,0,3840,2160,scene,e1d2f45fc1c0b8efd299b4e96d0859a8840c9da8efd1cfda21b52ed11e665b00
+D19,"Bóng sphinx đổ; một bàn tay nhỏ dập đuốc xuống cát, tối đen (không hiện bé)",3840,2160,0,0,3840,2160,scene,e451a85c0aef776d74b0f985d591be3f837cbb4090166b842bf32992d55a2917
+D45,"Thor bước loạng choạng trên đá",3840,2160,0,0,3840,2160,scene,32e3da934d5be1628cfd8118dfdcff8abe5384f3cb85fc3aa45bda4b5e24f9fd
+D48,"Cận qua hông Thor: bé mắt to run, đuốc rung, bọ hung đậu vai",3840,2160,0,0,3840,2160,scene,3ed9d93409b5c628a8aa1dc4862298ace2d9a5b651135fc2b755a27b4969ffce
+D63,"Chỗ nấp của bé: đuốc tắt nằm trên cát, góc khăn đỏ, đôi dép; bốt Thor bước vào khung",3840,2160,0,0,3840,2160,scene,4dfdd446205aab733903c1dc6358668391bd3374fe5197dce3223926bef0ffb6
+D65,"Cây đuốc nằm trên cát cháy yếu rồi sáng ấm trở lại, một bàn tay nhỏ cầm lên",3840,2160,0,0,3840,2160,scene,2cb307ff823163784ba0b08103143ce431cb418585c7292126f354b7f9027fe8
+D66,"Thor quỳ, tay bỏng, mệt; bé nhỏ cầm đuốc đứng phía sau",3840,2160,0,0,3840,2160,scene,cda958890e412bb9483163838ea3f4045429618925a682faea07f9de1cd6a5e7
+D67,"Bình minh vàng ở Karnak: dân làng và tư tế cầm đuốc đang tắt chạy qua cát tới một bóng nhỏ cầm đuốc",3840,2160,0,0,3840,2160,scene,d3b1956ff1e64e1530a3ef8308e66184a0d34506d30995e331563135036df766
+K10,"Bé giật mình lùi, đuốc giơ cao che mặt",3840,2160,1791,1384,258,452,#00FF00,a729a2dc73883704361b11a54c4862a68de2e11e7bd73c7374cb85fa02c2b4de
+K11,"Bé nấp sau tượng sphinx đổ, ló đầu, đuốc đã tắt (cắt ngang tượng, vẽ tượng bên cạnh)",3840,2160,1710,1481,421,355,#00FF00,caf3de5cf16d0d4c8f17dcadf5fa13dee99c298094f748f450cecc00461bd96e
+K12,"Bé ngồi dậy trên cát, đuốc sáng ấm trở lại trong tay (sau hồi sinh)",3840,2160,1716,1511,408,325,#00FF00,5a63009b993fc4d80a26b90bbf9fa2ee7c6a23c878ffb9ac1466ed35da0a6c7e
+K13,"Bé nhón chân, nhìn quanh",3840,2160,1766,1386,308,450,#00FF00,1591548caf93dd22f8558f23fe5fc0e5e28c68475dbbb0c5edf16f3a6b982d16
+K14,"Bé ngã ngồi, đuốc rơi, bọ hung bay lên",3840,2160,1680,1492,481,344,#00FF00,429c4f7c83149050094434889f8a67ee515e36d30e3c350bdd17e747a56176da
+KB1,"Bé chạy quay lưng về phía xa, 2 khung bước trái/phải (cho cảnh chạy vào chỗ nấp) · 1",3840,2160,1805,1424,230,412,#00FF00,a280eef48988be6b066051ff9f03c8037d2f2c5a1420fdfd9d4af29bb9a83c47
+KB2,"Bé chạy quay lưng về phía xa, 2 khung bước trái/phải (cho cảnh chạy vào chỗ nấp) · 2",3840,2160,1808,1424,219,412,#00FF00,0848e4359148879e7442cb6eb8f0de54ca5242151c46076a5a1ff207286f6ab2
+KR1,"Bé chạy (hướng PHẢI), 4 khung: dáng cúi, hai chân tách, đuốc cháy ngược, khăn bay · 1",3840,2160,1648,1431,544,405,#00FF00,6cc2e59f6838ebaf74e0a4d3dc70844b67de17312c9e566ed5b63cdcba78dfd6
+KR2,"Bé chạy (hướng PHẢI), 4 khung: dáng cúi, hai chân tách, đuốc cháy ngược, khăn bay · 2",3840,2160,1728,1431,384,405,#00FF00,665b9f20486ee58fd9654aac862fb57c679d8e32ff7da907ed1602f63dcdb952
+KR3,"Bé chạy (hướng PHẢI), 4 khung: dáng cúi, hai chân tách, đuốc cháy ngược, khăn bay · 3",3840,2160,1727,1431,387,405,#00FF00,64531c6baaf0c9186e0466c9647ecb1932458a3c944d9cc74dc991c97d677e28
+KR4,"Bé chạy (hướng PHẢI), 4 khung: dáng cúi, hai chân tách, đuốc cháy ngược, khăn bay · 4",3840,2160,1741,1431,359,405,#00FF00,0eb90fc9e5a2064efb04eebe33156f8521c7f281262224290b9a6a4289c5789d
+KW1,"Bé đi (hướng PHẢI), 4 khung chu kỳ bước: tiếp xúc, hạ thấp, bước qua, đẩy; tay trái cầm đuốc nâng, tay phải đung đưa · 1",3840,2160,1789,1404,263,432,#00FF00,68baebef716a1081c3c1539d0a6b0fcb5f282a4e1efba50981c76b39e932a1d2
+KW2,"Bé đi (hướng PHẢI), 4 khung chu kỳ bước: tiếp xúc, hạ thấp, bước qua, đẩy; tay trái cầm đuốc nâng, tay phải đung đưa · 2",3840,2160,1789,1404,262,432,#00FF00,83c3f8d2f3133976ea8f7dfa0683cd7225f20d45c29729cdfc7e5e38a4e34c86
+KW3,"Bé đi (hướng PHẢI), 4 khung chu kỳ bước: tiếp xúc, hạ thấp, bước qua, đẩy; tay trái cầm đuốc nâng, tay phải đung đưa · 3",3840,2160,1802,1404,236,432,#00FF00,b8a776b6ff64e6e2622367c191bb3c3c6b1000aa10028cc639a2e36b085a236e
+KW4,"Bé đi (hướng PHẢI), 4 khung chu kỳ bước: tiếp xúc, hạ thấp, bước qua, đẩy; tay trái cầm đuốc nâng, tay phải đung đưa · 4",3840,2160,1771,1404,299,432,#00FF00,4f54ef0cbe57706863438b79ba77d4566668e893a4f5e2805b9b40d17f28eb16
+SC1,"Bọ hung mở cánh",3840,2160,1811,935,219,145,#00FF00,50e8e22be10f9d865b0063450d6c65e0bf1a8d644eaa402a505864836d27a21b
+SC2,"Bọ hung khép cánh",3840,2160,1862,935,117,145,#00FF00,6ceccda3fe28bb5eb29184bd584d3200d2ab36f4720ba19ad0fcf38a00cba6e4
+SC3,"Bọ hung bay",3840,2160,1812,935,216,145,#00FF00,aa5e7a763f258c6a04456d0dc03d576b00fb17ce7ad8f3f09ab24fe74e602bb2
+TJ1,"Thor nhảy: ngồi xổm lấy đà, bật lên, tiếp đất nhún · 1",3840,2160,2194,1026,1013,810,#00FF00,222c4849c95ce366a9ee4ce2d1494c91f074d36978b02a3bc3c60fd91daacb09
+TJ2,"Thor nhảy: ngồi xổm lấy đà, bật lên, tiếp đất nhún · 2",3840,2160,2080,440,1240,1109,#00FF00,315d1f4afb7a2e61b68fbf2863252cfe8e4567e0e6b01127b75fbbf536a580b8
+TJ3,"Thor nhảy: ngồi xổm lấy đà, bật lên, tiếp đất nhún · 3",3840,2160,2200,1066,1001,770,#00FF00,ad0ec84e1eb8810d6d6f3e32f9ceec017162bf7ef75cd2287acc3fb09004a3b8
+TR1,"Thor chạy (hướng TRÁI), 4 khung chu kỳ chạy: búa cầm tay phải, râu tóc bay · 1",3840,2160,1942,766,1516,1070,#00FF00,73b6dab8a730cafdbda3230ac5f1dae440f23a87f2358a03f6cbda62bc8fabad
+TR2,"Thor chạy (hướng TRÁI), 4 khung chu kỳ chạy: búa cầm tay phải, râu tóc bay · 2",3840,2160,2179,766,1042,1070,#00FF00,15c718e942f39c074439c7e2f2bf683540756227891c1a9c0faf6772de80867b
+TR3,"Thor chạy (hướng TRÁI), 4 khung chu kỳ chạy: búa cầm tay phải, râu tóc bay · 3",3840,2160,1962,767,1476,1069,#00FF00,8a20732f473784d6161562e5785ea67e6b69607d966743d349657fe36545bcb9
+TR4,"Thor chạy (hướng TRÁI), 4 khung chu kỳ chạy: búa cầm tay phải, râu tóc bay · 4",3840,2160,2159,766,1082,1070,#00FF00,f53cdd8a132f61ef4fb9981e3ea1acdf6d7c27affacdc347a8c892d94aa3e4a9
+TW1,"Thor loạng choạng đi (hướng TRÁI), 2 khung (sau khi bị nọc độc) · 1",3840,2160,2116,646,1168,1190,#00FF00,33fadd9819523047fbd1b6e9a76dc1047e042c723b650101f871e54f0c0575e6
+TW2,"Thor loạng choạng đi (hướng TRÁI), 2 khung (sau khi bị nọc độc) · 2",3840,2160,2079,646,1243,1190,#00FF00,82eff2c4f945027779f9aef9e23b5ac010931623025259750f86378db3a172aa
+V01,"Rìa Karnak trong mưa bão: các túp nhà gạch bùn, vài dân làng và một tư tế đầu cạo, áo lanh, cầm đuốc, đứng đếm đầu người, nhìn quanh lo lắng",3840,2160,0,0,3840,2160,scene,0cc853e8a2480a267f8b11e58163b0e9098a4cfb58b514766baeae076ec85354
+V02,"Chiếu cói trống trong túp nhà gạch, dấu chân nhỏ ướt dẫn ra cửa vào bóng tối, một đốm sáng vàng nhỏ (bọ hung) ở xa",3840,2160,0,0,3840,2160,scene,63db3d97aa9bfa0e171bc40ce4f4b198b1fe212b9012add671880c675e369514
+V03,"Dân làng và tư tế chạy trên cát ướt lúc bình minh, đuốc sắp tàn, hướng về tượng sphinx đổ",3840,2160,0,0,3840,2160,scene,fc3d4c52e8730e110d994dce12456e220cc2dfe281edea80dbadd140ce9a4be4
+V04,"Cây đuốc của bé nằm trên cát: tư thế 1 cháy bình thường, tư thế 2 lung lay, tư thế 3 gần tắt (ba ô 1×3 trên một ảnh)",3840,2160,0,0,3840,2160,scene,fc9991f40f05226e49c234a48ede8401eae4f86dd3556f1c6fcc87732a16bc93
+V05,"Cận bàn tay bé nắm cán đuốc, tay run, lửa phản chiếu, mưa",3840,2160,0,0,3840,2160,scene,f841b1c0460e3c9e7b3854d16c9625ee32eeb8811524b9ecead0e0040d092863
+V06,"Khung phụ: bé đứng ở cửa sảnh ngập nhìn vào, đuốc soi ánh vàng trên mặt nước (rộng, không cận)",3840,2160,0,0,3840,2160,scene,d1460a011d24af2f07237e25999b970d08771847c77c5ddcdcb0b56dc2164da1
+V10,"Tư tế áo trắng chạy sang phải",3840,2160,1511,961,819,875,#00FF00,4d4aa6137514d33c91a0b78a802bbbf6e2f427a3b25bae955da2a48e947f9f6b
+V11,"Người đàn ông áo nâu chạy sang phải",3840,2160,1504,961,832,875,#00FF00,efc476d62f2d0de5dc8cbcc595ef9a5ca35ac4a7c49a1a214dcae8a4b325791c
+V12,"Người phụ nữ khoác khăn chạy sang phải",3840,2160,1524,961,793,875,#00FF00,3788e38e478f59fc3fa240029c2b3f9250e8dd7a86620fda172d9b9e67fe2883
