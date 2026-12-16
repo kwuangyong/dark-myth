@@ -1,0 +1,79 @@
+﻿id,description,width,height,x,y,subject_width,subject_height,background,sha256
+BG01,"Chiến trường Karnak đêm bão, KHÔNG nhân vật: sông Nile đen TRÁI, bậc đền, cột đổ PHẢI, bàn thờ phía trước phải, sphinx đổ xa bên phải, mưa, mây giông (giống C03 nhưng không bàn thờ có hình nộm; sáng như cũ)",3840,2160,0,0,3840,2160,scene,f0b297c830b38124d0218d9198b539d5a282a8ba68b7dadef5988a3d779ad955
+BG02,"Cùng bố cục BG01 nhưng thấp góc (low-angle), nhìn lên trời bão",3840,2160,0,0,3840,2160,scene,6f8322189fd4eaf98968352ddb92f76ca35db99bd888302e049cd38f2d8a6914
+BG03,"Cùng bố cục, cận cảnh mặt đất: đá ướt, mặt nước gợn, đủ chỗ cho chân Thor",3840,2160,0,0,3840,2160,scene,27b4344ea80aa632a826a8f1ab9f620fa945b58656c0be7b4e2f26b063fd34e0
+BG04,"Bầu trời bão thuần (không đất), mây dày và quầng sáng tím ở TRÁI, xanh ở PHẢI",3840,2160,0,0,3840,2160,scene,8129326bf21ecc3e8c6a922b3c06d0db26b8cf1331f0f14f459538dd09461431
+BG05,"BG01 sau trận: cột vỡ, khói, vết cháy",3840,2160,0,0,3840,2160,scene,8685ceb037a7ce4524efb5d938c96c4eaa091b75b0b9bedc35a83f19d25e6721
+BG06,"BG01 lúc bình minh (cho cú lửng)",3840,2160,0,0,3840,2160,scene,a784ea629b94d5c4b9031032033410cafa652f0121c9965311c08eb2daad6bb6
+BG07,"Cầu vảy: bờ sông Nile phủ các mô vảy đen-tím (địa hình Apep, không đầu), để Thor chạy trên",3840,2160,0,0,3840,2160,scene,e31cec942ace2f52e12e0232ce3214d418685d03dcfcd52c5f16c878693e2550
+BG08,"Cận cảnh sảnh ngập nước (C05) không bé, không hình nộm",3840,2160,0,0,3840,2160,scene,d7027e3957a9825717fe1f9931cad24511db28eff4b5e3039c1d0b1a73145dcf
+FG01,"cột đá đổ + mảnh vỡ ở rìa trái-dưới",3840,2160,0,900,2267,1260,#00FF00,8684c91b4a9bbea14a992c0b6095dd6f429263f7ec6873f864fcb0584e1d6b6b
+FG02,"bụi cỏ ướt và đá ở rìa phải-dưới",3840,2160,1800,1310,2040,850,#00FF00,8d3922a21d994567334b0173ea2f342323ec37de53be98989efd7821628102f6
+FG03,"bậc đá và bệ bàn thờ (cắt ngang) ",3840,2160,1977,1230,1863,930,#00FF00,d02daa054a8fc55244ae08ac876a68c19c6fd5a8496da1b8edde1a644e1bff71
+G01,"Xe dê Thor trong cú bay xuống, hai dê Tanngrisnir và Tanngnjóstr duỗi chân, bánh xe tia lửa (quay PHẢI → TRÁI)",3840,2160,482,616,2876,1220,#00FF00,c70a0b33160d2206b997154e20ab9da812f27dd7783e0544ed15cffbeba710d2
+G02,"Xe dê giữa không trung nhảy qua khoảng trống giữa hai vòng thân",3840,2160,549,617,2742,1219,#00FF00,ac8996b8728c1421a1c66a52ed0069e4cf6450fc45cd7f06965e0f33d7778437
+G03,"Xe dê hạ cánh, bánh xe nảy, tia lửa",3840,2160,530,616,2779,1220,#00FF00,db7b500f1826e4b37b84f5bae3716076f6bb64685ae7daf1dc4c01fe2b96b1cc
+G04,"Xe dê bay vút lên mây (nhìn từ phía sau chếch)",3840,2160,1019,616,1803,1220,#00FF00,163daf37e437cfec3c69a7fe47a33c34323681ae52f59f263cbfe8fb04bccbf8
+H01,"Mjölnir quay giữa không trung, 4 góc quay (ô 2×2)",3840,2160,1113,160,1615,1840,#00FF00,5719fe662cdf7db986be4f4595da5c2aa1dbfebb133b001ab3a5b55d6c509a04
+H02,"Hình nộm sáp rắn quấn dây đỏ: 3 trạng thái (nguyên, dây đứt, nứt giữa)",3840,2160,120,452,3600,1257,#00FF00,f3009384fd03c47fa16705410437642c4f6664e60b2646e4cf9406c952bf7903
+K01,"Đứng, đèn pin to quá khổ cầm hai tay, mắt tò mò nhìn trái (bật sáng)",3840,2160,1768,1404,304,432,#00FF00,1e232acb3e83a5cd72ffd3867050794c248216a63b7a4028061b5ea1cae1b179
+K02a,"Chạy: nhìn từ phía sau, hai tay vung, đèn pin lắc, khăn đỏ bay bước chân trái",3840,2160,1733,1404,374,432,#00FF00,7c36cf6ee9a6404937845d6bd692389cc245fea01cf600fd69ff75dfda33b45e
+K02b,"Chạy: nhìn từ phía sau, hai tay vung, đèn pin lắc, khăn đỏ bay bước chân phải",3840,2160,1729,1404,382,432,#00FF00,e444e54237290178d46d288e62bd46b50b0c5112a43a5cfa37d03f5a6b3645d2
+K03,"Nấp sau tượng sphinx đổ, chỉ ló đầu và đèn pin tắt",3840,2160,1620,1276,600,560,#00FF00,e51f1f8365733ec09b55bb980a9b95ab05c020e5d83f7d2b2350de23a1e319c0
+K04,"Giật mình lùi, tay che mặt",3840,2160,1744,1404,352,432,#00FF00,50cc213cfcf38b96d6f3477ad494ea1d2ecc0914160fa0f3ad270875f64e97fb
+K05,"Duỗi tay chạm hình nộm sáp, scarab đậu trên vai",3840,2160,1596,1336,649,500,#00FF00,834ac5600d30b7d8ecc39f467c19c96dab24e5862478b6d0c26397a2abc0f522
+K06,"Ngồi dậy trên cát, tay cầm đèn pin sáng ấm (sau hồi sinh)",3840,2160,1762,1521,317,315,#00FF00,b0e8b9e2cb17ae564960466b028d1a6fb148c01863563854a6d4253a61b7f628
+P01,"Ngẩng cao, mũ trùm khép, nhìn xuống Thor, đồng tử dọc bình thản",3840,2160,279,108,1862,1944,#00FF00,d8741070233986c991b92f7eb0164c2fe97094ea9ed1a68e5fccbcfff27acb88
+P02,"Xòe mũ trùm rộng hết cỡ, miệng khép, mắt vàng tím rực",3840,2160,159,108,2102,1944,#00FF00,247932fe8b93e698dffc5247995092006e45309b6d0a826d0615b64aa00a5e84
+P03,"Phóng nanh: đầu lao thẳng về PHẢI, hàm há, nanh dài, thân cong chữ S",3840,2160,96,108,3040,1944,#00FF00,bc8a7e4593ddb8e241fb4c9e696fc002234dccd6dd5df7c0c2e4c3e858a57fa7
+P04,"Gầm (A2): hàm mở cực đại, lưỡi bay, đầu ngửa lên, mũ trùm xòe",3840,2160,105,108,2210,1944,#00FF00,10d0521b41b6729f05c975e1eee77286af34dbbd2593d6bb89358569bb9040f4
+P05,"Nuốt ánh sáng (A1): hàm mở, lõi tím phát sáng trong họng, đầu hơi nghiêng",3840,2160,96,108,2448,1944,#00FF00,5e0de934b767659ca6d9a91f198d923af72b7e6dc91ac45345511883161b29a9
+P06,"Ánh nhìn thôi miên (A3): đầu hạ thấp về PHẢI, mắt to có xoáy, mũ trùm rộng",3840,2160,96,108,2320,1944,#00FF00,0b74581e25baab6801d054777d02dd4134755d880053617a1d3947a586cbd4e2
+P07,"Giật mình khi bị đánh trúng: đầu hất ra sau, vảy nứt tia sét xanh, mắt nhắm một nửa",3840,2160,96,108,2385,1944,#00FF00,67384ed60d4bdc4fae906d0133fab444019654d30bd8503ca5ce157e2dd47e13
+P08,"Cắn (A6): hàm mở, giọt độc xanh lá nhỏ trên nanh, đầu chúi xuống",3840,2160,96,108,2520,1944,#00FF00,ff56a595791611999d04ff0cf42a4ac21f7e3bb92d37afd781e28bef796f4926
+P09,"Quét thân 1/3: thân cuộn xoắn lại, chuẩn bị quất (nhìn từ bên)",3840,2160,183,108,2054,1944,#00FF00,7b48f144733d565e2ee120f92c6e6311160d0da365b5c9b756e71276e7405dd8
+P10,"Quét thân 2/3: thân quất ngang khung như lưỡi hái, mờ chuyển động",3840,2160,96,852,2661,1200,#00FF00,4342bcc373ecaa0d92a6a1421933645920adac5b9a88e16e687cc7ec171b82e4
+P11,"Quét thân 3/3: thân vừa quất xong, đá vụn bay (đá vẽ sát thân)",3840,2160,474,752,1473,1300,#00FF00,2ad6656396491e050f398e0c4a30771b95fd51f7e8141f769405f864f2d1c45b
+P12,"Cuộn siết (A4): vòng thân cuộn quanh cột đá, thấy rõ vảy, đầu ở trên",3840,2160,271,108,1878,1944,#00FF00,a77676bc8383e0cb39cf51e7ad652883214260b3f6a9516cd0f2c02c7f49bdf7
+P13,"Cầu vảy: vòng thân thành mô đất rộng như đồi cát, thấy rõ dốc vảy",3840,2160,96,802,2593,1250,#00FF00,2da262e7964665d8011c40d274ec2efb96816cd09e34684defda112de1f2dda1
+P14,"Vết thương cháy xém: một vòng thân bị bỏng đen, khói bốc (trước khi lành)",3840,2160,101,702,2218,1350,#00FF00,a02eedb24d3a6e9366cd493ba802c026c98904e03bd7d139a6805f62a03395da
+P15,"Vết thương lành: đúng vòng thân đó, vảy liền lại, ánh tím mờ (cùng góc P14)",3840,2160,104,702,2213,1350,#00FF00,c0c8633a11986fdf2da1bf7aa3beeda4ae35c1087d575ffcc490b1f19ef81c51
+P16,"Nghiêng đầu tò mò, lưỡi thè, mắt nửa nhắm (cười mỉa)",3840,2160,249,108,1923,1944,#00FF00,138dc798f0ab1dc0a6b6f82f1c1b468e7359e2e736f6e5db841bc8bde1e9b4be
+P17,"Mắt cận (một mắt): mắt vàng-tím, đồng tử dọc, vảy quanh mắt, nền xanh",3840,2160,325,922,1771,1130,#00FF00,3bd6ffdf01d19c4cad18f9c8a14ce6e2556f3a521c759a93903972570209c1f2
+P18,"Đầu bị trói: dây đỏ phát sáng quấn quanh vảy cổ, mắt đau đớn",3840,2160,153,108,2115,1944,#00FF00,493d618a87ccbad13976f408ba28e6411813712a2113f229f4778f7a68e69aab
+P19,"Co giật: đầu quằn ngược lên, miệng há không tiếng, vảy tối lại",3840,2160,96,108,2248,1944,#00FF00,92c4dd6cc0e670deaa334b4e2c09eac4187967c1d85693f9d23f2a0be3414f65
+P20,"Chìm xuống: đầu và cổ nửa chìm trong nước đen, còn mắt trên mặt nước",3840,2160,96,702,2391,1350,#00FF00,749184a6478ffe1fbeaa2096e536e8a783bf4b828eb7f82f73943be291d1f0b1
+P21,"Mắt dưới nước (cú lửng): mắt tím phát sáng mở ra dưới mặt nước đen, bong bóng nhỏ",3840,2160,96,922,2403,1130,#00FF00,a585eb6f8e30160ff3b4d02cdca53b2eefdf4167d2bf59d8703417ce8ed3afe9
+P22,"Beam lên gân: đầu thẳng về PHẢI, hàm mở, cổ phồng lên khi bắn (không vẽ tia)",3840,2160,96,108,3026,1943,#00FF00,da78313a8f142f2692f07a7831d3a778f3deac7cfeb6f70e71909a75fdb10175
+T01,"Đứng sẵn sàng, chân rộng, búa Mjölnir cầm tay phải hạ thấp bên hông, găng sắt cả hai tay",3840,2160,2407,541,726,1295,#00FF00,d574f09afbf1d0eea2fddbcf87e306a1563ee34cd3679bd58c0a7eb397d204ea
+T02,"Ném búa 1/4 — gồng: người nghiêng ra sau, cánh tay phải kéo búa ra sau đầu, râu tóc bay ra sau",3840,2160,1847,546,1847,1290,#00FF00,60fa98e912b40756c1b0721670f0492362c8c4a4a912d5731f74cc3d7f46db06
+T03,"Ném búa 2/4 — thả: cánh tay duỗi thẳng ra trước hết cỡ, tay mở, búa vừa rời tay (không búa trong tay)",3840,2160,2111,557,1318,1279,#00FF00,36293896165affcbd9b42394e33100daeb7a9efdaa8640c5665845ed7efbc792
+T04,"Ném búa 3/4 — theo đà: người đổ về trước, chân sau nhấc, tay phải vẫn duỗi",3840,2160,1923,717,1694,1119,#00FF00,23449e89044e6d8353e25e48d8d5ca7fd9539ed902977a2e99d393d6e58fde9f
+T05,"Ném búa 4/4 — bắt búa: tay găng sắt bắt cán búa quay về, thân hơi lùi, tia lóe ở găng",3840,2160,1910,586,1721,1250,#00FF00,21af3c776d632d1073bca2db28871e9a645b08fc8dafb14287fb449943b0e362
+T06,"Nhảy giữa không trung, hai chân co, tay phải cầm búa kéo sau, mặt nhìn trái",3840,2160,2182,600,1177,980,#00FF00,e9d172c76c50baf2617dcb9a38374990bc828366956e2a2a8068012a9d756745
+T07,"Chạy trên thân rắn, nghiêng 3/4 quay mặt trái, bước dài",3840,2160,2018,706,1505,1130,#00FF00,3e559bec871177f8359a65dedb16326ab49424b30e47211b712f7fb799b11366
+T08,"Tiếp đất ngồi thấp, một tay chống đất, búa giữ sau lưng",3840,2160,2158,1006,1225,830,#00FF00,8ef405ffd7cbcfd0bda1e47b255c41adb969a7deb3274dff62117ba6c7bb83ce
+T09,"Giơ búa lên cao gọi sét: tay phải thẳng lên trời, tay trái hạ, miệng gầm, râu tóc bay lên",3840,2160,2323,197,897,1639,#00FF00,65d909402a451ca304eae0e5377e4e853bfba3347a395bb4863465f04b8fe8b2
+T10,"Bắn sét: tay trái mở lòng bàn tay đẩy ra trước (về TRÁI), búa cầm tay phải hạ, người đứng vững",3840,2160,2178,616,1185,1220,#00FF00,855cd25e100ebf0dbf36eb361ef95cff884d90af57b66a50d4001e3ef2bb325a
+T11,"Bị đánh bay: thân nghiêng ngửa ra sau, hai chân rời đất hoặc trượt, tay giơ lên che",3840,2160,2072,540,1396,1040,#00FF00,10e890a1be8651bbea4d554924236557eb967f963f03713a8989f3b0dce66b07
+T12,"Trượt lùi, hai chân cày đất, người gồng chống, mặt nhăn",3840,2160,2000,786,1540,1050,#00FF00,8ac912c3f81584c3d72bf6d7138c4fa99266ed2dd48b65d2691cd6015daa1367
+T13,"Quỳ một gối, thở dốc, búa chống đất, hơi nước bốc từ búa",3840,2160,2273,906,994,930,#00FF00,574fe83b5e1345ef2e23e7e748f6b554a35a8dac3e7d7872921a04535e2d6584
+T14,"Bị thôi miên: đứng cứng đờ, hai tay buông, mắt xanh mờ đục nhìn trái, miệng khép",3840,2160,2451,540,639,1296,#00FF00,87ff7e7065285499715c1418477cd2bba6c45cbbe55ad117f93a07f113572f50
+T15,"Bị cuộn nhấc lên: hai cánh tay bị ép sát người, chân đạp không, mặt nghiến răng",3840,2160,2306,340,928,1240,#00FF00,aba8b7844706015ff615718121b42e091499cfb291c87c661b5b3a473566016e
+T16,"Bị cắn vai: mặt nhăn đau, tay trái ôm vai phải (không máu, chỉ vệt xanh lá nhạt trên áo)",3840,2160,2313,540,915,1296,#00FF00,53c01f8082f6995e8c3aa8378681c588cf81bbb977cf930b13b4d910bcbae149
+T17,"Giật thoát: tay phải giật mạnh ra, găng sắt bị tuột bay khỏi tay (tay trần lộ ra), tia sét xanh bung ra",3840,2160,1966,540,1609,1296,#00FF00,e0883c9de28fd669c28fe19e73a27cc687f3d45ece2d9776337d86ed6682ea3e
+T18,"Đứng loạng choạng, tay phải trần (không găng) cầm búa bốc khói, bàn tay run",3840,2160,2206,676,1129,1160,#00FF00,2eef7f64d5937dba7bb9ab1827a5e1beded0df9194dcc2f15d6f087583964c77
+T19,"Mặt cận từ cổ lên, mắt mất tập trung, tĩnh mạch tối quanh mắt",3840,2160,1881,367,1778,1469,#00FF00,7a49e59ab9a144dc54b0e574cce5c27a4ec2f316fd27177ad24040432319aa8f
+T20,"Siết đai Megingjörð: tay trần nắm khóa đai, các rune sáng dần, người hơi cúi",3840,2160,2384,646,773,1190,#00FF00,a41eba350aa04f0a58d8fd29d4ae480e58ee807c59b3eee82f35626816df2b84
+T21,"Bùng sức mạnh: dang hai tay, ngực ưỡn, aura xanh trắng sát người, râu tóc dựng ngược",3840,2160,2054,456,1433,1380,#00FF00,65c5f8f6dd6a39ccaec2ce0a4b8b3963ece9022fa560a4309c26610967c38a62
+T22,"Giữ búa hai tay chặn tia: hai tay nắm cán búa chĩa về TRÁI, thân lao tới, chân chống",3840,2160,1861,656,1818,1180,#00FF00,9466ea3fc4ff3f5524045259b2c078012eef533f1bdf06fa0018aee5e56aafbb
+T23,"Gồng đẩy trước tia: người nghiêng về trước rất mạnh, râu bị gió thổi ngược, mắt rực",3840,2160,1893,776,1755,1060,#00FF00,be1f1226f3e2710d341f8554f8b75bf4b5b13961b1b84de90190007d43e15098
+T24,"Bị ép lùi: lưng cong, hai chân trượt, búa giữ trước ngực",3840,2160,2028,746,1485,1090,#00FF00,0b7b822d1c93dcb1a806ae7599008affbfc50bd090a7410b87ef78b01d691ab9
+T25,"Bị hất vào bàn thờ: lưng ép vào bệ đá (cắt ngang bệ, vẽ bệ đá bên cạnh), tay trần chạm hình nộm",3840,2160,2030,696,1480,1140,#00FF00,e9e28cd69f8c9dacdc1cf37e856de82961a7169adfbdcc2bf56333dd01ff250d
+T26,"Xé dây đỏ: tay trái giật dây đỏ khỏi hình nộm sáp (hình nộm trong tay), mặt quyết liệt",3840,2160,2181,586,1178,1250,#00FF00,0e000645d5064a6de487d55fd907629a1863cea5097cc49e16e5c3fb7c794a80
+T27,"Quấn dây đỏ quanh nắm tay trần, rồi nắm cán búa, dây phát sáng vàng",3840,2160,2103,606,1334,1230,#00FF00,dafac97e8161b2d067f19858a254e76be31d668fac8b77c1d6d56491519d7543
+T28,"Giơ hình nộm: tay trái giơ cao hình nộm sáp cháy, tay phải cầm búa chĩa trước",3840,2160,2064,287,1413,1549,#00FF00,40b37a4d0e048af7a4b60b0df810c6132f55c79491bffc8b546240ec74b18a76
+T29,"Đòn kết: búa đâm thẳng về trước, dây đỏ quấn quanh nắm tay, tia sét đỏ-xanh quấn sát người",3840,2160,2055,727,1430,1109,#00FF00,705430ab04f8315255a26cbd940a7d685adea5fc59ec154fee47b6a760e905f5
+T30,"Đứng một mình, búa hạ thấp, ngực phập phồng, nhìn xuống",3840,2160,2384,539,773,1297,#00FF00,7752b439d0eedd36f8094b628c0a13e75f727a9812498af3038548a23096924d
+T31,"Quỳ cạnh vết cát, tay cầm búa đưa lên trên, đầu cúi (hồi sinh)",3840,2160,2133,636,1275,1200,#00FF00,f79d0b49c04b7a406f5b1f3a4b7026e98ef3c6f5c74ad09e34ed7d4fa7584d8d
+T32,"Lên xe dê, một chân bước lên bậc, tay nắm cương",3840,2160,1524,522,2220,1314,#00FF00,514b1d52de4703138b4d10bd3a3d7e7e5cc030b5564a2b29c9b3cd17c0e2a5a7
